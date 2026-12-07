@@ -1,0 +1,882 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "19-adm-mange-filer-en-tabell",
+  "tittel": "Mange filer, én tabell",
+  "beskrivelse": "Samle opplysninger fra åtte søknader i én tabell med kilde på hver rad. Se hva som mangler, og ta stikkprøver.",
+  "varighet": 88.5,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Søknadene",
+      "stillbilde": 14.5
+    },
+    {
+      "start": 18.0,
+      "tittel": "Oppdraget",
+      "stillbilde": 39.0
+    },
+    {
+      "start": 53.0,
+      "tittel": "Tabellen",
+      "stillbilde": 61.0
+    },
+    {
+      "start": 67.0,
+      "tittel": "Stikkprøven",
+      "stillbilde": 79.0
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Mange filer, én tabell. Kilde på hver rad.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Mange filer, én tabell",
+          "undertittel": "Kilde på hver rad."
+        }
+      ]
+    },
+    {
+      "id": "soknader",
+      "varighet": 12.5,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Mappen soknader i Tilskudd 2026 med åtte søknader om aktivitetstilskudd, soknad-01.md til soknad-08.md."
+        },
+        {
+          "t": 4.6,
+          "tekst": "Hanne åpner soknad-05.md fra Nordbygda ungdomslag: «Vi har rundt 30 medlemmer, og de fleste er unge.» Hvor mange som er under 20 år, står ikke."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 5.4,
+          "zoom": 1
+        },
+        {
+          "t": 6.6,
+          "fokus": [
+            1384,
+            430
+          ],
+          "zoom": 1.28
+        },
+        {
+          "t": 12.5,
+          "fokus": [
+            1384,
+            430
+          ],
+          "zoom": 1.29,
+          "kurve": "sine"
+        }
+      ],
+      "pekerStart": [
+        760,
+        760
+      ],
+      "peker": [
+        {
+          "t": 4.4,
+          "mal": "map.fil:soknad-05.md",
+          "handling": "dobbeltklikk"
+        },
+        {
+          "t": 5.0,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [
+            136,
+            200,
+            800,
+            560
+          ],
+          "fra": 0.4,
+          "sti": "~/Leiv/Tilskudd 2026/soknader",
+          "filer": [
+            {
+              "navn": "soknad-01.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-02.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-03.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-04.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-05.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-06.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-07.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "soknad-08.md",
+              "storrelse": "1 kB"
+            }
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            984,
+            170,
+            800,
+            560
+          ],
+          "fra": 4.8,
+          "variant": "brev",
+          "filnavn": "soknad-05.md",
+          "tittel": "Søknad om tilskudd",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Nordbygda ungdomslag søker om aktivitetstilskudd for 2026."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi har rundt 30 medlemmer, og de fleste er unge. Vi lager revy og holder åpent hus hver fredag."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi søker om 7 500 kroner til lys og lyd."
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "rundt",
+              "t": 7.2,
+              "tekst": "rundt 30 medlemmer, og de fleste er unge",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 1.0,
+          "til": 4.2
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 4.4,
+          "tekst": "Åtte søknader, skrevet på åtte måter."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.2,
+          "til": 11.6,
+          "tekst": "Her står ikke hvor mange som er under 20."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 35,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv-vinduet med mappen Tilskudd 2026 og en lokal modell. Hanne skriver oppdraget med faste kolonner og en kolonne for kilden."
+        },
+        {
+          "t": 9.799999999999999,
+          "tekst": "Leiv ser i mappen og leser de åtte søknadene, én etter én."
+        },
+        {
+          "t": 16.6,
+          "tekst": "Leiv spør «Opprette oversikt-soknader.csv?». Hanne trykker Vis: én rad per søknad, med filnavnet i kolonnen kilde."
+        },
+        {
+          "t": 26.0,
+          "tekst": "Hanne trykker Tillat. Leiv svarer at to opplysninger mangler: medlemstallet for ungdomslaget og beløpet for ungdomskoret."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.4,
+          "zoom": 1
+        },
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 9.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 10.0,
+          "zoom": 1
+        },
+        {
+          "t": 16.8,
+          "zoom": 1
+        },
+        {
+          "t": 17.8,
+          "mal": "app.g1",
+          "zoom": 1.28
+        },
+        {
+          "t": 26.2,
+          "mal": "app.g1",
+          "zoom": 1.29,
+          "kurve": "sine"
+        },
+        {
+          "t": 26.6,
+          "zoom": 1
+        },
+        {
+          "t": 27.0,
+          "zoom": 1
+        },
+        {
+          "t": 28.0,
+          "mal": "app.s2",
+          "zoom": 1.3
+        },
+        {
+          "t": 35,
+          "mal": "app.s2",
+          "zoom": 1.31,
+          "kurve": "sine"
+        }
+      ],
+      "pekerStart": [
+        1420,
+        800
+      ],
+      "peker": [
+        {
+          "t": 1.0,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 1.5,
+          "handling": "skjul"
+        },
+        {
+          "t": 8.899999999999999,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 9.399999999999999,
+          "handling": "skjul"
+        },
+        {
+          "t": 18.4,
+          "mal": "app.g1.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 19.0,
+          "handling": "skjul"
+        },
+        {
+          "t": 26.0,
+          "mal": "app.g1.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 26.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.45,
+          "sidepanel": {
+            "prosjekter": [
+              "Tilskudd 2026"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Les søknadene i soknader. Lag oversikt …",
+                "t": 9.2
+              },
+              {
+                "tittel": "Fyll ut malen for soknad-03.md med satsene …"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal"
+                  },
+                  "mappe": "Tilskudd 2026",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.6,
+                      "tekst": "Les søknadene i soknader. Lag oversikt-soknader.csv med semikolon og kolonnene lag;kontaktperson;medlemmer_under_20;sokt_belop;kilde. Skriv Mangler der noe ikke står.",
+                      "fart": 34
+                    },
+                    {
+                      "type": "send",
+                      "t": 8.899999999999999
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 9.2,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Les søknadene i soknader. Lag oversikt …",
+                "mappe": "Tilskudd 2026",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 9.2,
+                    "tekst": "Les søknadene i soknader. Lag oversikt-soknader.csv med semikolon og kolonnene lag;kontaktperson;medlemmer_under_20;sokt_belop;kilde. Skriv Mangler der noe ikke står."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s1",
+                    "t": 9.799999999999999,
+                    "tekst": "Jeg leser de åtte søknadene og lager én rad per søknad."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 10.4,
+                    "ferdig": 26.4,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 10.4,
+                        "verktoy": "list_mappe"
+                      },
+                      {
+                        "t": 11.0,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-01.md"
+                      },
+                      {
+                        "t": 11.6,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-02.md"
+                      },
+                      {
+                        "t": 12.2,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-03.md"
+                      },
+                      {
+                        "t": 12.8,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-04.md"
+                      },
+                      {
+                        "t": 13.4,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-05.md"
+                      },
+                      {
+                        "t": 14.0,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-06.md"
+                      },
+                      {
+                        "t": 14.6,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-07.md"
+                      },
+                      {
+                        "t": 15.2,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-08.md"
+                      },
+                      {
+                        "t": 16.4,
+                        "verktoy": "skriv_fil",
+                        "fil": "oversikt-soknader.csv"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 16.6,
+                    "verktoy": "skriv_fil",
+                    "fil": "oversikt-soknader.csv",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "kode",
+                      "sprak": "csv",
+                      "innhold": "lag;kontaktperson;medlemmer_under_20;sokt_belop;kilde\nFjordvik idrettslag, håndball;Kari Nes;64;12 600;soknad-01.md\nFjordvik sjakklubb;Jonas Vik;12;4 800;soknad-02.md\nStrandvik speidergruppe;Marit Lunde;38;7 060;soknad-03.md\nFjordvik turnforening;Siri Holm;190;25 000;soknad-04.md\nNordbygda ungdomslag;Even Strand;Mangler;7 500;soknad-05.md\nFjordvik svømmeklubb;Lars Berge;85;15 750;soknad-06.md\nFjordvik ungdomskor;Nora Aas;22;Mangler;soknad-07.md\nFjordvik e-sportklubb;Ali Hassan;41;9 150;soknad-08.md",
+                      "apen": 18.4
+                    },
+                    "svar": {
+                      "t": 26.0,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 27.0,
+                    "tekst": "Ferdig. **oversikt-soknader.csv** har åtte rader, én per søknad.\n\nTo opplysninger mangler. Nordbygda ungdomslag oppgir ikke hvor mange medlemmer under 20 år de har, og Fjordvik ungdomskor oppgir ikke beløpet. Der står det Mangler.",
+                    "markeringer": [
+                      {
+                        "id": "mangler",
+                        "t": 30.0,
+                        "tekst": "Der står det Mangler.",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal"
+                  },
+                  "mappe": "Tilskudd 2026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g1",
+          "fra": 16.8,
+          "til": 18.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.8,
+          "til": 5.8,
+          "tekst": "Bestem kolonnene, og be om kilde på hver rad."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.0,
+          "til": 9.2,
+          "tekst": "Mangler er bedre enn en gjetning."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 11.0,
+          "til": 14.8,
+          "tekst": "Leiv leser alle åtte søknadene, én etter én."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.2,
+          "til": 22.0,
+          "tekst": "Trykk Vis og se tabellen før du lagrer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 22.3,
+          "til": 25.8,
+          "tekst": "Kolonnen kilde viser filen for hver rad."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 29.8,
+          "til": 33.6,
+          "tekst": "Leiv sier fra om det som mangler."
+        }
+      ]
+    },
+    {
+      "id": "ark",
+      "varighet": 21,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne åpner oversikt-soknader.csv i Excel med Data, Fra tekst/CSV og UTF-8. Arket har åtte rader og fem kolonner."
+        },
+        {
+          "t": 5.4,
+          "tekst": "To celler med Mangler er markert: medlemstallet for Nordbygda ungdomslag og søkt beløp for Fjordvik ungdomskor."
+        },
+        {
+          "t": 9.8,
+          "tekst": "Kolonnen kilde viser filen for hver rad. Hanne velger raden for Fjordvik svømmeklubb, soknad-06.md, for å ta en stikkprøve."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 4.8,
+          "zoom": 1
+        },
+        {
+          "t": 5.6,
+          "mal": "ark.celle:C7",
+          "zoom": 1.45
+        },
+        {
+          "t": 9.4,
+          "mal": "ark.celle:C7",
+          "zoom": 1.46,
+          "kurve": "sine"
+        },
+        {
+          "t": 10.0,
+          "mal": "ark.celle:D5",
+          "zoom": 1.4
+        },
+        {
+          "t": 13.8,
+          "mal": "ark.celle:D5",
+          "zoom": 1.41,
+          "kurve": "sine"
+        },
+        {
+          "t": 14.6,
+          "zoom": 1
+        },
+        {
+          "t": 21,
+          "zoom": 1.02,
+          "kurve": "sine"
+        }
+      ],
+      "pekerStart": [
+        1500,
+        820
+      ],
+      "peker": [
+        {
+          "t": 18.4,
+          "mal": "ark.celle:E7",
+          "handling": "klikk"
+        },
+        {
+          "t": 19.0,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": "hel",
+          "filnavn": "oversikt-soknader.csv",
+          "kolonner": [
+            "lag",
+            "kontaktperson",
+            "medlemmer_under_20",
+            "sokt_belop",
+            "kilde"
+          ],
+          "format": [
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst"
+          ],
+          "rader": [
+            [
+              "Fjordvik idrettslag, håndball",
+              "Kari Nes",
+              "64",
+              "12 600",
+              "soknad-01.md"
+            ],
+            [
+              "Fjordvik sjakklubb",
+              "Jonas Vik",
+              "12",
+              "4 800",
+              "soknad-02.md"
+            ],
+            [
+              "Strandvik speidergruppe",
+              "Marit Lunde",
+              "38",
+              "7 060",
+              "soknad-03.md"
+            ],
+            [
+              "Fjordvik turnforening",
+              "Siri Holm",
+              "190",
+              "25 000",
+              "soknad-04.md"
+            ],
+            [
+              "Nordbygda ungdomslag",
+              "Even Strand",
+              "Mangler",
+              "7 500",
+              "soknad-05.md"
+            ],
+            [
+              "Fjordvik svømmeklubb",
+              "Lars Berge",
+              "85",
+              "15 750",
+              "soknad-06.md"
+            ],
+            [
+              "Fjordvik ungdomskor",
+              "Nora Aas",
+              "22",
+              "Mangler",
+              "soknad-07.md"
+            ],
+            [
+              "Fjordvik e-sportklubb",
+              "Ali Hassan",
+              "41",
+              "9 150",
+              "soknad-08.md"
+            ]
+          ],
+          "statuslinje": "8 søknader · 5 kolonner",
+          "kolonnebredder": [
+            3.6,
+            2.2,
+            2.6,
+            1.8,
+            2.0
+          ],
+          "fyll": {
+            "t": 0.6,
+            "fart": 28,
+            "rekkefolge": "rad"
+          },
+          "uthev": [
+            {
+              "t": 5.6,
+              "til": 9.6,
+              "omrade": "C6",
+              "stil": "varsel"
+            },
+            {
+              "t": 5.6,
+              "til": 9.6,
+              "omrade": "D8",
+              "stil": "varsel"
+            },
+            {
+              "t": 10.0,
+              "til": 13.8,
+              "omrade": "E2:E9",
+              "stil": "ring"
+            }
+          ],
+          "valgt": [
+            {
+              "t": 18.45,
+              "celle": "E7"
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "ark.rad:7",
+          "fra": 17.8,
+          "til": 21,
+          "stil": "ring",
+          "pad": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.8,
+          "tekst": "I Excel: Data › Fra tekst/CSV, og velg UTF-8."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.4,
+          "til": 9.4,
+          "tekst": "Mangler viser hva du må spørre lagene om."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.8,
+          "til": 13.6,
+          "tekst": "Kolonnen kilde viser hvor hver rad kommer fra."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.0,
+          "til": 17.6,
+          "tekst": "Ta stikkprøver: Sjekk tre tilfeldige rader."
+        }
+      ]
+    },
+    {
+      "id": "stikkprove",
+      "varighet": 8,
+      "alt": "soknad-06.md fra Fjordvik svømmeklubb. «85 aktive medlemmer under 20 år» og «15 750 kroner» markeres. Stempel: Raden stemmer.",
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.2,
+          "zoom": 1
+        },
+        {
+          "t": 1.2,
+          "fokus": [
+            960,
+            440
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 8,
+          "fokus": [
+            960,
+            440
+          ],
+          "zoom": 1.26,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            440,
+            170,
+            1040,
+            540
+          ],
+          "variant": "brev",
+          "filnavn": "soknad-06.md",
+          "tittel": "Søknad om aktivitetstilskudd 2026",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Lag: Fjordvik svømmeklubb"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Svømmeklubben har 85 aktive medlemmer under 20 år og 40 voksne medlemmer."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi søker om 15 750 kroner."
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "antall",
+              "t": 1.6,
+              "tekst": "85 aktive medlemmer under 20 år",
+              "stil": "gul"
+            },
+            {
+              "id": "belop",
+              "t": 2.4,
+              "tekst": "15 750 kroner",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Raden stemmer",
+          "mal": "dok",
+          "side": "under",
+          "fra": 4.2,
+          "farge": "ok"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.4,
+          "til": 5.4,
+          "tekst": "Svømmeklubben: 85 og 15 750. Raden stemmer."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Én rad per fil. Kilde på hver rad. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Én rad per fil. Kilde på hver rad."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K1, forfatter, kontrollert mot ui/src og SYSTEM_PROMPT.md"
+  }
+}

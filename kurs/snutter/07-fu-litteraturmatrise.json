@@ -1,0 +1,1300 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "07-fu-litteraturmatrise",
+ "tittel": "Ti artikler, én matrise",
+ "beskrivelse": "Få en litteraturmatrise med fil og side for hvert funn, og sjekk tilfeldige rader mot artiklene.",
+ "varighet": 110,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Artiklene",
+   "stillbilde": 13.4
+  },
+  {
+   "start": 16,
+   "tittel": "Oppdraget",
+   "stillbilde": 35.0
+  },
+  {
+   "start": 46,
+   "tittel": "Matrisen",
+   "stillbilde": 67.8
+  },
+  {
+   "start": 76,
+   "tittel": "Stikkprøver",
+   "stillbilde": 84.8
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Ti artikler, én matrise. Én rad per artikkel.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Ti artikler, én matrise",
+     "undertittel": "Én rad per artikkel."
+    }
+   ]
+  },
+  {
+   "id": "mapper",
+   "varighet": 10.5,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Ingrid Haugen, ph.d.-kandidat. I mappen Nedlastinger ligger ti artikler fra biblioteket og en timeplan. Hun markerer de ti PDF-ene."
+    },
+    {
+     "t": 3.9,
+     "tekst": "Den tomme mappen Litteratur i prosjektet åpnes. Ingrid drar de ti PDF-ene dit, og timeplanen blir liggende igjen."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 10.5,
+     "zoom": 1.02,
+     "kurve": "sine"
+    }
+   ],
+   "pekerStart": [
+    1660,
+    900
+   ],
+   "peker": [
+    {
+     "t": 1.5,
+     "mal": "ned.fil:aas-2021.pdf",
+     "handling": "klikk"
+    },
+    {
+     "t": 2.3,
+     "mal": "ned.fil:vik-2024.pdf",
+     "handling": "klikk"
+    },
+    {
+     "t": 4.5,
+     "mal": "ned.fil:vik-2024.pdf",
+     "handling": "grip",
+     "objekt": {
+      "fil": "vik-2024.pdf",
+      "antall": 10
+     }
+    },
+    {
+     "t": 5.9,
+     "mal": "litt.liste",
+     "handling": "slipp"
+    },
+    {
+     "t": 6.5,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "mappe",
+     "id": "ned",
+     "plass": [
+      984,
+      56,
+      840,
+      840
+     ],
+     "sti": "~/Nedlastinger",
+     "filer": [
+      {
+       "navn": "aas-2021.pdf",
+       "storrelse": "1,1 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "andersen-2022.pdf",
+       "storrelse": "940 kB",
+       "borte": 6.1
+      },
+      {
+       "navn": "berg-2023.pdf",
+       "storrelse": "1,6 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "lie-2023.pdf",
+       "storrelse": "1,2 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "lund-2022.pdf",
+       "storrelse": "780 kB",
+       "borte": 6.1
+      },
+      {
+       "navn": "moe-2021.pdf",
+       "storrelse": "2,0 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "nygaard-2022.pdf",
+       "storrelse": "860 kB",
+       "borte": 6.1
+      },
+      {
+       "navn": "nygaard-2024.pdf",
+       "storrelse": "1,3 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "solheim-2024.pdf",
+       "storrelse": "2,4 MB",
+       "borte": 6.1
+      },
+      {
+       "navn": "vik-2024.pdf",
+       "storrelse": "690 kB",
+       "borte": 6.1
+      },
+      {
+       "navn": "timeplan-vaar-2027.pdf",
+       "storrelse": "210 kB"
+      }
+     ],
+     "uthev": [
+      {
+       "t": 1.65,
+       "til": 2.45,
+       "fil": "aas-2021.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "aas-2021.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "andersen-2022.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "berg-2023.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "lie-2023.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "lund-2022.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "moe-2021.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "nygaard-2022.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "nygaard-2024.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "solheim-2024.pdf"
+      },
+      {
+       "t": 2.45,
+       "til": 6.1,
+       "fil": "vik-2024.pdf"
+      }
+     ]
+    },
+    {
+     "type": "mappe",
+     "id": "litt",
+     "fra": 3.9,
+     "plass": [
+      96,
+      56,
+      840,
+      840
+     ],
+     "sti": "~/Forskning/Skjermtid/Litteratur",
+     "filer": [
+      {
+       "navn": "aas-2021.pdf",
+       "storrelse": "1,1 MB",
+       "t": 6.2,
+       "ny": true
+      },
+      {
+       "navn": "andersen-2022.pdf",
+       "storrelse": "940 kB",
+       "t": 6.26,
+       "ny": true
+      },
+      {
+       "navn": "berg-2023.pdf",
+       "storrelse": "1,6 MB",
+       "t": 6.32,
+       "ny": true
+      },
+      {
+       "navn": "lie-2023.pdf",
+       "storrelse": "1,2 MB",
+       "t": 6.38,
+       "ny": true
+      },
+      {
+       "navn": "lund-2022.pdf",
+       "storrelse": "780 kB",
+       "t": 6.44,
+       "ny": true
+      },
+      {
+       "navn": "moe-2021.pdf",
+       "storrelse": "2,0 MB",
+       "t": 6.5,
+       "ny": true
+      },
+      {
+       "navn": "nygaard-2022.pdf",
+       "storrelse": "860 kB",
+       "t": 6.56,
+       "ny": true
+      },
+      {
+       "navn": "nygaard-2024.pdf",
+       "storrelse": "1,3 MB",
+       "t": 6.62,
+       "ny": true
+      },
+      {
+       "navn": "solheim-2024.pdf",
+       "storrelse": "2,4 MB",
+       "t": 6.68,
+       "ny": true
+      },
+      {
+       "navn": "vik-2024.pdf",
+       "storrelse": "690 kB",
+       "t": 6.74,
+       "ny": true
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Ingrid Haugen",
+     "rolle": "Ph.d.-kandidat, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.6
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.5,
+     "til": 4.1,
+     "tekst": "Ingrid har hentet ti artikler fra biblioteket."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.7,
+     "til": 8.7,
+     "tekst": "Hun legger dem i mappen Litteratur i prosjektet."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 44.5,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid skriver oppdraget: en litteraturmatrise med faste kolonner, fil og side, og USIKKER der noe mangler."
+    },
+    {
+     "t": 11.3,
+     "tekst": "Leiv følger ferdigheten Dokumentgjennomgang, ser i mappen og leser de ti artiklene, én etter én."
+    },
+    {
+     "t": 25.8,
+     "tekst": "Leiv spør «Opprette litteraturmatrise.csv i Litteratur?» Ingrid trykker Vis, ser kolonnene og de første radene, og trykker Tillat."
+    },
+    {
+     "t": 36.0,
+     "tekst": "Leiv svarer at matrisen er lagret. To artikler oppgir ikke utvalgsstørrelse, og der står det USIKKER."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.6,
+     "zoom": 1
+    },
+    {
+     "t": 1.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.35
+    },
+    {
+     "t": 11.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 12.2,
+     "zoom": 1
+    },
+    {
+     "t": 13.6,
+     "zoom": 1
+    },
+    {
+     "t": 14.8,
+     "fokus": [
+      1120,
+      430
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 25.4,
+     "fokus": [
+      1120,
+      430
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 26.8,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 35.0,
+     "mal": "app.g1",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 36.2,
+     "zoom": 1
+    },
+    {
+     "t": 37.4,
+     "mal": "app.svar2",
+     "zoom": 1.3
+    },
+    {
+     "t": 43.4,
+     "mal": "app.svar2",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 44.5,
+     "zoom": 1
+    }
+   ],
+   "peker": [
+    {
+     "t": 1.9,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 11.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 11.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 30.2,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 34.8,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 35.4,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "skala": 1.4,
+     "sidepanel": {
+      "prosjekter": [
+       "Skjermtid og søvn"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag en litteraturmatrise over PDF-ene i Litteratur: …",
+        "t": 11.3
+       },
+       {
+        "tittel": "Hva vet vi om skjermbruk rett før leggetid?"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "forside",
+        "prosjekt": "Skjermtid og søvn",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 2.1,
+           "tekst": "Lag en litteraturmatrise over PDF-ene i Litteratur: forfatter, år, design, utvalg, hovedfunn, begrensning, fil og side. Skriv USIKKER der noe mangler. Lagre som litteraturmatrise.csv.",
+           "fart": 34
+          },
+          {
+           "type": "send",
+           "t": 11.0
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 11.3,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag en litteraturmatrise over PDF-ene i Litteratur: …",
+        "mappe": "Skjermtid",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 11.3,
+          "tekst": "Lag en litteraturmatrise over PDF-ene i Litteratur: forfatter, år, design, utvalg, hovedfunn, begrensning, fil og side. Skriv USIKKER der noe mangler. Lagre som litteraturmatrise.csv."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 12.0,
+          "tekst": "Jeg følger ferdigheten Dokumentgjennomgang og leser artiklene i Litteratur."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 12.8,
+          "ferdig": 35.6,
+          "utfoldet": true,
+          "steg": [
+           {
+            "t": 12.8,
+            "verktoy": "last_ferdighet",
+            "ferdighet": "Dokumentgjennomgang"
+           },
+           {
+            "t": 13.7,
+            "verktoy": "Glob"
+           },
+           {
+            "t": 14.6,
+            "verktoy": "Read",
+            "fil": "Litteratur/aas-2021.pdf"
+           },
+           {
+            "t": 15.65,
+            "verktoy": "Read",
+            "fil": "Litteratur/andersen-2022.pdf"
+           },
+           {
+            "t": 16.7,
+            "verktoy": "Read",
+            "fil": "Litteratur/berg-2023.pdf"
+           },
+           {
+            "t": 17.75,
+            "verktoy": "Read",
+            "fil": "Litteratur/lie-2023.pdf"
+           },
+           {
+            "t": 18.8,
+            "verktoy": "Read",
+            "fil": "Litteratur/lund-2022.pdf"
+           },
+           {
+            "t": 19.85,
+            "verktoy": "Read",
+            "fil": "Litteratur/moe-2021.pdf"
+           },
+           {
+            "t": 20.9,
+            "verktoy": "Read",
+            "fil": "Litteratur/nygaard-2022.pdf"
+           },
+           {
+            "t": 21.95,
+            "verktoy": "Read",
+            "fil": "Litteratur/nygaard-2024.pdf"
+           },
+           {
+            "t": 23.0,
+            "verktoy": "Read",
+            "fil": "Litteratur/solheim-2024.pdf"
+           },
+           {
+            "t": 24.05,
+            "verktoy": "Read",
+            "fil": "Litteratur/vik-2024.pdf"
+           },
+           {
+            "t": 25.6,
+            "verktoy": "Write",
+            "fil": "Litteratur/litteraturmatrise.csv"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 25.8,
+          "verktoy": "Write",
+          "fil": "Litteratur/litteraturmatrise.csv",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "kode",
+           "sprak": "csv",
+           "innhold": "Forfatter;År;Design;Utvalg;Hovedfunn;Begrensning;Fil og side\nAas;2021;Tverrsnitt;1 204 elever;Mer skjermtid, senere leggetid;Selvrapportert;aas-2021.pdf, s. 5\nAndersen mfl.;2022;Kohort;640 elever;Mobil på rommet, kortere søvn;Frafall 18 %;andersen-2022.pdf, s. 7\nBerg mfl.;2023;Tverrsnitt;USIKKER;Kortere søvn i eksamenstida;Én skole;berg-2023.pdf, s. 4\nLie mfl.;2023;Kohort;812 elever;Skjerm etter kl. 22, kortere søvn;Selvrapportert;lie-2023.pdf, s. 6\nLund;2022;Intervju;24 elever;Mobilen brukes som vekkerklokke;Lite utvalg;lund-2022.pdf, s. 3\nMoe mfl.;2021;Randomisert;310 elever;Sterk effekt av skjermfri time;Kort oppfølging;moe-2021.pdf, s. 8\nNygaard;2022;Tverrsnitt;2 015 elever;Varsler gir flere oppvåkninger;Selvrapportert;nygaard-2022.pdf, s. 4\nNygaard mfl.;2024;Kohort;1 530 elever;Sosiale medier, senere innsovning;Frafall 22 %;nygaard-2024.pdf, s. 6\nSolheim;2024;Randomisert;96 elever;Skjermfri kveld, litt lengre søvn;Lite utvalg;solheim-2024.pdf, s. 9\nVik;2024;Tverrsnitt;USIKKER;Gutter sover kortest;Mangler metode;vik-2024.pdf, s. 2",
+           "apen": 30.2
+          },
+          "svar": {
+           "t": 34.8,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 36.0,
+          "tekst": "Ferdig. **litteraturmatrise.csv** ligger i Litteratur, med én rad per artikkel.\n\nTo artikler oppgir ikke utvalgsstørrelse: berg-2023.pdf og vik-2024.pdf. Der står det USIKKER.",
+          "markeringer": [
+           {
+            "id": "usikker",
+            "t": 38.8,
+            "tekst": "Der står det USIKKER.",
+            "stil": "gul"
+           }
+          ]
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.9,
+     "til": 7.3,
+     "tekst": "Bestem kolonnene selv, og be om fil og side."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 13.2,
+     "til": 16.2,
+     "tekst": "Leiv følger ferdigheten Dokumentgjennomgang."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.6,
+     "til": 20.8,
+     "tekst": "Så leser Leiv alle ti artiklene, én etter én."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 21.4,
+     "til": 24.6,
+     "tekst": "Leiv henter teksten ut av hver PDF."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 26.8,
+     "til": 29.8,
+     "tekst": "Leiv spør før filen lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 30.4,
+     "til": 34.0,
+     "tekst": "Trykk Vis og se hva som lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 38.8,
+     "til": 42.6,
+     "tekst": "Leiv sier fra om det som mangler."
+    }
+   ]
+  },
+  {
+   "id": "ark",
+   "varighet": 20.0,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Ingrid åpner litteraturmatrise.csv i Excel. Arket har ti rader, én per artikkel, med kolonnene fra oppdraget."
+    },
+    {
+     "t": 5.1,
+     "tekst": "I kolonnen Utvalg står det USIKKER i to celler: Berg 2023 og Vik 2024. Kolonnen Fil og side viser hvor hvert funn står."
+    },
+    {
+     "t": 15.7,
+     "tekst": "Ingrid velger raden Lie 2023, lie-2023.pdf side 6, for å sjekke den mot artikkelen."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 15.1,
+     "zoom": 1.02,
+     "kurve": "sine"
+    },
+    {
+     "t": 20.0,
+     "zoom": 1.02
+    }
+   ],
+   "peker": [
+    {
+     "t": 18.7,
+     "mal": "ark.celle:G5",
+     "handling": "klikk"
+    },
+    {
+     "t": 19.4,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "regneark",
+     "id": "ark",
+     "plass": "hel",
+     "filnavn": "litteraturmatrise.csv",
+     "kolonner": [
+      "Forfatter",
+      "År",
+      "Design",
+      "Utvalg",
+      "Hovedfunn",
+      "Begrensning",
+      "Fil og side"
+     ],
+     "format": [
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst"
+     ],
+     "rader": [
+      [
+       "Aas",
+       "2021",
+       "Tverrsnitt",
+       "1 204 elever",
+       "Mer skjermtid, senere leggetid",
+       "Selvrapportert",
+       "aas-2021.pdf, s. 5"
+      ],
+      [
+       "Andersen mfl.",
+       "2022",
+       "Kohort",
+       "640 elever",
+       "Mobil på rommet, kortere søvn",
+       "Frafall 18 %",
+       "andersen-2022.pdf, s. 7"
+      ],
+      [
+       "Berg mfl.",
+       "2023",
+       "Tverrsnitt",
+       "USIKKER",
+       "Kortere søvn i eksamenstida",
+       "Én skole",
+       "berg-2023.pdf, s. 4"
+      ],
+      [
+       "Lie mfl.",
+       "2023",
+       "Kohort",
+       "812 elever",
+       "Skjerm etter kl. 22, kortere søvn",
+       "Selvrapportert",
+       "lie-2023.pdf, s. 6"
+      ],
+      [
+       "Lund",
+       "2022",
+       "Intervju",
+       "24 elever",
+       "Mobilen brukes som vekkerklokke",
+       "Lite utvalg",
+       "lund-2022.pdf, s. 3"
+      ],
+      [
+       "Moe mfl.",
+       "2021",
+       "Randomisert",
+       "310 elever",
+       "Sterk effekt av skjermfri time",
+       "Kort oppfølging",
+       "moe-2021.pdf, s. 8"
+      ],
+      [
+       "Nygaard",
+       "2022",
+       "Tverrsnitt",
+       "2 015 elever",
+       "Varsler gir flere oppvåkninger",
+       "Selvrapportert",
+       "nygaard-2022.pdf, s. 4"
+      ],
+      [
+       "Nygaard mfl.",
+       "2024",
+       "Kohort",
+       "1 530 elever",
+       "Sosiale medier, senere innsovning",
+       "Frafall 22 %",
+       "nygaard-2024.pdf, s. 6"
+      ],
+      [
+       "Solheim",
+       "2024",
+       "Randomisert",
+       "96 elever",
+       "Skjermfri kveld, litt lengre søvn",
+       "Lite utvalg",
+       "solheim-2024.pdf, s. 9"
+      ],
+      [
+       "Vik",
+       "2024",
+       "Tverrsnitt",
+       "USIKKER",
+       "Gutter sover kortest",
+       "Mangler metode",
+       "vik-2024.pdf, s. 2"
+      ]
+     ],
+     "statuslinje": "10 artikler · 7 kolonner",
+     "kolonnebredder": [
+      2.0,
+      1.1,
+      1.8,
+      1.9,
+      4.6,
+      2.2,
+      2.9
+     ],
+     "fyll": {
+      "t": 0.7,
+      "fart": 28,
+      "rekkefolge": "rad"
+     },
+     "valgt": [
+      {
+       "t": 18.75,
+       "celle": "G5"
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "ark.celle:D4",
+     "fra": 5.1,
+     "til": 9.7,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "ark.celle:D11",
+     "fra": 5.1,
+     "til": 9.7,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "ark.kolonne:G",
+     "fra": 10.1,
+     "til": 14.5,
+     "stil": "ring",
+     "pad": 4
+    },
+    {
+     "type": "utheving",
+     "mal": "ark.rad:5",
+     "fra": 18.1,
+     "til": 20.0,
+     "stil": "ring",
+     "pad": 4
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.4,
+     "til": 4.8,
+     "tekst": "Ingrid åpner CSV-filen i Excel. Hver artikkel har sin rad."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.3,
+     "til": 9.1,
+     "tekst": "USIKKER betyr at du må sjekke selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.1,
+     "til": 14.3,
+     "tekst": "Kolonnen Fil og side viser hvor hvert funn står."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 15.7,
+     "til": 19.1,
+     "tekst": "Sjekk tre tilfeldige rader mot artiklene."
+    }
+   ]
+  },
+  {
+   "id": "lie",
+   "varighet": 6.0,
+   "alt": "Side 6 i lie-2023.pdf. Setningen om skjermbruk etter kl. 22 og kortere søvn blir markert. Et grønt stempel: Kontrollert.",
+   "kamera": [
+    {
+     "t": 0.5,
+     "zoom": 1
+    },
+    {
+     "t": 1.7,
+     "fokus": [
+      1010,
+      470
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 6.0,
+     "fokus": [
+      1010,
+      470
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "artikkel",
+     "id": "pdf",
+     "plass": [
+      330,
+      150,
+      980,
+      620
+     ],
+     "filnavn": "lie-2023.pdf",
+     "tidsskrift": "Tidsskrift for søvn og oppvekst · 2023 · 12(3)",
+     "tittel": "Kveldsskjerm og søvnlengde hos 15-åringer",
+     "forfattere": "Marte Lie, Jonas Brekke og Sara Vang",
+     "spalter": 1,
+     "blokker": [
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Ungdom som brukte skjerm etter kl. 22, sov kortere enn de som la bort skjermen tidligere på kvelden."
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      }
+     ],
+     "sidetall": "s. 6 av 14",
+     "markeringer": [
+      {
+       "id": "funn",
+       "t": 1.9,
+       "tekst": "Ungdom som brukte skjerm etter kl. 22, sov kortere enn de som la bort skjermen tidligere på kvelden.",
+       "stil": "gul"
+      }
+     ]
+    },
+    {
+     "type": "stempel",
+     "tekst": "✓ Kontrollert",
+     "plass": [
+      1340,
+      440,
+      400,
+      160
+     ],
+     "farge": "ok",
+     "fra": 3.5
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.5,
+     "til": 4.9,
+     "tekst": "Lie 2023, side 6: Funnet stemmer."
+    }
+   ]
+  },
+  {
+   "id": "moe",
+   "varighet": 7.0,
+   "alt": "Side 8 i moe-2021.pdf. Setningen om at effekten av en skjermfri time var moderat, blir markert. I matrisen står det sterk effekt.",
+   "kamera": [
+    {
+     "t": 0.5,
+     "zoom": 1
+    },
+    {
+     "t": 1.7,
+     "fokus": [
+      830,
+      470
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 7.0,
+     "fokus": [
+      830,
+      470
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "artikkel",
+     "id": "pdf",
+     "plass": [
+      330,
+      150,
+      980,
+      620
+     ],
+     "filnavn": "moe-2021.pdf",
+     "tidsskrift": "Søvn og helse · 2021 · 7(2)",
+     "tittel": "En skjermfri time før leggetid: et randomisert forsøk",
+     "forfattere": "Hilde Moe, Per Rasmussen og Ane Tveit",
+     "spalter": 1,
+     "blokker": [
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Effekten av en skjermfri time før leggetid var moderat: Elevene sov i snitt 14 minutter lenger."
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      }
+     ],
+     "sidetall": "s. 8 av 12",
+     "markeringer": [
+      {
+       "id": "moderat",
+       "t": 1.9,
+       "tekst": "Effekten av en skjermfri time før leggetid var moderat",
+       "stil": "gul"
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.1,
+     "til": 5.9,
+     "tekst": "Moe 2021: Artikkelen sier moderat effekt, ikke sterk."
+    }
+   ]
+  },
+  {
+   "id": "rett",
+   "varighet": 10.5,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Tilbake i Excel. Cellen Hovedfunn for Moe 2021 får en ring. Ingrid skriver Moderat effekt av skjermfri time i cellen."
+    },
+    {
+     "t": 5.5,
+     "tekst": "Matrisen er rettet. Tips: Be Leiv sjekke den samme kolonnen i alle radene."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.4,
+     "zoom": 1
+    },
+    {
+     "t": 1.6,
+     "mal": "ark.celle:E7",
+     "zoom": 1.3
+    },
+    {
+     "t": 5.1,
+     "mal": "ark.celle:E7",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 6.3,
+     "zoom": 1
+    }
+   ],
+   "peker": [
+    {
+     "t": 2.3,
+     "mal": "ark.celle:E7",
+     "handling": "dobbeltklikk"
+    },
+    {
+     "t": 3.1,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "regneark",
+     "id": "ark",
+     "plass": "hel",
+     "filnavn": "litteraturmatrise.csv",
+     "kolonner": [
+      "Forfatter",
+      "År",
+      "Design",
+      "Utvalg",
+      "Hovedfunn",
+      "Begrensning",
+      "Fil og side"
+     ],
+     "format": [
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst",
+      "tekst"
+     ],
+     "rader": [
+      [
+       "Aas",
+       "2021",
+       "Tverrsnitt",
+       "1 204 elever",
+       "Mer skjermtid, senere leggetid",
+       "Selvrapportert",
+       "aas-2021.pdf, s. 5"
+      ],
+      [
+       "Andersen mfl.",
+       "2022",
+       "Kohort",
+       "640 elever",
+       "Mobil på rommet, kortere søvn",
+       "Frafall 18 %",
+       "andersen-2022.pdf, s. 7"
+      ],
+      [
+       "Berg mfl.",
+       "2023",
+       "Tverrsnitt",
+       "USIKKER",
+       "Kortere søvn i eksamenstida",
+       "Én skole",
+       "berg-2023.pdf, s. 4"
+      ],
+      [
+       "Lie mfl.",
+       "2023",
+       "Kohort",
+       "812 elever",
+       "Skjerm etter kl. 22, kortere søvn",
+       "Selvrapportert",
+       "lie-2023.pdf, s. 6"
+      ],
+      [
+       "Lund",
+       "2022",
+       "Intervju",
+       "24 elever",
+       "Mobilen brukes som vekkerklokke",
+       "Lite utvalg",
+       "lund-2022.pdf, s. 3"
+      ],
+      [
+       "Moe mfl.",
+       "2021",
+       "Randomisert",
+       "310 elever",
+       "Sterk effekt av skjermfri time",
+       "Kort oppfølging",
+       "moe-2021.pdf, s. 8"
+      ],
+      [
+       "Nygaard",
+       "2022",
+       "Tverrsnitt",
+       "2 015 elever",
+       "Varsler gir flere oppvåkninger",
+       "Selvrapportert",
+       "nygaard-2022.pdf, s. 4"
+      ],
+      [
+       "Nygaard mfl.",
+       "2024",
+       "Kohort",
+       "1 530 elever",
+       "Sosiale medier, senere innsovning",
+       "Frafall 22 %",
+       "nygaard-2024.pdf, s. 6"
+      ],
+      [
+       "Solheim",
+       "2024",
+       "Randomisert",
+       "96 elever",
+       "Skjermfri kveld, litt lengre søvn",
+       "Lite utvalg",
+       "solheim-2024.pdf, s. 9"
+      ],
+      [
+       "Vik",
+       "2024",
+       "Tverrsnitt",
+       "USIKKER",
+       "Gutter sover kortest",
+       "Mangler metode",
+       "vik-2024.pdf, s. 2"
+      ]
+     ],
+     "statuslinje": "10 artikler · 7 kolonner",
+     "kolonnebredder": [
+      2.0,
+      1.1,
+      1.8,
+      1.9,
+      4.6,
+      2.2,
+      2.9
+     ],
+     "formler": [
+      {
+       "t": 2.9,
+       "celle": "E7",
+       "tekst": "Moderat effekt av skjermfri time",
+       "resultat": "Moderat effekt av skjermfri time",
+       "fart": 20
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "ark.celle:E7",
+     "fra": 0.7,
+     "til": 2.5,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.5,
+     "til": 4.9,
+     "tekst": "Ingrid retter cellen selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 6.0,
+     "til": 10.1,
+     "tekst": "Be så Leiv sjekke samme kolonne i alle radene."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.0,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Du henter kildene. Leiv systematiserer. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Du henter kildene. Leiv systematiserer."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "362a5cc",
+  "av": "D4a, kontrollert av uavhengig kontrollør"
+ }
+}

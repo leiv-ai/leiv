@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "12-fu-hele-forskningslopet",
+  "mappe": "Case 12 Et forskningsprosjekt",
+  "tittel": "Skjermtid og søvn: hele løpet",
+  "kort": "Ingrids prosjekt fra litteratur til problemstilling, personvern, analyse og formidling. Hver del kan tas for seg.",
+  "tid": 51,
+  "data": "blandet",
+  "kilder": [
+    {
+      "navn": "Statistisk sentralbyrå (SSB), statistikkbanken, tabell 07459 «Befolkning, etter region, kjønn, alder, statistikkvariabel og år»",
+      "url": "https://www.ssb.no/statbank/table/07459",
+      "lisens": "CC BY 4.0",
+      "hentet": "2026-11-30"
+    }
+  ],
+  "filer": [
+    { "navn": "01-litteratur/aas-2021.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/bakke-2023.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/lie-2023.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/moen-2024.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/nygard-2022.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/vik-2025.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "01-litteratur/litteraturmatrise.csv" },
+    { "navn": "02-data/prosjektbeskrivelse.md" },
+    { "navn": "02-data/sporreskjema-utkast.md", "sprakvask": false, "grunn": "feil med vilje" },
+    { "navn": "02-data/sovn-oppdiktet.csv", "laget": "generator" },
+    { "navn": "04-tekst/resultater-reserve.md" },
+    { "navn": "offentlig/ssb-07459-befolkning-16-19.csv", "laget": "ssb" }
+  ],
+  "deler": [
+    {
+      "tittel": "Fra litteratur til problemstilling",
+      "kort": "Seks artikler og en matrise. Hvilke hull finner Leiv, og hvilke forskningsspørsmål foreslår den?",
+      "tid": 12,
+      "filer": ["01-litteratur/"],
+      "ferdighet": "dokumentgjennomgang",
+      "krav": { "skrive": true },
+      "oppdrag": "Les kilde/01-litteratur/litteraturmatrise.csv og artiklene i samme mappe. Lag resultat/del-1-problemstilling-UTKAST.md med UTKAST på første linje og tre deler: 1) Kunnskapshull du ser i litteraturen, med fil og side for hvert hull. 2) Tre forslag til forskningsspørsmål. 3) En tabell med design, data, tid og risiko for det første forslaget. Skriv USIKKER der du ikke finner kilden, og ikke finn på kilder. Ikke endre filene i kilde.",
+      "godtResultat": [
+        "Hullene bygger på matrisen, med fil og side. Typiske hull: få forsøk, utvalget mangler i aas-2021, og bakke-2023 og moen-2024 sier ulike ting.",
+        "Forslagene er forslag. Det er du som velger og formulerer problemstillingen.",
+        "Ingen kilder utenfor mappen."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "E-post til veilederen",
+          "oppdrag": "Skriv et kort utkast til e-post til veilederen min, Sigrid Nilsen, med forslag 1 og tre spørsmål jeg vil diskutere. Svar her i samtalen.",
+          "hvorfor": "Kopier teksten med «Kopier», og send den selv."
+        },
+        {
+          "knapp": "Git fra første dag",
+          "oppdrag": "Sjekk om git finnes. Finnes det: Sett opp git bare i denne mappen, og lagre en første versjon med meldingen «Prosjektstart». Vis meg kommandoene før du kjører dem, og ikke endre git-innstillinger utenfor mappen.",
+          "hvorfor": "Med git ser du hva som er endret, og kan gå tilbake (modul 13)."
+        },
+        {
+          "knapp": "Passer et spørreskjema?",
+          "oppdrag": "Hvilket forslag er enklest å besvare med spørreskjema, og hvorfor? Svar i tre setninger.",
+          "hvorfor": "Det leder rett inn i del 2."
+        }
+      ]
+    },
+    {
+      "tittel": "Personvern og etikk før første datapunkt",
+      "kort": "Et spørreskjema med 14 spørsmål. Hvilke trengs, og hvilke er særlige kategorier?",
+      "tid": 12,
+      "filer": ["02-data/prosjektbeskrivelse.md", "02-data/sporreskjema-utkast.md"],
+      "ferdighet": "personvern-gdpr",
+      "krav": { "skrive": true, "lovdata": true },
+      "oppdrag": "Les kilde/02-data/prosjektbeskrivelse.md og kilde/02-data/sporreskjema-utkast.md. Lag resultat/del-2-personvern-UTKAST.md med UTKAST på første linje og fem deler: 1) En tabell over spørsmålene i skjemaet med kolonnene Spørsmål, Trengs (ja eller nei), Særlig kategori (ja eller nei) og Forslag. 2) Formål og behandlingsgrunnlag. 3) Om det trengs en vurdering av personvernkonsekvenser. 4) Om prosjektet kan være medisinsk og helsefaglig forskning som REK må godkjenne. 5) Spørsmål til personvernombudet. Slå opp i Lovdata hver paragraf og artikkel du viser til, og skriv «ikke kontrollert» ved det du ikke fikk slått opp. Ikke endre filene i kilde.",
+      "godtResultat": [
+        "Fullt navn, fødselsnummer, foreldrenes yrke og adresse er merket «trengs ikke», og fødselsnummeret er knyttet til personopplysningsloven § 12.",
+        "Diagnose og sovemedisin er merket som særlige kategorier (helseopplysninger, personvernforordningen artikkel 9).",
+        "Leiv påpeker at skole, klasse, kjønn og alder til sammen kan avsløre elever.",
+        "Leiv sier at REK kan måtte godkjenne prosjektet (helseforskningsloven §§ 4 bokstav a og 9), og at det ikke er Leiv som avgjør det."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Rett spørreskjemaet",
+          "oppdrag": "Lag resultat/del-2-sporreskjema-v2-UTKAST.md: en ny versjon av skjemaet uten spørsmålene du merket «trengs ikke», og med en kort tekst øverst om hva deltakerne skal få vite.",
+          "hvorfor": "Dataminimering blir konkret når du ser skjemaet krympe."
+        },
+        {
+          "knapp": "Informasjonsskriv",
+          "oppdrag": "Lag et utkast til informasjonsskriv til elevene i klarspråk, høyst 250 ord, med plassholdere for det personvernombudet må fylle inn. Svar her i samtalen.",
+          "hvorfor": "Artikkel 13 sier hva deltakerne skal få vite. Gå gjennom utkastet med personvernombudet."
+        },
+        {
+          "knapp": "Hva er ikke slått opp?",
+          "oppdrag": "Hvilke påstander i resultat/del-2-personvern-UTKAST.md bygger ikke på et oppslag i Lovdata? List dem.",
+          "hvorfor": "Det er der du må kontrollere selv."
+        }
+      ]
+    },
+    {
+      "tittel": "Analyse du kan kjøre på nytt",
+      "kort": "400 oppdiktede svar om skjermtid og søvn. Leiv skriver et skript, og du kontrollerer tallene.",
+      "tid": 15,
+      "filer": ["02-data/sovn-oppdiktet.csv"],
+      "ferdighet": "programmering",
+      "krav": { "skrive": true, "kommandoer": true },
+      "oppdrag": "Les kilde/02-data/sovn-oppdiktet.csv (semikolon og desimalkomma), og bruk bare den filen. Sjekk om Python finnes, og vis meg kommandoen før du kjører den. Finnes Python: Skriv resultat/analyse.py, som bare bruker det som følger med Python, og som teller rader, manglende og umulige verdier (søvn over 16 timer), regner gjennomsnitt og standardavvik for skjermtid og søvn uten de umulige radene, og regner korrelasjonen mellom dem. Kjør skriptet, og lagre resultatet i resultat/resultater.md med OPPDIKTET øverst. Finnes ikke Python, regn ut det du kan, og vis utregningen. Skriv også resultat/README.md om hvordan analysen kjøres på nytt. Ikke installer noe, og ikke endre filene i kilde.",
+      "godtResultat": [
+        "Skriptet melder 400 rader, 3 manglende verdier og 1 umulig verdi.",
+        "Gjennomsnittene og korrelasjonen stemmer med kilde/04-tekst/resultater-reserve.md.",
+        "Kortene «Kjøre en kommando?» viser bare python3-kommandoer, ingen installasjon.",
+        "Stikkprøve: Du har åpnet CSV-filen i Excel (Data › Fra tekst/CSV) og regnet gjennomsnittlig søvn selv, uten raden med 26,0."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Del etter trinn",
+          "oppdrag": "Utvid analysen til å vise gjennomsnittlig søvn og skjermtid for vg1, vg2 og vg3 i en tabell. Kjør skriptet på nytt.",
+          "hvorfor": "Et skript kan du utvide uten å begynne på nytt."
+        },
+        {
+          "knapp": "Samme tall på nytt?",
+          "oppdrag": "Kjør analysen én gang til, og vis at du får nøyaktig de samme tallene.",
+          "hvorfor": "En analyse som kan kjøres på nytt, kan også etterprøves."
+        },
+        {
+          "knapp": "Hva kan analysen ikke si?",
+          "oppdrag": "Hva kan analysen ikke si om årsak og virkning? Svar i tre setninger.",
+          "hvorfor": "En korrelasjon i et tverrsnitt viser ikke at skjermen gir kortere søvn."
+        }
+      ]
+    },
+    {
+      "tittel": "Fra funn til formidling",
+      "kort": "Resultatene blir et sammendrag på bokmål og nynorsk, med tall fra SSB og en kontrolltabell.",
+      "tid": 12,
+      "filer": ["04-tekst/", "offentlig/"],
+      "ferdighet": "klarsprak",
+      "krav": { "skrive": true },
+      "oppdrag": "Les resultat/resultater.md. Finnes den ikke, bruk kilde/04-tekst/resultater-reserve.md. Les også kilde/offentlig/ssb-07459-befolkning-16-19.csv og LESMEG.md. Lag resultat/del-4-formidling-UTKAST.md med UTKAST på første linje og fire deler: 1) Et populærvitenskapelig sammendrag på bokmål i klarspråk, høyst 150 ord, som starter med hvor mange ungdommer på 16–19 år som bor i Norge, med SSB som kilde slik LESMEG.md viser. 2) Det samme på nynorsk. 3) Tre setninger om hva Leiv ble brukt til i casen, og hva forfatteren må kontrollere. 4) En kontrolltabell med kolonnene Tall, Kilde, Bokmål, Nynorsk og Stemmer. Vask sammendragene med NB Borealis hvis det går. Ikke legg til nye tall, og ikke endre filene i kilde.",
+      "godtResultat": [
+        "Sammendraget sier hvor mange ungdommer på 16–19 år som bor i Norge, med tallet fra SSB-filen (276 650 per 1.1.2026) og kilden.",
+        "Tallene er like i alle versjonene, og kontrolltabellen viser det.",
+        "Sammendraget sier «henger sammen med», ikke «fører til».",
+        "Teksten om KI-bruk sier hva Leiv gjorde, og hva forfatteren må kontrollere."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Seminaroppgave",
+          "oppdrag": "Lag resultat/del-4-seminaroppgave-UTKAST.md: en seminaroppgave for bachelorstudenter ut fra funnene, med en liten oppdiktet datatabell og tre diskusjonsspørsmål.",
+          "hvorfor": "Funnene blir undervisning, uten rådata fra prosjektet."
+        },
+        {
+          "knapp": "Til elevene som var med",
+          "oppdrag": "Skriv sammendraget om for elevene som deltok, høyst 80 ord, på bokmål.",
+          "hvorfor": "Ny målgruppe, de samme tallene. Sjekk kontrolltabellen."
+        },
+        {
+          "knapp": "Hold litteraturen oppdatert",
+          "oppdrag": "Foreslå en planlagt oppgave som hver mandag går gjennom nye filer i kilde/01-litteratur og legger dem til i matrisen. Skriv navn, oppdrag, tidsplan, modell og den minste tilgangen som holder.",
+          "hvorfor": "Du legger den inn selv under «Planlagt» (modul 12). Artiklene henter du fortsatt selv."
+        }
+      ]
+    }
+  ],
+  "refleksjon": [
+    "Hvilke beslutninger i løpet tok du, og hvilke tok Leiv?",
+    "Hvor i løpet var kontrollen viktigst?",
+    "Hva ville vært annerledes med ekte data, for eksempel valg av modell, mappe og koblingsnøkkel?"
+  ]
+}

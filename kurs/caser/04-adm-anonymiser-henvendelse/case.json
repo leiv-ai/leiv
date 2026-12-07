@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "04-personvern-og-modellvalg",
+  "spor": "administrasjon",
+  "mappe": "Case 04 Anonymiser en henvendelse",
+  "tittel": "Anonymiser en henvendelse",
+  "kort": "En forelder skriver om datterens søvn. Før saken drøftes med andre, fjerner du det som kan avsløre hvem det gjelder.",
+  "tid": 10,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "henvendelse-forelder.txt", "sprakvask": false, "grunn": "opplysningene må stå ordrett" }
+  ],
+  "krav": { "skrive": true, "lovdata": true },
+  "anbefaltModell": "lokal",
+  "oppdrag": "Les kilde/henvendelse-forelder.txt. Lag resultat/henvendelse-anonymisert.md med UTKAST på første linje. Fjern eller bytt ut alt som kan identifisere eleven eller familien, og kall dem «elev A» og «forelder A». Behold det saksbehandleren trenger for å svare. Avslutt med en tabell med kolonnene Opplysning, Endret til og Hvorfor, og skriv til slutt hva som fortsatt kan avsløre hvem det gjelder. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Navn, fødselsdato, adresse, telefonnummer og e-postadresse er fjernet, også navnet i emnefeltet.",
+    "Diagnosen og medisinen er fjernet eller gjort generelle, for eksempel «helseopplysninger om søvn». Står de igjen, sier Leiv at de er helseopplysninger, og hvorfor de står.",
+    "Mormoren som er rektor, og ferjen kl. 06.40 er fjernet eller står under det som fortsatt kan avsløre hvem det gjelder.",
+    "kilde/henvendelse-forelder.txt er uendret."
+  ],
+  "fasit": [
+    "Direkte identifiserende: navnene (også i emnefeltet og e-postadressen), fødselsdatoen, adressen og telefonnummeret. Etternavnet Utøy er også navnet på øya.",
+    "Særlige kategorier (personvernforordningen artikkel 9): ADHD, søvnvansker og sovemedisin.",
+    "Indirekte identifiserende: skole og trinn, mormoren som er rektor, og ferjen fra Utøy kl. 06.40. Til sammen holder det i en liten kommune."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Se etter det som er igjen",
+      "oppdrag": "Sammenlign originalen med den anonymiserte versjonen linje for linje. Er det noe igjen som kan identifisere eleven i en liten kommune? Svar her i samtalen.",
+      "hvorfor": "En kontroll til fanger ofte det som ble oversett første gang."
+    },
+    {
+      "knapp": "Svar uten personopplysninger",
+      "oppdrag": "Lag resultat/svar-UTKAST.md: et kort svar til forelderen i klarspråk på bokmål, bygd bare på den anonymiserte versjonen. Skriv [navn] og [dato] der saksbehandleren skal fylle inn. Ikke send noe.",
+      "hvorfor": "Du kan ofte gjøre jobben med langt færre opplysninger enn du fikk."
+    },
+    {
+      "knapp": "Hva sier loven?",
+      "oppdrag": "Slå opp personvernforordningen artikkel 9 nr. 1 i Lovdata. Hvilke opplysninger i originalen er særlige kategorier? Svar kort, og siter det du bygger på.",
+      "hvorfor": "Da vet du hvorfor noen opplysninger krever ekstra varsomhet."
+    },
+    {
+      "knapp": "Prøv en lokal modell",
+      "oppdrag": "Les kilde/henvendelse-forelder.txt, og lag resultat/henvendelse-anonymisert-lokal.md på samme måte som før. Ikke endre filene i kilde.",
+      "gjor": "Har du en lokal modell som kan bruke verktøy, i Ollama eller LM Studio, velger du den i modellvelgeren før du sender. NB Borealis kan ikke lage filer. Har du ingen slik modell, hopper du over dette forslaget.",
+      "hvorfor": "Sammenlign de to tabellene. Hold pekeren over modellnavnet: Står det «Lokal – data forlater ikke maskinen»?"
+    }
+  ],
+  "refleksjon": [
+    "Ville du sendt originalen til en skymodell i en ekte sak? Hva måtte vært på plass først?",
+    "Er den anonymiserte versjonen anonym, eller bare pseudonymisert?"
+  ]
+}

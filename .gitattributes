@@ -1,0 +1,33 @@
+# LF overalt, også i en Windows-klone (core.autocrlf=true er standard der). Systeminstruksen, kursene og ferdighetene
+# pakkes med appen og leses linje for linje, og testene sammenligner tekst.
+* text=auto eol=lf
+
+*.png binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.jpg binary
+*.gif binary
+*.wav binary
+*.zip binary
+*.gz binary
+*.xz binary
+
+# Word- og Excel-filene i casene lages med npm run caser:lag og sammenlignes byte for byte i testen.
+*.docx binary
+*.xlsx binary
+
+# Andre binærfiler: lyd og video i filmene, dokumenter i casene, pakker i vendor/ og skrifter.
+*.webm binary
+*.mp4 binary
+*.pdf binary
+*.pptx binary
+*.tgz binary
+*.woff2 binary
+*.ttf binary
+
+# Språkstatistikken og visningen av endringer på GitHub. Koden fra andre og den minifiserte testkoden telles ikke med,
+# og loggen fra språkvasken (som skrives av npm run sprakvask) foldes sammen i pull requests.
+vendor/** linguist-vendored
+test/fikstur/epost-tjener/*.mjs linguist-vendored
+sprakvask.json linguist-generated

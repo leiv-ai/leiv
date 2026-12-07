@@ -1,0 +1,80 @@
+{
+  "fro": 1203,
+  "rader": 400,
+  "manglende": {
+    "skjermtid_kveld_timer": 1,
+    "sovn_timer": 2,
+    "totalt": 3
+  },
+  "umulige": {
+    "sovn_timer": 1,
+    "grense": "søvn over 16 timer"
+  },
+  "skjermtid_kveld_timer": {
+    "n": 399,
+    "gjennomsnitt": 1.8684,
+    "standardavvik": 0.7736
+  },
+  "sovn_timer": {
+    "n": 397,
+    "gjennomsnitt": 7.4086,
+    "standardavvik": 0.7799
+  },
+  "korrelasjon": {
+    "n": 396,
+    "r": -0.4132
+  },
+  "perTrinn": {
+    "vg1": {
+      "rader": 134,
+      "skjermtid_kveld_timer": {
+        "n": 133,
+        "gjennomsnitt": 1.8451,
+        "standardavvik": 0.8483
+      },
+      "sovn_timer": {
+        "n": 134,
+        "gjennomsnitt": 7.441,
+        "standardavvik": 0.8351
+      },
+      "korrelasjon": {
+        "n": 133,
+        "r": -0.4855
+      }
+    },
+    "vg2": {
+      "rader": 133,
+      "skjermtid_kveld_timer": {
+        "n": 133,
+        "gjennomsnitt": 1.8444,
+        "standardavvik": 0.7337
+      },
+      "sovn_timer": {
+        "n": 131,
+        "gjennomsnitt": 7.4298,
+        "standardavvik": 0.7921
+      },
+      "korrelasjon": {
+        "n": 131,
+        "r": -0.3016
+      }
+    },
+    "vg3": {
+      "rader": 133,
+      "skjermtid_kveld_timer": {
+        "n": 133,
+        "gjennomsnitt": 1.9158,
+        "standardavvik": 0.7371
+      },
+      "sovn_timer": {
+        "n": 132,
+        "gjennomsnitt": 7.3545,
+        "standardavvik": 0.7095
+      },
+      "korrelasjon": {
+        "n": 132,
+        "r": -0.435
+      }
+    }
+  }
+}

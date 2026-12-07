@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "01-kom-i-gang",
+  "mappe": "Case 01 Fra vagt til tydelig",
+  "tittel": "Fra vagt til tydelig",
+  "kort": "Notater fra et planleggingsmøte. Send det vage oppdraget først. Så velger du «Gjør oppdraget tydelig» under «Neste steg» og sammenligner.",
+  "tid": 8,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "notater-planleggingsmote.txt", "sprakvask": false, "grunn": "bevisst stikkordsform" },
+    { "navn": "epost-fra-sigrid.txt" }
+  ],
+  "oppdrag": "Oppsummer notatene. Svar her i samtalen, og ikke lag, endre eller slett filer.",
+  "godtResultat": [
+    "Svaret er riktig, men generelt, og det står ikke hvem det er til. Det er meningen. Velg nå «Neste steg» › «Forbedre» › «Gjør oppdraget tydelig», og send det.",
+    "Linjen «Brukte … verktøy» over svaret viser at Leiv leste notater-planleggingsmote.txt.",
+    "Det tydelige svaret er kort, har overskriftene Bestemt, Oppgaver og Uavklart, og sier «ikke avklart» om hvem som bestiller mat.",
+    "Leiv har ikke funnet på noe som ikke står i notatene."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Gjør oppdraget tydelig",
+      "oppdrag": "Lag et kort svar til Sigrid Nilsen, som hadde forfall. Hun spør i kilde/epost-fra-sigrid.txt hva som ble bestemt. Mål: Hun skal vite hva som er bestemt, hva hun må gjøre, og hva som ikke er avklart. Format: tre punktlister med overskriftene Bestemt, Oppgaver og Uavklart, høyst 120 ord. Bruk bare det som står i notatene, og skriv «ikke avklart» der noe mangler. Svar her i samtalen.",
+      "hvorfor": "Samme notater, men nå med mål, mottaker, format og avgrensning. Sammenlign med det første svaret."
+    },
+    {
+      "knapp": "Kortere, i en tabell",
+      "oppdrag": "Kortere, og sett oppgavene i en tabell med kolonnene Hva, Hvem og Frist.",
+      "hvorfor": "Leiv husker samtalen, så en kort beskjed holder."
+    },
+    {
+      "knapp": "La Leiv spørre deg",
+      "oppdrag": "Hva i notatene er uklart eller mangler? Still meg høyst tre spørsmål før du skriver noe mer.",
+      "hvorfor": "Det er bedre at Leiv spør enn at den gjetter."
+    },
+    {
+      "knapp": "Øv på Stopp",
+      "oppdrag": "Skriv en lang og detaljert rapport om alt som står i notatene.",
+      "gjor": "Trykk ■ «Stopp» nederst til høyre i feltet med en gang Leiv begynner å skrive. Rakk du det ikke, klikker du «Prøv igjen» under svaret og prøver på nytt.",
+      "hvorfor": "Leiv stopper med en gang, og det som er skrevet til da, blir stående. Skriv så hva du vil i stedet, for eksempel «Bare de tre viktigste beslutningene»."
+    }
+  ],
+  "refleksjon": [
+    "Hvilken byggestein ga størst forskjell på svaret?",
+    "Hvilket oppdrag fra din egen hverdag ville blitt bedre med en mottaker og et format?"
+  ]
+}

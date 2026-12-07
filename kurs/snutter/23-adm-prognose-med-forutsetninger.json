@@ -1,0 +1,904 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "23-adm-prognose-med-forutsetninger",
+  "tittel": "Prognose med forutsetninger",
+  "beskrivelse": "Leiv lager en lav og en høy prognose for et oppdiktet kulturhus, med en forutsetning for hver post. En engangspost holdes utenfor snittet.",
+  "varighet": 98.0,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Hittil i år",
+      "stillbilde": 12.5
+    },
+    {
+      "start": 20.5,
+      "tittel": "Spør Leiv",
+      "stillbilde": 50.5
+    },
+    {
+      "start": 56.5,
+      "tittel": "Lav og høy",
+      "stillbilde": 68.5
+    },
+    {
+      "start": 75.5,
+      "tittel": "Hvor ender året?",
+      "stillbilde": 83.5
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Prognose med forutsetninger. Hvor ender året?",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Prognose med forutsetninger",
+          "undertittel": "Hvor ender året?"
+        }
+      ]
+    },
+    {
+      "id": "hittil",
+      "varighet": 15,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatimas oversikt i Excel for Fjordvik kulturhus, med årsbudsjett, budsjett og regnskap for januar–september per post. Regnskapet er 3 118 900 kr."
+        },
+        {
+          "t": 5.4,
+          "tekst": "Raden Vedlikehold og utstyr er markert: 147 000 kr hittil. Av det var 48 000 kr en heisreparasjon i april."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 5,
+          "zoom": 1
+        },
+        {
+          "t": 6,
+          "fokus": [
+            960,
+            560
+          ],
+          "zoom": 1.2
+        },
+        {
+          "t": 14.2,
+          "fokus": [
+            960,
+            560
+          ],
+          "zoom": 1.21,
+          "kurve": "sine"
+        },
+        {
+          "t": 15,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 5,
+          "mal": "ark.celle:D7",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [
+            260,
+            140,
+            1400,
+            700
+          ],
+          "lag": 0,
+          "fra": 0.2,
+          "filnavn": "oversikt-kulturhuset.xlsx",
+          "ark": [
+            "Oversikt"
+          ],
+          "statuslinje": "Fjordvik kulturhus · januar–september 2026",
+          "kolonner": [
+            "Post",
+            "Årsbudsjett",
+            "Budsjett jan–sep",
+            "Regnskap jan–sep"
+          ],
+          "format": [
+            "tekst",
+            "tall",
+            "tall",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "kolonnebredder": [
+            3.2,
+            1.8,
+            2,
+            2
+          ],
+          "rader": [
+            [
+              "Lønn faste stillinger",
+              2460000,
+              1845000,
+              1848500
+            ],
+            [
+              "Vikarer og ekstrahjelp",
+              240000,
+              180000,
+              207000
+            ],
+            [
+              "Arrangementer og honorarer",
+              960000,
+              610000,
+              620000
+            ],
+            [
+              "Markedsføring",
+              120000,
+              90000,
+              90000
+            ],
+            [
+              "Strøm og oppvarming",
+              300000,
+              194000,
+              206400
+            ],
+            [
+              "Vedlikehold og utstyr",
+              180000,
+              135000,
+              147000
+            ]
+          ],
+          "sumrad": {
+            "etikett": "Sum",
+            "kolonner": [
+              1,
+              2,
+              3
+            ]
+          },
+          "valgt": [
+            {
+              "t": 5.2,
+              "celle": "D7"
+            }
+          ],
+          "uthev": [
+            {
+              "t": 5.4,
+              "til": 14.4,
+              "omrade": "A7:D7",
+              "stil": "varsel"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 4.8,
+          "tekst": "Regnskapet etter september."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.2,
+          "til": 10,
+          "tekst": "Vedlikehold: 147 000 kr hittil."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.3,
+          "til": 14.4,
+          "tekst": "48 000 kr gikk til heisreparasjon."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 36,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "I Leiv skriver Fatima: Lag en prognose for 2026 per post, lav og høy. Bruk regnskapet, budsjettet og kjente-forhold.md."
+        },
+        {
+          "t": 5.6,
+          "tekst": "Hun skriver videre: Skriv forutsetningen for hver post i prognose.csv."
+        },
+        {
+          "t": 9.8,
+          "tekst": "Leiv leser regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md."
+        },
+        {
+          "t": 13.4,
+          "tekst": "Leiv spør «Opprette prognose.csv?». Fatima trykker Vis: én rad per post med lav og høy prognose og en forutsetning."
+        },
+        {
+          "t": 23,
+          "tekst": "Fatima trykker Tillat. Leiv svarer: lav prognose 4 418 400 kr og høy 4 503 300 kr. Lysbordet til 95 000 kr i november er med i begge. Heisreparasjonen er holdt utenfor snittet."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.4,
+          "zoom": 1
+        },
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 9,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 10,
+          "zoom": 1
+        },
+        {
+          "t": 13.6,
+          "zoom": 1
+        },
+        {
+          "t": 14.6,
+          "mal": "app.g1",
+          "zoom": 1.28
+        },
+        {
+          "t": 22.8,
+          "mal": "app.g1",
+          "zoom": 1.29,
+          "kurve": "sine"
+        },
+        {
+          "t": 23.4,
+          "zoom": 1
+        },
+        {
+          "t": 24,
+          "zoom": 1
+        },
+        {
+          "t": 25,
+          "fokus": [
+            1100,
+            330
+          ],
+          "zoom": 1.58
+        },
+        {
+          "t": 35,
+          "fokus": [
+            1100,
+            330
+          ],
+          "zoom": 1.59,
+          "kurve": "sine"
+        },
+        {
+          "t": 36,
+          "zoom": 1
+        }
+      ],
+      "pekerStart": [
+        1420,
+        800
+      ],
+      "peker": [
+        {
+          "t": 1,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 1.5,
+          "handling": "skjul"
+        },
+        {
+          "t": 8.9,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 9.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 15.2,
+          "mal": "app.g1.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 15.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 22.6,
+          "mal": "app.g1.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 23.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Økonomi kulturhuset"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Lag en prognose for 2026 per post …",
+                "t": 9.4
+              },
+              {
+                "tittel": "Avvik etter andre tertial"
+              },
+              {
+                "tittel": "Månedsrapport august"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Økonomi kulturhuset",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 0.8,
+                      "tekst": "Lag en prognose for 2026 per post, lav og høy. Bruk regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md. Skriv forutsetningen for hver post i prognose.csv.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 9
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 9.4,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en prognose for 2026 per post …",
+                "mappe": "Økonomi kulturhuset",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 9.4,
+                    "tekst": "Lag en prognose for 2026 per post, lav og høy. Bruk regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md. Skriv forutsetningen for hver post i prognose.csv."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 10,
+                    "ferdig": 13.2,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 10,
+                        "verktoy": "les_tabell",
+                        "fil": "regnskap-jan-sep.csv"
+                      },
+                      {
+                        "t": 10.8,
+                        "verktoy": "les_tabell",
+                        "fil": "budsjett-2026.csv"
+                      },
+                      {
+                        "t": 11.6,
+                        "verktoy": "les_fil",
+                        "fil": "kjente-forhold.md"
+                      },
+                      {
+                        "t": 12.8,
+                        "verktoy": "skriv_fil",
+                        "fil": "prognose.csv"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 13.4,
+                    "verktoy": "skriv_fil",
+                    "fil": "prognose.csv",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "kode",
+                      "sprak": "csv",
+                      "innhold": "post;arsbudsjett;regnskap_jan_sep;prognose_lav;prognose_hoy;forutsetning\nLønn faste stillinger;2460000;1848500;2474000;2474000;208 500 i måneden fra juli\nVikarer og ekstrahjelp;240000;207000;267000;276000;Lav: 20 000 i måneden. Høy: snittet hittil\nArrangementer og honorarer;960000;620000;970000;1030000;Gjenstående budsjett. Høy: julearrangement 60 000\nMarkedsføring;120000;90000;120000;120000;Gjenstående budsjett\nStrøm og oppvarming;300000;206400;312400;328300;Gjenstående budsjett. Høy: 15 prosent dyrere\nVedlikehold og utstyr;180000;147000;275000;275000;Snitt uten heisen, pluss lysbord 95 000 i november",
+                      "apen": 15.4
+                    },
+                    "svar": {
+                      "t": 22.6,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 23.6,
+                    "tekst": "Ferdig. **prognose.csv** har seks poster med lav og høy prognose og en forutsetning for hver.\n\nLav prognose: 4 418 400 kr, 158 400 kr over budsjett. Høy prognose: 4 503 300 kr, 243 300 kr over.\n\nLysbordet til 95 000 kr i november er med i begge (kjente-forhold.md, «Vedlikehold og utstyr»). Heisreparasjonen i april er holdt utenfor snittet.",
+                    "markeringer": [
+                      {
+                        "id": "lysbord",
+                        "t": 28,
+                        "tekst": "Lysbordet til 95 000 kr i november er med i begge",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Økonomi kulturhuset"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g1",
+          "fra": 13.6,
+          "til": 15,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.7,
+          "til": 5.5,
+          "tekst": "Be om lav og høy prognose per post."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.6,
+          "til": 8.8,
+          "tekst": "Og en forutsetning for hver post."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.8,
+          "til": 13.5,
+          "tekst": "Leiv leser regnskapet, budsjettet og notatet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16,
+          "til": 22.2,
+          "tekst": "Trykk Vis og les forutsetningene før du lagrer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 28.2,
+          "til": 34.8,
+          "tekst": "Lysbordet er med. Heisen er holdt utenfor snittet."
+        }
+      ]
+    },
+    {
+      "id": "tabell",
+      "varighet": 19,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "prognose.csv åpnet i Excel med årsbudsjett, regnskap hittil, lav og høy prognose per post."
+        },
+        {
+          "t": 1.6,
+          "tekst": "Cellen D7 for Vedlikehold og utstyr viser 275 000. I CSV-filen står bare tallet. Utregningen er 147 000 + 3 × 11 000 + 95 000."
+        },
+        {
+          "t": 10,
+          "tekst": "Sumraden er markert: lav prognose 4 418 400 kr og høy 4 503 300 kr, mot 4 260 000 i budsjett."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.8,
+          "zoom": 1
+        },
+        {
+          "t": 1.6,
+          "mal": "ark.celle:C7",
+          "zoom": 1.5
+        },
+        {
+          "t": 9.4,
+          "mal": "ark.celle:C7",
+          "zoom": 1.51,
+          "kurve": "sine"
+        },
+        {
+          "t": 10.2,
+          "mal": "ark.celle:C8",
+          "zoom": 1.45
+        },
+        {
+          "t": 18.4,
+          "mal": "ark.celle:C8",
+          "zoom": 1.46,
+          "kurve": "sine"
+        },
+        {
+          "t": 19,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 1,
+          "mal": "ark.celle:D7",
+          "handling": "klikk"
+        },
+        {
+          "t": 1.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [
+            260,
+            140,
+            1400,
+            700
+          ],
+          "lag": 0,
+          "filnavn": "prognose.csv",
+          "ark": [
+            "prognose"
+          ],
+          "statuslinje": "Prognose for 2026 · tall i kroner",
+          "kolonner": [
+            "Post",
+            "Årsbudsjett",
+            "Hittil",
+            "Lav",
+            "Høy"
+          ],
+          "format": [
+            "tekst",
+            "tall",
+            "tall",
+            "tall",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kolonnebredder": [
+            3.2,
+            1.7,
+            1.7,
+            1.7,
+            1.7
+          ],
+          "rader": [
+            [
+              "Lønn faste stillinger",
+              2460000,
+              1848500,
+              2474000,
+              2474000
+            ],
+            [
+              "Vikarer og ekstrahjelp",
+              240000,
+              207000,
+              267000,
+              276000
+            ],
+            [
+              "Arrangementer og honorarer",
+              960000,
+              620000,
+              970000,
+              1030000
+            ],
+            [
+              "Markedsføring",
+              120000,
+              90000,
+              120000,
+              120000
+            ],
+            [
+              "Strøm og oppvarming",
+              300000,
+              206400,
+              312400,
+              328300
+            ],
+            [
+              "Vedlikehold og utstyr",
+              180000,
+              147000,
+              275000,
+              275000
+            ]
+          ],
+          "sumrad": {
+            "etikett": "Sum",
+            "kolonner": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "valgt": [
+            {
+              "t": 1.2,
+              "celle": "D7"
+            }
+          ],
+          "uthev": [
+            {
+              "t": 1.6,
+              "til": 9.4,
+              "omrade": "A7:E7",
+              "stil": "ring"
+            },
+            {
+              "t": 10.2,
+              "til": 18.6,
+              "omrade": "A8:E8",
+              "stil": "fyll"
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.8,
+          "til": 5.6,
+          "tekst": "Snitt uten heisen: 11 000 kr i måneden."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.8,
+          "til": 9.4,
+          "tekst": "Med lysbordet blir det 275 000 kr."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.2,
+          "til": 14.6,
+          "tekst": "Lav: 4 418 400 kr. Høy: 4 503 300 kr."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.8,
+          "til": 18.6,
+          "tekst": "Budsjettet er 4 260 000 kr."
+        }
+      ]
+    },
+    {
+      "id": "linje",
+      "varighet": 15,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Søylediagram over avvik mot budsjett, summert i tusen kroner. Januar–september er regnskapet, oktober–desember er den lave prognosen i en annen farge."
+        },
+        {
+          "t": 6,
+          "tekst": "November er markert: Avviket hopper fra 64 til 159 tusen kroner fordi lysbordet kommer da. Året ender 158 tusen kroner over budsjettet."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 15,
+          "zoom": 1.02,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "diagram",
+          "id": "d1",
+          "plass": [
+            360,
+            150,
+            1200,
+            680
+          ],
+          "fra": 0.2,
+          "variant": "soyle",
+          "tittel": "Fjordvik kulturhus 2026: avvik mot budsjett, summert",
+          "kategorier": [
+            "jan",
+            "feb",
+            "mar",
+            "apr",
+            "mai",
+            "jun",
+            "jul",
+            "aug",
+            "sep",
+            "okt",
+            "nov",
+            "des"
+          ],
+          "serier": [
+            {
+              "navn": "Regnskap",
+              "verdier": [
+                -11,
+                -6,
+                -12,
+                40,
+                38,
+                54,
+                54,
+                52,
+                65,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "navn": "Lav prognose",
+              "verdier": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                64,
+                159,
+                158
+              ],
+              "farge": "dempet"
+            }
+          ],
+          "verdiakse": {
+            "tittel": "Tusen kroner over budsjett",
+            "min": -50,
+            "max": 200,
+            "steg": 50
+          },
+          "desimaler": 0,
+          "tegn": {
+            "t": 0.6,
+            "varighet": 3
+          },
+          "uthev": [
+            {
+              "t": 6,
+              "til": 14.4,
+              "indeks": 10,
+              "serie": 1
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 5.6,
+          "tekst": "Januar–september: regnskapet. Så prognosen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.2,
+          "til": 10.2,
+          "tekst": "November: lysbordet kommer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.4,
+          "til": 14.4,
+          "tekst": "Året ender 158 000 kr over budsjettet."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Skriv hva hvert tall bygger på. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Skriv hva hvert tall bygger på."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K5, kontrollert av forfatteren mot appen og kontaktarket"
+  }
+}

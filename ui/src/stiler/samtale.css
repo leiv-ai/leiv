@@ -1,0 +1,349 @@
+/* =====================================================================
+   Samtale – forside og samtale (DESIGN.md §5.1–5.2)
+   Rolig og luftig: ingen kort rundt svar, lite tekst, dempede verktøylinjer.
+   ===================================================================== */
+
+.samtale { flex: 1; min-height: 0; display: flex; position: relative; background: var(--flate); }
+.samtale-hoved { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.ikon.speilet { transform: scaleX(-1); }
+
+/* ---------- Hode ----------
+   Samme høyde som toppen av sidepanelet (56 px), så «Leiv», tittelen og knappene står på én linje. */
+.samtale-hode { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 20px; position: relative; z-index: 5; }
+/* Kontekstpanelet ved siden av følger samme topplinje (rammen eies av Samtale.tsx). */
+.kontekst-ramme.apen .kt-hode { height: 56px; }
+.samtale-tittel { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.samtale-tittel h1 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.3; margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.samtale-navnefelt { flex: 1; max-width: 420px; height: 30px; margin-left: -8px; padding: 0 8px; border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); background: var(--flate); font-size: 14.5px; font-weight: 600; }
+.samtale-navnefelt:focus { outline: none; border-color: var(--fokus); box-shadow: var(--fokusring); }
+.samtale-sted { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 40%; flex: none; font-size: 12.5px; color: var(--dempet); text-decoration: none; white-space: nowrap; }
+.samtale-sted span { overflow: hidden; text-overflow: ellipsis; }
+.samtale-sted .ikon { width: 13px; height: 13px; flex: none; position: relative; top: 1px; }
+a.samtale-sted:hover { color: var(--tekst-2); text-decoration: underline; }
+.samtale-hode-knapper { display: flex; align-items: center; gap: 2px; flex: none; }
+.samtale-hode-knapper .knapp.tekst { color: var(--dempet); }
+.samtale-hode-knapper .knapp.tekst:hover, .samtale-hode-knapper .knapp.aktiv { color: var(--tekst); background: var(--flate-3); }
+
+/* ⋯-meny */
+.samtale-meny-ramme { position: relative; }
+.samtale-meny { right: 0; top: calc(100% + 6px); min-width: 220px; max-width: 300px; padding: 5px; display: flex; flex-direction: column; gap: 1px; border-radius: var(--r-m); }
+.samtale-meny [role="menuitem"] { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: none; font-size: 13.5px; font-weight: 500; color: var(--tekst); text-align: left; text-decoration: none; white-space: nowrap; }
+.samtale-meny [role="menuitem"] .ikon { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.samtale-meny [role="menuitem"]:hover, .samtale-meny [role="menuitem"]:focus-visible { background: var(--flate-hover); }
+.samtale-meny [role="menuitem"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.samtale-meny [role="menuitem"][aria-current="true"] { font-weight: 600; }
+.samtale-meny-pil { margin-left: auto; }
+.samtale-meny-tekst { overflow: hidden; text-overflow: ellipsis; }
+.samtale-meny-tilbake { color: var(--dempet) !important; font-size: 12.5px !important; height: 30px !important; }
+.samtale-meny-skille { height: 1px; background: var(--linje); margin: 4px 4px; }
+.samtale-meny-tom { padding: 10px; display: grid; place-items: center; }
+.samtale-meny-luft { width: 16px; flex: none; }
+.samtale-slett-navn { margin: 0; color: var(--dempet); overflow-wrap: anywhere; }
+.samtale-slett-info { margin: 12px 0 0; color: var(--dempet); font-size: 13px; line-height: 1.5; }
+
+/* ---------- Forside ---------- */
+.forside { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 0 24px 48px; }
+.forside-midt { width: 100%; max-width: 720px; margin-top: max(96px, calc(30vh - 62px)); display: flex; flex-direction: column; align-items: center; }
+.forside-prosjekt { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 9px; margin-bottom: 14px; border-radius: 999px; background: var(--flate-2); border: 1px solid var(--linje); color: var(--tekst-2); font-size: 13px; font-weight: 500; text-decoration: none; }
+.forside-prosjekt .ikon { width: 14px; height: 14px; color: var(--dempet); }
+.forside-prosjekt:hover { background: var(--flate-hover); }
+.forside-sporsmal { font-size: 30px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.2; text-align: center; margin: 0 0 26px; color: var(--tekst); }
+.forside-felt { width: 100%; }
+.snarveier { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.knapp.snarvei { height: 32px; padding: 0 13px 0 11px; gap: 6px; border-radius: 999px; border-color: var(--linje-sterk); background: var(--flate); color: var(--tekst-2); font-size: 13.5px; font-weight: 500; }
+.knapp.snarvei .ikon { width: 15px; height: 15px; color: var(--dempet); }
+.knapp.snarvei:hover:not(:disabled) { background: var(--flate-hover); color: var(--tekst); }
+.knapp.snarvei[aria-pressed="true"] { border-color: var(--marine-200); background: var(--marine-50); color: var(--marine-700); }
+.knapp.snarvei[aria-pressed="true"] .ikon { color: var(--marine-700); }
+.forside-mangler { margin: 16px 0 0; font-size: 13.5px; }
+.forside .samtale-feil { margin-top: 16px; }
+
+/* ---------- Strømmen ---------- */
+.samtale-strom { flex: 1; min-height: 0; overflow-y: auto; overflow-anchor: none; }
+.samtale-logg { max-width: 760px; margin: 0 auto; padding: 12px 28px 40px; display: flex; flex-direction: column; gap: 26px; }
+.samtale-ikke-funnet { flex: 1; display: flex; align-items: flex-start; justify-content: center; gap: 8px; padding-top: 22vh; color: var(--dempet); font-size: 14px; }
+
+.samtale-bunn { flex: none; position: relative; padding: 0 28px 16px; background: var(--flate); }
+.samtale-bunn::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(to bottom, transparent, var(--flate)); pointer-events: none; }
+.samtale-bunn-indre { max-width: 760px; margin: 0 auto; }
+.samtale-ned { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 3; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--linje-sterk); background: var(--flate); color: var(--tekst-2); box-shadow: var(--skygge-2); display: grid; place-items: center; }
+.samtale-ned:hover { background: var(--flate-hover); color: var(--tekst); }
+/* «1 venter på deg ↓»: et kort venter, men du har rullet opp for å lese. Samme plass som «Til bunnen», i rødt (trenger deg). */
+.samtale-venter { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 12px; border-radius: 999px; border: 1px solid var(--signal-linje); background: var(--flate); color: var(--signal); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--skygge-2); animation: samtale-venter-inn 0.18s ease-out; }
+.samtale-venter:hover { background: var(--signal-bg); border-color: var(--signal); }
+.samtale-venter-prikk { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); flex: none; }
+.samtale-venter .ikon { width: 15px; height: 15px; flex: none; }
+@keyframes samtale-venter-inn { from { opacity: 0; transform: translate(-50%, 4px); } }
+
+.samtale-feil { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; color: var(--feil); font-size: 14px; }
+.samtale-feil .knapp.lenke { font-size: 13.5px; padding: 0; }
+
+/* ---------- Brukermelding ---------- */
+.logg-bruker { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.logg-underveis { color: var(--tekst-2); font-size: 12px; }
+.logg-boble { max-width: min(85%, 600px); padding: 9px 16px; border-radius: 18px; background: var(--flate-3); color: var(--tekst); font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.logg-bruker-vedlegg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 85%; }
+.logg-bruker-vedlegg .brikke { height: 28px; padding-right: 9px; border-color: var(--linje); }
+.logg-bruker-vedlegg .filtype { width: 20px; height: 20px; font-size: 8px; border-radius: 4px; }
+
+/* ---------- Svar fra Leiv ---------- */
+.logg-tur { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; }
+.logg-tur > .markdown { color: var(--tekst); }
+.logg-merke { display: flex; align-items: center; gap: 7px; height: 20px; font-size: 12.5px; color: var(--dempet); margin-bottom: -2px; }
+.logg-merke .logo svg { display: block; }
+/* Smal strøm: ingen egen rad for merket – det vises bare mens turen ennå er tom (Leiv tenker).
+   Bred strøm: merket står i margen til venstre for svaret. */
+.samtale-strom { container-type: inline-size; }
+.logg-merke:not(.borealis):not(.alene) { display: none; }
+@container (min-width: 820px) {
+  .logg-tur { position: relative; }
+  .logg-tur > .logg-merke:not(.borealis) { display: flex; position: absolute; left: -38px; top: 3px; margin: 0; }
+}
+.logg-merke.tenker .logo { animation: logg-puls 1.5s ease-in-out infinite; }
+@keyframes logg-puls { 50% { opacity: 0.4; transform: scale(0.9); } }
+.logg-merke.borealis { color: var(--borealis-tekst); font-weight: 500; }
+.logg-tur.borealis { padding-left: 14px; border-left: 2px solid var(--borealis-linje); }
+.logg-merke .prikk.nordlys, .logg-verktoy .prikk.nordlys { width: 7px; height: 7px; box-shadow: none; }
+
+/* Verktøybruk: én dempet linje som kan foldes ut */
+.logg-verktoy { align-self: flex-start; max-width: calc(100% + 8px); margin-left: -8px; }
+.logg-verktoy-linje { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: none; color: var(--dempet); font-size: 13.5px; text-align: left; }
+.logg-verktoy-linje:hover { background: var(--flate-2); color: var(--tekst-2); }
+.logg-verktoy-linje .ikon { width: 15px; height: 15px; flex: none; }
+.logg-verktoy-linje .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+.logg-verktoy-linje .logg-strek { flex: none; margin: 0 3.5px; }
+.logg-verktoy-tekst { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logg-verktoy-tekst .prikk { margin: 0 3px 1px 1px; vertical-align: middle; }
+.logg-pil { transition: transform 0.15s; opacity: 0.8; }
+.logg-verktoy-linje[aria-expanded="true"] .logg-pil { transform: rotate(90deg); }
+
+.logg-steg-liste { list-style: none; margin: 4px 0 2px 15px; padding: 2px 0 2px 12px; border-left: 1px solid var(--linje); display: flex; flex-direction: column; gap: 1px; }
+.logg-steg-knapp { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 3px 8px; border: 0; border-radius: 6px; background: none; color: var(--tekst-2); font-size: 13px; text-align: left; }
+.logg-steg-knapp:hover:not(:disabled) { background: var(--flate-2); }
+.logg-steg-knapp:disabled { cursor: default; }
+.logg-steg-status { width: 14px; height: 14px; display: grid; place-items: center; flex: none; color: var(--dempet); }
+.logg-steg-status .ikon { width: 13px; height: 13px; }
+.logg-steg-status .spinner { width: 11px; height: 11px; border-width: 1.5px; }
+.logg-strek { width: 8px; height: 1.5px; background: currentColor; border-radius: 1px; }
+.logg-steg-tekst { min-width: 0; overflow-wrap: anywhere; }
+.logg-steg.feil .logg-steg-status { color: var(--feil); }
+.logg-steg-detaljer { padding: 2px 0 6px 30px; }
+.logg-steg-detaljer pre, .logg-forhand { margin: 4px 0; padding: 8px 10px; max-height: 260px; overflow: auto; background: var(--flate-2); border: 1px solid var(--linje); border-radius: var(--r-s); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--tekst-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.logg-steg-detaljer pre.feil { color: var(--feil); }
+.logg-steg-detaljer .logg-dok, .logg-steg-detaljer .logg-diff { margin: 4px 0; }
+.logg-steg-feil { margin: 4px 0 0; color: var(--feil); font-size: 13px; overflow-wrap: anywhere; }
+.logg-detaljer-knapp { margin-top: 2px; color: var(--dempet) !important; font-weight: 500; }
+.logg-notat { padding: 2px 8px 2px 30px; color: var(--dempet); font-size: 13px; }
+.logg-notat .markdown { font-size: 13px; line-height: 1.5; }
+
+/* Godkjenning: kompakt kort med tynn rød kant */
+.logg-godkjenninger { display: flex; flex-direction: column; gap: 8px; }
+/* Kortene ligger i et eget lag over svarene (svar.css: hvert svar er sitt eget lag). Ingenting i et svar kan dekke dem. */
+.logg-tur > .logg-godkjenninger { position: relative; z-index: 2; isolation: isolate; }
+/* Tom live-region: blir stående (for skjermlesere), men uten ekstra luft. */
+.logg-godkjenninger:empty { margin-top: -10px; }
+.logg-godkjenning { scroll-margin: 16px 0 28px; display: flex; flex-direction: column; gap: 8px; max-width: 560px; padding: 11px 12px 11px 14px; background: var(--flate); border: 1px solid var(--linje); border-left: 3px solid var(--signal); border-radius: var(--r-m); box-shadow: var(--skygge-1); }
+.logg-godkjenning-topp { display: flex; align-items: center; gap: 8px; }
+.logg-godkjenning-tittel { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.logg-godkjenning-mappe { font-weight: 400; color: var(--dempet); }
+.logg-godkjenning-utlopt { margin: 0; font-size: 13px; color: var(--dempet); }
+.logg-godkjenning-feil { min-width: 0; margin-left: 4px; font-size: 13px; color: var(--feil); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logg-godkjenning-topp .knapp { color: var(--dempet); }
+.logg-godkjenning-knapper { display: flex; align-items: center; gap: 6px; }
+.logg-godkjenning-knapper .knapp.primar { min-width: 72px; }
+/* Klikksperren (klikksperre.ts): et kort som nettopp kom til syne, eller der knappene flyttet seg, har dempede knapper til
+   de virker (0,7 s). Dempingen kommer uten overgang og går bort med en kort overgang. Med redusert bevegelse skifter de
+   uten overgang (grunn.css). */
+.logg-godkjenning-knapper, .logg-meny [role="menuitem"] { transition: opacity 0.2s ease-out; }
+.logg-godkjenning-knapper.sperret, .logg-meny.sperret [role="menuitem"] { opacity: 0.45; transition: none; }
+.logg-godkjenning-knapper.sperret .knapp, .logg-meny.sperret [role="menuitem"] { cursor: default; }
+/* Ingen hover-farge mens sperren varer, så knappene ikke ser ut som de kan trykkes. */
+.logg-godkjenning-knapper.sperret .knapp.primar:hover { background: var(--primar); border-color: var(--primar); }
+.logg-godkjenning-knapper.sperret .knapp.tekst:hover { background: transparent; color: var(--tekst-2); }
+.logg-godkjenning-knapper.sperret .knapp.tekst.rod:hover { color: var(--signal); }
+.logg-meny.sperret [role="menuitem"]:hover:not(:focus-visible) { background: none; }
+.logg-godkjenning .logg-forhand { margin: 0; max-height: 280px; }
+/* Advarselen før «Tillat alltid» for en kommando som kan kjøre programmer (KjorAlltidDialog i Logg.tsx). Hele kommandoen
+   står øverst. En lang kommando (linjen «lang») står i et felt som ruller. Ellers vokser feltet til hele kommandoen, så
+   slutten aldri skjules under kanten i et smalt vindu (dialogen ruller selv). Ekstra linjer (passord og nøkler, tegn som
+   ikke synes) står i signalfargen. */
+.logg-kjoralltid .logg-kjoralltid-kommando { margin: 0 0 12px; max-height: 220px; }
+.logg-kjoralltid .logg-kjoralltid-kommando.hel { max-height: none; }
+.logg-kjoralltid p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--tekst-2); }
+.logg-kjoralltid p strong { color: var(--tekst); }
+.logg-kjoralltid p.logg-kjoralltid-ekstra { display: flex; gap: 6px; align-items: flex-start; color: var(--signal); }
+.logg-kjoralltid p.logg-kjoralltid-ekstra svg { flex: none; margin-top: 3px; }
+.logg-kjoralltid p.logg-kjoralltid-ekstra strong { color: inherit; }
+.knapp.logg-kjoralltid-tillat { transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.2s ease-out; }
+.knapp.fare.logg-kjoralltid-tillat.sperret { opacity: 0.45; cursor: default; transition: none; }
+.knapp.fare.logg-kjoralltid-tillat.sperret:hover { filter: none; }
+/* Kommandoen i kortet («Kjøre en kommando?»), i stegene og i linjen etter svaret: i mono, brutt over så mange linjer som
+   trengs. Ingen rulling inni: en lang kommando står med starten, «… 25 linjer til» og slutten.
+   Filmene bruker samme klasse på et <code>. */
+.logg-kommando, .logg-godkjenning-kommando { display: block; min-width: 0; margin: 0; padding: 0; background: none; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--tekst-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Brytes ved kanten, ikke etter en bindestrek (det kan se ut som orddeling i et filnavn). Tegnene står i den
+   rekkefølgen skallet leser dem, også med hebraiske eller arabiske bokstaver. */
+.logg-kommando { word-break: break-all; }
+.logg-kommando code { display: block; font: inherit; color: inherit; background: none; padding: 0; border: 0; }
+.logg-kommando-linje, .logg-forhand-kommando { unicode-bidi: bidi-override; direction: ltr; }
+.logg-forhand-kommando { word-break: break-all; }
+.logg-kommando-linje { display: block; padding-left: 2ch; text-indent: -2ch; }
+/* Slutten av en kuttet linje står i en egen blokk, som ikke arver bidi-override fra linjen. */
+.logg-kommando-blokk { display: block; text-indent: 0; unicode-bidi: bidi-override; direction: ltr; }
+.logg-kommando-hint { margin: -4px 0 0; font-size: 12px; color: var(--dempet); }
+.logg-kommando:focus { outline: none; }
+.logg-kommando:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; border-radius: 3px; }
+/* «… 18 tomme linjer …», «… 25 linjer til» og «… 1 969 tegn til i samme linje»: vanlig skrift, dempet, så det ikke
+   leses som en del av kommandoen. */
+.logg-kommando-merke { font-family: var(--font); font-size: 12px; font-style: italic; color: var(--dempet); word-break: normal; unicode-bidi: isolate; }
+.logg-kommando-merke.blokk { display: block; text-indent: 0; }
+.logg-kommando-vis { display: inline; padding: 0; border: 0; background: none; font: inherit; font-style: normal; font-weight: 500; color: var(--lenke); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; cursor: pointer; }
+.logg-kommando-vis:hover { text-decoration-color: currentColor; }
+.logg-kommando-vis:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; border-radius: 3px; }
+/* Hvert mellomrom i en kommando har en svak prikk (`SynligTekst` med `mellomrom` i Logg.tsx). Linjen kan brytes akkurat
+   ved et mellomrom, og uten prikken ser `rm -rf ~/ prosjekt` da ut som `rm -rf ~/prosjekt`. Med `break-spaces` står
+   mellomrommet på linjen i stedet for å henge usynlig utenfor kanten. */
+.logg-kommando, .logg-forhand-kommando { white-space: break-spaces; }
+.logg-kommando-mellomrom { background: radial-gradient(circle at 50% 55%, color-mix(in srgb, currentColor 55%, transparent) 0 0.9px, transparent 1.4px) 0 0 / 1ch 100% repeat-x; }
+/* Et tegn som ellers ikke synes: ⟨U+202E⟩ eller ⟨CR⟩, i en liten ramme. */
+.logg-kommando-usynlig { padding: 0 2px; border: 1px solid var(--linje-sterk); border-radius: 3px; background: var(--flate-3); color: var(--tekst); font-size: 0.92em; }
+/* Et tegn som ligner på et tegn skallet bruker, men som skallet leser som en vanlig bokstav (som ∖ for \): tegnet står,
+   i en stiplet ramme i varselfargen (`FORVEKSLING` i usynligetegn.ts). Kodepunktet står i `title`. */
+.logg-kommando-forveksling { padding: 0 1px; border: 1px dashed var(--varsel); border-radius: 3px; }
+/* «1 venter på deg» gir fokus til kortet (tabIndex -1). */
+.logg-godkjenning:focus { outline: none; }
+.logg-godkjenning:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.logg-godkjenning-kommando { margin-top: -2px; }
+/* Under «Kjørte en kommando» i listen over steg. */
+.logg-steg-kommando { margin: -2px 8px 3px 30px; font-size: 12px; color: var(--dempet); }
+/* «Mange spørsmål? …» (forslagsbiter i tilgangsvalg.ts). Rolig og dempet, under kortet. */
+.logg-forslag { display: flex; align-items: center; gap: 4px; max-width: 560px; margin: -2px 0 0; padding-left: 2px; font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.logg-forslag > span { flex: 1; min-width: 0; }
+.logg-forslag-lenke { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); text-underline-offset: 2px; cursor: pointer; }
+.logg-forslag-lenke:hover { text-decoration-color: currentColor; }
+.logg-forslag-lenke:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; border-radius: 3px; }
+.knapp.logg-forslag-lukk { flex: none; width: 24px; height: 24px; color: var(--dempet); }
+.knapp.logg-forslag-lukk:hover:not(:disabled) { color: var(--tekst); }
+.logg-forhand-tekst { font-family: var(--font) !important; font-size: 13.5px !important; line-height: 1.55 !important; color: var(--tekst) !important; }
+.logg-forhand-tom { margin: 0; font-size: 13px; color: var(--dempet); }
+/* Markdown-filer vises slik de leses: en lys side med gjengitt tekst. */
+.logg-dok { max-height: 300px; overflow: auto; padding: 12px 16px; background: var(--flate); border: 1px solid var(--linje); border-radius: var(--r-s); }
+.logg-dok .markdown { font-size: 14px; line-height: 1.55; color: var(--tekst); }
+.logg-dok .markdown > div > :first-child { margin-top: 0; }
+.logg-dok .markdown > div > :last-child { margin-bottom: 0; }
+.logg-dok .markdown h1 { font-size: 17px; }
+.logg-dok .markdown h2 { font-size: 15px; }
+.logg-dok .markdown h3 { font-size: 14px; }
+.logg-godkjenning .logg-dok { max-height: 280px; }
+.logg-meny-ramme { position: relative; }
+.logg-meny { left: 0; bottom: calc(100% + 6px); min-width: 0; padding: 5px; border-radius: var(--r-m); }
+.logg-meny [role="menuitem"] { display: block; width: 100%; height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: none; font-size: 13.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.logg-meny [role="menuitem"]:hover, .logg-meny [role="menuitem"]:focus-visible { background: var(--flate-hover); }
+.logg-meny [role="menuitem"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.logg-svart { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dempet); }
+.logg-svart .ikon { width: 14px; height: 14px; }
+.logg-svart-merke { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+/* «Sende til sky?» (Personvernkort.tsx): samme ramme som godkjenningskortene, sky-ikonet som i «Bytte til sky?», og én
+   rolig setning. Knappene brytes på smal skjerm. */
+.logg-personvern-tittel { display: flex; align-items: center; gap: 6px; }
+.logg-personvern-tittel .ikon { flex: none; color: var(--dempet); }
+.logg-personvern-tekst { margin: -2px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--tekst-2); overflow-wrap: anywhere; }
+.logg-personvern .logg-godkjenning-knapper { flex-wrap: wrap; }
+/* Kommandoen etter «✓ Tillatt»: dempet, på samme linje, og brutt under seg selv. */
+.logg-svart.med-kommando { display: flex; align-items: flex-start; gap: 10px; max-width: 560px; }
+.logg-svart.med-kommando .logg-svart-merke { height: 18.75px; }
+.logg-svart .logg-kommando { flex: 1; color: var(--dempet); }
+
+/* «Arbeider … 0:42» mens Leiv jobber uten at noe annet i turen beveger seg. Rolig: tre prikker tones
+   inn og ut. Med redusert bevegelse står de stille. */
+.logg-arbeider { display: flex; align-items: center; gap: 8px; min-height: 22px; margin: 0; font-size: 13.5px; color: var(--dempet); }
+.logg-arbeider-prikker { display: inline-flex; align-items: center; gap: 3px; width: 15px; flex: none; }
+.logg-arbeider-prikker > i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.3; animation: logg-arbeider 1.6s ease-in-out infinite; }
+.logg-arbeider-prikker > i:nth-child(2) { animation-delay: 0.2s; }
+.logg-arbeider-prikker > i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes logg-arbeider { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+.logg-arbeider-tid { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .logg-arbeider-prikker > i { animation: none; opacity: 0.6; }
+}
+
+.logg-diff { max-height: 280px; overflow: auto; border: 1px solid var(--linje); border-radius: var(--r-s); background: var(--flate); font-family: var(--font-mono); font-size: 12px; line-height: 1.55; }
+.logg-diff-del + .logg-diff-del { border-top: 1px dashed var(--linje); }
+.logg-diff-linje { display: flex; gap: 8px; padding: 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--tekst-2); }
+.logg-diff-linje.ut { background: var(--flate-3); color: var(--dempet); text-decoration: line-through; text-decoration-color: rgba(85, 96, 114, 0.5); }
+.logg-diff-linje.inn { background: var(--ok-bg); color: var(--tekst); }
+.logg-diff-tegn { width: 10px; flex: none; color: var(--dempet); text-decoration: none; }
+
+/* Handlinger under ferdig svar */
+.logg-handlinger { display: flex; align-items: center; gap: 2px; margin: -4px 0 0 -6px; opacity: 0; transition: opacity 0.15s; }
+.logg-tur:hover .logg-handlinger, .logg-handlinger:focus-within, .logg-handlinger.synlig { opacity: 1; }
+@media (hover: none) { .logg-handlinger { opacity: 1; } }
+.logg-ikonknapp { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--dempet); display: grid; place-items: center; }
+.logg-ikonknapp:hover:not(:disabled) { background: var(--flate-hover); color: var(--tekst); }
+.logg-ikonknapp .ikon { width: 16px; height: 16px; }
+.logg-ikonknapp .spinner { width: 13px; height: 13px; }
+
+/* Vask med Borealis */
+.logg-vask { padding: 8px 14px 12px; border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate-2); }
+.logg-vask-hode { display: flex; align-items: center; gap: 7px; height: 30px; margin-bottom: 4px; font-size: 12.5px; color: var(--dempet); }
+.logg-vask-hode .prikk { width: 7px; height: 7px; box-shadow: none; }
+.logg-vask-hode .knapp { color: var(--tekst-2); }
+.logg-vask .nordlyslinje { margin: 10px 0 6px; }
+.logg-vask-tom { margin: 0; color: var(--dempet); font-size: 14px; }
+.logg-vask-tom .knapp.lenke { margin-left: 6px; padding: 0; height: auto; font-size: 13.5px; }
+.logg-vask-varsel { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; font-size: 13px; color: var(--varsel); }
+.logg-vask-varsel .ikon { flex: none; margin-top: 2px; }
+
+/* Tankegang: «Tenker …» mens modellen bare tenker, og sammenfoldet tekst så lenge turen pågår */
+.logg-tanker { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.logg-tanker-linje { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; min-height: 28px; font-size: 13.5px; color: var(--dempet); }
+.logg-tanker-status { display: inline-flex; align-items: center; gap: 7px; }
+.logg-tanker-status .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+.logg-tanker-knapp { display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 6px; margin-left: -6px; border: 0; border-radius: 6px; background: none; color: var(--dempet); font-size: 12.5px; }
+.logg-tanker.tenker .logg-tanker-knapp { margin-left: 0; }
+.logg-tanker-knapp:hover { background: var(--flate-2); color: var(--tekst-2); }
+.logg-tanker-knapp .ikon { width: 13px; height: 13px; }
+.logg-tanker-knapp[aria-expanded="true"] .logg-pil { transform: rotate(90deg); }
+.logg-tanker-tekst { max-height: 240px; overflow: auto; margin: 2px 0 4px 5px; padding: 1px 0 1px 12px; border-left: 1px solid var(--linje); color: var(--dempet); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.logg-notat .logg-tanker-linje { min-height: 24px; }
+
+/* Systemlinjer */
+.logg-system { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--dempet); text-align: center; margin: -10px 0; }
+.logg-system .spinner { width: 11px; height: 11px; border-width: 1.5px; }
+/* Linjen under «Byttet til …» når noe av samtalen ikke følger med (byttevalg.ts): litt sterkere tekst, brutt pent. */
+.logg-system.viktig { color: var(--tekst-2); max-width: 520px; margin-inline: auto; text-wrap: balance; line-height: 1.45; }
+.logg-tur .logg-system { justify-content: flex-start; margin: 0; }
+/* «Stoppet» med «Prøv igjen» når turen ble stoppet før noe ble skrevet (Samtale.tsx, StoppetLinje). */
+.samtale-stoppet { margin: 0; gap: 8px; }
+.samtale-stoppet .knapp.lenke { font-size: 12px; padding: 0; height: auto; }
+
+/* ---------- Kontekst ----------
+   Samtale.tsx legger panelet i <div class="kontekst-ramme apen|overlegg|ark"> (≥1280 / smalere / mobil)
+   med <div class="kontekst-bakgrunn overlegg|ark"> bak. Rammen er stilsatt i kontekst.css. */
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 860px) {
+  .samtale-hode { height: 44px; padding: 0 6px 0 16px; }
+  .samtale-sted { display: none; }
+  .samtale-logg { padding: 8px 16px 32px; gap: 22px; }
+  .samtale-bunn { padding: 0 12px 12px; }
+  .forside { padding: 0 16px 32px; }
+  .forside-midt { margin-top: max(40px, calc(24vh - 60px)); }
+  .forside-sporsmal { font-size: 25px; margin-bottom: 20px; }
+  .logg-boble { max-width: 90%; }
+}
+
+/* ---------- «Leiv må åpnes på nytt» (main.tsx) ----------
+   Vises i stedet for arbeidsflaten når nøkkelen mangler eller ikke gjelder lenger. Rolig: logo, én tittel, én linje. */
+.tilgang-side { height: 100%; display: grid; place-items: center; padding: 24px 16px; background: var(--flate); }
+.tilgang-innhold { max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; margin-top: -8vh; }
+.tilgang-tittel { margin: 18px 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: var(--tekst); }
+.tilgang-tekst { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--dempet); text-wrap: pretty; }
+.tilgang-tekst code { padding: 1px 6px; border-radius: 5px; background: var(--flate-3); color: var(--tekst); font-size: 0.9em; white-space: nowrap; }
+
+/* Tabeller i svar: ingen automatisk orddeling i cellene, så navn og korte ord («Per Hansen», «Storgata 14», «naboen»)
+   brytes på hele ord. Blir tabellen for bred, ruller den sidelengs (overflow-x i grunn.css). grunn.css er felles og
+   endres ikke (DESIGN.md 3), så regelen overstyres her. */
+.markdown table,
+.markdown table th,
+.markdown table td { -webkit-hyphens: manual; hyphens: manual; }

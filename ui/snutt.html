@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Leiv – film</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* Render-siden: scenen alene (eksport, kontaktark) eller en enkel spiller i gitt bredde (mobil). */
+      html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+      .sn-render { position: relative; width: 100%; height: 100%; }
+      .sn-render-ramme { position: absolute; inset: 0; overflow: hidden; }
+      .sn-render.mobil { overflow: auto; }
+      .sn-render-spiller { margin: 16px; display: flex; flex-direction: column; background: var(--flate); border: 1px solid var(--linje); border-radius: 14px; overflow: hidden; }
+      .sn-render-spiller .sn-ramme { border: 0; border-radius: 0; background: var(--bg); }
+      .sn-render-tekstlinje { min-height: calc(2 * 15px * 1.45 + 20px); padding: 10px 14px; font-size: 15px; line-height: 1.45; color: var(--tekst); background: var(--flate-2); border-top: 1px solid var(--linje); }
+      .sn-render-tidslinje { height: 4px; background: var(--linje-sterk); }
+      .sn-render-tidslinje i { display: block; height: 100%; width: 0; background: var(--primar); }
+      .sn-render-kontroller { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 2px; }
+      .sn-render-kontroller .ikonknapp { width: 40px; height: 40px; }
+      .sn-render-tid { font-size: 12.5px; color: var(--dempet); }
+      .sn-render-melding, .sn-render-velg { height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--dempet); font: 15px/1.5 var(--font); }
+      .sn-render-slipp { display: flex; flex-direction: column; gap: 6px; padding: 40px 56px; border: 2px dashed var(--linje-sterk); border-radius: 14px; cursor: pointer; }
+      .sn-render-slipp strong { color: var(--tekst); font-size: 16px; }
+      /* ?modus=spiller og ?modus=forfatter: React-sidene med vanlig rulling. */
+      html.sn-render-side, html.sn-render-side body, html.sn-render-side #rot { height: auto; min-height: 100%; overflow: auto; }
+      #rot.sn-render-spillerside { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+      .sn-render-forfatter .side { overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="rot"></div>
+    <script type="module" src="/src/snutt/render.tsx"></script>
+  </body>
+</html>

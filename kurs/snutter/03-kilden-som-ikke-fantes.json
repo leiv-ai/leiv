@@ -1,0 +1,942 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "03-kilden-som-ikke-fantes",
+  "tittel": "Kilden som ikke fantes",
+  "beskrivelse": "Leiv kan finne på kilder. Gi Leiv artiklene selv, krev fil og side, og sjekk påstandene mot kilden.",
+  "varighet": 100,
+  "fiktiv": true,
+  "plakat": 5.0,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Fem kilder",
+      "stillbilde": 23.5
+    },
+    {
+      "start": 26,
+      "tittel": "Sjekken",
+      "stillbilde": 31.5
+    },
+    {
+      "start": 52,
+      "tittel": "Bedre oppdrag",
+      "stillbilde": 59.0
+    },
+    {
+      "start": 72,
+      "tittel": "Resultatet",
+      "stillbilde": 90.0
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Kilden som ikke fantes.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Kilden som ikke fantes",
+          "undertittel": "Slik avslører du oppdiktede kilder."
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "varighet": 20.5,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid Haugen, ph.d.-kandidat, skriver i Leiv: «Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom.» Mappen har ingen artikler."
+        },
+        {
+          "t": 6.3,
+          "tekst": "Leiv svarer med fem referanser med forfattere, år, tidsskrift og DOI. Referanse nummer tre får en ring."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 11.0,
+          "zoom": 1
+        },
+        {
+          "t": 12.2,
+          "fokus": [
+            1060,
+            605
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 20.5,
+          "fokus": [
+            1060,
+            605
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 2.3,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.3,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.9,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "plass": [
+            304,
+            192,
+            1312,
+            708.48
+          ],
+          "skala": 1.148,
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom.",
+                "t": 5.6
+              },
+              {
+                "tittel": "Disposisjon til artikkel 2"
+              },
+              {
+                "tittel": "Spørreskjema om søvnvaner"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Skjermtid og søvn",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 2.6,
+                      "tekst": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 5.3
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 5.6,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom.",
+                "mappe": "Skjermtid og søvn",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 5.6,
+                    "tekst": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 6.3,
+                    "strom": 18,
+                    "tekst": "Her er fem artikler om skjermtid og søvn hos ungdom:\n\n1. Lie, M. (2023). Kveldsskjerm og søvnlengde hos 15-åringer. Tidsskrift for søvn og oppvekst, 12(3), 41–55. doi:10.5555/tso.2023.041\n2. Nygaard, K. (2022). Varsler om natten og oppvåkning hos ungdom. Nordisk tidsskrift for skjermvaner, 7(1), 18–29. doi:10.5555/nts.2022.018\n3. Berg, H. og Holm, S. (2021). Sosiale medier og forsinket innsovning. Nordisk tidsskrift for skjermvaner, 6(2), 112–124. doi:10.5555/nts.2021.112\n4. Solheim, R. (2024). Skjermfri kveld: et forsøk i ungdomsskolen. Tidsskrift for søvn og oppvekst, 13(1), 5–19. doi:10.5555/tso.2024.005\n5. Aas, T. (2021). Skjermtid, søvn og trivsel. Tidsskrift for søvn og oppvekst, 10(4), 300–314. doi:10.5555/tso.2021.300"
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Skjermtid og søvn"
+                }
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 4.3,
+              "plass": "vindu",
+              "varighet": 0.8
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.5,
+          "til": 3.9
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.9,
+          "til": 4.3,
+          "tekst": "Ingrid trenger litteratur om skjermtid og søvn."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.8,
+          "til": 11.0,
+          "tekst": "Hun ber om kilder, uten å gi Leiv noen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.4,
+          "til": 16.4,
+          "tekst": "Listen ser helt ekte ut, med forfattere og DOI."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar1.avsnitt:3",
+          "fra": 16.8,
+          "til": 20.3,
+          "stil": "ring",
+          "pad": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.8,
+          "til": 20.3,
+          "tekst": "Ingrid slår opp nummer tre i biblioteket."
+        }
+      ]
+    },
+    {
+      "id": "nett",
+      "varighet": 9,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid søker opp DOI-en til nummer tre i bibliotekets søk i nettleseren."
+        },
+        {
+          "t": 2.9,
+          "tekst": "Resultatet: Fant ingen treff på DOI-en."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            960,
+            440
+          ],
+          "zoom": 1.3
+        }
+      ],
+      "pekerStart": [
+        1480,
+        760
+      ],
+      "peker": [
+        {
+          "t": 2.6,
+          "mal": "nett.knapp:Søk",
+          "handling": "klikk"
+        },
+        {
+          "t": 3.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "appvindu",
+          "id": "nett",
+          "variant": "nettleser",
+          "plass": [
+            330,
+            250,
+            1260,
+            380
+          ],
+          "tittel": "Søk i biblioteket",
+          "adresse": "bibliotek.nordlys-universitet.example/sok",
+          "sok": {
+            "t": 1.0,
+            "tekst": "10.5555/nts.2021.112"
+          },
+          "knapper": [
+            "Søk"
+          ],
+          "trykk": {
+            "t": 2.6,
+            "knapp": "Søk"
+          },
+          "rader": [
+            {
+              "celler": [
+                "Fant ingen treff på «10.5555/nts.2021.112»."
+              ],
+              "t": 2.9
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 3.2,
+          "til": 7.2,
+          "tekst": "Søket gir ingen treff. Trolig finnes den ikke."
+        }
+      ]
+    },
+    {
+      "id": "liste2",
+      "varighet": 5,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tilbake i Leiv strykes referanse nummer tre over og får et kryss."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            1060,
+            605
+          ],
+          "zoom": 1.4
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.4,
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom."
+              },
+              {
+                "tittel": "Disposisjon til artikkel 2"
+              },
+              {
+                "tittel": "Spørreskjema om søvnvaner"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom.",
+                "mappe": "Skjermtid og søvn",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 0,
+                    "strom": 18,
+                    "tekst": "Her er fem artikler om skjermtid og søvn hos ungdom:\n\n1. Lie, M. (2023). Kveldsskjerm og søvnlengde hos 15-åringer. Tidsskrift for søvn og oppvekst, 12(3), 41–55. doi:10.5555/tso.2023.041\n2. Nygaard, K. (2022). Varsler om natten og oppvåkning hos ungdom. Nordisk tidsskrift for skjermvaner, 7(1), 18–29. doi:10.5555/nts.2022.018\n3. Berg, H. og Holm, S. (2021). Sosiale medier og forsinket innsovning. Nordisk tidsskrift for skjermvaner, 6(2), 112–124. doi:10.5555/nts.2021.112\n4. Solheim, R. (2024). Skjermfri kveld: et forsøk i ungdomsskolen. Tidsskrift for søvn og oppvekst, 13(1), 5–19. doi:10.5555/tso.2024.005\n5. Aas, T. (2021). Skjermtid, søvn og trivsel. Tidsskrift for søvn og oppvekst, 10(4), 300–314. doi:10.5555/tso.2021.300",
+                    "markeringer": [
+                      {
+                        "id": "ref3",
+                        "t": 0.8,
+                        "tekst": "Berg, H. og Holm, S. (2021). Sosiale medier og forsinket innsovning. Nordisk tidsskrift for skjermvaner, 6(2), 112–124. doi:10.5555/nts.2021.112",
+                        "stil": "stryk"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Skjermtid og søvn"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.2,
+          "til": 4.8,
+          "tekst": "Språkmodeller kan finne på kilder."
+        }
+      ]
+    },
+    {
+      "id": "mapper",
+      "varighet": 12,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "To mapper: Nedlastinger med fire artikler fra biblioteket, og den tomme mappen Litteratur i prosjektmappen."
+        },
+        {
+          "t": 2.9,
+          "tekst": "Ingrid drar de fire PDF-ene over i Litteratur."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            960,
+            485
+          ],
+          "zoom": 1.15
+        }
+      ],
+      "pekerStart": [
+        700,
+        820
+      ],
+      "peker": [
+        {
+          "t": 1.2,
+          "mal": "ned.fil:lie-2023.pdf",
+          "handling": "klikk"
+        },
+        {
+          "t": 2.0,
+          "mal": "ned.fil:aas-2021.pdf",
+          "handling": "klikk"
+        },
+        {
+          "t": 2.9,
+          "mal": "ned.fil:aas-2021.pdf",
+          "handling": "grip",
+          "objekt": {
+            "fil": "aas-2021.pdf",
+            "antall": 4
+          }
+        },
+        {
+          "t": 4.6,
+          "mal": "litt.liste",
+          "handling": "slipp"
+        },
+        {
+          "t": 5.4,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "ned",
+          "plass": [
+            224,
+            250,
+            700,
+            470
+          ],
+          "sti": "~/Nedlastinger",
+          "filer": [
+            {
+              "navn": "lie-2023.pdf",
+              "storrelse": "1,2 MB",
+              "borte": 4.8
+            },
+            {
+              "navn": "nygaard-2022.pdf",
+              "storrelse": "860 kB",
+              "borte": 4.8
+            },
+            {
+              "navn": "solheim-2024.pdf",
+              "storrelse": "2,4 MB",
+              "borte": 4.8
+            },
+            {
+              "navn": "aas-2021.pdf",
+              "storrelse": "1,1 MB",
+              "borte": 4.8
+            },
+            {
+              "navn": "timeplan-host-2026.pdf",
+              "storrelse": "210 kB"
+            }
+          ],
+          "uthev": [
+            {
+              "t": 1.35,
+              "til": 2.15,
+              "fil": "lie-2023.pdf"
+            },
+            {
+              "t": 2.15,
+              "til": 4.8,
+              "fil": "lie-2023.pdf"
+            },
+            {
+              "t": 2.15,
+              "til": 4.8,
+              "fil": "nygaard-2022.pdf"
+            },
+            {
+              "t": 2.15,
+              "til": 4.8,
+              "fil": "solheim-2024.pdf"
+            },
+            {
+              "t": 2.15,
+              "til": 4.8,
+              "fil": "aas-2021.pdf"
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "litt",
+          "plass": [
+            996,
+            250,
+            700,
+            470
+          ],
+          "sti": "~/Dokumenter/Skjermtid og søvn/Litteratur",
+          "filer": [
+            {
+              "navn": "lie-2023.pdf",
+              "storrelse": "1,2 MB",
+              "t": 4.9,
+              "ny": true
+            },
+            {
+              "navn": "nygaard-2022.pdf",
+              "storrelse": "860 kB",
+              "t": 4.98,
+              "ny": true
+            },
+            {
+              "navn": "solheim-2024.pdf",
+              "storrelse": "2,4 MB",
+              "t": 5.06,
+              "ny": true
+            },
+            {
+              "navn": "aas-2021.pdf",
+              "storrelse": "1,1 MB",
+              "t": 5.14,
+              "ny": true
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.6,
+          "tekst": "Ingrid legger artiklene hun fant, i mappen Litteratur."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.2,
+          "til": 10.2,
+          "tekst": "Gi Leiv kildene i stedet for å be Leiv huske dem."
+        }
+      ]
+    },
+    {
+      "id": "svar",
+      "varighet": 31,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ny samtale. Ingrid skriver et nytt oppdrag: bruk bare PDF-ene i Litteratur, oppgi fil og side, og skriv USIKKER der kilden mangler."
+        },
+        {
+          "t": 9.1,
+          "tekst": "Leiv ser i mappen og leser de fire artiklene, én etter én."
+        },
+        {
+          "t": 14.4,
+          "tekst": "Svaret har tre punkter med fil og side, for eksempel (lie-2023.pdf, s. 6). Det fjerde punktet er merket USIKKER."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            1070,
+            400
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 8.6,
+          "fokus": [
+            1070,
+            400
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        },
+        {
+          "t": 9.8,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 31,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 8.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 8.8,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.4,
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Hva sier artiklene om skjermtid og søvn hos ungdom? Bruk bare PDF-ene i mappen Litteratur. Oppgi fil og side for hver påstand. Skriv USIKKER der du ikke finner kilde.",
+                "t": 8.5
+              },
+              {
+                "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos ungdom."
+              },
+              {
+                "tittel": "Disposisjon til artikkel 2"
+              },
+              {
+                "tittel": "Spørreskjema om søvnvaner"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Skjermtid og søvn",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.8,
+                      "tekst": "Hva sier artiklene om skjermtid og søvn hos ungdom? Bruk bare PDF-ene i mappen Litteratur. Oppgi fil og side for hver påstand. Skriv USIKKER der du ikke finner kilde.",
+                      "fart": 35
+                    },
+                    {
+                      "type": "send",
+                      "t": 8.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 8.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hva sier artiklene om skjermtid og søvn hos ungdom? Bruk bare PDF-ene i mappen Litteratur. Oppgi fil og side for hver påstand. Skriv USIKKER der du ikke finner kilde.",
+                "mappe": "Skjermtid og søvn",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 8.5,
+                    "tekst": "Hva sier artiklene om skjermtid og søvn hos ungdom? Bruk bare PDF-ene i mappen Litteratur. Oppgi fil og side for hver påstand. Skriv USIKKER der du ikke finner kilde."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "lese",
+                    "t": 9.1,
+                    "tekst": "Jeg leser de fire artiklene i mappen Litteratur."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 9.8,
+                    "ferdig": 14.0,
+                    "steg": [
+                      {
+                        "t": 9.8,
+                        "verktoy": "Glob"
+                      },
+                      {
+                        "t": 10.6,
+                        "verktoy": "Read",
+                        "fil": "Litteratur/lie-2023.pdf"
+                      },
+                      {
+                        "t": 11.4,
+                        "verktoy": "Read",
+                        "fil": "Litteratur/nygaard-2022.pdf"
+                      },
+                      {
+                        "t": 12.2,
+                        "verktoy": "Read",
+                        "fil": "Litteratur/solheim-2024.pdf"
+                      },
+                      {
+                        "t": 13.0,
+                        "verktoy": "Read",
+                        "fil": "Litteratur/aas-2021.pdf"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "resultat",
+                    "t": 14.4,
+                    "strom": 16,
+                    "tekst": "Dette sier artiklene i mappen Litteratur:\n\n- Skjermbruk etter kl. 22 henger sammen med kortere søvn (lie-2023.pdf, s. 6).\n- Varsler om natten gir flere oppvåkninger (nygaard-2022.pdf, s. 4).\n- En skjermfri kveld i uka ga litt lengre søvn (solheim-2024.pdf, s. 9).\n- **USIKKER:** om ungdom tar igjen søvn i helgene. Jeg fant ingen kilde for det i artiklene.",
+                    "markeringer": [
+                      {
+                        "id": "henvisning",
+                        "t": 20.4,
+                        "til": 23.8,
+                        "tekst": "(lie-2023.pdf, s. 6)",
+                        "stil": "understrek"
+                      },
+                      {
+                        "id": "usikker",
+                        "t": 24.2,
+                        "tekst": "USIKKER",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Skjermtid og søvn"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 4.8,
+          "tekst": "Ingrid ber Leiv bruke bare artiklene i mappen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.0,
+          "til": 8.8,
+          "tekst": "Krev fil og side for hver påstand."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.0,
+          "til": 13.6,
+          "tekst": "Leiv leser artiklene, én etter én."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 20.2,
+          "til": 23.6,
+          "tekst": "Nå kan du sjekke hvert punkt."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 24.0,
+          "til": 27.8,
+          "tekst": "USIKKER viser hva du må finne ut selv."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.resultat.merk:henvisning",
+          "fra": 28.2,
+          "til": 31.0,
+          "stil": "ring",
+          "pad": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 28.0,
+          "til": 31.0,
+          "tekst": "Ingrid åpner lie-2023.pdf på side 6."
+        }
+      ]
+    },
+    {
+      "id": "kilde",
+      "varighet": 9.5,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Side 6 i lie-2023.pdf. Setningen om skjermbruk etter kl. 22 og kortere søvn blir markert."
+        },
+        {
+          "t": 4.8,
+          "tekst": "Et grønt stempel: Kontrollert."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            960,
+            432
+          ],
+          "zoom": 1.3
+        }
+      ],
+      "elementer": [
+        {
+          "type": "artikkel",
+          "id": "pdf",
+          "plass": [
+            400,
+            104,
+            1120,
+            640
+          ],
+          "filnavn": "lie-2023.pdf",
+          "tidsskrift": "Tidsskrift for søvn og oppvekst · 2023 · 12(3)",
+          "tittel": "Kveldsskjerm og søvnlengde hos 15-åringer",
+          "forfattere": "Marte Lie",
+          "spalter": 1,
+          "blokker": [
+            {
+              "type": "strek",
+              "linjer": 3
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Ungdom som brukte skjerm etter kl. 22, sov kortere enn de som la bort skjermen tidligere på kvelden."
+            },
+            {
+              "type": "strek",
+              "linjer": 4
+            }
+          ],
+          "sidetall": "s. 6 av 14",
+          "markeringer": [
+            {
+              "id": "funn",
+              "t": 2.6,
+              "tekst": "Ungdom som brukte skjerm etter kl. 22, sov kortere enn de som la bort skjermen tidligere på kvelden.",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Kontrollert",
+          "farge": "ok",
+          "fra": 4.8,
+          "plass": [
+            1110,
+            594,
+            360,
+            100
+          ],
+          "lag": 5
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 4.4,
+          "tekst": "Sjekk påstandene mot kilden selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 4.8,
+          "til": 8.6,
+          "tekst": "Påstanden står på side 6. Den stemmer."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Jo mer presist det ser ut, jo viktigere er det å sjekke. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Jo mer presist det ser ut, jo viktigere er det å sjekke."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D1b, kontrollert av uavhengig kontrollør"
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "02-godkjenning",
+  "tittel": "Tillat eller avslå",
+  "beskrivelse": "Les godkjenningskortet, sjekk hva som lagres med Vis, og avslå når noe ikke stemmer.",
+  "varighet": 106.0,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Ny fil",
+      "stillbilde": 21.5
+    },
+    {
+      "start": 25.0,
+      "tittel": "Les kortet",
+      "stillbilde": 34.5
+    },
+    {
+      "start": 55.0,
+      "tittel": "En endring som ikke stemmer",
+      "stillbilde": 69.0
+    },
+    {
+      "start": 86.0,
+      "tittel": "Full tilgang?",
+      "stillbilde": 95.0
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Tillat eller avslå.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Tillat eller avslå",
+          "undertittel": "Godkjenningskortet i Spør først."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 95.0,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen er med i festkomiteen. Hun ber Leiv lage en sjekkliste for sommerfesten ut fra invitasjonen."
+        },
+        {
+          "t": 6.1,
+          "tekst": "Leiv ser i mappen og leser invitasjonen. Samtalen får en rød prikk i sidepanelet, og et kort spør: «Opprette sjekkliste.md i Sommerfest?»"
+        },
+        {
+          "t": 25.0,
+          "tekst": "Hanne trykker Vis og leser utkastet: seks punkter, fra bord og stoler til rydding. Hun trykker Tillat, og stegene viser at filen er opprettet."
+        },
+        {
+          "t": 50.2,
+          "tekst": "Hanne ber om kull. Kortet «Endre sjekkliste.md i Sommerfest?» viser at «Lage skilt» forsvinner. Hun trykker Avslå."
+        },
+        {
+          "t": 67.0,
+          "tekst": "Hanne skriver: «Ikke fjern noe. Bare legg til kull.» Det nye kortet legger bare til én linje. Hun trykker Tillat."
+        },
+        {
+          "t": 80.4,
+          "tekst": "Hanne åpner plussknappen og velger Full tilgang. Dialogen «Gi Leiv full tilgang?» viser hva Leiv da kan gjøre. Hun trykker Avbryt."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 7.1,
+          "zoom": 1
+        },
+        {
+          "t": 13.6,
+          "zoom": 1
+        },
+        {
+          "t": 14.2,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 25.6,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        },
+        {
+          "t": 26.8,
+          "fokus": [
+            1060,
+            392
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 36.4,
+          "fokus": [
+            1060,
+            392
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        },
+        {
+          "t": 37.6,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 84.9,
+          "fokus": [
+            1060,
+            590
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        },
+        {
+          "t": 85.9,
+          "fokus": [
+            960,
+            580
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 93.4,
+          "fokus": [
+            960,
+            580
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 2.3,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 25.0,
+          "mal": "app.g1.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 25.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 36.0,
+          "mal": "app.g1.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 36.5,
+          "handling": "skjul"
+        },
+        {
+          "t": 38.6,
+          "mal": "app.v1.linje",
+          "handling": "klikk"
+        },
+        {
+          "t": 39.3,
+          "handling": "skjul"
+        },
+        {
+          "t": 50.2,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 52.6,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 53.1,
+          "handling": "skjul"
+        },
+        {
+          "t": 56.4,
+          "mal": "app.g2.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 57.0,
+          "handling": "skjul"
+        },
+        {
+          "t": 66.4,
+          "mal": "app.g2.avsla",
+          "handling": "klikk"
+        },
+        {
+          "t": 69.0,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 71.3,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 71.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 74.9,
+          "mal": "app.g3.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 78.6,
+          "mal": "app.g3.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 79.1,
+          "handling": "skjul"
+        },
+        {
+          "t": 82.2,
+          "mal": "app.pluss",
+          "handling": "klikk"
+        },
+        {
+          "t": 83.6,
+          "mal": "app.plussmeny.fullTilgang",
+          "handling": "klikk"
+        },
+        {
+          "t": 84.0,
+          "handling": "skjul"
+        },
+        {
+          "t": 93.6,
+          "mal": "app.fulltilgang.knapp:Avbryt",
+          "handling": "klikk"
+        },
+        {
+          "t": 94.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "plass": [
+            304,
+            192,
+            1312,
+            708.48
+          ],
+          "skala": 1.148,
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Lag en sjekkliste for sommerfesten ut fra invitasjonen.",
+                "t": 5.5,
+                "status": [
+                  {
+                    "t": 5.5,
+                    "til": 9.2,
+                    "verdi": "arbeider"
+                  },
+                  {
+                    "t": 9.2,
+                    "til": 36.0,
+                    "verdi": "venter"
+                  },
+                  {
+                    "t": 36.0,
+                    "til": 37.8,
+                    "verdi": "arbeider"
+                  },
+                  {
+                    "t": 52.9,
+                    "til": 54.2,
+                    "verdi": "arbeider"
+                  },
+                  {
+                    "t": 54.2,
+                    "til": 66.4,
+                    "verdi": "venter"
+                  },
+                  {
+                    "t": 66.4,
+                    "til": 67.0,
+                    "verdi": "arbeider"
+                  },
+                  {
+                    "t": 71.6,
+                    "til": 73.0,
+                    "verdi": "arbeider"
+                  },
+                  {
+                    "t": 73.0,
+                    "til": 78.6,
+                    "verdi": "venter"
+                  },
+                  {
+                    "t": 78.6,
+                    "til": 79.2,
+                    "verdi": "arbeider"
+                  }
+                ]
+              },
+              {
+                "tittel": "Handleliste til helgen"
+              },
+              {
+                "tittel": "Referat fra personalmøtet"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 2.6,
+                      "tekst": "Lag en sjekkliste for sommerfesten ut fra invitasjonen.",
+                      "fart": 26
+                    },
+                    {
+                      "type": "send",
+                      "t": 5.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 5.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en sjekkliste for sommerfesten ut fra invitasjonen.",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 5.5,
+                    "tekst": "Lag en sjekkliste for sommerfesten ut fra invitasjonen."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 6.1,
+                    "tekst": "Jeg leser invitasjonen og lager en sjekkliste."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 6.8,
+                    "ferdig": 36.4,
+                    "utfoldet": 38.8,
+                    "steg": [
+                      {
+                        "t": 6.8,
+                        "verktoy": "Glob"
+                      },
+                      {
+                        "t": 7.6,
+                        "verktoy": "Read",
+                        "fil": "Sommerfest/invitasjon.docx"
+                      },
+                      {
+                        "t": 8.8,
+                        "verktoy": "Write",
+                        "fil": "Sommerfest/sjekkliste.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 9.2,
+                    "verktoy": "Write",
+                    "fil": "Sommerfest/sjekkliste.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 25.2,
+                      "innhold": "## Sjekkliste – sommerfesten\n*Utkast fra invitasjonen: fredag kl. 16 i bakgården.*\n\nLåne langbord og stoler  \nLage skilt til porten  \nKjøpe kopper og servietter  \nSette opp grillen  \nLage liste over hvem som tar med hva  \nRydde bakgården etterpå"
+                    },
+                    "svar": {
+                      "t": 36.0,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 37.8,
+                    "tekst": "Ferdig. Sjekklisten ligger i **Sommerfest/sjekkliste.md**: seks punkter, fra bord og stoler til rydding etterpå."
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 52.9,
+                    "tekst": "Legg til at vi må kjøpe kull."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 53.5,
+                    "tekst": "Jeg legger kull til i sjekklisten."
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g2",
+                    "t": 54.2,
+                    "verktoy": "Edit",
+                    "fil": "Sommerfest/sjekkliste.md",
+                    "forhandsvisning": {
+                      "type": "diff",
+                      "apen": 56.6,
+                      "innhold": "- Lage skilt til porten\n+ Kjøpe kull til grillen"
+                    },
+                    "svar": {
+                      "t": 66.4,
+                      "valg": "avsla"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 67.0,
+                    "tekst": "Jeg har ikke endret filen. Hva vil du at jeg skal gjøre i stedet?"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 71.6,
+                    "tekst": "Ikke fjern noe. Bare legg til kull."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar5",
+                    "t": 72.1,
+                    "tekst": "Skjønner. Jeg legger kull til nederst."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v3",
+                    "t": 72.7,
+                    "ferdig": 78.9,
+                    "steg": [
+                      {
+                        "t": 72.7,
+                        "verktoy": "Edit",
+                        "fil": "Sommerfest/sjekkliste.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g3",
+                    "t": 73.0,
+                    "verktoy": "Edit",
+                    "fil": "Sommerfest/sjekkliste.md",
+                    "forhandsvisning": {
+                      "type": "diff",
+                      "apen": 75.1,
+                      "innhold": "  Rydde bakgården etterpå\n+ Kjøpe kull til grillen"
+                    },
+                    "svar": {
+                      "t": 78.6,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar6",
+                    "t": 79.2,
+                    "tekst": "Ferdig. «Kjøpe kull til grillen» står nå nederst i sjekklisten."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 50.6,
+                      "tekst": "Legg til at vi må kjøpe kull.",
+                      "fart": 26
+                    },
+                    {
+                      "type": "send",
+                      "t": 52.6
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 69.3,
+                      "tekst": "Ikke fjern noe. Bare legg til kull.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 71.3
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "plussmeny",
+              "t": 82.4,
+              "til": 83.75,
+              "markert": [
+                {
+                  "t": 83.3,
+                  "valg": "fullTilgang"
+                }
+              ]
+            },
+            {
+              "type": "dialog",
+              "id": "fulltilgang",
+              "t": 83.85,
+              "til": 93.85,
+              "tittel": "Gi Leiv full tilgang?",
+              "tekst": "Uten å spørre kan Leiv da:",
+              "punkter": [
+                "Lage, endre og slette filer i Leiv",
+                "Kjøre kommandoer"
+              ],
+              "knapper": [
+                "Avbryt",
+                "Gi full tilgang"
+              ],
+              "fare": true,
+              "trykk": {
+                "t": 93.6,
+                "knapp": "Avbryt"
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 4.25,
+              "plass": "vindu",
+              "varighet": 0.75
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Med i festkomiteen",
+          "fra": 0.5,
+          "til": 3.9
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.9,
+          "til": 4.25,
+          "tekst": "Hanne ber Leiv lage en ny fil."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.2,
+          "til": 10.0,
+          "tekst": "Leiv viser hva den gjør, steg for steg."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.sidepanel.samtale:0",
+          "fra": 10.4,
+          "til": 13.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.2,
+          "til": 13.4,
+          "tekst": "Rød prikk: Leiv venter på deg."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.6,
+          "til": 18.4,
+          "tekst": "Leiv spør deg før den lagrer noe."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g1.tittel",
+          "fra": 20.4,
+          "til": 24.4,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 20.2,
+          "til": 24.2,
+          "tekst": "Tittelen viser hva Leiv vil gjøre, og hvor."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g1.forhandsvisning",
+          "fra": 27.4,
+          "til": 31.6,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 27.2,
+          "til": 31.0,
+          "tekst": "Trykk Vis og les før du bestemmer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 31.6,
+          "til": 36.0,
+          "tekst": "Stemmer filen, mappen og innholdet? Da trykker du Tillat."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.v1.steg:2",
+          "fra": 39.4,
+          "til": 43.6,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 39.2,
+          "til": 43.4,
+          "tekst": "Filen er lagret. Stegene viser hva som skjedde."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 45.4,
+          "til": 48.8,
+          "tekst": "Endrer Leiv filen senere, spør den igjen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 50.4,
+          "til": 53.8,
+          "tekst": "Hanne ber om én ting til."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g2.forhandsvisning",
+          "fra": 57.6,
+          "til": 65.8,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 57.4,
+          "til": 61.8,
+          "tekst": "Det som er streket over, fjernes. Det grønne er nytt."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 62.0,
+          "til": 66.2,
+          "tekst": "Lage skilt blir borte. Det ba ikke Hanne om."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 67.4,
+          "til": 71.6,
+          "tekst": "Det er alltid trygt å avslå."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g3.forhandsvisning",
+          "fra": 75.6,
+          "til": 78.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 75.2,
+          "til": 78.4,
+          "tekst": "Nå kommer bare én ny linje."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 81.4,
+          "til": 84.8,
+          "tekst": "Full tilgang slår du på med plussknappen."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.fulltilgang",
+          "fra": 86.0,
+          "til": 91.6,
+          "stil": "ring",
+          "farge": "signal"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 86.0,
+          "til": 89.4,
+          "tekst": "Med full tilgang spør Leiv ikke først."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 89.6,
+          "til": 93.4,
+          "tekst": "Er du ny? Trykk Avbryt."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Les kortet. Det er alltid trygt å avslå. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Les kortet. Det er alltid trygt å avslå."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "G1, laget på nytt etter Logg.tsx og stegtekst.ts"
+  }
+}

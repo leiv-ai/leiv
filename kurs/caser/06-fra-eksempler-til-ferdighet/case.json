@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "06-prosjekter-og-ferdigheter",
+  "mappe": "Case 06 Fra eksempler til ferdighet",
+  "tittel": "Lag en ferdighet fra tre eksempler",
+  "kort": "Tre gode møteinnkallinger fra kommunen og universitetet. Leiv finner mønsteret og lager en ferdighet du kan teste med en gang.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "eksempler/innkalling-oppvekstutvalget.md" },
+    { "navn": "eksempler/innkalling-forskergruppen.md" },
+    { "navn": "eksempler/innkalling-personalmote.md" },
+    { "navn": "stikkord-nytt-mote.txt", "sprakvask": false, "grunn": "stikkordsform" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Les de tre eksemplene i kilde/eksempler. Finn det de gode innkallingene har felles, og lag et utkast til en ferdighet i resultat/moteinnkalling/SKILL.md. Filen skal starte med en forside mellom to linjer med --- og feltene navn (moteinnkalling), tittel, beskrivelse (én setning som begynner med «Bruk når»), kategori (arbeid) og kilder, hvert felt på én linje. Så kommer avsnittene «Når brukes denne ferdigheten», «Fremgangsmåte» (nummerert liste), «Format» og «Sjekkliste før utsending». Ikke ta med navn fra eksemplene, ikke installer noe, og ikke endre filene i kilde.",
+  "godtResultat": [
+    "SKILL.md har forsiden med fem felt på hver sin linje, og navnet er moteinnkalling.",
+    "Fremgangsmåten krever tid, sted, saksliste, forberedelser og møteleder. Den sier hva Leiv skal gjøre når noe mangler.",
+    "Ingen personnavn fra eksemplene står i ferdigheten."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Test ferdigheten",
+      "oppdrag": "Les resultat/moteinnkalling/SKILL.md, og følg den for å lage resultat/innkalling-13-januar-UTKAST.md fra kilde/stikkord-nytt-mote.txt. Skriv [ikke avklart] der stikkordene mangler noe.",
+      "hvorfor": "En ferdighet er ikke ferdig før den er prøvd på en ny oppgave. Hvem leder møtet?"
+    },
+    {
+      "knapp": "Forbedre ferdigheten",
+      "oppdrag": "Rett resultat/moteinnkalling/SKILL.md ut fra testen: Legg til i sjekklisten det som manglet i stikkordene. Vis meg endringene før du lagrer.",
+      "hvorfor": "Leiv viser endringene først. Når du ber Leiv lagre dem, viser «Vis» på kortet nøyaktig hva som endres."
+    },
+    {
+      "knapp": "Bruk prosjektinstrukser",
+      "oppdrag": "Lag en kort påminnelse til deltakerne om møtet 13. januar, ut fra resultat/innkalling-13-januar-UTKAST.md. Svar her i samtalen.",
+      "gjor": "Lag først prosjektet «Fagdag 2027» med casemappen som «Mappe» og instruksen «Svar alltid på nynorsk.». Flytt så denne samtalen dit med ⋯ › «Flytt til prosjekt».",
+      "hvorfor": "Instruksene gjelder alle samtaler i prosjektet. Svarer Leiv på nynorsk uten at du ba om det?"
+    },
+    {
+      "knapp": "Del ferdigheten med mappen",
+      "oppdrag": "Kopier resultat/moteinnkalling/SKILL.md til .leiv/ferdigheter/moteinnkalling/SKILL.md i denne mappen. Ikke endre noe annet.",
+      "hvorfor": "Les filen før du velger «La agenten bruke dem». Vises ferdigheten ikke, kan du prøve den med «Test ferdigheten»."
+    }
+  ],
+  "refleksjon": [
+    "Hva hører hjemme i instruksene til et prosjekt, og hva hører hjemme i en ferdighet?",
+    "Hvilken oppgave i jobben din gjentar du så ofte at den fortjener en egen ferdighet?"
+  ]
+}

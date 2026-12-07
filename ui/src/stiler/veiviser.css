@@ -1,0 +1,277 @@
+/* =====================================================================
+   Leiv – oppstartsveiviseren (sider/Veiviser.tsx) og nordlyset bak den
+   (komponenter/Nordlys.tsx). Natthimmel i alle trinn, også i lyst tema:
+   hvit tekst, glassaktige kort og hvit primærknapp.
+   Dialoger (.modal-bakgrunn) følger temaet som ellers.
+   ===================================================================== */
+
+.veiviser { position: relative; height: 100%; overflow: hidden; background: #03060f; color: #fff; }
+
+/* ---------- Nordlyset: tre stillbilder fra filmens nattscene (natt.js), tonet over i hverandre ---------- */
+.nl-himmel { position: absolute; inset: 0; contain: strict; overflow: hidden; background: var(--nordlys-himmel); pointer-events: none; }
+.nl-lag { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; }
+.nl-1 { background-image: image-set(url("../assets/oppstart/natt-1-1600.webp") 1x, url("../assets/oppstart/natt-1-2560.webp") 2x); }
+.nl-2 { background-image: image-set(url("../assets/oppstart/natt-2-1600.webp") 1x, url("../assets/oppstart/natt-2-2560.webp") 2x); }
+.nl-3 { background-image: image-set(url("../assets/oppstart/natt-3-1600.webp") 1x, url("../assets/oppstart/natt-3-2560.webp") 2x); }
+/* steps(): nordlyset endrer seg bare noen ganger i sekundet (uten synlige hopp), så maskinen tegner sjeldnere. */
+.nl-himmel.animert .nl-2, .nl-himmel.animert .nl-3 { opacity: 0; will-change: opacity; animation: nl-tone 34s steps(136, jump-none) infinite alternate; }
+.nl-himmel.animert .nl-3 { animation-duration: 44s; animation-delay: -17s; }
+@keyframes nl-tone { 0%, 12% { opacity: 0; } 88%, 100% { opacity: 1; } }
+.nl-stjerner i { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff 0 35%, rgba(255, 255, 255, 0) 70%); opacity: 0.2; will-change: opacity; animation: nl-blink 7s steps(21, jump-none) infinite alternate; }
+@keyframes nl-blink { to { opacity: 0.95; } }
+.nl-himmel.pause * { animation-play-state: paused !important; }
+/* Mørkt slør bak kort og tekst. Tones inn når veiviseren går videre fra velkomsten. */
+.nl-slor { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background: linear-gradient(180deg, rgba(3, 6, 15, 0.42) 0%, rgba(3, 6, 15, 0.34) 35%, rgba(3, 6, 15, 0.3) 70%, rgba(3, 6, 15, 0.5) 100%); }
+.nl-himmel.dempet .nl-slor { opacity: 1; }
+@media (max-width: 600px) { .nl-lag { background-position: 58% 50%; } }
+@media (prefers-reduced-motion: reduce) {
+  .nl-himmel *, .nl-himmel.animert .nl-2, .nl-himmel.animert .nl-3 { animation: none !important; }
+  .nl-slor { transition: none; }
+  .vv-tonar, .vv-trinn, .vv-ki-ut { animation: none !important; }
+}
+
+/* ---------- Mørke verdier for innholdet på himmelen (ikke dialogene, som følger temaet) ---------- */
+.vv-topp, .vv-trinn > :not(.modal-bakgrunn), .vv-velkommen {
+  --tekst: #ffffff;
+  --tekst-2: rgba(238, 244, 255, 0.9);
+  --dempet: rgba(226, 236, 255, 0.74);
+  --plassholder: rgba(226, 236, 255, 0.52);
+  --linje: rgba(255, 255, 255, 0.14);
+  --linje-sterk: rgba(255, 255, 255, 0.24);
+  --linje-kontroll: rgba(255, 255, 255, 0.34);
+  --flate: rgba(255, 255, 255, 0.08);
+  --flate-2: rgba(255, 255, 255, 0.05);
+  --flate-3: rgba(255, 255, 255, 0.12);
+  --flate-hover: rgba(255, 255, 255, 0.12);
+  --primar: #ffffff;
+  --primar-hover: #e4ecf8;
+  --primar-tekst: #0b1828;
+  --marine-700: #ffffff;
+  --marine-500: #7dffbe;
+  --marine-200: rgba(255, 255, 255, 0.4);
+  --lenke: #8fe9dc;
+  --fokus: #7dffbe;
+  --fokusring: 0 0 0 3px rgba(125, 255, 190, 0.35);
+  --ok: #7dffbe;
+  --feil: #ffa3b1;
+  --signal: #ffa3b1;
+  --signal-linje: rgba(255, 163, 177, 0.5);
+  --varsel: #ffd27a;
+  --skygge-1: none;
+  color-scheme: dark;
+}
+.veiviser .modal-bakgrunn { color: var(--tekst); text-align: left; }
+.veiviser .info-boble { background: #0c1830; border-color: rgba(255, 255, 255, 0.18); color: rgba(238, 244, 255, 0.92); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
+.veiviser :focus-visible { outline: 2px solid #7dffbe; outline-offset: 2px; }
+.veiviser .modal-bakgrunn :focus-visible { outline-color: var(--fokus); }
+.veiviser .knapp.primar:hover:not(:disabled) { color: #0b1828; }
+.vv-trinn .segment { background: rgba(3, 6, 15, 0.35); }
+.vv-trinn .segment button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.42); }
+
+/* ---------- Rulleflaten over himmelen ---------- */
+/* Mørkt rullefelt på natthimmelen, også i lyst tema. Dialogene (som ligger inni) følger temaet igjen. */
+.vv-rull { position: relative; z-index: 1; height: 100%; overflow-y: auto; display: flex; flex-direction: column; color-scheme: dark; }
+.veiviser .modal-bakgrunn { color-scheme: light; }
+:root[data-tema="mork"] .veiviser .modal-bakgrunn { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) .veiviser .modal-bakgrunn { color-scheme: dark; }
+}
+
+/* ---------- 0. Velkommen: ordmerket stort, under nordlysets nedre kant ---------- */
+.vv-velkommen { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(34.5vh, 150px) 24px 72px; }
+.vv-ordmerke { margin: 0; line-height: 0; color: #fff; --lv-prikk-1: #1fc8b4; --lv-prikk-2: #2fd3c6; --lv-prikk-3: #3ed6cf; --lv-prikk-4: #7ff0e6; filter: drop-shadow(0 2px 18px rgba(3, 6, 15, 0.55)); }
+.vv-ordmerke:focus { outline: none; }
+.vv-ordmerke .ordmerke { margin-top: 0 !important; }
+.vv-ordmerke svg { display: block; }
+.vv-undertekst { max-width: 40em; margin: 30px 0 0; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; text-wrap: balance; text-shadow: 0 1px 2px rgba(3, 6, 15, 0.45), 0 2px 22px rgba(3, 6, 15, 0.75); }
+.vv-mac-tillatelser { width: min(100%, 34rem); margin-top: 16px; font-size: 14px; line-height: 1.5; }
+.vv-mac-tillatelser summary { width: fit-content; margin-inline: auto; padding: 4px 6px; cursor: pointer; font-weight: 600; }
+.vv-mac-tillatelser[open] { padding: 8px 16px 12px; border: 1px solid var(--linje); border-radius: 12px; background: rgba(8, 16, 32, 0.76); text-align: left; }
+.vv-mac-tillatelser ul { display: grid; gap: 8px; margin: 10px 0; padding-left: 20px; }
+.vv-mac-tillatelser p { margin: 12px 0 0; color: var(--dempet); }
+.vv-velkommen .knapp.primar { margin-top: 40px; height: 46px; padding: 0 28px; border-radius: 999px; font-size: 15px; box-shadow: 0 8px 30px -8px rgba(125, 255, 190, 0.35); }
+.vv-tonar { animation: vv-tone 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.vv-tonar.t2 { animation-delay: 0.7s; }
+.vv-tonar.t3 { animation-delay: 1.2s; }
+@keyframes vv-tone { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.vv-undertekst > span { display: block; }
+.vv-undertekst > span + span { color: rgba(214, 226, 255, 0.8); }
+.vv-undertekst .hel { white-space: nowrap; }
+.veiviser .vv-hjorne { position: absolute; right: 18px; bottom: 16px; z-index: 2; }
+.vv-hjorne .info-knapp { width: 32px; height: 32px; color: rgba(255, 255, 255, 0.7); }
+.vv-hjorne .info-knapp:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.vv-hjorne .info-boble { left: auto; right: 0; top: auto; bottom: calc(100% + 6px); width: 340px; max-width: calc(100vw - 32px); padding: 12px 14px; font-size: 13.5px; line-height: 1.55; text-align: left; }
+
+/* ---------- Toppen fra trinn 1: ordmerket, nedlastinger og trinnprikker ---------- */
+.vv-topp { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 64px; padding: 0 24px; flex: none; }
+.vv-topp-merke { display: inline-flex; align-items: center; color: #fff; --lv-prikk-1: #1fc8b4; --lv-prikk-2: #2fd3c6; --lv-prikk-3: #3ed6cf; --lv-prikk-4: #7ff0e6; }
+.vv-topp-merke .ordmerke svg { display: block; }
+.vv-nedlastinger { display: flex; gap: 6px; justify-content: center; min-width: 0; }
+.vv-nedlasting { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px 0 9px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(5, 10, 24, 0.5); font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.vv-nedlasting:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.vv-nedlasting .prikk { width: 7px; height: 7px; }
+.vv-prikker { display: flex; align-items: center; justify-content: flex-end; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.vv-prikker li { display: flex; }
+.vv-prikker button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.2s ease, background 0.2s; position: relative; }
+.vv-prikker button::before { content: ""; position: absolute; inset: -8px -4px; }
+.vv-prikker button.ferdig { background: rgba(125, 255, 190, 0.6); }
+.vv-prikker button.aktiv { width: 20px; background: #fff; }
+.vv-prikker button:disabled { cursor: default; }
+.vv-prikker button:not(:disabled):not(.aktiv):hover { background: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Trinnet ---------- */
+/* Samme bredde på alle trinnene, så overskriften og innholdet har samme venstrekant. */
+.vv-trinn { flex: 1; width: 100%; max-width: 608px; margin: 0 auto; padding: clamp(20px, 8vh, 84px) 24px 0; display: flex; flex-direction: column; animation: vv-inn 0.22s ease-out; }
+@keyframes vv-inn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.vv-trinn h1 { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.22; margin: 0; color: #fff; text-shadow: 0 1px 2px rgba(3, 6, 15, 0.4), 0 2px 20px rgba(3, 6, 15, 0.6); text-wrap: balance; }
+.vv-trinn h1:focus { outline: none; }
+.vv-trinn h1:focus-visible { outline: 2px solid #7dffbe; outline-offset: 4px; }
+.vv-setning { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--dempet); text-wrap: pretty; }
+.vv-trinntall { margin: 0 0 12px; font-size: 13px; color: var(--dempet); }
+.vv-velkommen .vv-trinntall { margin: 22px 0 0; }
+.vv-forklaring { max-width: 46ch; margin: 12px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--dempet); }
+.vv-kvittering { margin: 12px 0 0; color: var(--tekst-2); overflow-wrap: anywhere; }
+.vv-kvittering:empty { margin: 0; }
+.vv-sporsmal { margin: 26px 0 0; font-size: 15px; color: var(--tekst-2); }
+.vv-handling { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.vv-dempet { font-size: 14px; color: var(--dempet); margin-right: 4px; }
+.vv-feil { margin: 14px 0 0; font-size: 14px; color: var(--feil); }
+
+/* Bunn: Tilbake til venstre, Senere og neste handling til høyre */
+.vv-fot { display: flex; align-items: center; gap: 8px; margin-top: 40px; padding-bottom: 40px; flex-wrap: wrap; }
+.vv-fot .knapp { height: 40px; padding: 0 18px; border-radius: var(--r-m); }
+.vv-fot .knapp.primar { padding: 0 22px; }
+.vv-fot .knapp.tekst { padding: 0 12px; color: var(--dempet); }
+.vv-fot > .knapp.tekst:first-child { margin-left: -12px; }
+.vv-fot .knapp.tekst:hover { color: #fff; }
+.vv-fot .knapp[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.vv-last { width: 100%; margin: -2px 0 0; text-align: right; font-size: 12.5px; color: var(--dempet); }
+
+/* ---------- 1. KI ---------- */
+.vv-ki { list-style: none; margin: 26px 0 0; padding: 0; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.18); background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), rgba(5, 10, 24, 0.42); overflow: hidden; }
+.vv-ki > li + li { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.vv-ki-rad { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px 12px 16px; border: 0; background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; transition: background 0.12s; }
+.vv-ki-rad:hover:not(:disabled) { background: rgba(255, 255, 255, 0.05); }
+.vv-ki-rad:disabled { cursor: default; }
+.vv-ki-rad:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.vv-ki-tekst { flex: 1; min-width: 0; }
+.vv-ki-tekst strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.vv-ki-tekst small { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.35; color: rgba(226, 236, 255, 0.7); }
+.vv-ki-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(236, 242, 255, 0.82); white-space: nowrap; }
+.vv-ki-status.klar { color: #7dffbe; font-weight: 600; }
+.vv-ki-status.klar .ikon { width: 15px; height: 15px; }
+.vv-ki-status .spinner { width: 13px; height: 13px; border-color: rgba(255, 255, 255, 0.25); border-top-color: #7dffbe; }
+.vv-ki-handling { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; background: #fff; color: #0b1828; font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
+.vv-ki-handling.dempet { background: rgba(255, 255, 255, 0.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.vv-ki-rad:hover:not(:disabled) .vv-ki-handling:not(.dempet) { background: #e4ecf8; }
+.vv-ki-pil { width: 16px; height: 16px; color: rgba(255, 255, 255, 0.6); transition: transform 0.15s; flex: none; }
+.vv-ki-rad[aria-expanded="true"] .vv-ki-pil { transform: rotate(90deg); }
+
+/* Utfoldet innhold under raden */
+.vv-ki-ut { padding: 0 16px 16px; font-size: 13.5px; color: var(--tekst-2); animation: vv-inn 0.18s ease-out; }
+.vv-ki-ut p { margin: 0 0 10px; line-height: 1.5; }
+.vv-ki-ut .knapp.liten { height: 32px; }
+.vv-ki-ut a:not(.knapp) { color: var(--lenke); text-underline-offset: 2px; }
+.vv-ki-ut .vv-ki-linje { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vv-ki-ut .vv-ki-linje + .vv-ki-linje { margin-top: 10px; }
+.vv-ki-vert { color: var(--dempet); font-size: 12.5px; }
+.vv-ki-ut .fremdrift { flex: 1; min-width: 120px; height: 6px; background: rgba(255, 255, 255, 0.14); }
+.vv-ki-ut .fremdrift > div { background: var(--nordlys-linje); }
+.vv-ki-steg { font-size: 12.5px; color: var(--dempet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex-basis: 100%; }
+.vv-ki-feil { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0 16px 14px; font-size: 13.5px; color: var(--feil); }
+.vv-ki-feil .knapp { height: 28px; }
+.vv-kode { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.vv-kode code { font-family: var(--font-mono); font-size: 24px; font-weight: 500; letter-spacing: 0.12em; color: #fff; background: none; padding: 0; }
+.vv-ki-nokkel { display: flex; gap: 8px; margin: 2px 0 8px; }
+.vv-ki-nokkel .felt { flex: 1; min-width: 0; height: 36px; font-size: 14px; }
+.vv-ki-nokkel .knapp { height: 36px; }
+.vv-ki-merknad { display: flex; align-items: center; gap: 2px; font-size: 12.5px; color: var(--dempet); margin: 0; }
+.vv-ki-merknad .info-knapp { width: 24px; height: 24px; color: var(--dempet); }
+.vv-ki-merknad .info-knapp svg { width: 14px; height: 14px; }
+.vv-ki-merknad .info-boble, .vv-ki-under .info-boble { width: 340px; max-width: calc(100vw - 32px); font-size: 13px; line-height: 1.55; text-align: left; }
+/* «Om API-nøkler» åpnes over knappen, så den ikke dekker «Senere» og «Fortsett». */
+.vv-ki-under .info-boble { top: auto; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.vv-andre .vv-ki-merknad { margin-top: 4px; }
+.vv-ki-modeller { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 2px; }
+.vv-ki-modeller label { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 8px; border-radius: 8px; cursor: pointer; font-size: 14px; color: #fff; }
+.vv-ki-modeller label:hover { background: rgba(255, 255, 255, 0.06); }
+.vv-ki-modeller input { accent-color: #7dffbe; margin: 0; }
+.vv-ki-modeller small { margin-left: auto; font-size: 12px; color: var(--dempet); }
+
+/* Andre valg: tekstknapp under listen, og kortet med API-tilbyderne */
+.vv-ki-under { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 14px; text-align: center; }
+.vv-andre-knapp { color: rgba(255, 255, 255, 0.86) !important; }
+.vv-andre { margin-top: 12px; }
+.vv-andre > li { padding: 12px 16px 14px; }
+.vv-andre-hode { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.vv-andre-hode strong { font-size: 14.5px; font-weight: 600; }
+.vv-andre-hode a { font-size: 12.5px; color: var(--lenke); }
+.vv-andre-hode .vv-ok { font-size: 12.5px; }
+.vv-andre .vv-ki-nokkel { margin: 0; }
+.vv-andre .vv-ki-feil { padding: 8px 0 0; }
+.vv-andre-bunn { display: flex; justify-content: center; }
+
+/* ---------- 2. NB Borealis ---------- */
+.vv-maskinrad { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 22px; }
+.vv-maskin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin: 0; font-size: 13px; color: var(--dempet); }
+.vv-maskin span { white-space: nowrap; }
+.vv-maskin span + span::before { content: "·"; margin: 0 8px; color: rgba(255, 255, 255, 0.4); }
+.vv-maskin b { font-weight: 600; color: #fff; }
+.vv-krevende { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--varsel); }
+.vv-krevende .ikon { flex: none; margin-top: 2px; }
+/* Arbeidsmappen inneholder Leivs datamappe: teksten fra serveren og «Bruk ~/Leiv» */
+.vv-mappevarsel { flex-wrap: wrap; align-items: flex-start; }
+.vv-mappevarsel > span { flex: 1; min-width: 220px; }
+.vv-mappevarsel > .knapp { flex: none; margin-left: 24px; }
+.vv-fremdrift { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-size: 13px; color: var(--dempet); }
+.vv-fremdrift .fremdrift { flex: 1; height: 6px; }
+.vv-fremdrift .fremdrift > div { background: var(--nordlys-linje); }
+.vv-fremdrift > span { white-space: nowrap; min-width: 9ch; text-align: right; }
+.vv-kommando { display: block; margin-top: 12px; font-size: 12px; color: var(--dempet); overflow-x: auto; white-space: nowrap; }
+.vv-terminal { margin: 12px 0 0; padding: 10px 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; font-size: 12px; line-height: 1.5; color: var(--tekst-2); background: rgba(3, 6, 15, 0.6); border: 1px solid var(--linje); border-radius: var(--r-m); }
+
+/* ---------- Rader (arbeidsmappe og klar) ---------- */
+.vv-rader { list-style: none; margin: 30px 0 0; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.18); background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), rgba(5, 10, 24, 0.42); }
+.vv-rad { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 0; }
+.vv-rad + .vv-rad { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.vv-rad-navn { width: 92px; flex: none; font-size: 14px; font-weight: 600; color: #fff; }
+.vv-rad-verdi { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.vv-sti { font-family: var(--font-mono); font-size: 13px; color: var(--tekst-2); }
+.vv-sti > svg { color: var(--dempet); flex: none; }
+.vv-sti > span:not(.vv-advarsel) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vv-advarsel { display: inline-flex; color: var(--varsel); flex: none; }
+.vv-rad .segment button[aria-pressed="true"].vv-full { color: var(--signal); box-shadow: 0 0 0 1px var(--signal-linje); }
+.vv-rad-ikon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, 0.1); color: #fff; }
+.vv-rad-ikon svg { width: 17px; height: 17px; }
+.vv-rad-tekst { flex: 1; min-width: 0; }
+.vv-rad-tekst strong { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.vv-rad-tekst small { display: block; font-size: 12.5px; color: var(--dempet); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vv-ok { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #7dffbe; white-space: nowrap; }
+
+/* Full tilgang-dialogen */
+.vv-dialogtekst { margin: 0 0 6px; }
+.vv-dialogliste strong { font-family: var(--font-mono); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.vv-dialogliste { margin: 0; padding-left: 1.2em; color: var(--tekst-2); }
+.vv-dialogliste li + li { margin-top: 2px; }
+.vv-dialogliste + .vv-dialogtekst { margin: 10px 0 0; }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 600px) {
+  .vv-velkommen { padding-top: max(34vh, 140px); padding-left: 20px; padding-right: 20px; }
+  .vv-undertekst > span { display: inline; }
+  .vv-undertekst { font-size: 16px; margin-top: 24px; }
+  .vv-topp { height: 56px; padding: 0 16px; grid-template-columns: auto 1fr auto; }
+  .vv-trinn { padding: 18px 16px 0; }
+  .vv-trinn h1 { font-size: 23px; }
+  .vv-setning { font-size: 15px; }
+  .vv-ki-rad { padding: 12px 12px 12px 14px; gap: 10px; }
+  .vv-ki-rad:has(.vv-ki-handling) .vv-ki-status:not(.klar) .tekst { display: none; }
+  .vv-ki-status { white-space: normal; text-align: right; }
+  .vv-ki-ut { padding: 0 14px 14px; }
+  .vv-rader { padding: 0 14px; }
+  .vv-rad { flex-wrap: wrap; gap: 8px 12px; }
+  .vv-rad-navn { width: 100%; }
+  .vv-rad-verdi { flex-basis: 0; }
+  .vv-fot { margin-top: 28px; padding-bottom: 24px; }
+  .vv-last { text-align: left; }
+}

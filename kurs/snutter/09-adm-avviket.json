@@ -1,0 +1,394 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "09-adm-avviket",
+  "tittel": "Avviket i regnearket",
+  "beskrivelse": "Lagre en kopi av regnearket som CSV UTF-8, be Leiv om rad, kolonne og utregning, og rett feilen selv i Excel-filen.",
+  "varighet": 94,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "CSV", "stillbilde": 12.5 },
+    { "start": 16, "tittel": "Spørsmålet", "stillbilde": 23.5 },
+    { "start": 30, "tittel": "Summen", "stillbilde": 44.5 },
+    { "start": 50, "tittel": "Rett selv", "stillbilde": 59.5 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Avviket i regnearket.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Avviket i regnearket", "undertittel": "Tall du kan kontrollere selv." }
+      ]
+    },
+    {
+      "id": "ark",
+      "varighet": 11,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Fatima Ali, økonomirådgiver i Fjordvik kommune, har regnearket kulturskolen-2026.xlsx med budsjett og regnskap for ti poster og en sum i rad 12." },
+        { "t": 4.6, "tekst": "Hun velger Lagre som. Navnet er kulturskolen-2026, og formatet er CSV UTF-8. Hun klikker Lagre." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 4.9, "zoom": 1 },
+        { "t": 6.1, "fokus": [960, 470], "zoom": 1.35 },
+        { "t": 9.3, "fokus": [960, 470], "zoom": 1.36, "kurve": "sine" },
+        { "t": 10.5, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 6.6, "mal": "lagre.felt:1", "handling": "klikk" },
+        { "t": 8.6, "mal": "lagre.knapp:Lagre", "handling": "klikk" },
+        { "t": 9.2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [360, 80, 1200, 800],
+          "lag": 0,
+          "flytt": [
+            { "t": 0, "plass": [424, 184, 1072, 715], "varighet": 0.01 },
+            { "t": 3.9, "plass": [360, 80, 1200, 800], "varighet": 0.8 }
+          ],
+          "fra": 0.2,
+          "filnavn": "kulturskolen-2026.xlsx",
+          "kolonner": ["Post", "Budsjett", "Regnskap"],
+          "format": ["tekst", "tall", "tall"],
+          "desimaler": [0, 0, 0],
+          "rader": [
+            ["Lønn lærere", 1820000, 1938400],
+            ["Sosiale kostnader", 400000, 426400],
+            ["Instrumenter", 180000, 151200],
+            ["Noter og materiell", 60000, 71300],
+            ["Husleie", 240000, 240000],
+            ["Konserter og arrangementer", 50000, 52600],
+            ["Reiser", 20000, 9800],
+            ["Kurs og kompetanse", 30000, 18500],
+            ["IKT og lisenser", 25000, 32300],
+            ["Diverse", 15000, 12400],
+            ["Sum", 2840000, 2940500]
+          ]
+        },
+        {
+          "type": "appvindu",
+          "id": "lagre",
+          "variant": "dialog",
+          "fra": 4.6,
+          "til": 9,
+          "tittel": "Lagre som",
+          "felt": [
+            { "etikett": "Navn", "verdi": "kulturskolen-2026" },
+            { "etikett": "Format", "verdi": "CSV UTF-8 (kommadelt) (*.csv)", "t": 6.8 }
+          ],
+          "knapper": ["Avbryt", "Lagre"],
+          "trykk": { "t": 8.6, "knapp": "Lagre" }
+        },
+        { "type": "personkort", "navn": "Fatima Ali", "rolle": "Økonomirådgiver, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "bildetekst", "fra": 0.9, "til": 4.6, "tekst": "Fatima vil finne avvikene i budsjettet til kulturskolen." },
+        { "type": "bildetekst", "fra": 5.8, "til": 9.4, "tekst": "Lagre en kopi som CSV UTF-8." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 34,
+      "alt": [
+        { "t": 0, "tekst": "Leiv-vinduet med mappen Kulturskolen. Fatima skriver @kul og legger ved kulturskolen-2026.csv." },
+        { "t": 3.6, "tekst": "Hun skriver: Hvilke poster avviker mest fra budsjett? Oppgi rad og kolonne, og vis utregningen." },
+        { "t": 9.4, "tekst": "Leiv svarer med en tabell over de tre største avvikene, med rad, budsjett, regnskap og avvik." },
+        { "t": 21.2, "tekst": "Under tabellen: Summen i rad 12 (2 940 500) stemmer ikke med radene over (2 952 900). Differansen er 12 400 kr." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 1, "zoom": 1 },
+        { "t": 2.2, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 9.2, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 10.4, "zoom": 1 },
+        { "t": 14, "zoom": 1 },
+        { "t": 15.2, "mal": "app.s2.tabell", "zoom": 1.25 },
+        { "t": 19.8, "mal": "app.s2.tabell", "zoom": 1.26, "kurve": "sine" },
+        { "t": 21, "mal": "app.s2.avsnitt:1", "zoom": 1.3 },
+        { "t": 31.4, "mal": "app.s2.avsnitt:1", "zoom": 1.31, "kurve": "sine" },
+        { "t": 32.6, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.8, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 3.2, "mal": "app.filvelger.fil:0", "handling": "klikk" },
+        { "t": 3.8, "handling": "skjul" },
+        { "t": 8.4, "mal": "app.send", "handling": "klikk" },
+        { "t": 9, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Budsjett 2027"],
+            "samtaler": [
+              { "tittel": "Hvilke poster avviker mest fra budsjett? Oppgi rad og …", "t": 8.7 },
+              { "tittel": "Månedsrapport november" },
+              { "tittel": "Fakturaer fra oktober" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Kulturskolen",
+                  "hendelser": [
+                    { "type": "skriv", "t": 1.4, "tekst": "@kul", "fart": 14 },
+                    { "type": "filvelger", "t": 1.9, "til": 3.4, "filer": ["kulturskolen-2026.csv", "kulturskolen-2026.xlsx"], "valgt": 0 },
+                    { "type": "vedlegg", "t": 3.4, "fil": "kulturskolen-2026.csv", "storrelse": "1 kB" },
+                    { "type": "skriv", "t": 3.6, "tekst": "Hvilke poster avviker mest fra budsjett? Oppgi rad og kolonne, og vis utregningen.", "fart": 30 },
+                    { "type": "send", "t": 8.4 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 8.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hvilke poster avviker mest fra budsjett? Oppgi rad og …",
+                "mappe": "Kulturskolen",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 8.7,
+                    "tekst": "Hvilke poster avviker mest fra budsjett? Oppgi rad og kolonne, og vis utregningen.",
+                    "vedlegg": ["kulturskolen-2026.csv"]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 9.4,
+                    "tekst": "De tre største avvikene. Avvik er regnskap (kolonne C) minus budsjett (kolonne B).\n\n| Post | Rad | Budsjett | Regnskap | Avvik |\n|---|---|---|---|---|\n| Lønn lærere | 2 | 1 820 000 | 1 938 400 | +118 400 |\n| Instrumenter | 4 | 180 000 | 151 200 | −28 800 |\n| Sosiale kostnader | 3 | 400 000 | 426 400 | +26 400 |\n\nSummen i rad 12 (2 940 500) stemmer ikke med radene over (2 952 900). Differansen er 12 400 kr."
+                  }
+                ],
+                "skrivefelt": { "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" }, "mappe": "Kulturskolen" }
+              }
+            }
+          ]
+        },
+        { "type": "utheving", "mal": "app.s2.avsnitt:1", "fra": 21.2, "til": 31.4, "stil": "ring", "farge": "varsel" },
+        { "type": "bildetekst", "fra": 1.9, "til": 5, "tekst": "Legg ved CSV-filen med @." },
+        { "type": "bildetekst", "fra": 5.6, "til": 9.4, "tekst": "Be om rad, kolonne og utregning." },
+        { "type": "bildetekst", "fra": 15.6, "til": 19.8, "tekst": "Leiv viser rad og utregning for hvert avvik." },
+        { "type": "bildetekst", "fra": 22, "til": 26, "tekst": "Leiv fant en sum som ikke går opp." },
+        { "type": "bildetekst", "fra": 26.6, "til": 31.2, "tekst": "Summen i rad 12 er 12 400 kr for lav." }
+      ]
+    },
+    {
+      "id": "rett",
+      "varighet": 13,
+      "alt": [
+        { "t": 0, "tekst": "Fatima åpner regnearket igjen og klikker på summen i rad 12. Formellinjen viser =SUMMER(C2:C10)." },
+        { "t": 2.8, "tekst": "Summen tar med rad 2 til 10. Rad 11, Diverse med 12 400 kr, er ikke med i summen." },
+        { "t": 7.4, "tekst": "Fatima skriver formelen =SUMMER(C2:C11). Summen blir 2 952 900, og raden får stempelet Kontrollert." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 1.5, "zoom": 1 },
+        { "t": 2.7, "fokus": [960, 545], "zoom": 1.2 },
+        { "t": 13, "fokus": [960, 545], "zoom": 1.21, "kurve": "sine" }
+      ],
+      "peker": [
+        { "t": 1, "mal": "ark.celle:C12", "handling": "klikk" },
+        { "t": 1.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [360, 80, 1200, 800],
+          "lag": 0,
+          "filnavn": "kulturskolen-2026.xlsx",
+          "kolonner": ["Post", "Budsjett", "Regnskap"],
+          "format": ["tekst", "tall", "tall"],
+          "desimaler": [0, 0, 0],
+          "rader": [
+            ["Lønn lærere", 1820000, 1938400],
+            ["Sosiale kostnader", 400000, 426400],
+            ["Instrumenter", 180000, 151200],
+            ["Noter og materiell", 60000, 71300],
+            ["Husleie", 240000, 240000],
+            ["Konserter og arrangementer", 50000, 52600],
+            ["Reiser", 20000, 9800],
+            ["Kurs og kompetanse", 30000, 18500],
+            ["IKT og lisenser", 25000, 32300],
+            ["Diverse", 15000, 12400],
+            ["Sum", 2840000, 2940500]
+          ],
+          "uthev": [
+            { "t": 2.9, "til": 8, "omrade": "C2:C10", "stil": "ring" },
+            { "t": 3.7, "til": 8, "omrade": "A11:C11", "stil": "varsel" }
+          ],
+          "valgt": [{ "t": 1.15, "celle": "C12", "formel": "=SUMMER(C2:C10)" }],
+          "formler": [{ "t": 7.6, "celle": "C12", "tekst": "=SUMMER(C2:C11)", "resultat": 2952900, "fart": 14 }]
+        },
+        { "type": "stempel", "tekst": "✓ Kontrollert", "plass": [1110, 740, 320, 80], "farge": "ok", "fra": 9.4 },
+        { "type": "bildetekst", "fra": 2.9, "til": 7.2, "tekst": "Formelen i rad 12 tar ikke med rad 11." },
+        { "type": "bildetekst", "fra": 9, "til": 12.8, "tekst": "Rett i Excel-filen, og lagre ny CSV." }
+      ]
+    },
+    {
+      "id": "csv",
+      "varighet": 14,
+      "alt": [
+        { "t": 0, "tekst": "Tilbake i samtalen skriver Fatima: Lag avvik-2026.csv med de fem største avvikene. Bruk semikolon som skilletegn." },
+        { "t": 6, "tekst": "Leiv ber om lov til å opprette avvik-2026.csv og viser innholdet: post, budsjett, regnskap og avvik for fem poster." },
+        { "t": 12, "tekst": "Fatima klikker Tillat. Filen er lagret." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.8, "zoom": 1 },
+        { "t": 2, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 5.2, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 6.2, "zoom": 1 },
+        { "t": 7.6, "zoom": 1 },
+        { "t": 8.8, "mal": "app.godkjenning", "zoom": 1.28 },
+        { "t": 12.2, "mal": "app.godkjenning", "zoom": 1.29, "kurve": "sine" },
+        { "t": 13.2, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.6, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 1.2, "handling": "skjul" },
+        { "t": 5.2, "mal": "app.send", "handling": "klikk" },
+        { "t": 5.8, "handling": "skjul" },
+        { "t": 7.9, "mal": "app.godkjenning.vis", "handling": "klikk" },
+        { "t": 8.4, "handling": "skjul" },
+        { "t": 12, "mal": "app.godkjenning.tillat", "handling": "klikk" },
+        { "t": 12.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": "ingen",
+          "sidepanel": {
+            "prosjekter": ["Budsjett 2027"],
+            "samtaler": [
+              { "tittel": "Hvilke poster avviker mest fra budsjett? Oppgi rad og …" },
+              { "tittel": "Månedsrapport november" },
+              { "tittel": "Fakturaer fra oktober" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hvilke poster avviker mest fra budsjett? Oppgi rad og …",
+                "mappe": "Kulturskolen",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Hvilke poster avviker mest fra budsjett? Oppgi rad og kolonne, og vis utregningen.",
+                    "vedlegg": ["kulturskolen-2026.csv"]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "De tre største avvikene. Avvik er regnskap (kolonne C) minus budsjett (kolonne B).\n\n| Post | Rad | Budsjett | Regnskap | Avvik |\n|---|---|---|---|---|\n| Lønn lærere | 2 | 1 820 000 | 1 938 400 | +118 400 |\n| Instrumenter | 4 | 180 000 | 151 200 | −28 800 |\n| Sosiale kostnader | 3 | 400 000 | 426 400 | +26 400 |\n\nSummen i rad 12 (2 940 500) stemmer ikke med radene over (2 952 900). Differansen er 12 400 kr."
+                  },
+                  { "type": "bruker", "t": 5.5, "tekst": "Lag avvik-2026.csv med de fem største avvikene. Bruk semikolon som skilletegn." },
+                  { "type": "leiv", "id": "s3", "t": 6.1, "tekst": "Jeg lager filen med de fem største avvikene." },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 6.8,
+                    "ferdig": 12.2,
+                    "steg": [{ "t": 6.8, "verktoy": "skriv_fil", "fil": "avvik-2026.csv" }]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 7.2,
+                    "verktoy": "skriv_fil",
+                    "fil": "avvik-2026.csv",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "kode",
+                      "sprak": "csv",
+                      "apen": 7.9,
+                      "innhold": "post;budsjett;regnskap;avvik\nLønn lærere;1820000;1938400;118400\nInstrumenter;180000;151200;-28800\nSosiale kostnader;400000;426400;26400\nKurs og kompetanse;30000;18500;-11500\nNoter og materiell;60000;71300;11300"
+                    },
+                    "svar": { "t": 12, "valg": "tillat" }
+                  },
+                  { "type": "leiv", "id": "s4", "t": 12.8, "tekst": "Ferdig. **avvik-2026.csv** ligger i mappen Kulturskolen." }
+                ],
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Kulturskolen",
+                  "hendelser": [
+                    { "type": "skriv", "t": 1.2, "tekst": "Lag avvik-2026.csv med de fem største avvikene. Bruk semikolon som skilletegn.", "fart": 30 },
+                    { "type": "send", "t": 5.2 }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        { "type": "utheving", "mal": "app.godkjenning", "fra": 9, "til": 11.6, "stil": "ring", "farge": "signal" },
+        { "type": "bildetekst", "fra": 1.8, "til": 5.5, "tekst": "Be om tabellen som CSV med semikolon." },
+        { "type": "bildetekst", "fra": 8.5, "til": 12.3, "tekst": "Leiv lager en ny fil. Originalen er urørt." }
+      ]
+    },
+    {
+      "id": "excel",
+      "varighet": 9.5,
+      "alt": "Fatima åpner avvik-2026.csv i regnearket. Postene, budsjettet, regnskapet og avvikene står i hver sin kolonne.",
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.6, "zoom": 1 },
+        { "t": 1.8, "fokus": [960, 440], "zoom": 1.35 },
+        { "t": 9.5, "fokus": [960, 440], "zoom": 1.36, "kurve": "sine" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "avvik",
+          "plass": [460, 180, 1000, 520],
+          "fra": 0.2,
+          "filnavn": "avvik-2026.csv",
+          "kolonner": ["post", "budsjett", "regnskap", "avvik"],
+          "format": ["tekst", "tall", "tall", "tall"],
+          "desimaler": [0, 0, 0, 0],
+          "rader": [
+            ["Lønn lærere", 1820000, 1938400, 118400],
+            ["Instrumenter", 180000, 151200, -28800],
+            ["Sosiale kostnader", 400000, 426400, 26400],
+            ["Kurs og kompetanse", 30000, 18500, -11500],
+            ["Noter og materiell", 60000, 71300, 11300]
+          ],
+          "uthev": [{ "t": 5, "til": 8.6, "omrade": "A1:D1", "stil": "ring" }]
+        },
+        { "type": "bildetekst", "fra": 1.5, "til": 4.7, "tekst": "Tabeller til Excel lages som CSV." },
+        { "type": "bildetekst", "fra": 4.9, "til": 8.7, "tekst": "Med semikolon havner tallene i riktige kolonner." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Tall med rad og utregning kan kontrolleres. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Tall med rad og utregning kan kontrolleres." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "A2, kontrollert av forfatteren mot appen og kontaktarket" }
+}

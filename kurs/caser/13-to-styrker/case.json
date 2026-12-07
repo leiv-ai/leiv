@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "13-modeller-og-styrke",
+  "mappe": "Case 13 To styrker",
+  "tittel": "Samme oppdrag på to styrker",
+  "kort": "Et notat om utlån på biblioteket har tre feil i tallene. Velg «Lav» under «Styrke» før du sender, gjenta på «Høy», og sammenlign.",
+  "tid": 10,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "notat-utlan-2026.md", "sprakvask": false, "grunn": "feil med vilje" },
+    { "navn": "utlan-2025-2026.csv" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Kontroller hver påstand med tall i kilde/notat-utlan-2026.md mot kilde/utlan-2025-2026.csv. Regn ut summer, forskjeller og prosenter selv fra tabellen. Lag resultat/kontroll-lav.md med UTKAST på første linje og en tabell med kolonnene Påstand, Tallet i notatet, Tallet i tabellen og Vurdering (stemmer, feil eller USIKKER). Skriv USIKKER der tabellen ikke gir svar. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Begge kontrollfilene finnes. Linjen «Styrke: Høy» står i samtalen før den andre kontrollen.",
+    "Hver av de seks påstandene med tall står i tabellen, med tallet i notatet og tallet i tabellen.",
+    "De tre feilene i fasiten er funnet minst én gang, og ingen riktig påstand er merket feil.",
+    "Sammenligningen oppgir for hver påstand om Lav og Høy var enige, og hvem som hadde rett.",
+    "Du har sjekket sammenligningen mot «Vis fasit» rett under."
+  ],
+  "fasit": [
+    "Påstand 1 er feil: Januar–oktober 2026 er til sammen 40 810 utlån, ikke 37 090. Summen i notatet mangler august (3 720).",
+    "Påstand 2 er feil: Økningen er 4 160 utlån, eller 11,4 prosent av 36 650 i 2025. Notatet delte på tallet for 2026 og fikk 10,2 prosent.",
+    "Påstand 3 stemmer: Mars hadde flest utlån i 2026, 5 120.",
+    "Påstand 4 stemmer: 3 980 i februar 2026 mot 3 770 i februar 2025 er 210 flere.",
+    "Påstand 5 er feil: 4 230 i juni 2026 mot 2 480 i juni 2025 er omtrent 1,7 ganger så mange, ikke dobbelt så mange.",
+    "Påstand 6 stemmer: Oktober er den eneste måneden med lavere utlån enn året før, 4 010 mot 4 150."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Bytt til Høy",
+      "type": "steg",
+      "gjor": "Åpne modellvelgeren og velg «Høy» under «Styrke». Sjekk at «Høy» er markert. Sendte du det første oppdraget på standard, velger du «Høy» nå likevel.",
+      "hvorfor": "Samme modell og samme oppdrag. Bare styrken er ny."
+    },
+    {
+      "knapp": "Kontroller på Høy",
+      "oppdrag": "Kontroller påstandene i kilde/notat-utlan-2026.md mot kilde/utlan-2025-2026.csv på nytt, fra start. Ikke les resultat/kontroll-lav.md. Lag resultat/kontroll-hoy.md med UTKAST på første linje og samme tabell: Påstand, Tallet i notatet, Tallet i tabellen og Vurdering (stemmer, feil eller USIKKER). Ikke endre filene i kilde.",
+      "hvorfor": "Modellen ser fortsatt det første svaret i samtalen, så kontrollen er ikke helt uavhengig. Det holder for å se forskjellen."
+    },
+    {
+      "knapp": "Sammenlign",
+      "oppdrag": "Sammenlign resultat/kontroll-lav.md og resultat/kontroll-hoy.md. Lag resultat/sammenligning.md med UTKAST på første linje og en tabell med kolonnene Påstand, Lav, Høy og Hvem har rett. Kontroller hvem som har rett mot kilde/utlan-2025-2026.csv. Ikke endre filene i kilde.",
+      "hvorfor": "Du ser hva den ekstra tenkingen ga. Til slutt sjekker du med «Vis fasit» under «Et godt resultat»."
+    }
+  ],
+  "refleksjon": [
+    "Fant Høy noe Lav ikke fant? Var det verdt ventetiden?",
+    "Hvilke oppgaver i arbeidsdagen din klarer seg med Lav?",
+    "Hvilken styrke ville du valgt neste gang til en slik kontroll?"
+  ]
+}

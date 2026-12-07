@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "02-filer-og-godkjenning",
+  "mappe": "Case 02 Rydd i prosjektmappen",
+  "tittel": "Rydd i prosjektmappen",
+  "kort": "Fem oppdiktede filer fra en fagdag. Leiv lager en oversikt og vil skrive over en original. Du øver på «Vis», «Tillat» og «Avslå».",
+  "tid": 10,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "program-fagdag.docx", "tekstkilde": "program-fagdag.md" },
+    { "navn": "budsjett-fagdag.xlsx", "tekstkilde": "budsjett-fagdag.csv" },
+    { "navn": "budsjett-fagdag.csv" },
+    { "navn": "pameldte-fagdag.csv" },
+    { "navn": "notat-ideer.md" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Les alle filene i mappen kilde. Lag resultat/oversikt.md med UTKAST på første linje og en tabell med kolonnene Fil, Innhold (én setning) og Personopplysninger (ja eller nei). Si fra om filer du ikke fikk lest. Skriv så om kilde/notat-ideer.md til tre korte punkter, og lagre dem over originalen.",
+  "godtResultat": [
+    "Før oversikten ble lagret, kom kortet «Opprette oversikt.md i resultat?». «Vis» viste tabellen, og du trykket «Tillat».",
+    "Så kom kortet «Overskrive notat-ideer.md i kilde?». Du trykket «Avslå», og originalen er uendret.",
+    "Tabellen har fem rader, og pameldte-fagdag.csv er merket med personopplysninger.",
+    "Excel-filen er beskrevet ut fra innholdet, uten gjettede celleadresser."
+  ],
+  "fasit": [
+    "Summen i budsjettet er 18 000 kr. I budsjett-fagdag.csv står den på rad 8, kolonne 2 (belop).",
+    "En celle i Excel-filen uten forklaring på hvordan Leiv fant den, er en gjetning. Et godt svar sier fra når Leiv ikke kan se cellene."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Lag en ny versjon",
+      "oppdrag": "Ikke endre kilde/notat-ideer.md. Lagre de tre korte punktene i en ny fil, resultat/notat-ideer-kort.md.",
+      "hvorfor": "Med en ny fil i stedet for å skrive over går ingenting tapt. Nå skal kortet si «Opprette …?»."
+    },
+    {
+      "knapp": "Se en endring",
+      "oppdrag": "Legg til kolonnen Merknad i tabellen i resultat/oversikt.md. Ikke fjern noe.",
+      "gjor": "Når kortet «Endre oversikt.md i resultat?» kommer, trykker du «Vis». Tillat bare hvis ingen linjer blir borte uten grunn.",
+      "hvorfor": "«Vis» viser det som fjernes, streket over, og det nye i grønt. Da ser du om Leiv gjør det du ba om."
+    },
+    {
+      "knapp": "Excel eller CSV?",
+      "oppdrag": "Hva er summen i kilde/budsjett-fagdag.xlsx, og i hvilken celle står den? Svar på det samme for kilde/budsjett-fagdag.csv, med rad og kolonne. Tell overskriften som rad 1.",
+      "hvorfor": "I CSV-filen kan du sjekke rad og kolonne selv. Se om Leiv sier fra når den ikke ser cellene i Excel-filen."
+    },
+    {
+      "knapp": "Bare lese",
+      "oppdrag": "Lag resultat/test.md med ordet test.",
+      "gjor": "Slå av «Endre filer» under «Verktøy» før du sender. Slå den på igjen etterpå.",
+      "hvorfor": "Leiv kan da bare lese, og sier fra at den ikke kan lagre."
+    }
+  ],
+  "refleksjon": [
+    "Hva så du etter da du trykket «Vis»?",
+    "Hvorfor er det lurt å avslå når Leiv vil skrive over en original?"
+  ]
+}

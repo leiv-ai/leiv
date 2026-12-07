@@ -1,0 +1,228 @@
+/* Lær med nordlys og landskap. Importeres i sider/Kurs.tsx etter kurs.css.
+   Himmelen er mørk i begge temaer: Velg retning, båndene, bildene og filmstripene. Teksten under båndet følger
+   temaet. Bare opasitet beveger seg (steps()), aldri med redusert bevegelse. Ingen filter. */
+
+/* Natt-verdiene (som i veiviser.css): bare på Velg retning og på kontrollene i båndet, så popoverne i båndet følger
+   temaet og er ugjennomsiktige. */
+.ku-natt .ku-valg,
+.ku-band-innhold > h1,
+.ku-band .ku-overtittel,
+.ku-band .ku-tilbake,
+.ku-band .ku-fremdrift,
+.ku-band .ku-bytt,
+.ku-band .ku-laer-knapp > .knapp,
+.ku-band .info > .info-knapp {
+  --tekst: #ffffff;
+  --tekst-2: rgba(238, 244, 255, 0.9);
+  --dempet: rgba(226, 236, 255, 0.8);
+  --plassholder: rgba(226, 236, 255, 0.52);
+  --linje: rgba(255, 255, 255, 0.14);
+  --linje-sterk: rgba(255, 255, 255, 0.24);
+  --linje-kontroll: rgba(255, 255, 255, 0.42);
+  --flate: rgba(255, 255, 255, 0.08);
+  --flate-2: rgba(255, 255, 255, 0.05);
+  --flate-3: rgba(255, 255, 255, 0.14);
+  --flate-hover: rgba(255, 255, 255, 0.12);
+  --primar: #ffffff;
+  --primar-hover: #e4ecf8;
+  --primar-tekst: #0b1828;
+  --marine-700: #ffffff;
+  --marine-500: #7dffbe;
+  --marine-100: rgba(125, 255, 190, 0.16);
+  --marine-200: rgba(255, 255, 255, 0.4);
+  --lenke: #8fe9dc;
+  --fokus: #7dffbe;
+  --fokusring: 0 0 0 3px rgba(125, 255, 190, 0.35);
+  --ok: #7dffbe;
+  --feil: #ffa3b1;
+  --signal: #ffa3b1;
+  --varsel: #ffd27a;
+  color-scheme: dark;
+}
+.ku-natt .ku-valg, .ku-band-innhold > h1 { color: var(--tekst); }
+.ku-band .ku-fremdrift { color: var(--dempet); }
+.ku-band :focus-visible, .ku-natt :focus-visible { outline-color: #7dffbe; }
+.ku-band .popover :focus-visible, .ku-band .info-boble :focus-visible { outline-color: var(--fokus); }
+
+/* ---------- Felles: natthimmelen bak et lite bilde (statisk, natt-bilde 1) ---------- */
+.ku-nattbilde { position: relative; display: block; overflow: hidden; background: #03060f url(../assets/oppstart/natt-1-1600.webp) 50% 0 / cover; }
+.ku-nattbilde > img, .ku-nattbilde > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* ---------- Velg retning: hele innholdsflaten er natt ---------- */
+.ku-natt { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; isolation: isolate; background: #03060f; }
+.ku-natt > .nl-himmel { z-index: 0; }
+/* Tettere slør øverst, bak tittelen og linjen under (minst 4,5:1 også når nordlyset er sterkest). */
+.ku-natt > .nl-himmel .nl-slor {
+  background: linear-gradient(180deg, rgba(3, 6, 15, 0.78) 0%, rgba(3, 6, 15, 0.72) 20%, rgba(3, 6, 15, 0.46) 38%, rgba(3, 6, 15, 0.32) 56%, rgba(3, 6, 15, 0.58) 100%);
+}
+.ku-natt > .side { position: relative; z-index: 1; color-scheme: dark; }
+.ku-natt .ku-valg-hode .sd-tittel { color: #fff; font-size: 32px; text-shadow: 0 1px 2px rgba(3, 6, 15, 0.5), 0 2px 22px rgba(3, 6, 15, 0.7); }
+.ku-natt .ku-valg-hode p { color: var(--tekst-2); text-shadow: 0 1px 2px rgba(3, 6, 15, 0.6); }
+.ku-natt .ku-retning { padding: 0 0 20px; overflow: hidden; background: rgba(5, 10, 24, 0.72); border-color: rgba(255, 255, 255, 0.16); }
+.ku-natt .ku-retning:hover { border-color: rgba(255, 255, 255, 0.42); box-shadow: 0 18px 50px -24px rgba(45, 235, 151, 0.45); }
+.ku-natt .ku-retning[aria-current="true"] { border-color: #7dffbe; box-shadow: 0 0 0 1px #7dffbe; }
+/* Fokus er hvitt og står utenfor kortet, så det ikke ligner «Valgt» (grønn kant). */
+.ku-natt .ku-retning:has(.ku-velg:focus-visible) { outline-color: #fff; outline-offset: 4px; }
+.ku-natt .ku-retning > :not(.ku-retning-bilde) { margin-inline: 24px; }
+.ku-retning-bilde { aspect-ratio: 2 / 1; margin: 0 0 18px; border-bottom: 1px solid rgba(125, 255, 190, 0.18); }
+.ku-retning:nth-child(2) .ku-retning-bilde { background-image: url(../assets/oppstart/natt-3-1600.webp); }
+.ku-natt .ku-laerer li::before { background: #7dffbe; }
+.ku-natt .ku-valg-fot { color: var(--dempet); }
+.ku-natt .ku-velg.knapp { min-width: 92px; }
+
+/* ---------- Båndet. Det klipper ikke (popoverne går ut over det), men himmelen klippes i sitt eget lag. ---------- */
+.ku-band { position: relative; z-index: 2; isolation: isolate; background: #03060f; }
+.ku-band-himmel { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* Bare den øvre delen av natt-bildet: nordlyset og stjernene, ikke fjellet. */
+.ku-band-himmel > .nl-himmel { bottom: auto; height: 210%; }
+.ku-band-himmel > .nl-himmel .nl-lag { background-position: 50% 0; }
+/* Motivet fyller båndet nede til høyre (xMaxYMax slice i SVG-en). Ikke object-fit: SVG uten egen størrelse blir 300 × 150. */
+.ku-band-motiv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Mørkt slør bak teksten: fra venstre og ovenfra. */
+.ku-band-slor {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 6, 15, 0.74) 0%, rgba(3, 6, 15, 0.62) 42%, rgba(3, 6, 15, 0.32) 66%, rgba(3, 6, 15, 0) 86%),
+    linear-gradient(180deg, rgba(3, 6, 15, 0.38) 0%, rgba(3, 6, 15, 0) 45%);
+}
+.ku-band-innhold { position: relative; z-index: 1; }
+.ku-band-innhold > h1 { text-shadow: 0 1px 2px rgba(3, 6, 15, 0.55), 0 2px 22px rgba(3, 6, 15, 0.7); }
+.ku-band .ku-tilbake.knapp { color: var(--tekst-2); }
+.ku-band .ku-tilbake.knapp:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.ku-band .fremdrift { background: rgba(255, 255, 255, 0.18); }
+.ku-band .fremdrift > div { background: #7dffbe; }
+.ku-band .ku-laer-knapp > .knapp, .ku-band .info > .info-knapp { color: var(--dempet); }
+.ku-band .ku-laer-knapp > .knapp:hover, .ku-band .ku-laer-knapp > .knapp.aktiv, .ku-band .info > .info-knapp:hover, .ku-band .info > .info-knapp[aria-expanded="true"] {
+  color: #fff; background: rgba(255, 255, 255, 0.12);
+}
+
+/* Sporsiden: tittelen og verktøyraden øverst, landskapet med stien nederst. */
+.ku-band-spor .ku-band-innhold { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 720px; margin: 0 auto; padding: 52px 32px 0; }
+.ku-band-spor .ku-band-innhold > h1 { font-size: 30px; letter-spacing: -0.025em; }
+.ku-band-spor .ku-spor-verktoy { flex-wrap: wrap; gap: 6px 14px; }
+.ku-band + .sd-innhold { padding-top: 26px; }
+
+/* Landskapet: ryggen stiger mot toppen til høyre, én varde per modul. Pynt (aria-hidden). */
+.ku-landskap { position: relative; z-index: 0; margin-top: -54px; line-height: 0; }
+.ku-landskap svg { display: block; width: 100%; height: auto; }
+.ku-landskap.smal { display: none; }
+/* Ringen rundt neste varde: et eget lag, så bare opasiteten endres (ingen ny tegning). */
+.ku-her {
+  position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 1.5px solid #7dffbe; box-shadow: 0 0 14px rgba(125, 255, 190, 0.55), inset 0 0 8px rgba(125, 255, 190, 0.35);
+  opacity: 0.85; will-change: opacity; animation: ku-puls 2.8s steps(28, jump-none) infinite alternate;
+}
+@keyframes ku-puls { from { opacity: 0.25; } to { opacity: 0.95; } }
+.ku-landskap.smal .ku-her { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+
+/* ---------- «Fortsett»-kortet: neste modul med motivet ---------- */
+.ku-fortsett-kort {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); margin: 0 0 36px; overflow: hidden;
+  border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate); box-shadow: var(--skygge-1);
+}
+.ku-fortsett-bilde { min-height: 168px; }
+.ku-fortsett-tekst { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 24px 26px; }
+.ku-fortsett-over { margin: 0; font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-fortsett-tittel { margin: 6px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; color: var(--tekst); text-wrap: balance; }
+.ku-fortsett-mal { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--tekst-2); text-wrap: pretty; }
+/* Knappen nederst. Den lange teksten kan brytes, så knappen aldri går ut av kortet. */
+.ku-fortsett-kort .ku-fortsett.knapp { margin: auto 0 0; max-width: 100%; height: auto; min-height: 36px; padding-block: 8px; white-space: normal; text-align: left; line-height: 1.35; }
+.ku-fortsett-tekst > :nth-last-child(2) { margin-bottom: 18px; }
+
+/* ---------- Miniatyren på modulraden ---------- */
+.ku-miniatyr {
+  flex: none; width: 72px; height: 48px; border-radius: 9px; box-shadow: 0 1px 2px rgba(3, 6, 15, 0.18);
+}
+.ku-liste .ku-rad { gap: 14px; min-height: 68px; }
+.ku-liste .ku-nummer {
+  position: absolute; left: 0; top: 0; z-index: 1; width: 26px; height: 22px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; letter-spacing: 0; color: #fff; border-radius: 0 0 8px 0; background: rgba(3, 6, 15, 0.62);
+}
+.ku-liste .ku-rad.fullfort .ku-nummer { color: #03130b; background: #7dffbe; }
+.ku-liste .ku-rad.fullfort .ku-nummer svg { stroke-width: 2.6; }
+/* Neste modul: tynn nordlysring rundt miniatyren. */
+.ku-liste .ku-rad.neste .ku-miniatyr { box-shadow: 0 0 0 2px var(--flate), 0 0 0 3.5px #2deb97, 0 0 16px rgba(45, 235, 151, 0.35); }
+
+/* ---------- Modulsiden: båndet med modulens motiv ---------- */
+.ku-band-modul { min-height: 272px; }
+.ku-band-modul .ku-band-innhold { max-width: 744px; margin: 0 auto; padding: 38px 32px 76px; }
+.ku-band-modul .ku-tilbake.knapp { margin: 0 0 18px -10px; }
+.ku-band-modul .ku-band-innhold > h1 {
+  width: fit-content; max-width: min(100%, 15.5em); margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; text-wrap: balance;
+}
+.ku-band-modul + .ku-modul { padding-top: 30px; }
+/* Sløret er minst 0,6 bak hele tittelen (som slutter høyst 125 px til høyre for midten), så den har 4,5:1 også foran
+   stjernene og det sterkeste nordlyset. */
+@media (min-width: 861px) {
+  .ku-band-modul .ku-band-slor {
+    background:
+      linear-gradient(90deg, rgba(3, 6, 15, 0.74) 0, rgba(3, 6, 15, 0.6) max(50% + 125px, 500px), rgba(3, 6, 15, 0) max(50% + 345px, 720px)),
+      linear-gradient(180deg, rgba(3, 6, 15, 0.38) 0%, rgba(3, 6, 15, 0) 45%);
+  }
+}
+.ku-modulside .ku-mal { margin: 0; font-size: 17px; color: var(--tekst-2); }
+
+/* ---------- Filmene står på en stripe med natthimmelen (natt-bilde 2) i full bredde ---------- */
+.ku-film { position: relative; isolation: isolate; margin-top: 66px; margin-bottom: 70px; }
+.ku-film::before {
+  content: ""; position: absolute; z-index: -1; top: -40px; bottom: -44px; left: calc(50% - 50cqi); width: 100cqi;
+  background:
+    linear-gradient(180deg, rgba(3, 6, 15, 0.5) 0%, rgba(3, 6, 15, 0.25) 40%, rgba(3, 6, 15, 0.8) 100%),
+    #03060f url(../assets/oppstart/natt-2-1600.webp) 50% 0 / cover;
+}
+.ku-film .sn-spiller { box-shadow: 0 22px 46px -30px rgba(45, 235, 151, 0.55), 0 2px 8px rgba(3, 6, 15, 0.35); border-color: rgba(255, 255, 255, 0.1); }
+/* Plassholderen mens spilleren lastes, eller når filmen ikke kan vises. */
+.ku-film-plass {
+  border-color: rgba(255, 255, 255, 0.12); color: #fff;
+  background: linear-gradient(rgba(3, 6, 15, 0.72), rgba(3, 6, 15, 0.72)), #03060f url(../assets/oppstart/natt-1-1600.webp) 50% 0 / cover;
+}
+.ku-film-plass .spinner { border-color: rgba(255, 255, 255, 0.28); border-top-color: #fff; }
+
+/* ---------- Casekortet: en liten varde på natthimmelen ---------- */
+.ku-case { position: relative; padding-left: 78px; }
+.ku-case-merke { position: absolute; left: 18px; top: 16px; width: 44px; height: 44px; border-radius: 10px; background-position: 58% 6%; background-size: 520% auto; }
+
+/* ---------- «Neste» i foten viser miniatyren til neste modul ---------- */
+.ku-neste.knapp { gap: 8px; padding-left: 6px; }
+.ku-neste-bilde { width: 36px; height: 24px; border-radius: 5px; }
+.ku-miniatyr, .ku-neste-bilde { background-position: 56% 4%; background-size: 320% auto; }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 860px) {
+  .ku-band-spor .ku-band-innhold { padding: 28px 16px 0; }
+  .ku-band-modul .ku-band-innhold { padding: 22px 16px 150px; }
+  .ku-band-modul .ku-band-motiv { top: auto; height: 190px; }
+  .ku-band-modul .ku-band-innhold > h1 { font-size: 25px; }
+  .ku-band-modul + .ku-modul { padding-top: 22px; }
+  .ku-fortsett-kort { grid-template-columns: minmax(0, 1fr); }
+  .ku-fortsett-bilde { min-height: 0; aspect-ratio: 16 / 7; }
+  .ku-fortsett-tekst { padding: 18px 18px 18px; }
+  .ku-fortsett-kort .ku-fortsett.knapp { width: 100%; justify-content: center; text-align: center; }
+  .ku-film { margin-top: 52px; margin-bottom: 56px; }
+  .ku-film::before { top: -24px; bottom: -24px; }
+  .ku-case { padding-left: 72px; }
+  .ku-case-merke { left: 14px; top: 14px; }
+}
+@media (max-width: 640px) {
+  /* Himmelen strekkes, så den lyse underkanten havner bak landskapet. Sløret er sterkere øverst. */
+  .ku-band-himmel > .nl-himmel { height: 270%; }
+  .ku-band-slor { background: linear-gradient(180deg, rgba(3, 6, 15, 0.66) 0%, rgba(3, 6, 15, 0.56) 48%, rgba(3, 6, 15, 0.14) 72%, rgba(3, 6, 15, 0) 85%); }
+  .ku-landskap.bred { display: none; }
+  .ku-landskap.smal { display: block; margin-top: 6px; }
+  .ku-band-spor .ku-band-innhold > h1 { font-size: 25px; }
+  .ku-miniatyr { width: 60px; height: 40px; }
+  .ku-liste .ku-rad { gap: 12px; }
+  .ku-case { padding-left: 14px; }
+  .ku-case-merke { display: none; }
+  .ku-natt .ku-retning > :not(.ku-retning-bilde) { margin-inline: 18px; }
+  .ku-natt .ku-valg-hode .sd-tittel { font-size: 26px; }
+  .ku-neste.knapp { padding-left: 14px; }
+  .ku-neste-bilde { display: none; }
+}
+
+/* ---------- Redusert bevegelse: ingen puls, ingen overgang og ingen skygge ved peker ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ku-her { animation: none !important; opacity: 0.85; }
+  .ku-natt .ku-retning, .ku-fortsett-kort, .ku-rad { transition: none; }
+  .ku-natt .ku-retning:hover:not([aria-current="true"]) { box-shadow: none; }
+}

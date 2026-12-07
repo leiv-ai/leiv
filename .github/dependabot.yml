@@ -1,0 +1,63 @@
+# Dependabot foreslår oppdateringer av npm-pakkene og av actions i arbeidsflytene, én gang i uken.
+# cooldown: en ny versjon må ha vært ute en stund før den foreslås. Da rekker feil og ondsinnede versjoner å bli
+# oppdaget og trukket tilbake først. Sikkerhetsoppdateringer kommer uten ventetid.
+# SheetJS (vendor/xlsx-0.20.3.tgz) hentes ikke fra npm og må oppdateres for hånd, se THIRD_PARTY_NOTICES.md.
+# Låsefilene til katalogkoblingene (src/koblinger/pakker/*: npm-las.json og uv.lock) er låst til den samme datoen som
+# Leiv bruker når koblingene startes, og oppdateres for hånd. CI og utgivelsene kontrollerer dem mot kjente feil.
+# Testene krever at versjonene i THIRD_PARTY_NOTICES.md stemmer. Oppdaterer et forslag en pakke som følger med appen,
+# blir CI rød til THIRD_PARTY_NOTICES.md er oppdatert i den samme pull requesten (se docs/utvikling.md).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    open-pull-requests-limit: 5
+    groups:
+      # Electron og npm følger med appen. Versjonen deres står i THIRD_PARTY_NOTICES.md, og for Electron også i
+      # electron-builder.yml. De får en egen pull request, så de andre oppdateringene ikke må vente på dem.
+      electron-og-npm:
+        patterns: ["electron", "npm"]
+        update-types: [minor, patch]
+      produksjon:
+        dependency-type: production
+        update-types: [minor, patch]
+      utvikling:
+        dependency-type: development
+        exclude-patterns: ["electron", "npm"]
+        update-types: [minor, patch]
+    ignore:
+      # Store versjoner av Electron endrer kravene til operativsystemet og må prøves på Mac og Windows først.
+      - dependency-name: electron
+        update-types: ["version-update:semver-major"]
+      # Ligger i vendor/, ikke i npm-registeret.
+      - dependency-name: xlsx
+
+  # Talepakken (src/tale/talepakke): programvaren Leiv installerer for tale til tekst, med en egen låsefil. Endres
+  # versjonen av @huggingface/transformers, må TRANSFORMERS_VERSJON i src/tale/talepakke.ts endres i den samme pull
+  # requesten (testene sjekker det).
+  - package-ecosystem: npm
+    directory: /src/tale/talepakke
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    open-pull-requests-limit: 2
+    groups:
+      talepakke:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

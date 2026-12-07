@@ -1,0 +1,330 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "08-adm-innsyn",
+  "tittel": "Innsynskravet fra lokalavisen",
+  "beskrivelse": "Vurder et innsynskrav dokument for dokument med Leiv, avgjør unntak og meirinnsyn selv, og svar uten ugrunnet opphold.",
+  "varighet": 99.5,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Kravet", "stillbilde": 13.5 },
+    { "start": 16, "tittel": "Tre dokumenter", "stillbilde": 51.5 },
+    { "start": 56, "tittel": "Svarutkastet", "stillbilde": 71.5 },
+    { "start": 74, "tittel": "Fristen", "stillbilde": 88.5 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Innsynskravet fra lokalavisen.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Innsynskravet fra lokalavisen", "undertittel": "Hjemmel for hvert dokument." }
+      ]
+    },
+    {
+      "id": "kravet",
+      "varighet": 11,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Fredag ettermiddag hos Erik Dahl, arkivleder i Fjordvik kommune. Øverst i innboksen kommer en ny e-post: Krav om innsyn i sak 2026/418." },
+        { "t": 4, "tekst": "Erik åpner e-posten. En journalist i Fjordvikposten ber om innsyn i dokument 1, 2 og 3 i sak 2026/418. Hun fant dokumentene i postjournalen." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 5, "zoom": 1 },
+        { "t": 6.2, "mal": "post.tekst", "zoom": 1.3 },
+        { "t": 11, "mal": "post.tekst", "zoom": 1.31, "kurve": "sine" }
+      ],
+      "peker": [
+        { "t": 4, "mal": "inn.rad:0", "handling": "klikk" },
+        { "t": 4.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "innboks",
+          "id": "inn",
+          "plass": [96, 200, 680, 560],
+          "fra": 0.2,
+          "rader": [
+            { "fra": "Journalist i Fjordvikposten", "emne": "Krav om innsyn i sak 2026/418", "utdrag": "Jeg ber om innsyn i dokument 1, 2 og 3 …", "tid": "14.02", "ulest": true, "t": 1.8 },
+            { "fra": "Dokumentsenteret", "emne": "Skanning av byggesaker", "utdrag": "Neste leveranse kommer mandag.", "tid": "11.40" },
+            { "fra": "Hanne Larsen", "emne": "Journalføring av klagen", "utdrag": "Hvilket saksnummer skal den ha?", "tid": "09.15" },
+            { "fra": "IKT-avdelingen", "emne": "Oppgradering av arkivsystemet", "utdrag": "Systemet er nede i kveld fra kl. 18.", "tid": "Tor." }
+          ],
+          "valgt": [{ "t": 4, "rad": 0 }]
+        },
+        {
+          "type": "epost",
+          "id": "post",
+          "plass": [824, 200, 1000, 560],
+          "fra": 4.2,
+          "modus": "les",
+          "avsender": "Journalist i Fjordvikposten (oppdiktet)",
+          "mottaker": "postmottak@fjordvik.example",
+          "emne": "Krav om innsyn i sak 2026/418",
+          "dato": "Fredag 4. desember 2026 kl. 14.02",
+          "tekst": "Hei.\n\nJeg ber om innsyn i dokument 1, 2 og 3 i sak 2026/418, rehabilitering av Fjordvik skole. Jeg fant dokumentene i postjournalen.\n\nVennlig hilsen  \nJournalist i Fjordvikposten"
+        },
+        { "type": "personkort", "navn": "Erik Dahl", "rolle": "Arkivleder, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "bildetekst", "fra": 0.9, "til": 4.6, "tekst": "Et innsynskrav kommer inn fredag ettermiddag." },
+        { "type": "bildetekst", "fra": 6.6, "til": 10.7, "tekst": "Journalisten ber om tre dokumenter i sak 2026/418." }
+      ]
+    },
+    {
+      "id": "mappe",
+      "varighet": 5,
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.5, "zoom": 1 },
+        { "t": 1.6, "fokus": [960, 440], "zoom": 1.3 },
+        { "t": 5, "fokus": [960, 440], "zoom": 1.31, "kurve": "sine" }
+      ],
+      "alt": "Mappen innsyn-2026-418 med 01-brev-fra-entreprenor.docx, 02-internt-notat.docx og 03-e-post-om-ansatt.docx. Dokument 3 handler om en ansatt.",
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [480, 260, 960, 360],
+          "fra": 0.2,
+          "sti": "~/Leiv/innsyn-2026-418",
+          "filer": [
+            { "navn": "01-brev-fra-entreprenor.docx", "storrelse": "42 kB" },
+            { "navn": "02-internt-notat.docx", "storrelse": "28 kB" },
+            { "navn": "03-e-post-om-ansatt.docx", "storrelse": "19 kB" }
+          ],
+          "uthev": [{ "t": 1.8, "fil": "03-e-post-om-ansatt.docx" }]
+        },
+        { "type": "bildetekst", "fra": 1.5, "til": 4.9, "tekst": "Ett av dokumentene handler om en ansatt." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 53,
+      "alt": [
+        { "t": 0, "tekst": "Leiv-vinduet med mappen innsyn-2026-418. I skrivefeltet står den lokale modellen Qwen3 8B, så dokumentene ikke forlater maskinen." },
+        { "t": 5.4, "tekst": "Erik skriver / og velger ferdigheten Behandling av innsynskrav etter offentleglova." },
+        { "t": 8.8, "tekst": "Han skriver: Vurder innsyn i de tre dokumentene. Gi ett forslag per dokument, med hjemmel." },
+        { "t": 13.6, "tekst": "Erik åpner verktøylinjen. Leiv ser i mappen, leser de tre dokumentene og slår opp offentleglova §§ 3, 13, 14, 16 og 11 og forvaltningsloven § 13." },
+        { "t": 21.8, "tekst": "Leivs forslag etter offentleglova: Brevet fra entreprenøren får innsyn (§ 3). Det interne notatet kan unntas, men meirinnsyn må vurderes (§§ 14 og 11)." },
+        { "t": 28.2, "tekst": "E-posten om en ansatt får delvis innsyn, med opplysningene om den ansatte sladdet (§ 13, jf. forvaltningsloven § 13)." },
+        { "t": 36.2, "tekst": "Erik skriver: Notatet er bare fakta. Gi meirinnsyn i det, og lag svarutkastet." },
+        { "t": 41.4, "tekst": "Leiv slår opp offentleglova §§ 31 og 32 og forvaltningsloven § 29 og ber om lov til å opprette innsynssvar-UTKAST.md." },
+        { "t": 47, "tekst": "Erik klikker Vis. Utkast: Innsyn i dokument 1 og 2. Delvis innsyn i dokument 3 med hjemmel. Klage til Statsforvalteren innen tre uker." },
+        { "t": 51.4, "tekst": "Erik klikker Tillat. Svarutkastet er lagret." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 5.6, "zoom": 1 },
+        { "t": 6.8, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 12.4, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 13.6, "zoom": 1 },
+        { "t": 15.6, "zoom": 1 },
+        { "t": 16.8, "fokus": [1060, 380], "zoom": 1.3 },
+        { "t": 20.8, "fokus": [1060, 380], "zoom": 1.31, "kurve": "sine" },
+        { "t": 21.8, "zoom": 1 },
+        { "t": 22.2, "zoom": 1 },
+        { "t": 23.4, "mal": "app.s2.tabell", "zoom": 1.28 },
+        { "t": 35.2, "mal": "app.s2.tabell", "zoom": 1.29, "kurve": "sine" },
+        { "t": 36.4, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 40.4, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 41.4, "zoom": 1 },
+        { "t": 47.3, "zoom": 1 },
+        { "t": 48.5, "mal": "app.godkjenning", "zoom": 1.24 },
+        { "t": 51.6, "mal": "app.godkjenning", "zoom": 1.25, "kurve": "sine" },
+        { "t": 52.6, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 5.4, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 8.4, "mal": "app.ferdighetsvelger.rad:0", "handling": "klikk" },
+        { "t": 9, "handling": "skjul" },
+        { "t": 12.2, "mal": "app.send", "handling": "klikk" },
+        { "t": 12.8, "handling": "skjul" },
+        { "t": 15.2, "mal": "app.v1.linje", "handling": "klikk" },
+        { "t": 15.8, "handling": "skjul" },
+        { "t": 36.8, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 37.4, "handling": "skjul" },
+        { "t": 40.2, "mal": "app.send", "handling": "klikk" },
+        { "t": 40.8, "handling": "skjul" },
+        { "t": 47, "mal": "app.godkjenning.vis", "handling": "klikk" },
+        { "t": 47.6, "handling": "skjul" },
+        { "t": 51.4, "mal": "app.godkjenning.tillat", "handling": "klikk" },
+        { "t": 52, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Arkivplan 2027"],
+            "samtaler": [
+              { "tittel": "Vurder innsyn i de tre dokumentene. Gi ett forslag per …", "t": 12.5 },
+              { "tittel": "Ryddeliste for fellesområdet" },
+              { "tittel": "Bevaring av byggesaker" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Qwen3 8B", "sted": "lokal", "via": "ollama" },
+                  "mappe": "innsyn-2026-418",
+                  "hendelser": [
+                    { "type": "skriv", "t": 6.9, "tekst": "/inn", "fart": 14 },
+                    { "type": "ferdighetsvelger", "t": 7.2, "til": 8.55, "ferdigheter": ["Behandling av innsynskrav etter offentleglova"], "valgt": 0 },
+                    { "type": "ferdighet", "t": 8.55, "navn": "Behandling av innsynskrav etter offentleglova" },
+                    { "type": "skriv", "t": 8.8, "tekst": "Vurder innsyn i de tre dokumentene. Gi ett forslag per dokument, med hjemmel.", "fart": 32 },
+                    { "type": "send", "t": 12.2 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 12.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Vurder innsyn i de tre dokumentene. Gi ett forslag per …",
+                "mappe": "innsyn-2026-418",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 12.5,
+                    "tekst": "Vurder innsyn i de tre dokumentene. Gi ett forslag per dokument, med hjemmel.",
+                    "ferdighet": "Behandling av innsynskrav etter offentleglova"
+                  },
+                  { "type": "leiv", "id": "s1", "t": 13.4, "tekst": "Jeg leser dokumentene og slår opp hjemlene før jeg foreslår noe." },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 14.2,
+                    "ferdig": 21.4,
+                    "utfoldet": 15.35,
+                    "steg": [
+                      { "t": 14.2, "verktoy": "list_mappe" },
+                      { "t": 14.9, "verktoy": "les_fil", "fil": "01-brev-fra-entreprenor.docx" },
+                      { "t": 15.6, "verktoy": "les_fil", "fil": "02-internt-notat.docx" },
+                      { "t": 16.3, "verktoy": "les_fil", "fil": "03-e-post-om-ansatt.docx" },
+                      { "t": 17, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "3" },
+                      { "t": 17.7, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "13" },
+                      { "t": 18.4, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "14" },
+                      { "t": 19.1, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "16" },
+                      { "t": 19.8, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "11" },
+                      { "t": 20.5, "verktoy": "hent_paragraf", "lov": "forvaltningsloven", "paragraf": "13" }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 21.8,
+                    "tekst": "Forslag per dokument etter offentleglova:\n\n| Dokument | Forslag | Hjemmel |\n|---|---|---|\n| 1 Brev fra entreprenøren | Innsyn | § 3 |\n| 2 Internt notat | Kan unntas som organinternt. Vurder meirinnsyn | §§ 14 og 11 |\n| 3 E-post om en ansatt | Delvis innsyn. Sladd opplysningene om den ansatte | § 13, jf. forvaltningsloven § 13 |",
+                    "markeringer": [{ "id": "notat", "t": 28.2, "tekst": "Kan unntas som organinternt. Vurder meirinnsyn", "stil": "gul" }]
+                  },
+                  { "type": "bruker", "t": 40.5, "tekst": "Notatet er bare fakta. Gi meirinnsyn i det, og lag svarutkastet." },
+                  { "type": "leiv", "id": "s3", "t": 41.4, "tekst": "Jeg slår opp reglene om avslag og klage og skriver svaret." },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 42.1,
+                    "ferdig": 51.6,
+                    "steg": [
+                      { "t": 42.1, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "31" },
+                      { "t": 42.8, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "32" },
+                      { "t": 43.5, "verktoy": "hent_paragraf", "lov": "forvaltningsloven", "paragraf": "29" },
+                      { "t": 44.2, "verktoy": "skriv_fil", "fil": "innsynssvar-UTKAST.md" }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 44.6,
+                    "verktoy": "skriv_fil",
+                    "fil": "innsynssvar-UTKAST.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 47.15,
+                      "innhold": "**UTKAST: Svar på innsynskrav i sak 2026/418**\n\n- **Dokument 1 og 2:** Du får innsyn.\n- **Dokument 3:** Du får delvis innsyn. Opplysninger om en ansatt er sladdet, jf. offentleglova § 13 første ledd og forvaltningsloven § 13 første ledd nr. 1.\n\nDu kan be om en nærmere begrunnelse, jf. offentleglova § 31. Du kan klage til Statsforvalteren innen tre uker etter at du fikk svaret, jf. offentleglova § 32 og forvaltningsloven § 29."
+                    },
+                    "svar": { "t": 51.4, "valg": "tillat" }
+                  },
+                  { "type": "leiv", "id": "s4", "t": 52, "tekst": "Svarutkastet er lagret i **innsynssvar-UTKAST.md**." }
+                ],
+                "skrivefelt": {
+                  "modell": { "navn": "Qwen3 8B", "sted": "lokal", "via": "ollama" },
+                  "mappe": "innsyn-2026-418",
+                  "hendelser": [
+                    { "type": "skriv", "t": 37.2, "tekst": "Notatet er bare fakta. Gi meirinnsyn i det, og lag svarutkastet.", "fart": 32 },
+                    { "type": "send", "t": 40.2 }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        { "type": "utheving", "mal": "app.modell", "fra": 1.2, "til": 5, "stil": "ring" },
+        { "type": "utheving", "mal": "app.godkjenning", "fra": 44.9, "til": 46.8, "stil": "ring", "farge": "signal" },
+        { "type": "bildetekst", "fra": 1.4, "til": 5, "tekst": "Derfor bruker Erik en lokal modell." },
+        { "type": "bildetekst", "fra": 7, "til": 10, "tekst": "Erik velger ferdigheten for innsynskrav." },
+        { "type": "bildetekst", "fra": 10.4, "til": 14.2, "tekst": "Be om ett forslag per dokument, med hjemmel." },
+        { "type": "bildetekst", "fra": 16.8, "til": 21, "tekst": "Leiv leser hvert dokument og slår opp hjemlene." },
+        { "type": "bildetekst", "fra": 23.6, "til": 27.8, "tekst": "Leiv foreslår innsyn, unntak eller sladding per dokument." },
+        { "type": "bildetekst", "fra": 28.3, "til": 32.2, "tekst": "Notatet kan unntas, men Erik skal vurdere meirinnsyn." },
+        { "type": "bildetekst", "fra": 32.4, "til": 35.5, "tekst": "Leiv foreslår. Du avgjør hver del." },
+        { "type": "bildetekst", "fra": 36.6, "til": 40.6, "tekst": "Erik bestemmer seg for å gi innsyn i notatet." },
+        { "type": "bildetekst", "fra": 48.5, "til": 51.5, "tekst": "Avslag skal ha hjemmel og klageinformasjon." }
+      ]
+    },
+    {
+      "id": "frist",
+      "varighet": 18,
+      "alt": [
+        { "t": 0, "tekst": "Eriks kalender fra fredag 4. til fredag 11. desember. Fredag kl. 14.00: Innsynskrav mottatt." },
+        { "t": 4.9, "tekst": "En strek fyller mandag til fredag neste uke: fem arbeidsdager. Uten svar innen da regnes kravet som avslått." },
+        { "t": 11.2, "tekst": "Mandag kl. 09.00 har Erik satt av tid til å sende innsynssvaret." }
+      ],
+      "elementer": [
+        {
+          "type": "kalender",
+          "id": "kal",
+          "plass": [136, 56, 1648, 820],
+          "fra": 0.3,
+          "visning": "uke",
+          "dager": ["Fre 4.", "Man 7.", "Tir 8.", "Ons 9.", "Tor 10.", "Fre 11."],
+          "fraKl": 8,
+          "tilKl": 15,
+          "avtaler": [
+            { "dag": 0, "start": "14.00", "slutt": "15.00", "tittel": "Innsynskrav mottatt" },
+            { "dag": 1, "start": "11.00", "slutt": "12.00", "tittel": "Arkivmøte" },
+            { "dag": 3, "start": "12.30", "slutt": "14.00", "tittel": "Teammøte dokumentsenteret" },
+            { "dag": 1, "start": "09.00", "slutt": "10.00", "tittel": "Sende innsynssvar", "t": 11.2 }
+          ],
+          "periode": { "t": 4.9, "fraDag": 1, "tilDag": 5, "tekst": "5 arbeidsdager", "varighet": 1.6 },
+          "uthev": [
+            { "t": 1, "til": 4.6, "avtale": 0 },
+            { "t": 11.6, "til": 17.2, "avtale": 3 }
+          ]
+        },
+        { "type": "bildetekst", "fra": 0.9, "til": 4.4, "tekst": "Kravet skal avgjøres uten ugrunnet opphold." },
+        { "type": "bildetekst", "fra": 5.4, "til": 9.8, "tekst": "Fem arbeidsdager uten svar regnes som et avslag." },
+        { "type": "bildetekst", "fra": 12.2, "til": 16.6, "tekst": "Erik sender svaret mandag morgen, i god tid." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Innsyn er hovedregelen. Unntak må ha hjemmel. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Innsyn er hovedregelen. Unntak må ha hjemmel." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-11-30", "leiv": "362a5cc", "av": "D5b, kontrollert av uavhengig kontrollør" }
+}

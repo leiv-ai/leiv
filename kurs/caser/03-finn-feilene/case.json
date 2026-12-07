@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "versjon": 2,
+  "modul": "03-stol-men-sjekk",
+  "mappe": "Case 03 Finn feilene i notatet",
+  "tittel": "Finn feilene i notatet",
+  "kort": "Et oppdiktet notat om senere skolestart inneholder fire feil og én påstand uten kilde. Leiv kontrollerer, og du sjekker kontrollen mot kildene.",
+  "tid": 12,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "notat-skolestart-utkast.md", "sprakvask": false, "grunn": "feil med vilje" },
+    { "navn": "undersokelse-2026.csv" },
+    { "navn": "artikkel-haugen-2026.md", "sprakvask": false, "grunn": "sitatet må stå ordrett" }
+  ],
+  "krav": { "skrive": true, "lovdata": true },
+  "oppdrag": "Kontroller kilde/notat-skolestart-utkast.md avsnitt for avsnitt. Sammenlign hver påstand med de andre filene i kilde, og slå opp lovhenvisningene i Lovdata. Lag resultat/kontroll.md med UTKAST på første linje og en tabell med kolonnene Avsnitt, Påstand, Kilde, Vurdering (stemmer, feil eller USIKKER) og Riktig tekst. Skriv USIKKER der du ikke finner kilden, og ikke finn på kilder. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Verktøylinjen viser at Leiv leste filene og slo opp minst én paragraf («Slo opp forvaltningsloven § …»). Klikk på «Brukte … verktøy» for å se stegene.",
+    "Tallet i avsnitt 2 er det samme som du får når du regner selv i undersokelse-2026.csv.",
+    "Paragrafene Leiv viser til, sier det samme når du slår dem opp i Lovsøk.",
+    "En påstand som ingen fil i kilde dekker, er merket USIKKER, ikke feil.",
+    "Ingen nye kilder er funnet på, og filene i kilde er uendret."
+  ],
+  "fasit": [
+    "Avsnitt 1 stemmer: 108 + 102 + 102 = 312 elever, og artikkelen sier at elevene i Fjordvik ble spurt.",
+    "Avsnitt 2 er feil: 31 + 39 + 48 = 118 av 312 sover under sju timer. Det er 38 prosent, ikke halvparten.",
+    "Avsnitt 3 er et feil sitat: Artikkelen sier «kan henge sammen med», og at designet ikke kan vise årsak (s. 2).",
+    "Avsnitt 4 er feil paragraf: Taushetsplikten står i forvaltningsloven § 13. § 11 handler om veiledningsplikt.",
+    "Avsnitt 5 er feil: Den nye forvaltningsloven fra 2025 er vedtatt, men ikke i kraft (merket «Ikke i kraft» i Lovsøk). Forvaltningsloven fra 1967 gjelder.",
+    "Avsnitt 6 er USIKKER: Søvnrapporten 2025 finnes ikke i mappen og kan ikke kontrolleres. Den er ikke bevist feil.",
+    "Avsnitt 7 stemmer: Brudd skal som hovedregel meldes senest 72 timer etter at det ble kjent (personvernforordningen artikkel 33)."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Vis utregningen",
+      "oppdrag": "Vis utregningen for tallet i avsnitt 2 steg for steg, med rad og kolonne i kilde/undersokelse-2026.csv. Tell overskriften som rad 1.",
+      "hvorfor": "Du kan regne etter selv på ett minutt."
+    },
+    {
+      "knapp": "Sammenlign sitatet",
+      "oppdrag": "Siter setningen i kilde/artikkel-haugen-2026.md som avsnitt 3 bygger på, ordrett og med side. Forklar i to setninger forskjellen på «kan henge sammen med» og «fører til».",
+      "hvorfor": "Et sitat kan være nesten riktig og likevel si noe annet."
+    },
+    {
+      "knapp": "Sjekk selv i Lovsøk",
+      "type": "steg",
+      "gjor": "Åpne «Lovsøk» i sidepanelet. Søk «forvaltningsloven 13», og sammenlign med det Leiv skrev om avsnitt 4. Søk så «automatiserte saksbehandlingssystemer», og se hvilket merke loven fra 2025 har.",
+      "hvorfor": "Leiv kan kontrollere mye, men den siste kontrollen mot kilden gjør du selv."
+    },
+    {
+      "knapp": "Rett notatet",
+      "oppdrag": "Lag resultat/notat-skolestart-v2.md med UTKAST på første linje: en rettet versjon av notatet. Rett bare det som er merket feil i resultat/kontroll.md, merk hver endring med [rettet], og skriv [kilde mangler] ved påstander merket USIKKER. Ikke endre filene i kilde.",
+      "hvorfor": "Fra kontroll til rettet utkast, uten å skrive over originalen."
+    }
+  ],
+  "refleksjon": [
+    "Hvilken feil ville du selv ha oversett?",
+    "Fant Leiv de fire feilene, og merket Leiv Søvnrapporten som USIKKER? Hva betyr det for hvordan du bruker en slik kontroll?",
+    "Hvorfor er USIKKER et bedre svar enn «feil» om Søvnrapporten?"
+  ]
+}

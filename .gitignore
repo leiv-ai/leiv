@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.leiv/
+*.log
+.DS_Store
+.env
+.bygg/
+dist-app/
+# electron-builder (npm run pakk)
+ut/
+__pycache__/

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "20-adm-excel-formler",
+  "mappe": "Case 20 Formler uten data",
+  "tittel": "Formler uten å dele dataene",
+  "kort": "Tre formler fra et delt ark med taushetsbelagte opplysninger. Du har bare overskriftene og et oppdiktet øvingsark. Hvilke formler bommer, og hvorfor?",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "kolonner-fra-arket.md" },
+    { "navn": "formler-som-ikke-virker.txt" },
+    { "navn": "ovingsark.xlsx", "tekstkilde": "utbetalinger.csv" }
+  ],
+  "ferdighet": "excel-hjelp",
+  "krav": { "skrive": true },
+  "oppdrag": "Les kilde/kolonner-fra-arket.md og kilde/formler-som-ikke-virker.txt. Lag resultat/formler.md med UTKAST på første linje. For hver av de tre formlene: si hva som er galt, gi en rettet formel med norske funksjonsnavn og semikolon, og forklar den del for del. Lag også en formel med ANTALL.HVIS som teller utbetalingene i hver sone. Kontroller formlene mot kilde/ovingsark.xlsx, som har de samme kolonnene og oppdiktede data, og vis tre rader du har regnet for hånd. Skriv USIKKER der du ikke finner grunnlaget. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Formel 1 får USANN og HVISFEIL, eller blir til XOPPSLAG. Leiv viser til sak S-1032 i rad 33: Kode 340 finnes ikke, men FINN.RAD uten USANN gir Strøm.",
+    "Formel 2 har like store områder (rad 2–41) og gir 19 500 kr i husleie for sone Nord.",
+    "Leiv finner beløpene som er lagret som tekst, og forklarer at Excel hopper over dem i SUMMER.HVIS.SETT.",
+    "Hver formel er forklart del for del, med norske navn, semikolon og det engelske navnet i parentes.",
+    "Kontrollen viser tre rader regnet for hånd, og antallet per sone: Nord 10, Sør 10, Sentrum 6 og Vest 14."
+  ],
+  "fasit": [
+    "Rad 33 (S-1032) har kode 340, som ikke finnes i kodetabellen. Uten USANN gir FINN.RAD nærmeste kode under (330, Strøm). Med USANN blir det #I/T, og HVISFEIL kan vise «Ukjent kode».",
+    "Formel 2: C2:C40 er én rad kortere enn de andre områdene, og da gir Excel #VERDI!. Rettet gir den 19 500: rad 7, 11 og 29 (6 200 + 7 400 + 5 900).",
+    "Formel 3: Beløpene i rad 14 (7 750) og rad 37 (8 350) er lagret som tekst. Excel hopper over dem: 56 800 + 16 100 = 72 900, som i fagsystemet.",
+    "Rad 19 (sone Vest, 5 450) er også lagret som tekst. Summen for Vest blir 83 100 i stedet for 88 550.",
+    "ANTALL.HVIS gir Nord 10, Sør 10, Sentrum 6 og Vest 14, til sammen 40 utbetalinger."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Bruk XOPPSLAG",
+      "oppdrag": "Skriv formel 1 om med XOPPSLAG, med «Ukjent kode» når koden ikke finnes. Forklar forskjellen fra FINN.RAD med USANN.",
+      "hvorfor": "XOPPSLAG gir eksakt treff som standard, og formelen tåler at kolonner flyttes."
+    },
+    {
+      "knapp": "Sum per måned",
+      "oppdrag": "Datoene i kolonne E i kilde/ovingsark.xlsx er lagret som tekst. Lag en formel som summerer Beløp for oktober 2026, og forklar hvorfor datoene må gjøres om til ekte datoer først.",
+      "hvorfor": "Datoer som tekst er like vanlige som tall som tekst, og gir samme slags stille feil."
+    },
+    {
+      "knapp": "Hva kan jeg dele?",
+      "oppdrag": "Lag resultat/hva-jeg-deler.md: en kort sjekkliste for hva jeg kan lime inn i Leiv fra et delt ark med taushetsbelagte opplysninger, og hva jeg ikke skal dele.",
+      "hvorfor": "En fast rutine gjør det lett å få hjelp med formler uten å dele dataene."
+    }
+  ],
+  "refleksjon": [
+    "Hvorfor merket ingen at formel 1 ga feil svar, når alle radene fikk en stønadstype?",
+    "Hvilke tre rader ville du regnet for hånd for å kontrollere en formel i ditt eget ark?"
+  ]
+}

@@ -1,0 +1,12 @@
+/* Varsler i arbeidsflaten (komponenter/Varselmeldinger.tsx). Rolig kort øverst til høyre, under hodet i
+   samtalen (56 px, på mobil 52 px topp + 44 px hode). Nede til høyre dekket de modellvelgeren og send-knappen i
+   skrivefeltet, og øverst skal de ikke dekke knappene i hodet. */
+.vm-liste { position: fixed; right: 16px; top: 64px; z-index: 60; display: flex; flex-direction: column; gap: 8px; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.vm-melding { pointer-events: auto; display: flex; align-items: flex-start; gap: 8px; padding: 12px 8px 12px 14px; background: var(--flate); color: var(--tekst); border: 1px solid var(--linje); border-radius: var(--r-l); box-shadow: var(--skygge-pop); animation: vm-inn 180ms ease-out both; }
+.vm-tekst { flex: 1; min-width: 0; }
+.vm-tittel { font-weight: 600; font-size: 13.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.vm-brod { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--tekst-2); overflow-wrap: anywhere; }
+.vm-lukk { flex: none; min-width: 28px; font-size: 17px; line-height: 1; color: var(--dempet); }
+@keyframes vm-inn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .vm-liste { top: 104px; } }
+@media (prefers-reduced-motion: reduce) { .vm-melding { animation: none; } }

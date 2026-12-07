@@ -1,0 +1,772 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "03-sjekk-paragrafen",
+  "tittel": "Sjekk paragrafen på ti sekunder",
+  "beskrivelse": "Slå opp lovhenvisningen i Lovsøk, sammenlign med utkastet og se etter merket «Ikke i kraft».",
+  "varighet": 78,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Utkastet",
+      "stillbilde": 14.0
+    },
+    {
+      "start": 18,
+      "tittel": "Lovsøk",
+      "stillbilde": 32.0
+    },
+    {
+      "start": 42,
+      "tittel": "Sammenlign",
+      "stillbilde": 57.0
+    },
+    {
+      "start": 58,
+      "tittel": "Status",
+      "stillbilde": 66.0
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Sjekk paragrafen på ti sekunder.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Sjekk paragrafen på ti sekunder",
+          "undertittel": "Lovsøk i Leiv."
+        }
+      ]
+    },
+    {
+      "id": "innsynssvar",
+      "varighet": 13,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tor Eide, utvalgssekretær, har fått et utkast fra Leiv: svar på et krav om innsyn i et notat. Arket er merket UTKAST."
+        },
+        {
+          "t": 5.8,
+          "tekst": "Henvisningen «offentleglova § 14 første ledd» markeres i gult."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0.8,
+          "zoom": 1
+        },
+        {
+          "t": 4.4,
+          "zoom": 1
+        },
+        {
+          "t": 5.6,
+          "fokus": [
+            960,
+            590
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 13,
+          "fokus": [
+            960,
+            590
+          ],
+          "zoom": 1.3,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "utkast",
+          "plass": [
+            360,
+            150,
+            1200,
+            754
+          ],
+          "variant": "brev",
+          "filnavn": "svar-innsyn-utkast.md",
+          "avsender": {
+            "navn": "Fjordvik kommune",
+            "enhet": "Politisk sekretariat",
+            "logo": "kommune"
+          },
+          "tittel": "Svar på innsynskrav",
+          "meta": [
+            [
+              "Sak",
+              "2026/1291"
+            ],
+            [
+              "Dato",
+              "30. november 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Vi viser til kravet ditt om innsyn i notatet «Parkering ved rådhuset» av 12. november 2026."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi gir ikke innsyn i notatet. Kommunen har utarbeidet det for sin egen interne saksforberedelse, og vi gjør unntak etter offentleglova § 14 første ledd."
+            },
+            {
+              "type": "strek",
+              "linjer": 3
+            },
+            {
+              "type": "signatur",
+              "navn": "Tor Eide",
+              "tittel": "Utvalgssekretær"
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "hjemmel",
+              "t": 6.0,
+              "tekst": "offentleglova § 14 første ledd",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "UTKAST",
+          "mal": "utkast.tittel",
+          "farge": "dempet",
+          "fra": 1.6
+        },
+        {
+          "type": "personkort",
+          "navn": "Tor Eide",
+          "rolle": "Utvalgssekretær, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 4.4,
+          "tekst": "Leiv har skrevet et utkast til innsynssvar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.8,
+          "til": 9.8,
+          "tekst": "Utkastet viser til offentleglova § 14. Stemmer det?"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.0,
+          "til": 13.0,
+          "tekst": "Tor sjekker selv før han sender."
+        }
+      ]
+    },
+    {
+      "id": "lovsok",
+      "varighet": 24,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv-vinduet er åpent. Tor klikker Lovsøk i sidepanelet og skriver «offentleglova 14»."
+        },
+        {
+          "t": 5.7,
+          "tekst": "Første treff er Offentleglova – offl 2006 § 14. Tor klikker, og paragrafen åpnes i full tekst."
+        },
+        {
+          "t": 19.6,
+          "tekst": "Pekeren holder over knappene Kopier og Lovdata nederst i dialogen. Tipset sier «Åpne i Lovdata»."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 3.0,
+          "zoom": 1
+        },
+        {
+          "t": 4.2,
+          "fokus": [
+            1020,
+            430
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 10.6,
+          "fokus": [
+            1020,
+            430
+          ],
+          "zoom": 1.3,
+          "kurve": "sine"
+        },
+        {
+          "t": 11.8,
+          "fokus": [
+            960,
+            540
+          ],
+          "zoom": 1.15
+        },
+        {
+          "t": 24,
+          "fokus": [
+            960,
+            540
+          ],
+          "zoom": 1.15,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.8,
+          "mal": "app.sidepanel.lovsok",
+          "handling": "klikk"
+        },
+        {
+          "t": 2.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 9.9,
+          "mal": "app.treff:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.5,
+          "handling": "skjul"
+        },
+        {
+          "t": 19.8,
+          "mal": "app.paragraf.kopier"
+        },
+        {
+          "t": 21.4,
+          "mal": "app.paragraf.lovdata",
+          "tips": "Åpne i Lovdata"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Svar på innsynskrav om parkeringsnotatet"
+              },
+              {
+                "tittel": "Saksframlegg om parkering"
+              },
+              {
+                "tittel": "Innkalling til formannskapet"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "mappe": "Politisk sekretariat"
+                }
+              }
+            },
+            {
+              "fra": 2.0,
+              "overgang": "skyv",
+              "aktiv": "lovsok",
+              "visning": {
+                "type": "lovsok",
+                "sok": {
+                  "t": 4.2,
+                  "tekst": "offentleglova 14",
+                  "fart": 16
+                },
+                "treff": [
+                  {
+                    "lov": "Offentleglova",
+                    "kort": "offl",
+                    "aar": "2006",
+                    "paragraf": "14",
+                    "overskrift": "Dokument utarbeidde for eiga saksførebuing (organinterne dokument)",
+                    "utdrag": "Eit organ kan gjere unntak frå innsyn for dokument som organet har utarbeidd for si eiga interne saksførebuing. Første ledd gjeld ikkje: a. dokument eller del av dokument som inneheld den endelege avgjerda til organet i ei sak, b. generelle retningslinjer for saksbehandlinga til organet, c. føredrag til saker som er a …",
+                    "t": 5.7
+                  },
+                  {
+                    "lov": "Konkurranseloven",
+                    "kort": "krrl",
+                    "aar": "2004",
+                    "paragraf": "26",
+                    "overskrift": "Innsyn i overtredelsessaker",
+                    "utdrag": "Før saken er avsluttet gjelder ikke offentleglova i saker om overtredelse av: a. § 10, § 11, § 18 første ledd eller § 19 første ledd b. pålegg gitt i medhold av § 18 tredje eller femte ledd, § 24 første eller andre ledd eller § 25 andre ledd c. vedtak truffet i medhold av §§ 12 eller 42 d. forskrift gitt i medhold av § …",
+                    "t": 5.76
+                  },
+                  {
+                    "lov": "Anskaffelsesloven",
+                    "aar": "2016",
+                    "paragraf": "15",
+                    "overskrift": "Prosessuelle særregler og tidsfrister ved søksmål etter §§ 13 og 14",
+                    "utdrag": "Ved søksmål om brudd som omfattet av §§ 13 og 14 plikter saksøkeren å varsle oppdragsgivers medkontrahent om søksmålet. Varslet gis ved oversendelse av kopi av stevningen. Retten skal, uavhengig av partenes påstander, idømme sanksjoner etter §§ 13 og 14 dersom vilkårene for det er oppfylt. En rettskraftig dom som går …",
+                    "t": 5.82
+                  },
+                  {
+                    "lov": "Skatteloven",
+                    "kort": "sktl",
+                    "aar": "1999",
+                    "paragraf": "11-11",
+                    "overskrift": "Grenseoverskridende fusjon, fisjon og aksjebytte",
+                    "utdrag": "… ten skattlegging av selskapene og aksjonærene når fisjonen skjer etter kapittel 14 i aksjeloven eller kapittel 14 i allmennaksjeloven. Annet vederlag enn aksjer i selskap som direkte deltar i fusjonen eller fisjonen, må ikke overstige 20 prosent av det samlede vederlaget. Bestemmelsene i §§ 11-6 til 11-10 gjelder tilsv …",
+                    "t": 5.88
+                  }
+                ],
+                "paragraf": {
+                  "lov": "Offentleglova",
+                  "kort": "offl",
+                  "paragraf": "14",
+                  "overskrift": "Dokument utarbeidde for eiga saksførebuing (organinterne dokument)",
+                  "ledd": [
+                    "Eit organ kan gjere unntak frå innsyn for dokument som organet har utarbeidd for si eiga interne saksførebuing.",
+                    "Første ledd gjeld ikkje:",
+                    {
+                      "punkter": [
+                        "dokument eller del av dokument som inneheld den endelege avgjerda til organet i ei sak,",
+                        "generelle retningslinjer for saksbehandlinga til organet,",
+                        "føredrag til saker som er avgjorde av Kongen i statsråd, og",
+                        "presedenskort og liknande, men ikkje dersom kortet gjengir organinterne vurderingar."
+                      ],
+                      "nummerering": "a"
+                    },
+                    "Kongen kan gi forskrift om at det ikkje skal kunne gjerast unntak etter første ledd i paragrafen her for bestemte dokument i bestemte statlege eller statleg tilknytte organ."
+                  ],
+                  "fot": "Lov av 19. mai 2006 · Endret 1. juli 2026",
+                  "kilde": {
+                    "lov": "offentleglova",
+                    "paragraf": "14",
+                    "kontrollert": "2026-11-30"
+                  },
+                  "t": 10.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.treff:0",
+          "fra": 7.0,
+          "til": 9.6,
+          "stil": "ring",
+          "demp": true
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 3.2,
+          "tekst": "Lovsøk ligger i sidepanelet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 4.0,
+          "til": 6.8,
+          "tekst": "Skriv loven og paragrafen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.2,
+          "til": 10.6,
+          "tekst": "Første treff er paragrafen du søkte på."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.0,
+          "til": 15.8,
+          "tekst": "Lovsøk har lovene fra Lovdata på maskinen din."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.2,
+          "til": 19.4,
+          "tekst": "Det tok under ti sekunder."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 19.6,
+          "til": 23.6,
+          "tekst": "Kopier tar med kilden. Lovdata åpner lovdata.no."
+        }
+      ]
+    },
+    {
+      "id": "sammenlign",
+      "varighet": 16,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Delt bilde: utkastet til venstre, offentleglova § 14 til høyre. I utkastet markeres «sin egen interne saksforberedelse»."
+        },
+        {
+          "t": 4.8,
+          "tekst": "I loven markeres «si eiga interne saksførebuing». Så får bokstav a til d en ring: det som ikke kan unntas."
+        },
+        {
+          "t": 13.5,
+          "tekst": "Til slutt et grønt stempel på utkastet: Kontrollert."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 3.6,
+          "zoom": 1
+        },
+        {
+          "t": 4.8,
+          "fokus": [
+            1182,
+            415
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 12.5,
+          "fokus": [
+            1182,
+            415
+          ],
+          "zoom": 1.3,
+          "kurve": "sine"
+        },
+        {
+          "t": 13.5,
+          "zoom": 1
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "utkast",
+          "plass": [
+            96,
+            96,
+            840,
+            800
+          ],
+          "variant": "brev",
+          "filnavn": "svar-innsyn-utkast.md",
+          "avsender": {
+            "navn": "Fjordvik kommune",
+            "enhet": "Politisk sekretariat",
+            "logo": "kommune"
+          },
+          "tittel": "Svar på innsynskrav",
+          "meta": [
+            [
+              "Sak",
+              "2026/1291"
+            ],
+            [
+              "Dato",
+              "30. november 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Vi viser til kravet ditt om innsyn i notatet «Parkering ved rådhuset» av 12. november 2026."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi gir ikke innsyn i notatet. Kommunen har utarbeidet det for sin egen interne saksforberedelse, og vi gjør unntak etter offentleglova § 14 første ledd."
+            },
+            {
+              "type": "strek",
+              "linjer": 3
+            },
+            {
+              "type": "signatur",
+              "navn": "Tor Eide",
+              "tittel": "Utvalgssekretær"
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "hjemmel",
+              "t": 0,
+              "tekst": "offentleglova § 14 første ledd",
+              "stil": "gul"
+            },
+            {
+              "id": "intern",
+              "t": 1.0,
+              "tekst": "sin egen interne saksforberedelse",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "UTKAST",
+          "mal": "utkast.tittel",
+          "farge": "dempet",
+          "inn": "ingen"
+        },
+        {
+          "lov": "Offentleglova",
+          "kort": "offl",
+          "paragraf": "14",
+          "overskrift": "Dokument utarbeidde for eiga saksførebuing (organinterne dokument)",
+          "ledd": [
+            "Eit organ kan gjere unntak frå innsyn for dokument som organet har utarbeidd for si eiga interne saksførebuing.",
+            "Første ledd gjeld ikkje:",
+            {
+              "punkter": [
+                "dokument eller del av dokument som inneheld den endelege avgjerda til organet i ei sak,",
+                "generelle retningslinjer for saksbehandlinga til organet,",
+                "føredrag til saker som er avgjorde av Kongen i statsråd, og",
+                "presedenskort og liknande, men ikkje dersom kortet gjengir organinterne vurderingar."
+              ],
+              "nummerering": "a"
+            },
+            "Kongen kan gi forskrift om at det ikkje skal kunne gjerast unntak etter første ledd i paragrafen her for bestemte dokument i bestemte statlege eller statleg tilknytte organ."
+          ],
+          "fot": "Lov av 19. mai 2006 · Endret 1. juli 2026",
+          "kilde": {
+            "lov": "offentleglova",
+            "paragraf": "14",
+            "kontrollert": "2026-11-30"
+          },
+          "type": "lovkort",
+          "id": "lov",
+          "plass": "hoyre",
+          "variant": "dialog",
+          "uthev": [
+            {
+              "t": 5.0,
+              "ledd": 0,
+              "tekst": "si eiga interne saksførebuing"
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "lov.ledd:2",
+          "fra": 8.9,
+          "til": 12.4,
+          "stil": "ring"
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Kontrollert",
+          "farge": "ok",
+          "fra": 13.7,
+          "plass": [
+            500,
+            760,
+            400,
+            100
+          ],
+          "lag": 5
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.5,
+          "til": 3.5,
+          "tekst": "Sier loven det samme som utkastet?"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.0,
+          "til": 8.6,
+          "tekst": "Ja, interne dokumenter kan unntas fra innsyn."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 8.8,
+          "til": 12.4,
+          "tekst": "Les også hva som ikke kan unntas."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 13.5,
+          "til": 16.0,
+          "tekst": "Henvisningen stemmer med lovteksten."
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "varighet": 13,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Lovsøk igjen. Tor søker på «intern saksforberedelse»."
+        },
+        {
+          "t": 3.0,
+          "tekst": "Øverst står personopplysningsloven. Deretter følger to treff i forvaltningsloven fra 2025 med merket «Ikke i kraft», og så forvaltningsloven fra 1967."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "fokus": [
+            1020,
+            623
+          ],
+          "zoom": 1.3
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Svar på innsynskrav om parkeringsnotatet"
+              },
+              {
+                "tittel": "Saksframlegg om parkering"
+              },
+              {
+                "tittel": "Innkalling til formannskapet"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "lovsok",
+              "visning": {
+                "type": "lovsok",
+                "sok": {
+                  "t": 1.0,
+                  "tekst": "intern saksforberedelse",
+                  "fart": 18
+                },
+                "treff": [
+                  {
+                    "lov": "Personopplysningsloven",
+                    "aar": "2018",
+                    "paragraf": "16",
+                    "overskrift": "Unntak fra retten til informasjon og innsyn og plikten til underretning om brudd på personopplysningssikkerheten",
+                    "utdrag": "… tekst som er utarbeidet for intern saksforberedelse, og som heller ikke er utlevert til andre, så langt det er nødvendig å nekte innsyn for å sikre forsvarlige interne avgjørelsesprosesser …",
+                    "t": 2.8
+                  },
+                  {
+                    "lov": "Forvaltningsloven",
+                    "aar": "2025",
+                    "paragraf": "48",
+                    "overskrift": "Unntak fra partsinnsyn for dokumenter innhentet utenfra til bruk for intern saksforberedelse",
+                    "utdrag": "… organ til bruk for sin interne saksforberedelse. Det samme gjelder dokumenter et departement har innhentet fra et annet departement til bruk for sin interne saksforberedelse. …",
+                    "merknad": "Ikke i kraft",
+                    "t": 2.86
+                  },
+                  {
+                    "lov": "Forvaltningsloven",
+                    "aar": "2025",
+                    "paragraf": "47",
+                    "overskrift": "Unntak fra partsinnsyn for dokumenter utarbeidet for intern saksforberedelse",
+                    "utdrag": "… har utarbeidet for sin interne saksforberedelse. Første punktum gjelder ikke a. faktiske opplysninger som har betydning for avgjørelsen og ikke finnes i et annet dokument som parten har tilgang til …",
+                    "merknad": "Ikke i kraft",
+                    "t": 2.92
+                  },
+                  {
+                    "lov": "Forvaltningsloven",
+                    "kort": "fvl",
+                    "aar": "1967",
+                    "paragraf": "18b",
+                    "overskrift": "dokumenter innhentet utenfra for den interne saksforberedelsen",
+                    "utdrag": "… organ til bruk for sin interne saksforberedelse. Det samme gjelder dokument som et departement har innhentet fra et annet departement til bruk for sin interne saksforberedelse. …",
+                    "t": 2.98
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.treff:1",
+          "fra": 4.8,
+          "til": 9.2,
+          "stil": "ring",
+          "demp": true
+        },
+        {
+          "type": "utheving",
+          "mal": "app.treff:1.merknad",
+          "fra": 9.4,
+          "til": 12.8,
+          "stil": "ring",
+          "demp": true
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.5,
+          "til": 4.3,
+          "tekst": "Se også etter merket «Ikke i kraft»."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 4.8,
+          "til": 9.2,
+          "tekst": "To lover heter forvaltningsloven. Den nye er ikke i kraft."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.5,
+          "til": 12.9,
+          "tekst": "Vedtatt betyr ikke at loven gjelder ennå."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Ti sekunder i Lovsøk kan spare deg for en feil. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Ti sekunder i Lovsøk kan spare deg for en feil."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D1b, kontrollert av uavhengig kontrollør"
+  }
+}

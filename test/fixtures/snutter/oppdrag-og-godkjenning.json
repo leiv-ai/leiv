@@ -1,0 +1,548 @@
+{
+  "$schema": "../../../kurs/snutt.schema.json",
+  "format": 1,
+  "id": "oppdrag-og-godkjenning",
+  "tittel": "Fra notater til referat",
+  "beskrivelse": "Gi Leiv et oppdrag, legg ved en fil og godkjenn før referatet lagres.",
+  "varighet": 70,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Oppdraget",
+      "stillbilde": 12.2
+    },
+    {
+      "start": 16,
+      "tittel": "Godkjenning",
+      "stillbilde": 24.4
+    },
+    {
+      "start": 27,
+      "tittel": "Resultat og endring",
+      "stillbilde": 33.6
+    },
+    {
+      "start": 54.5,
+      "tittel": "Oppsummering",
+      "stillbilde": 59
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fra notater til referat",
+          "undertittel": "Oppdrag, godkjenning og resultat."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 49.5,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tor Eide, utvalgssekretær, skriver et oppdrag i Leiv og legger ved møtenotatene med @."
+        },
+        {
+          "t": 10.3,
+          "tekst": "Leiv leser notatene og ber om lov til å lagre referatet. Tor ser utkastet og klikker Tillat."
+        },
+        {
+          "t": 22.6,
+          "tekst": "Leiv svarer med en tabell over saker, ansvar og frister."
+        },
+        {
+          "t": 31.4,
+          "tekst": "Tor ber om en endring. Leiv viser endringen, og Tor tillater den."
+        },
+        {
+          "t": 43,
+          "tekst": "Kontekstpanelet viser det nye referatet i arbeidsmappen."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 1,
+          "zoom": 1
+        },
+        {
+          "t": 2.2,
+          "mal": "app.skrivefelt",
+          "zoom": 1.35
+        },
+        {
+          "t": 9.6,
+          "mal": "app.skrivefelt",
+          "zoom": 1.38,
+          "kurve": "sine"
+        },
+        {
+          "t": 10.8,
+          "zoom": 1
+        },
+        {
+          "t": 15,
+          "zoom": 1
+        },
+        {
+          "t": 16.4,
+          "mal": "app.godkjenning",
+          "zoom": 1.3
+        },
+        {
+          "t": 21,
+          "mal": "app.godkjenning",
+          "zoom": 1.32,
+          "kurve": "sine"
+        },
+        {
+          "t": 22.4,
+          "zoom": 1
+        },
+        {
+          "t": 23.6,
+          "zoom": 1
+        },
+        {
+          "t": 25,
+          "mal": "app.svar2",
+          "zoom": 1.22
+        },
+        {
+          "t": 30.4,
+          "mal": "app.svar2",
+          "zoom": 1.24,
+          "kurve": "sine"
+        },
+        {
+          "t": 31.6,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.2,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 6.9,
+          "mal": "app.filvelger.fil:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 10,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 17.2,
+          "mal": "app.godkjenning.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 21.4,
+          "mal": "app.godkjenning.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 22.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 31.8,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 34.8,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 35.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 39.6,
+          "mal": "app.godkjenning2.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 43,
+          "mal": "app.kontekst",
+          "handling": "klikk"
+        },
+        {
+          "t": 43.8,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Lag et referat fra notatene og legg det i mappen Møter.",
+                "t": 10.3
+              },
+              {
+                "tittel": "Svar på innsynskrav"
+              },
+              {
+                "tittel": "Saksframlegg om parkering"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.6,
+                      "tekst": "Lag et referat fra notatene og legg det i mappen Møter."
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 5,
+                      "tekst": " @not"
+                    },
+                    {
+                      "type": "filvelger",
+                      "t": 5.4,
+                      "til": 6.9,
+                      "filer": [
+                        "notater-avdelingsmøte.docx",
+                        "notater-utvalgsmøte.docx"
+                      ],
+                      "valgt": 0
+                    },
+                    {
+                      "type": "vedlegg",
+                      "t": 6.9,
+                      "fil": "notater-avdelingsmøte.docx"
+                    },
+                    {
+                      "type": "send",
+                      "t": 10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10.3,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag et referat fra notatene og legg det i mappen Møter.",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 10.3,
+                    "tekst": "Lag et referat fra notatene og legg det i mappen Møter.",
+                    "vedlegg": [
+                      "notater-avdelingsmøte.docx"
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 11.2,
+                    "tekst": "Jeg leser notatene og lager referatet etter malen for møtereferat."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 12.2,
+                    "ferdig": 22,
+                    "steg": [
+                      {
+                        "t": 12.2,
+                        "verktoy": "les_fil",
+                        "fil": "notater-avdelingsmøte.docx"
+                      },
+                      {
+                        "t": 13.6,
+                        "verktoy": "last_ferdighet",
+                        "ferdighet": "Møtereferat og protokoll"
+                      },
+                      {
+                        "t": 15,
+                        "verktoy": "skriv_fil",
+                        "fil": "Møter/referat-2026-11-30.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 15.2,
+                    "verktoy": "skriv_fil",
+                    "fil": "Møter/referat-2026-11-30.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 17.4,
+                      "innhold": "## Referat – avdelingsmøte\n**Dato:** 30. november 2026  \n**Til stede:** Tor Eide, Hanne Larsen og Fatima Ali\n\n### 1. Ny mal for vedtaksbrev\nMalen ble godkjent. Hanne sender den til alle innen 11. desember."
+                    },
+                    "svar": {
+                      "t": 21.4,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 22.6,
+                    "tekst": "Ferdig. Jeg har laget **referat-2026-11-30.md** i mappen Møter.\n\n| Sak | Ansvar | Frist |\n|---|---|---|\n| Ny mal for vedtaksbrev | Hanne | 11. desember |\n| Budsjettinnspill 2027 | Fatima | 18. desember |\n| Julelunsj | Tor | 4. desember |"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 35,
+                    "tekst": "Legg til at neste møte er 14. desember."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 35.8,
+                    "tekst": "Jeg legger til neste møte nederst i referatet."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 36.6,
+                    "ferdig": 40,
+                    "steg": [
+                      {
+                        "t": 36.6,
+                        "verktoy": "rediger_fil",
+                        "fil": "Møter/referat-2026-11-30.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 37,
+                    "verktoy": "rediger_fil",
+                    "fil": "Møter/referat-2026-11-30.md",
+                    "forhandsvisning": {
+                      "type": "diff",
+                      "apen": true,
+                      "innhold": "+ **Neste møte:** mandag 14. desember"
+                    },
+                    "svar": {
+                      "t": 39.6,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 40.4,
+                    "tekst": "Ferdig. Neste møte står nå nederst i referatet."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 32,
+                      "tekst": "Legg til at neste møte er 14. desember."
+                    },
+                    {
+                      "type": "send",
+                      "t": 34.8
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "panel": [
+            {
+              "type": "kontekst",
+              "fra": 43.2,
+              "modell": {
+                "navn": "Claude Sonnet 5.5",
+                "sted": "sky"
+              },
+              "mappe": {
+                "navn": "Leiv",
+                "filer": [
+                  {
+                    "navn": "referat-2026-11-30.md",
+                    "ny": true
+                  },
+                  {
+                    "navn": "notater-avdelingsmøte.docx"
+                  },
+                  {
+                    "navn": "notater-utvalgsmøte.docx"
+                  },
+                  {
+                    "navn": "budsjett-2027.xlsx"
+                  }
+                ]
+              },
+              "vedlegg": [
+                "notater-avdelingsmøte.docx"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Tor Eide",
+          "rolle": "Utvalgssekretær, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "utheving",
+          "mal": "app.godkjenning",
+          "fra": 17.8,
+          "til": 21,
+          "stil": "ring",
+          "farge": "signal"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar2.tabell",
+          "fra": 26.4,
+          "til": 30.4,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.panel.fil:referat-2026-11-30.md",
+          "fra": 44.4,
+          "til": 49,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 4.8,
+          "tekst": "Skriv oppdraget med dine egne ord."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.2,
+          "til": 9.6,
+          "tekst": "Skriv @ for å legge ved en fil fra arbeidsmappen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12,
+          "til": 16,
+          "tekst": "Leiv viser hva den gjør, steg for steg."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.6,
+          "til": 20.8,
+          "tekst": "Leiv spør før en fil lages eller endres."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 21.8,
+          "til": 25.2,
+          "tekst": "Du bestemmer: Tillat eller Avslå."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 25.8,
+          "til": 30.6,
+          "tekst": "Les gjennom. Du har ansvaret for innholdet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 31.4,
+          "til": 35.6,
+          "tekst": "Vil du endre noe? Si det med egne ord."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 37.4,
+          "til": 41,
+          "tekst": "Også endringer vises før de lagres."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 44,
+          "til": 49.2,
+          "tekst": "Referatet ligger i arbeidsmappen din."
+        }
+      ]
+    },
+    {
+      "id": "poeng",
+      "varighet": 7,
+      "alt": "Stor tekst: Leiv gjør jobben. Du bestemmer.",
+      "elementer": [
+        {
+          "type": "utsagn",
+          "fra": 0.3,
+          "til": 6.9,
+          "bakgrunn": "flate",
+          "tekst": "Leiv gjør jobben. Du bestemmer.",
+          "under": "Du ser hva som lagres, og sier ja eller nei."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 8.5,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Gi oppdraget med egne ord, og les før du godkjenner. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Gi oppdraget med egne ord, og les før du godkjenner."
+        }
+      ]
+    }
+  ]
+}

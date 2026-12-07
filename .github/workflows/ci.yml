@@ -1,0 +1,78 @@
+name: CI
+on:
+  push:
+  pull_request:
+# Bare lesetilgang. Jobben henter koden og skriver ingenting tilbake til repoet.
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Typesjekk, tester og bygg
+    runs-on: ubuntu-latest
+    env:
+      # Bygget her har alltid byggeinnstillingene for offentlige bygg (src/bygginnstillinger.ts). Agenttestene slår på det de trenger selv.
+      LEIV_ABONNEMENT: av
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sjekk
+      - run: npm test
+      - run: npm run bygg
+      - name: Kontroller byggeinnstillingene
+        run: node scripts/bygginnstillinger.mjs --kontroller dist
+
+  # Kjente sårbarheter i pakkene som følger med appen og i talepakken (src/tale/talepakke), som Leiv installerer for
+  # tale til tekst, og i pakkene katalogkoblingene starter (npm og Python). npm som følger med appen, er en
+  # utviklingsavhengighet og kontrolleres for seg (se skriptet). Utgivelsene kjører de samme stegene på nytt
+  # (jobben «pakker» i skrivebordsapp.yml), så kontrollen gjelder pakkene slik de er kjent på utgivelsesdagen.
+  pakker:
+    name: Kjente sårbarheter i pakkene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Pakkene som følger med appen
+        run: npm audit --package-lock-only --omit=dev --audit-level=high
+      # Electron og bibliotekene i grensesnittet (dist/ui) står under devDependencies, men følger med appen. Steget stopper
+      # ved kjente feil med høy eller kritisk alvorlighet i dem og i alt de bruker (scripts/pakker-i-appen.mjs).
+      - name: Electron og bibliotekene i grensesnittet
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/pakker-i-appen.json" || true
+          node scripts/pakker-i-appen.mjs < "$RUNNER_TEMP/pakker-i-appen.json"
+      - name: Talepakken
+        working-directory: src/tale/talepakke
+        run: npm audit --package-lock-only --audit-level=high
+      - name: npm-pakker for katalogkoblingene
+        shell: bash
+        run: |
+          set -euo pipefail
+          for las in src/koblinger/pakker/*/npm-las.json; do
+            mappe="$(mktemp -d "$RUNNER_TEMP/kobling.XXXXXX")"
+            cp "$las" "$mappe/package-lock.json"
+            node -e 'const fs = require("node:fs"); const las = JSON.parse(fs.readFileSync(process.argv[1])); fs.writeFileSync(process.argv[2], JSON.stringify(las.packages[""]))' "$las" "$mappe/package.json"
+            echo "Kontrollerer $las"
+            (cd "$mappe" && npm audit --package-lock-only --ignore-scripts --audit-level=high)
+          done
+      # Stopper ved kjente feil med høy eller kritisk alvorlighet i npm, utenom pakkene bygget bytter ut i kopien til appen.
+      - name: npm som følger med appen
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/revisjon.json" || true
+          node scripts/npm-som-folger-med.mjs < "$RUNNER_TEMP/revisjon.json"
+      # Python-pakkene katalogkoblingene starter med «uv run --frozen» (src/koblinger/pakker/*/uv.lock), kontrollert mot OSV.
+      - name: Python-pakker for katalogkoblingene
+        run: node scripts/pythonpakker-kjente-feil.mjs

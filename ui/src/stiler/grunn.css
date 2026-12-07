@@ -1,0 +1,221 @@
+/* =====================================================================
+   Leiv – grunnstil og felles komponenter
+   Klassene her brukes av alle sider. Sidespesifikk stil ligger i egne filer.
+   ===================================================================== */
+
+* { box-sizing: border-box; }
+html, body, #rot { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tekst);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  /* Inter: l med hale og I med serif, så l, I og 1 ikke forveksles i saksnumre og paragrafer */
+  font-feature-settings: "cv05" 1, "cv08" 1;
+}
+h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin: 0 0 0.5em; color: var(--tekst); }
+h1 { font-size: 28px; letter-spacing: -0.022em; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+h4 { font-size: 14px; }
+p { margin: 0 0 0.75em; }
+a { color: var(--lenke); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; border-radius: 6px; }
+code, pre, kbd, .mono { font-family: var(--font-mono); }
+.mono { font-size: 0.88em; }
+.tall { font-variant-numeric: tabular-nums; }
+.dempet { color: var(--dempet); }
+.mellom { flex: 1; }
+.skjult-tekst { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ikon { width: 18px; height: 18px; flex: none; }
+.liten-tekst { font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.hjelpetekst { font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.overtittel { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; font-weight: 700; color: var(--marine-600); margin-bottom: 6px; }
+.rad { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stabel { display: flex; flex-direction: column; gap: 8px; }
+kbd { font-family: var(--font); font-size: 11.5px; font-weight: 600; color: var(--dempet); background: var(--flate-3); border: 1px solid var(--linje); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; line-height: 17px; display: inline-block; }
+
+/* ---------- Knapper ---------- */
+.knapp { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: var(--r-s); border: 1px solid var(--linje-kontroll); background: var(--flate); font-weight: 600; font-size: 14px; color: var(--tekst); white-space: nowrap; text-decoration: none; transition: background 0.12s, border-color 0.12s, color 0.12s; }
+.knapp:hover:not(:disabled) { background: var(--flate-hover); }
+.knapp:disabled { opacity: 0.5; }
+.knapp.primar { background: var(--primar); border-color: var(--primar); color: var(--primar-tekst); }
+.knapp.primar:hover:not(:disabled) { background: var(--primar-hover); border-color: var(--primar-hover); }
+.knapp.fare { background: var(--signal); border-color: var(--signal); color: var(--signal-tekst); }
+.knapp.fare:hover:not(:disabled) { filter: brightness(1.08); }
+.knapp.tekst { border-color: transparent; background: transparent; color: var(--tekst-2); }
+.knapp.tekst:hover:not(:disabled) { background: var(--flate-hover); color: var(--tekst); }
+.knapp.tekst.rod { color: var(--signal); }
+.knapp.lenke { border-color: transparent; background: transparent; color: var(--lenke); padding: 0 6px; height: auto; }
+.knapp.lenke:hover:not(:disabled) { text-decoration: underline; background: transparent; }
+.knapp.liten { height: 30px; padding: 0 10px; font-size: 13px; border-radius: var(--r-xs); }
+.knapp.stor { height: 44px; padding: 0 20px; font-size: 15px; border-radius: var(--r-m); }
+.knapp.ikonknapp { width: 36px; padding: 0; }
+.knapp.ikonknapp.liten { width: 30px; }
+.knapp.full { width: 100%; }
+.primar kbd, .knapp.primar kbd { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.24); color: #e3ecf8; }
+
+/* ---------- Skjemafelt ---------- */
+.felt { width: 100%; height: 38px; padding: 0 12px; border-radius: var(--r-s); border: 1px solid var(--linje-kontroll); background: var(--flate); color: var(--tekst); font-size: 14.5px; }
+textarea.felt { height: auto; min-height: 110px; padding: 10px 12px; line-height: 1.55; resize: vertical; }
+select.felt { padding-right: 30px; }
+.felt::placeholder { color: var(--plassholder); }
+.felt:focus { outline: none; border-color: var(--fokus); box-shadow: var(--fokusring); }
+.felt-gruppe { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.felt-gruppe > label, label.etikett-tekst { font-size: 13.5px; font-weight: 600; color: var(--tekst); }
+.felt-gruppe .hjelpetekst { margin-top: -2px; }
+.sokefelt-ramme { position: relative; }
+.sokefelt-ramme .ikon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--dempet); width: 16px; height: 16px; pointer-events: none; }
+.sokefelt-ramme .felt { padding-left: 34px; }
+
+/* ---------- Merker ---------- */
+.sted { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; border: 1px solid transparent; }
+.sted.lokal { color: var(--lokal); background: var(--lokal-bg); border-color: var(--lokal-linje); }
+.sted.sky { color: var(--sky); background: var(--sky-bg); border-color: var(--sky-linje); }
+.sted .ikon { width: 12px; height: 12px; }
+.etikett { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--flate-3); color: var(--tekst-2); white-space: nowrap; line-height: 18px; }
+.etikett .ikon { width: 12px; height: 12px; }
+.etikett.marine { background: var(--marine-100); color: var(--marine-700); }
+.etikett.rod { background: var(--rod-100); color: var(--rod-700); }
+.etikett.ok { background: var(--ok-bg); color: var(--ok); }
+.etikett.varsel { background: var(--varsel-bg); color: var(--varsel); }
+.etikett.borealis { background: var(--borealis-bg); color: var(--borealis-tekst); }
+.prikk { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: #9aa3b2; }
+.prikk.ok { background: #1fa463; box-shadow: 0 0 0 3px rgba(31, 164, 99, 0.16); }
+.prikk.av { background: var(--linje-kontroll); }
+.prikk.rod { background: var(--rod-600); box-shadow: 0 0 0 3px rgba(168, 38, 60, 0.16); }
+.prikk.varsel { background: #d48a00; }
+/* Nordlysprikken får en tynn kant i --borealis-tekst, så den skiller seg fra flaten (≥ 3:1). */
+.prikk.nordlys { background: conic-gradient(from 200deg, #1fc8b4, #2deb97, #7dffbe, #a77bff, #1fc8b4); box-shadow: inset 0 0 0 1px var(--borealis-tekst), 0 0 0 3px rgba(45, 235, 151, 0.18); }
+.teller { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--signal); color: var(--signal-tekst); font-size: 11px; font-weight: 700; }
+
+/* ---------- Bryter (av/på) med ord ved siden av ----------
+   Av-sporet bruker --linje-kontroll, så både sporet mot flaten og tommelen mot sporet har ≥ 3:1. */
+.bryter-ramme { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--tekst-2); cursor: pointer; }
+.bryter { width: 36px; height: 20px; border-radius: 999px; background: var(--linje-kontroll); position: relative; flex: none; border: 0; padding: 0; transition: background 0.15s; }
+.bryter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: left 0.15s; }
+.bryter[aria-checked="true"], .bryter.pa { background: var(--primar); }
+.bryter[aria-checked="true"]::after, .bryter.pa::after { left: 18px; }
+.bryter:disabled { opacity: 0.55; }
+
+/* ---------- Segmentert valg ---------- */
+.segment { display: inline-flex; align-items: center; padding: 2px; gap: 2px; border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); background: var(--flate-2); }
+.segment button { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; font-weight: 600; color: var(--dempet); white-space: nowrap; }
+.segment button:hover { color: var(--tekst); }
+.segment button[aria-pressed="true"], .segment button.valgt { background: var(--flate); color: var(--marine-700); box-shadow: 0 0 0 1px var(--marine-200), var(--skygge-1); }
+.segment button .ikon { width: 14px; height: 14px; }
+
+/* ---------- Filbrikker ---------- */
+.brikke { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 4px 0 6px; border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); background: var(--flate); font-size: 13px; font-weight: 500; color: var(--tekst); max-width: 280px; position: relative; overflow: hidden; }
+.brikke .navn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brikke .str { color: var(--dempet); font-weight: 400; font-size: 12px; white-space: nowrap; }
+.brikke .fjern { width: 22px; height: 22px; border: 0; background: transparent; border-radius: 5px; display: grid; place-items: center; color: var(--dempet); padding: 0; flex: none; }
+.brikke .fjern:hover { background: var(--flate-3); color: var(--tekst); }
+.brikke .fjern .ikon { width: 14px; height: 14px; }
+.brikke.ferdighet { border-color: var(--marine-200); background: var(--marine-50); color: var(--marine-700); }
+.brikke.feil { border-color: var(--signal); background: var(--signal-bg); color: var(--signal); }
+.brikke .fremdrift-strek { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--marine-500); transition: width 0.2s; }
+
+/* Filtypeikon: farget flis med forkortelse. Filtypen står også i aria-label. */
+.filtype { width: 24px; height: 24px; border-radius: 5px; display: grid; place-items: center; font-size: 9px; font-weight: 700; letter-spacing: 0.02em; color: #fff; flex: none; background: var(--type-annet); font-family: var(--font); }
+.filtype.docx, .filtype.doc { background: var(--type-docx); }
+.filtype.pdf { background: var(--type-pdf); }
+.filtype.xlsx, .filtype.xls, .filtype.csv { background: var(--type-xlsx); }
+.filtype.pptx { background: var(--type-pptx); }
+.filtype.md, .filtype.txt { background: var(--type-md); }
+.filtype.mappe { background: var(--marine-100); color: var(--marine-700); }
+
+/* ---------- Kort ---------- */
+.kort { background: var(--flate); border: 1px solid var(--linje); border-radius: var(--r-l); padding: 14px 16px; }
+.kort.skygge { box-shadow: var(--skygge-2); }
+.kort-hode { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--tekst); margin-bottom: 10px; }
+.kort-hode .ikon { width: 16px; height: 16px; color: var(--marine-700); }
+.kort-hode .knapp.lenke { margin-left: auto; font-size: 13px; }
+.kort.klikkbar { cursor: pointer; text-align: left; font: inherit; color: inherit; display: block; width: 100%; transition: border-color 0.12s, box-shadow 0.12s; }
+.kort.klikkbar:hover { border-color: var(--marine-500); box-shadow: var(--skygge-2); }
+
+/* ---------- Varsler ---------- */
+.varsel { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--r-m); padding: 11px 14px; background: var(--marine-50); border: 1px solid var(--marine-200); font-size: 14px; color: var(--tekst); }
+.varsel > .ikon { color: var(--marine-700); margin-top: 1px; }
+.varsel.ok { background: var(--ok-bg); border-color: var(--ok-linje); }
+.varsel.ok > .ikon { color: var(--ok); }
+.varsel.gul { background: var(--varsel-bg); border-color: var(--varsel-linje); }
+.varsel.gul > .ikon { color: var(--varsel); }
+.varsel.rod { background: var(--signal-bg); border-color: var(--signal-linje); }
+.varsel.rod > .ikon { color: var(--signal); }
+.feilmelding { display: flex; gap: 10px; align-items: flex-start; background: var(--feil-bg); color: var(--feil); border-radius: var(--r-m); padding: 11px 14px; font-size: 14px; border: 1px solid var(--signal-linje); }
+
+/* ---------- Popover og meny ---------- */
+.popover { position: absolute; z-index: 60; background: var(--flate); border: 1px solid var(--linje); border-radius: var(--r-l); box-shadow: var(--skygge-pop); overflow: hidden; min-width: 240px; }
+.popover-hode { padding: 12px 14px 10px; border-bottom: 1px solid var(--linje); }
+.popover-hode h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
+.popover-hode p { margin: 2px 0 0; font-size: 12.5px; color: var(--dempet); }
+.popover-kropp { max-height: min(60vh, 460px); overflow-y: auto; }
+.popover-fot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--linje); background: var(--flate-2); font-size: 12.5px; color: var(--dempet); }
+.meny { padding: 6px; display: flex; flex-direction: column; gap: 1px; }
+.meny-punkt { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 7px 8px; border: 0; background: transparent; border-radius: var(--r-m); text-align: left; width: 100%; color: var(--tekst); }
+.meny-punkt:hover, .meny-punkt[aria-selected="true"], .meny-punkt.aktiv { background: var(--flate-hover); }
+.meny-punkt .meny-ikon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--flate-3); color: var(--tekst-2); }
+.meny-punkt .meny-ikon .ikon { width: 16px; height: 16px; }
+.meny-punkt strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.meny-punkt small { display: block; font-size: 12.5px; color: var(--dempet); line-height: 1.35; }
+.meny-skille { height: 1px; background: var(--linje); margin: 4px 2px; }
+.meny-tittel { font-size: 12px; font-weight: 700; color: var(--dempet); padding: 8px 10px 4px; letter-spacing: 0.02em; }
+mark { background: var(--markering); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* ---------- Dialog (modal) ---------- */
+.modal-bakgrunn { position: fixed; inset: 0; background: rgba(6, 19, 40, 0.5); display: grid; place-items: center; z-index: 100; padding: 20px; animation: inn 0.12s ease-out; }
+.modal { background: var(--flate); border-radius: var(--r-xl); box-shadow: var(--skygge-modal); width: min(640px, 100%); max-height: 88vh; display: flex; flex-direction: column; border: 1px solid var(--linje); }
+.modal-hode { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--linje); }
+.modal-hode h3 { margin: 0; font-size: 17px; flex: 1; }
+.modal-hode p { margin: 4px 0 0; font-size: 13.5px; color: var(--dempet); }
+.modal-kropp { padding: 18px 20px; overflow-y: auto; }
+.modal-fot { padding: 12px 20px; border-top: 1px solid var(--linje); display: flex; gap: 8px; justify-content: flex-end; align-items: center; background: var(--flate-2); border-radius: 0 0 var(--r-xl) var(--r-xl); }
+@keyframes inn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Fremdrift og spinner ---------- */
+.fremdrift { height: 8px; border-radius: 999px; background: var(--flate-3); overflow: hidden; }
+.fremdrift > div { height: 100%; background: var(--primar); border-radius: 999px; transition: width 0.3s; }
+.fremdrift.nordlys > div { background: var(--nordlys-linje); }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--linje-sterk); border-top-color: var(--marine-500); border-radius: 50%; animation: spinn 0.8s linear infinite; flex: none; display: inline-block; }
+@keyframes spinn { to { transform: rotate(360deg); } }
+.nordlyslinje { height: 3px; border-radius: 3px; background: var(--nordlys-linje); background-size: 200% 100%; }
+.nordlyslinje.aktiv { animation: nordlys 2.4s linear infinite; }
+@keyframes nordlys { from { background-position: 0 0; } to { background-position: -200% 0; } }
+
+/* ---------- Tom tilstand ---------- */
+.tom-tilstand { text-align: center; padding: 48px 20px; color: var(--dempet); }
+.tom-tilstand .ikon { width: 32px; height: 32px; color: var(--marine-500); margin-bottom: 8px; }
+.tom-tilstand h3 { color: var(--tekst); margin-bottom: 4px; }
+
+/* ---------- Markdown (svar fra Leiv, ferdigheter, kurs) ---------- */
+.markdown { overflow-wrap: anywhere; font-size: 15px; line-height: 1.62; }
+.markdown > *:first-child { margin-top: 0; }
+.markdown > *:last-child { margin-bottom: 0; }
+.markdown p { margin: 0 0 0.75em; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 { margin: 1.2em 0 0.45em; }
+.markdown h1 { font-size: 22px; } .markdown h2 { font-size: 18px; } .markdown h3 { font-size: 16px; } .markdown h4 { font-size: 15px; }
+.markdown ul, .markdown ol { padding-left: 1.35em; margin: 0 0 0.8em; }
+.markdown li { margin: 0.2em 0; }
+.markdown pre { background: var(--flate-2); border: 1px solid var(--linje); padding: 12px 14px; border-radius: var(--r-m); overflow-x: auto; font-size: 13px; line-height: 1.5; }
+.markdown :not(pre) > code { background: var(--flate-3); padding: 1px 5px; border-radius: 5px; font-size: 0.86em; }
+.markdown blockquote { margin: 0 0 0.8em; padding: 8px 14px; border-left: 3px solid var(--marine-500); background: var(--marine-50); border-radius: 0 var(--r-s) var(--r-s) 0; color: var(--tekst-2); }
+.markdown blockquote p:last-child { margin: 0; }
+.markdown table { border-collapse: collapse; width: 100%; margin: 0 0 1em; font-size: 14px; display: block; overflow-x: auto; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+.markdown th, .markdown td { border: 1px solid var(--linje); padding: 7px 10px; text-align: left; vertical-align: top; }
+.markdown th { background: var(--flate-2); font-weight: 600; }
+.markdown hr { border: 0; border-top: 1px solid var(--linje); margin: 1.2em 0; }
+.markdown a { color: var(--lenke); }
+.markdown input[type="checkbox"] { margin-right: 6px; }
+.markepeker { display: inline-block; width: 7px; height: 1.05em; background: var(--marine-500); vertical-align: text-bottom; animation: blink 1s steps(2) infinite; margin-left: 2px; border-radius: 1px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Bevegelse ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

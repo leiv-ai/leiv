@@ -1,0 +1,79 @@
+name: Linux-testpakke
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Bygg og prøv Leiv på Linux x64
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Installer avhengigheter
+        run: npm ci --ignore-scripts
+
+      - name: Bygg testpakken
+        run: npm run pakk:katalog
+
+      # Testpakken avviser --remote-debugging-port. Den grafiske røyktesten kjøres mot et eget røyktestbygg (ut/royktest).
+      - name: Bygg røyktestbygget
+        run: node app/pakk.mjs --dir --royktestbygg
+
+      - name: Installer nøkkelringen til testen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gnome-keyring dbus-daemon
+
+      - name: Røyktest av den pakkede appen
+        shell: bash
+        run: |
+          program="$(realpath -e ut/linux-unpacked/leiv)"
+          royktestbygg="$(realpath -e ut/royktest/linux-unpacked/leiv)"
+          # På Ubuntu trenger Electron tilgang til brukernavnerom for å starte sandkassen.
+          # Profilene gjelder bare disse to programfilene på testmaskinen.
+          regel=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          if [ -r "$regel" ] && [ "$(cat "$regel")" = 1 ]; then
+            sudo apparmor_parser -r <<SLUTT
+          abi <abi/4.0>,
+          profile leiv-royktest "$program" flags=(unconfined) {
+            userns,
+          }
+          profile leiv-royktestbygg "$royktestbygg" flags=(unconfined) {
+            userns,
+          }
+          SLUTT
+          fi
+          XDG_RUNTIME_DIR=$(mktemp -d "$RUNNER_TEMP/leiv-nokkelring.XXXXXX")
+          export XDG_RUNTIME_DIR XDG_DATA_HOME="$XDG_RUNTIME_DIR/data"
+          trap 'rm -rf -- "$XDG_RUNTIME_DIR"' EXIT
+          dbus-run-session -- bash -euo pipefail -s -- "$program" "$royktestbygg" <<'PROVE'
+          program=$1
+          royktestbygg=$2
+          openssl rand -hex 32 | gnome-keyring-daemon --unlock --components=secrets --daemonize >/dev/null
+          xvfb-run -a node app/royktest.mjs --uten-fjernstyring "$program" ut/skjermbilder linux-x64
+          xvfb-run -a node app/royktest.mjs "$royktestbygg" ut/skjermbilder linux-x64
+          PROVE
+
+      - name: Pakk testbygget
+        run: tar -C ut -czf ut/Leiv-linux-x64-test.tar.gz linux-unpacked
+
+      - name: Last opp testpakken
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Leiv-linux-x64-test
+          path: ut/Leiv-linux-x64-test.tar.gz
+          if-no-files-found: error
+          retention-days: 7

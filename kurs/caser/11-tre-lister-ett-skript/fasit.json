@@ -1,0 +1,17 @@
+{
+  "fro": 1101,
+  "rader": 61,
+  "dubletter": 4,
+  "unike": 57,
+  "utenVerksted": 2,
+  "perVerksted": {
+    "Søvn og skjerm": 23,
+    "Skolestart": 20,
+    "Data og personvern": 12
+  },
+  "medSenere": {
+    "rader": 66,
+    "dubletter": 5,
+    "unike": 61
+  }
+}

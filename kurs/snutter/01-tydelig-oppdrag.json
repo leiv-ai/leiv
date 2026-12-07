@@ -1,0 +1,659 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "01-tydelig-oppdrag",
+  "tittel": "Fra vagt til tydelig",
+  "beskrivelse": "Stopp et vagt svar, og gi Leiv et nytt oppdrag med mål, bakgrunn, format, avgrensning og eksempel.",
+  "varighet": 100,
+  "fiktiv": true,
+  "plakat": 5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Det vage oppdraget",
+      "stillbilde": 18.9
+    },
+    {
+      "start": 24,
+      "tittel": "Stopp",
+      "stillbilde": 30.5
+    },
+    {
+      "start": 34,
+      "tittel": "Fem byggesteiner",
+      "stillbilde": 63.4
+    },
+    {
+      "start": 70,
+      "tittel": "Resultatet",
+      "stillbilde": 84.5
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen Fra vagt til tydelig.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fra vagt til tydelig",
+          "undertittel": "Fem byggesteiner for gode oppdrag."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 87.5,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid Haugen, ph.d.-kandidat ved Nordlys universitet, skal skrive et innlegg til foreldre. Hun skriver: «Skriv noe om søvn.»"
+        },
+        {
+          "t": 8.9,
+          "tekst": "Leiv begynner på en lang og generell tekst om søvn."
+        },
+        {
+          "t": 18.0,
+          "tekst": "Ingrid trykker Stopp. Teksten stopper, og den dempede linjen «Stoppet» kommer under."
+        },
+        {
+          "t": 27.0,
+          "tekst": "Ingrid starter en ny samtale. Øverst i bildet viser filmen de fem byggesteinene som en huskeliste: mål, bakgrunn, format, avgrensning og eksempel. Huskelisten finnes bare i filmen."
+        },
+        {
+          "t": 36.6,
+          "tekst": "Hun skriver del for del, og byggesteinen lyser. Mål: «Lag en disposisjon til et innlegg på 300 ord for foreldre om skjermbruk og søvn hos ungdom.»"
+        },
+        {
+          "t": 41.0,
+          "tekst": "Bakgrunn: «Jeg er ph.d.-kandidat i folkehelse.» Format: «Punktform, bokmål i klarspråk.»"
+        },
+        {
+          "t": 48.4,
+          "tekst": "Avgrensning: «Ikke bruk tall jeg ikke har gitt deg.» Eksempel: «Bruk oppsettet i innlegg-mal.md.» Til slutt: «Spør hvis noe er uklart.»"
+        },
+        {
+          "t": 58.4,
+          "tekst": "Hun sender. Leiv leser innlegg-mal.md og spør om innlegget skal slutte med en oppfordring. Ingrid svarer: «Ja, én konkret oppfordring.»"
+        },
+        {
+          "t": 68,
+          "tekst": "Leiv svarer med disposisjonen «Når skjermen stjeler natten»: fire punkter og en oppfordring. Punktet om forskningen er uten tall, slik Ingrid ba om."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 5.0,
+          "zoom": 1
+        },
+        {
+          "t": 6.0,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 17.8,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 19.0,
+          "zoom": 1.36,
+          "fokus": [
+            1212,
+            578
+          ]
+        },
+        {
+          "t": 26.8,
+          "zoom": 1.36,
+          "fokus": [
+            1212,
+            578
+          ]
+        },
+        {
+          "t": 28.0,
+          "zoom": 1
+        },
+        {
+          "t": 32.0,
+          "zoom": 1
+        },
+        {
+          "t": 33.2,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 63.4,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 64.6,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            666
+          ]
+        },
+        {
+          "t": 87.5,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            666
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 20.2,
+          "punkt": [
+            1450,
+            700
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 21.0,
+          "mal": "app.stopp",
+          "handling": "klikk"
+        },
+        {
+          "t": 21.9,
+          "handling": "skjul"
+        },
+        {
+          "t": 28.4,
+          "punkt": [
+            760,
+            300
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 29.2,
+          "mal": "app.sidepanel.ny",
+          "handling": "klikk"
+        },
+        {
+          "t": 30.0,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.04,
+          "plass": [
+            320,
+            192,
+            1280,
+            704
+          ],
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Lag en disposisjon til et innlegg på 300 ord for …",
+                "t": 58.7
+              },
+              {
+                "tittel": "Skriv noe om søvn.",
+                "t": 8.9
+              },
+              {
+                "tittel": "Spørsmål til veiledermøtet"
+              },
+              {
+                "tittel": "Disposisjon til kapittel 2"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 6.2,
+                      "tekst": "Skriv noe om søvn.",
+                      "fart": 16
+                    },
+                    {
+                      "type": "send",
+                      "t": 8.6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 8.9,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Skriv noe om søvn.",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 8.9,
+                    "tekst": "Skriv noe om søvn."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 9.6,
+                    "strom": 3.4,
+                    "stoppet": 21.2,
+                    "tekst": "Søvn er en grunnleggende biologisk prosess som er viktig for både kropp og hjerne. Gjennom historien har mennesker sovet på mange ulike måter, og forskere har studert søvn i mange tiår. Søvnen deles ofte inn i flere stadier, og hvert stadium har sin egen funksjon."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv"
+                }
+              }
+            },
+            {
+              "fra": 29.5,
+              "overgang": "via",
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 36.7,
+                      "tekst": "Lag en disposisjon til et innlegg på 300 ord for foreldre om skjermbruk og søvn hos ungdom.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 41.1,
+                      "tekst": " Jeg er ph.d.-kandidat i folkehelse.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 44.5,
+                      "tekst": " Punktform, bokmål i klarspråk.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 48.5,
+                      "tekst": " Ikke bruk tall jeg ikke har gitt deg.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 52.5,
+                      "tekst": " Bruk oppsettet i innlegg-mal.md.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 56.5,
+                      "tekst": " Spør hvis noe er uklart.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 58.4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 58.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en disposisjon til et innlegg på 300 ord for …",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 58.7,
+                    "tekst": "Lag en disposisjon til et innlegg på 300 ord for foreldre om skjermbruk og søvn hos ungdom. Jeg er ph.d.-kandidat i folkehelse. Punktform, bokmål i klarspråk. Ikke bruk tall jeg ikke har gitt deg. Bruk oppsettet i innlegg-mal.md. Spør hvis noe er uklart."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 59.3,
+                    "tekst": "Jeg leser malen først."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 59.9,
+                    "ferdig": 61.2,
+                    "steg": [
+                      {
+                        "t": 59.9,
+                        "ferdig": 61.2,
+                        "verktoy": "Read",
+                        "fil": "innlegg-mal.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 61.4,
+                    "tekst": "Ett spørsmål før jeg begynner: Skal innlegget slutte med en oppfordring til foreldrene?"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 67.3,
+                    "tekst": "Ja, én konkret oppfordring."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 68,
+                    "strom": 12,
+                    "tekst": "**Når skjermen stjeler natten**\n\n1. **Innledning:** mange foreldre er usikre på skjermbruk om kvelden.\n2. **Hva skjer:** sen skjermbruk kan utsette leggetiden.\n3. **Forskningen:** hovedfunnene forklart med ord, uten tall.\n4. **Råd:** skjermfrie tider før leggetid.\n\n**Oppfordring:** Lag en skjermavtale sammen med ungdommen.",
+                    "markeringer": [
+                      {
+                        "id": "tall",
+                        "t": 77,
+                        "til": 84,
+                        "tekst": "uten tall",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 64.9,
+                      "tekst": "Ja, én konkret oppfordring.",
+                      "fart": 20
+                    },
+                    {
+                      "type": "send",
+                      "t": 67
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 5.0,
+              "plass": [
+                160,
+                28,
+                1600,
+                880
+              ],
+              "varighet": 1.0
+            }
+          ]
+        },
+        {
+          "type": "steg",
+          "id": "bygg",
+          "plass": [
+            380,
+            60,
+            1400,
+            200
+          ],
+          "flytt": [
+            {
+              "t": 0,
+              "plass": [
+                674,
+                50,
+                910,
+                130
+              ],
+              "varighet": 0.1
+            }
+          ],
+          "fra": 33.3,
+          "til": 58.6,
+          "retning": "rad",
+          "punkter": [
+            "Mål",
+            "Bakgrunn",
+            "Format",
+            "Avgrensning",
+            "Eksempel"
+          ],
+          "aktiv": [
+            {
+              "t": 36.6,
+              "indeks": 0
+            },
+            {
+              "t": 41.0,
+              "indeks": 1
+            },
+            {
+              "t": 44.4,
+              "indeks": 2
+            },
+            {
+              "t": 48.4,
+              "indeks": 3
+            },
+            {
+              "t": 52.4,
+              "indeks": 4
+            }
+          ],
+          "ferdig": [
+            {
+              "t": 41.0,
+              "indeks": 0
+            },
+            {
+              "t": 44.4,
+              "indeks": 1
+            },
+            {
+              "t": 48.4,
+              "indeks": 2
+            },
+            {
+              "t": 52.4,
+              "indeks": 3
+            },
+            {
+              "t": 56.4,
+              "indeks": 4
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 5.0,
+          "tekst": "Ingrid skal skrive et innlegg om søvn til foreldre."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.6,
+          "til": 14.1,
+          "tekst": "Et vagt oppdrag gir et vagt svar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.5,
+          "til": 17.9,
+          "tekst": "Leiv vet ikke hvem det er til."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 19.4,
+          "til": 22.8,
+          "tekst": "Går det feil vei? Trykk Stopp."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 23.2,
+          "til": 26.6,
+          "tekst": "Teksten som er skrevet, blir stående."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 28.1,
+          "til": 31.8,
+          "tekst": "Nå prøver Ingrid igjen i en ny samtale."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 33.4,
+          "til": 36.4,
+          "tekst": "Et godt oppdrag har fem byggesteiner."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 36.8,
+          "til": 40.6,
+          "tekst": "Si hva du vil ha."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 41.2,
+          "til": 44.0,
+          "tekst": "Si hvem du er."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 44.6,
+          "til": 48.0,
+          "tekst": "Si hvordan svaret skal se ut."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 48.6,
+          "til": 52.0,
+          "tekst": "Si hva Leiv ikke skal gjøre."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 52.6,
+          "til": 56.0,
+          "tekst": "Vis et eksempel Leiv kan følge."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 56.6,
+          "til": 60.4,
+          "tekst": "Ved store oppgaver: be Leiv spørre først."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 64.8,
+          "til": 67.8,
+          "tekst": "Leiv spør, og du bestemmer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 71.4,
+          "til": 76.4,
+          "tekst": "Nå vet Leiv hvem det er til, hva og hvor langt."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 76.9,
+          "til": 80.9,
+          "tekst": "Ingrid sjekker: ingen tall hun ikke har gitt."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 81.4,
+          "til": 86.0,
+          "tekst": "Nå har hun et utkast hun kan bygge videre på."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Forklar oppgaven som til en ny kollega. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Forklar oppgaven som til en ny kollega."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D1a, kontrollert av uavhengig kontrollør"
+  }
+}

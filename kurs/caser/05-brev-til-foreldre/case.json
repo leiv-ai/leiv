@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "05-godt-norsk",
+  "mappe": "Case 05 Brev til foreldre",
+  "tittel": "Brev til foreldre på bokmål og nynorsk",
+  "kort": "Et stivt brev om en spørreundersøkelse. Gjør det om til klarspråk på begge målformer, og se at alle datoene står igjen.",
+  "tid": 8,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "brev-foreldre-original.md", "sprakvask": false, "grunn": "bevisst kansellistil" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Les kilde/brev-foreldre-original.md. Skriv brevet om til klarspråk for foreldre, først på bokmål og så på nynorsk, og lagre begge i resultat/brev-foreldre-UTKAST.md med UTKAST på første linje. Det viktigste skal stå først, og hver versjon skal ha høyst 150 ord. Bruk ferdighetene Klarspråk og Nynorsk. Meningen, tallene, datoene og lovhenvisningen skal være de samme som i originalen. Vask begge versjonene med NB Borealis hvis den er tilgjengelig, og si fra hvis den ikke er det. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Begge versjonene sier først hva undersøkelsen er, og hva foreldrene må gjøre innen 8. januar 2027.",
+    "Alle tallene, datoene og lovhenvisningene fra originalen står i begge versjonene.",
+    "Klikker du på verktøylinjen over svaret, ser du «Fulgte …» for ferdighetene og «Språkvasket med NB Borealis», eller Leiv sier at teksten ikke er vasket.",
+    "Nynorskversjonen bruker nynorske ord hele veien, for eksempel «ikkje», «skulen» og «spørjeundersøkinga»."
+  ],
+  "fasit": [
+    "Tall og datoer som skal stå i begge versjonene: 8.–10. trinn, tre skoler, 11. januar 2027, 22. januar 2027, ca. 15 minutter og 8. januar 2027 (står som «8/1-27» i originalen).",
+    "Det samme gjelder personopplysningsloven § 8, personvernforordningen artikkel 6 nr. 1 bokstav e og telefonnummeret 012 34 567."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Lag en kontrolltabell",
+      "oppdrag": "Lag en kontrolltabell med kolonnene Tall eller dato, Original, Bokmål og Nynorsk, og vis om hvert tall og hver dato finnes i alle tre.",
+      "hvorfor": "Kontrollen etter vasken sammenligner bare teksten før og etter vasken, ikke med originalen."
+    },
+    {
+      "knapp": "Enklere språk",
+      "oppdrag": "Gjør bokmålsversjonen enda enklere for foreldre som ikke har norsk som førstespråk: korte setninger, vanlige ord, høyst 100 ord. Behold alle datoene.",
+      "hvorfor": "Det er målgruppen som avgjør hva som er klart språk."
+    },
+    {
+      "knapp": "Vask selv i Språkvask",
+      "type": "steg",
+      "gjor": "Kopier bokmålsversjonen fra svaret eller filen. Åpne «Språkvask» i sidepanelet. Lim teksten inn til venstre, velg «Bokmål» og «Klarspråk», og trykk «Vask». Står det «Kontroller: …» under feltene, ser du etter om tallet står i en annen form.",
+      "hvorfor": "Siden «Språkvask» viser kontrollvarselet direkte til deg. Har du ikke NB Borealis, hopper du over dette steget."
+    },
+    {
+      "knapp": "Snakk inn neste beskjed",
+      "type": "steg",
+      "gjor": "Klikk mikrofonen «Snakk» i skrivefeltet, og si: «Gjør nynorskversjonen litt mindre formell.» Les teksten i feltet før du sender.",
+      "hvorfor": "Tale blir tekst i feltet. Du ser og retter den før noe sendes."
+    }
+  ],
+  "refleksjon": [
+    "Fikk du et kontrollvarsel? Var det en ekte feil, eller samme dato skrevet på en annen måte?",
+    "Hvem bør lese nynorskversjonen før den sendes?"
+  ]
+}

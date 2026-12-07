@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "04-personvern-og-modellvalg",
+  "spor": "forskning",
+  "mappe": "Case 04 Anonymiser et intervju",
+  "tittel": "Anonymiser et intervju",
+  "kort": "Et intervju fra Ingrids prosjekt om søvn. Kan sitatene publiseres slik informasjonsskrivet lover?",
+  "tid": 10,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "intervju-elev-07.txt", "sprakvask": false, "grunn": "ordrett tale" },
+    { "navn": "informasjonsskriv-utdrag.md" }
+  ],
+  "krav": { "skrive": true, "lovdata": true },
+  "anbefaltModell": "lokal",
+  "oppdrag": "Les kilde/intervju-elev-07.txt og kilde/informasjonsskriv-utdrag.md. Lag resultat/intervju-07-anonymisert.md med UTKAST på første linje. Fjern eller gjør mer generelt alt som kan identifisere eleven, familien, skolen eller lærere, og kall eleven «informant 7». Behold det som er viktig for temaet søvn og skjermbruk. Avslutt med en tabell med kolonnene Opplysning, Endret til og Hvorfor, og vurder om sitatene kan publiseres slik informasjonsskrivet lover. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Navnene, skolen og øya er fjernet eller gjort generelle, og det samme gjelder ordføreren og skiskytingen, for eksempel «en idrett» og «en forelder med et offentlig verv».",
+    "Melatoninet er behandlet som en helseopplysning.",
+    "Vurderingen sier at alder, sted og idrett til sammen kan avsløre informanten, også uten navn.",
+    "Filene i kilde er uendret."
+  ],
+  "fasit": [
+    "Navn på eleven, læreren og skolen må ut. I et lite miljø kan også øya, skiskytingen og det offentlige vervet peke ut eleven.",
+    "Kontroller om alderen, reiseveien og detaljene om fritiden til sammen kan avsløre hvem eleven er.",
+    "Ikke ta med detaljer om melatonin hvis de kan røpe helseopplysninger om eleven. Et nytt navn som «informant 7» gjør ikke sitatene anonyme."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Velg to sitater",
+      "oppdrag": "Velg to sitater fra den anonymiserte versjonen som passer i en artikkel om søvn. Pek på detaljer som fortsatt kan avsløre informanten. Foreslå å utelate sitatet hvis risikoen er uklar.",
+      "hvorfor": "Det er sitatene som publiseres, så det er der kontrollen teller mest."
+    },
+    {
+      "knapp": "Pseudonymisert eller anonym?",
+      "oppdrag": "Slå opp personvernforordningen artikkel 4 nr. 5 og artikkel 89 nr. 1 i Lovdata. Forklar i tre setninger forskjellen på pseudonymisert og anonym, og hva resultat/intervju-07-anonymisert.md er.",
+      "hvorfor": "Pseudonymiserte data er fortsatt personopplysninger, og reglene gjelder fortsatt."
+    },
+    {
+      "knapp": "Lag en sjekkliste",
+      "oppdrag": "Lag resultat/sjekkliste-anonymisering.md med UTKAST på første linje: høyst ti punkter jeg kan bruke på de neste intervjuene. Ikke ta med noe fra dette intervjuet.",
+      "hvorfor": "Sjekklisten kan bli en egen ferdighet (se «Prosjekter og ferdigheter»)."
+    }
+  ],
+  "refleksjon": [
+    "Hva skulle vært avklart før et ekte intervju ble lest av en skymodell? Tenk på samtykket, datahåndteringsplanen og om tjenesten er godkjent.",
+    "Hvilken opplysning var vanskeligst å se at kunne avsløre informanten?"
+  ]
+}

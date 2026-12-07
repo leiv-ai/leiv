@@ -1,0 +1,242 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "20-adm-bare-overskriftene",
+  "tittel": "Bare overskriftene",
+  "beskrivelse": "Del bare overskriftene fra et delt ark, få en formel med norske navn, lim den inn selv og kontroller to rader.",
+  "varighet": 80.5,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Arket i skyen", "stillbilde": 15 },
+    { "start": 17.6, "tittel": "Spør Leiv", "stillbilde": 38 },
+    { "start": 50.2, "tittel": "Lim inn selv", "stillbilde": 56 },
+    { "start": 58.2, "tittel": "Kontroller to rader", "stillbilde": 67.5 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Bare overskriftene.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Bare overskriftene", "undertittel": "Formelhjelp uten å dele dataene." }
+      ]
+    },
+    {
+      "id": "ark",
+      "varighet": 13,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Fatima Ali, økonomirådgiver i Fjordvik kommune, har det delte arket utbetalinger-2026.xlsx i skyen, med saksnummer, navn, sone, stønadskode, dato og beløp." },
+        { "t": 4, "tekst": "Navnene og beløpene er taushetsbelagte. Fatima merker bare rad 1 med overskriftene og kopierer den." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 7.8, "zoom": 1 },
+        { "t": 8.8, "fokus": [960, 300], "zoom": 1.3 },
+        { "t": 12.4, "fokus": [960, 300], "zoom": 1.31, "kurve": "sine" },
+        { "t": 13, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 8.4, "mal": "ark.rad:1", "handling": "klikk" },
+        { "t": 9.2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [300, 90, 1320, 860],
+          "lag": 0,
+          "fra": 0.2,
+          "filnavn": "utbetalinger-2026.xlsx",
+          "ark": ["Utbetalinger"],
+          "statuslinje": "Delt mappe i skyen",
+          "kolonner": ["Saksnr", "Navn", "Sone", "Stønadskode", "Utbetalt", "Beløp"],
+          "format": ["tekst", "tekst", "tekst", "tall", "tekst", "tall"],
+          "desimaler": [0, 0, 0, 0, 0, 0],
+          "rader": [
+            ["S-1001", "Mona Hauge", "Nord", 320, "03.10.2026", 6200],
+            ["S-1002", "Jonas Lie", "Vest", 310, "04.10.2026", 4800],
+            ["S-1003", "Sara Moe", "Nord", 330, "06.10.2026", 1750],
+            ["S-1004", "Ali Rahimi", "Sør", 320, "07.10.2026", 7600],
+            ["S-1005", "Eva Strand", "Nord", 320, "10.10.2026", 6900],
+            ["S-1006", "Lars Vik", "Sentrum", 360, "11.10.2026", 10000],
+            ["S-1007", "Nina Holm", "Nord", 310, "12.10.2026", 4400],
+            ["S-1008", "Omar Said", "Vest", 320, "14.10.2026", 5200],
+            ["S-1009", "Ida Lund", "Nord", 320, "17.10.2026", 5900],
+            ["S-1010", "Tom Aas", "Sør", 350, "18.10.2026", 3350],
+            [null, null, null, null, "Husleie Nord", null]
+          ],
+          "uthev": [
+            { "t": 4, "til": 7.8, "omrade": "B2:F11", "stil": "varsel" },
+            { "t": 8.6, "til": 12.3, "omrade": "A1:F1", "stil": "ring" }
+          ]
+        },
+        { "type": "personkort", "navn": "Fatima Ali", "rolle": "Økonomirådgiver, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "bildetekst", "fra": 4.2, "til": 7.8, "tekst": "Navnene og beløpene skal ikke deles." },
+        { "type": "bildetekst", "fra": 8.8, "til": 12.3, "tekst": "Kopier bare rad 1 med overskriftene." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 32,
+      "alt": [
+        { "t": 0, "tekst": "Leiv-vinduet. Fatima limer inn overskriftene: Norsk Excel. A Saksnr, B Navn, C Sone, D Stønadskode, E Utbetalt, F Beløp. Data i rad 2–11." },
+        { "t": 3.6, "tekst": "Hun skriver: Gi meg en formel som summerer Beløp når Sone er Nord og Stønadskode er 320. Forklar den del for del." },
+        { "t": 10.6, "tekst": "Leiv svarer med formelen =SUMMER.HVIS.SETT($F$2:$F$11;$C$2:$C$11;\"Nord\";$D$2:$D$11;320) og en tabell som forklarer hver del: hva som summeres, og de to vilkårene." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.8, "zoom": 1 },
+        { "t": 2, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 9.8, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 10.8, "zoom": 1 },
+        { "t": 12.4, "zoom": 1 },
+        { "t": 13.6, "fokus": [1100, 330], "zoom": 1.58 },
+        { "t": 19.6, "fokus": [1100, 330], "zoom": 1.59, "kurve": "sine" },
+        { "t": 20.8, "fokus": [1100, 330], "zoom": 1.58 },
+        { "t": 30.6, "fokus": [1100, 330], "zoom": 1.59, "kurve": "sine" },
+        { "t": 31.8, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.6, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 1.2, "handling": "skjul" },
+        { "t": 9.4, "mal": "app.send", "handling": "klikk" },
+        { "t": 10, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Budsjett 2027"],
+            "samtaler": [
+              { "tittel": "Gi meg en formel som summerer Beløp når …", "t": 9.7 },
+              { "tittel": "Månedsrapport november" },
+              { "tittel": "Fakturaer fra oktober" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Økonomi",
+                  "hendelser": [
+                    { "type": "skriv", "t": 1, "tekst": "Norsk Excel. A Saksnr, B Navn, C Sone, D Stønadskode, E Utbetalt, F Beløp. Data i rad 2–11. ", "fart": 120 },
+                    { "type": "skriv", "t": 3.8, "tekst": "Gi meg en formel som summerer Beløp når Sone er Nord og Stønadskode er 320. Forklar den del for del.", "fart": 30 },
+                    { "type": "send", "t": 9.4 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 9.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Gi meg en formel som summerer Beløp når …",
+                "mappe": "Økonomi",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 9.7,
+                    "tekst": "Norsk Excel. A Saksnr, B Navn, C Sone, D Stønadskode, E Utbetalt, F Beløp. Data i rad 2–11. Gi meg en formel som summerer Beløp når Sone er Nord og Stønadskode er 320. Forklar den del for del."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 10.4,
+                    "tekst": "Lim inn denne formelen i norsk Excel:\n\n`=SUMMER.HVIS.SETT($F$2:$F$11;$C$2:$C$11;\"Nord\";$D$2:$D$11;320)`\n\n| Del | Betyr |\n|---|---|\n| SUMMER.HVIS.SETT | Summerer med flere vilkår (SUMIFS) |\n| $F$2:$F$11 | Tallene som summeres: Beløp |\n| $C$2:$C$11;\"Nord\" | Vilkår 1: Sone er Nord |\n| $D$2:$D$11;320 | Vilkår 2: Stønadskode er 320 |\n\nKontroller svaret på to rader du regner selv."
+                  }
+                ],
+                "skrivefelt": { "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" }, "mappe": "Økonomi" }
+              }
+            }
+          ]
+        },
+        { "type": "utheving", "mal": "app.s2.avsnitt:1", "fra": 14, "til": 19.6, "stil": "ring", "farge": "fokus" },
+        { "type": "bildetekst", "fra": 2.1, "til": 5.4, "tekst": "Lim inn overskriftene, ikke dataene." },
+        { "type": "bildetekst", "fra": 5.7, "til": 9.6, "tekst": "Si med ord hva formelen skal gjøre." },
+        { "type": "bildetekst", "fra": 14.4, "til": 19.4, "tekst": "Norske navn og semikolon." },
+        { "type": "bildetekst", "fra": 21.2, "til": 25.6, "tekst": "Hver del er forklart." },
+        { "type": "bildetekst", "fra": 26.2, "til": 30.6, "tekst": "Ingen navn eller beløp har forlatt arket." }
+      ]
+    },
+    {
+      "id": "lim",
+      "varighet": 23,
+      "alt": [
+        { "t": 0, "tekst": "Tilbake i det delte arket klikker Fatima på F12, ved siden av Husleie Nord, og limer inn formelen. Formellinjen viser formelen, og cellen viser 19 000." },
+        { "t": 8, "tekst": "Hun kontrollerer rad 2: Nord og 320, 6 200 kroner. Den skal være med." },
+        { "t": 12.6, "tekst": "Rad 4: Nord, men kode 330. Den skal ikke være med. 6 200 + 6 900 + 5 900 = 19 000. Formelen stemmer." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 7, "zoom": 1 },
+        { "t": 8, "fokus": [960, 520], "zoom": 1.2 },
+        { "t": 22.3, "fokus": [960, 520], "zoom": 1.21, "kurve": "sine" },
+        { "t": 23, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.8, "mal": "ark.celle:F12", "handling": "klikk" },
+        { "t": 1.4, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [300, 90, 1320, 860],
+          "lag": 0,
+          "filnavn": "utbetalinger-2026.xlsx",
+          "ark": ["Utbetalinger"],
+          "statuslinje": "Delt mappe i skyen",
+          "kolonner": ["Saksnr", "Navn", "Sone", "Stønadskode", "Utbetalt", "Beløp"],
+          "format": ["tekst", "tekst", "tekst", "tall", "tekst", "tall"],
+          "desimaler": [0, 0, 0, 0, 0, 0],
+          "rader": [
+            ["S-1001", "Mona Hauge", "Nord", 320, "03.10.2026", 6200],
+            ["S-1002", "Jonas Lie", "Vest", 310, "04.10.2026", 4800],
+            ["S-1003", "Sara Moe", "Nord", 330, "06.10.2026", 1750],
+            ["S-1004", "Ali Rahimi", "Sør", 320, "07.10.2026", 7600],
+            ["S-1005", "Eva Strand", "Nord", 320, "10.10.2026", 6900],
+            ["S-1006", "Lars Vik", "Sentrum", 360, "11.10.2026", 10000],
+            ["S-1007", "Nina Holm", "Nord", 310, "12.10.2026", 4400],
+            ["S-1008", "Omar Said", "Vest", 320, "14.10.2026", 5200],
+            ["S-1009", "Ida Lund", "Nord", 320, "17.10.2026", 5900],
+            ["S-1010", "Tom Aas", "Sør", 350, "18.10.2026", 3350],
+            [null, null, null, null, "Husleie Nord", null]
+          ],
+          "valgt": [{ "t": 1, "celle": "F12" }],
+          "formler": [{ "t": 1.6, "celle": "F12", "tekst": "=SUMMER.HVIS.SETT($F$2:$F$11;$C$2:$C$11;\"Nord\";$D$2:$D$11;320)", "resultat": 19000, "fart": 40 }],
+          "uthev": [
+            { "t": 8.2, "til": 12.4, "omrade": "A2:F2", "stil": "fyll" },
+            { "t": 12.8, "til": 17.2, "omrade": "A4:F4", "stil": "ring" },
+            { "t": 17.4, "til": 22.2, "omrade": "F12", "stil": "fyll" }
+          ]
+        },
+        { "type": "stempel", "tekst": "✓ Kontrollert", "plass": [1330, 500, 280, 80], "farge": "ok", "fra": 18 },
+        { "type": "bildetekst", "fra": 1.6, "til": 6.8, "tekst": "Du limer inn formelen selv." },
+        { "type": "bildetekst", "fra": 8.4, "til": 12.4, "tekst": "Rad 2: Nord og 320. Skal være med." },
+        { "type": "bildetekst", "fra": 12.8, "til": 17.2, "tekst": "Rad 4: Nord, men 330. Skal ikke med." },
+        { "type": "bildetekst", "fra": 17.4, "til": 22.2, "tekst": "6 200 + 6 900 + 5 900 = 19 000." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Del overskriftene, ikke dataene. Kontroller formelen selv. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Del overskriftene, ikke dataene. Kontroller formelen selv." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "K2, kontrollert av forfatteren mot appen og kontaktarket" }
+}

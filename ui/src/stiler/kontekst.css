@@ -1,0 +1,129 @@
+/* =====================================================================
+   Leiv – kontekstpanelet (DESIGN.md §5.4)
+   Rammen: .apen = fast kolonne til høyre med hårstrek, .overlegg = flytende fra høyre,
+   .ark = bunnark på mobil. Panelet: små overskrifter, rader uten kort-rammer.
+   ===================================================================== */
+
+/* ---------- Rammen (eies av Samtale.tsx) ---------- */
+.kontekst-ramme { display: flex; flex-direction: column; min-height: 0; background: var(--flate); }
+.kontekst-ramme:focus { outline: none; }
+.kontekst-ramme > .kontekstpanel { flex: 1; min-height: 0; }
+
+/* Fast kolonne (bred skjerm) */
+.kontekst-ramme.apen { flex: none; width: 320px; border-left: 1px solid var(--linje); }
+
+/* Flytende fra høyre (middels skjerm) */
+.kontekst-ramme.overlegg {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 40;
+  width: min(320px, calc(100% - 16px));
+  border: 1px solid var(--linje);
+  border-radius: var(--r-l);
+  box-shadow: var(--skygge-pop);
+  overflow: hidden;
+  animation: kt-inn-hoyre 0.16s ease-out;
+}
+
+/* Bunnark (mobil) */
+.kontekst-ramme.ark {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  max-height: 85vh;
+  max-height: 85dvh;
+  border-top: 1px solid var(--linje);
+  border-radius: 16px 16px 0 0;
+  box-shadow: var(--skygge-modal);
+  overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: kt-inn-bunn 0.2s ease-out;
+}
+
+/* Klikk utenfor lukker. Overlegg: usynlig. Ark: dempet bakgrunn. */
+.kontekst-bakgrunn.overlegg { position: absolute; inset: 0; z-index: 39; }
+.kontekst-bakgrunn.ark { position: fixed; inset: 0; z-index: 84; background: rgba(6, 19, 40, 0.4); animation: inn 0.12s ease-out; }
+
+@keyframes kt-inn-hoyre { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes kt-inn-bunn { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
+/* ---------- Panelet ---------- */
+.kontekstpanel { display: flex; flex-direction: column; min-height: 0; height: 100%; color: var(--tekst); }
+
+.kt-hode { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 48px; padding: 0 10px 0 18px; flex: none; }
+.kt-hode h2 { margin: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -0.005em; }
+.knapp.kt-lukk { color: var(--dempet); }
+.knapp.kt-lukk:hover:not(:disabled) { color: var(--tekst); }
+.kontekst-ramme.ark .kt-hode { height: 52px; }
+
+.kt-kropp { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 10px 20px; scrollbar-width: thin; overscroll-behavior: contain; }
+
+.kt-seksjon + .kt-seksjon { margin-top: 18px; }
+.kt-overskrift { margin: 0; padding: 0 8px; height: 26px; display: flex; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; color: var(--dempet); }
+
+.kt-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+
+/* Rad: ikon, navn, handling til høyre */
+.kt-rad { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 4px 0 8px; border-radius: var(--r-s); font-size: 13.5px; color: var(--tekst-2); }
+.kt-ikon { display: inline-grid; place-items: center; width: 16px; flex: none; color: var(--dempet); }
+.kt-navn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kt-tillegg { margin-left: 8px; font-size: 12.5px; color: var(--dempet); }
+/* En tillatelse med merke («kan kjøre programmer»): navnet på én linje (mellomrom står som i kommandoen), merket under i signalfargen. */
+.kt-navn.kt-med-merke { display: flex; flex-direction: column; padding: 4px 0; white-space: normal; }
+/* Tegnene i en lagret kommando står i den rekkefølgen skallet leser dem, også med hebraiske eller arabiske bokstaver, som
+   på kortet (`.logg-kommando-linje` i samtale.css). */
+.kt-navn-tekst { overflow: hidden; text-overflow: ellipsis; white-space: pre; unicode-bidi: bidi-override; direction: ltr; }
+.kt-merke { font-size: 12px; color: var(--signal); }
+/* Hele kommandoen under «Vis hele kommandoen»: tegn for tegn, med linjeskift, og rullbar når den er lang. */
+.kt-hel { font-size: 12px; color: var(--dempet); }
+.kt-hel > summary { cursor: pointer; width: fit-content; }
+.kt-hel > pre { margin: 4px 0 0; max-height: 160px; overflow: auto; white-space: pre; font-family: var(--font-mono); font-size: 12px; color: var(--tekst); unicode-bidi: bidi-override; direction: ltr; }
+.knapp.kt-handling { flex: none; height: 26px; padding: 0 8px; font-size: 12.5px; font-weight: 500; color: var(--dempet); }
+.knapp.kt-handling:hover:not(:disabled) { color: var(--tekst); }
+.kt-rad.utilgjengelig .kt-navn { color: var(--dempet); }
+.kt-rad.utilgjengelig .kt-tillegg { color: var(--varsel); }
+
+/* Filer: filtypeflis, navn, «+» / hake */
+.kt-fil .filtype { width: 20px; height: 20px; font-size: 7.5px; border-radius: 4px; }
+.kt-fil { padding-left: 6px; }
+.kt-fil:hover { background: var(--flate-hover); }
+.kt-fil .kt-navn { color: var(--tekst); }
+.kt-legg-ved.knapp.ikonknapp.liten { width: 26px; height: 26px; color: var(--dempet); }
+.kt-legg-ved.knapp:hover:not(:disabled) { color: var(--tekst); background: var(--flate-3); }
+.kt-lagt-ved { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; color: var(--marine-700); }
+.kt-linje { margin: 0; display: flex; align-items: center; min-height: 30px; padding: 0 8px 0 34px; font-size: 13px; color: var(--dempet); }
+/* «Styrke: Høy · Ultracode på» rett under modellnavnet. */
+.kt-linje.kt-styrke { min-height: 22px; margin-top: -4px; font-size: 12.5px; }
+
+/* Overskrift med ⓘ (Verktøy) */
+.kt-overskrift-rad { display: flex; align-items: center; gap: 0; }
+.kt-overskrift-rad .info-knapp { width: 22px; height: 22px; }
+.kt-overskrift-rad .info-knapp svg { width: 14px; height: 14px; }
+.kt-info .info-boble { max-width: min(280px, calc(100vw - 32px)); }
+
+/* Tilgang: «Spør først» rolig, «Full tilgang» i rødt (DESIGN.md §1, punkt 4) */
+.kt-tilgang .kt-navn { color: var(--tekst); }
+.kt-tilgang.full .kt-ikon, .kt-tilgang.full .kt-navn { color: var(--signal); }
+
+/* Brytere: hele raden er klikkbar */
+.kt-bryterrad { cursor: pointer; padding-right: 8px; }
+.kt-bryterrad:hover { background: var(--flate-hover); }
+.kt-bryterrad .kt-navn { color: var(--tekst); }
+.kt-bryterrad.av .kt-navn, .kt-bryterrad.av .kt-ikon { color: var(--dempet); }
+.kt-bryterrad.fast { cursor: default; }
+.kt-bryterrad.fast:hover { background: transparent; }
+.kt-bryterrad .bryter { flex: none; width: 32px; height: 18px; }
+.kt-bryterrad .bryter::after { width: 14px; height: 14px; }
+.kt-bryterrad .bryter[aria-checked="true"]::after { left: 16px; }
+.kt-bryterrad .bryter[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.kt-bryterrad .bryter:focus-visible { border-radius: 999px; outline-offset: 2px; }
+
+/* Mobil: litt høyere rader for fingre */
+@media (max-width: 860px) {
+  .kt-rad { min-height: 40px; }
+  .kt-kropp { padding-bottom: 24px; }
+}

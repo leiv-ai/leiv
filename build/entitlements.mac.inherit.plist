@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Rettighetene for hjelpeprosessene i Leiv.app (Leiv Helper, Renderer, GPU og Plugin) og de andre signerte filene i appen.
+  Sidene i vinduet kjører JavaScript i Renderer, så V8 trenger allow-jit også der. Ingen andre rettigheter: hjelperne laster
+  bare biblioteker som er signert sammen med appen, og mikrofonen tilskrives hovedprogrammet.
+-->
+<plist version="1.0">
+  <dict>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+  </dict>
+</plist>

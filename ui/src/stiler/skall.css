@@ -1,0 +1,108 @@
+/* =====================================================================
+   Leiv – appskall: sidepanel (Leiv, meny, prosjekter, samtaler) + innhold.
+   Minimalt: lite tekst, ett ord per menypunkt, ingen toppstripe.
+   ===================================================================== */
+
+.app { display: grid; grid-template-columns: var(--venstre-bredde) minmax(0, 1fr); height: 100%; min-height: 0; transition: grid-template-columns 0.18s ease; }
+
+/* Hopp til innhold: usynlig til den får fokus fra tastaturet. */
+.hopp-lenke { position: fixed; left: 8px; top: 8px; z-index: 200; padding: 8px 14px; border-radius: var(--r-s); background: var(--flate); color: var(--tekst); font-weight: 600; font-size: 14px; text-decoration: none; transform: translateY(-200%); }
+.hopp-lenke:focus { transform: none; box-shadow: var(--skygge-pop); }
+
+/* ---------- Sidepanel ---------- */
+.sidepanel { display: flex; flex-direction: column; min-height: 0; background: var(--flate-2); border-right: 1px solid var(--linje); overflow: hidden; }
+.sidepanel-topp { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 10px 0 16px; flex: none; }
+/* Merket: ikonet (egen avrundet form i SVG-en) og ordmerket «Leiv» (konturer i currentColor, se Ordmerke i Felles.tsx).
+   --lv-prikk er fargen på ledestjernen over i-en i små størrelser: minst 3:1 mot sidepanelflaten i begge temaer. */
+.merke { display: inline-flex; align-items: center; gap: 10px; color: var(--tekst); text-decoration: none; min-width: 0; border-radius: var(--r-s);
+  --lv-prikk: #0E97A6; --lv-prikk-1: #0B8C93; --lv-prikk-2: #0E9AA0; --lv-prikk-3: #12A8AC; --lv-prikk-4: #1FC8B4; }
+:root[data-tema="mork"] .merke { --lv-prikk: #3ED6CF; --lv-prikk-1: #1FC8B4; --lv-prikk-2: #2FD3C6; --lv-prikk-3: #3ED6CF; --lv-prikk-4: #7FF0E6; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="lys"]) .merke { --lv-prikk: #3ED6CF; --lv-prikk-1: #1FC8B4; --lv-prikk-2: #2FD3C6; --lv-prikk-3: #3ED6CF; --lv-prikk-4: #7FF0E6; } }
+.merke:focus-visible { outline-offset: 4px; }
+.merke .logo svg { display: block; }
+.merke-navn { display: inline-flex; }
+.merke-navn .ordmerke svg { display: block; }
+.sammenslaa .ikon { width: 18px; height: 18px; color: var(--dempet); }
+/* Rød prikk på knappen som viser sidepanelet / menyen: noe venter på deg der inne. */
+.venter-merke { position: relative; }
+.venter-merke::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--rod-600); box-shadow: 0 0 0 2px var(--flate-2); }
+.mobiltopp .venter-merke::after { top: 6px; right: 6px; box-shadow: 0 0 0 2px var(--flate); }
+
+.meny-hoved { display: flex; flex-direction: column; gap: 1px; padding: 4px 8px 10px; flex: none; }
+.menypunkt { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: var(--r-s); color: var(--tekst-2); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; border: 0; background: none; width: 100%; text-align: left; }
+.menypunkt .ikon { width: 18px; height: 18px; color: var(--dempet); }
+.menypunkt:hover { background: var(--flate-hover); color: var(--tekst); }
+.menypunkt.aktiv { background: var(--flate-3); color: var(--tekst); font-weight: 600; }
+.menypunkt.aktiv .ikon { color: var(--marine-700); }
+.menypunkt .tekst { overflow: hidden; text-overflow: ellipsis; }
+.menypunkt.ny { color: var(--tekst); font-weight: 600; margin-bottom: 4px; }
+.pluss-sirkel { width: 22px; height: 22px; border-radius: 50%; background: var(--primar); color: #fff; display: grid; place-items: center; flex: none; margin-left: -2px; }
+.pluss-sirkel .ikon { width: 14px; height: 14px; color: #fff; stroke-width: 2.2; }
+
+.sidepanel-lister { flex: 1; overflow-y: auto; min-height: 0; padding: 4px 8px 12px; scrollbar-width: thin; }
+.liste-seksjon + .liste-seksjon { margin-top: 14px; }
+.liste-hode { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 2px 8px; height: 28px; }
+.liste-hode h2 { font-size: 12px; font-weight: 600; color: var(--dempet); margin: 0; letter-spacing: 0.01em; }
+.liste-hode .ikon { width: 15px; height: 15px; color: var(--dempet); }
+.listepunkt { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: var(--r-s); color: var(--tekst-2); text-decoration: none; font-size: 13.5px; border: 0; background: none; width: 100%; text-align: left; }
+.listepunkt .ikon { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.listepunkt .tekst { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.listepunkt:hover { background: var(--flate-hover); color: var(--tekst); }
+.listepunkt.aktiv { background: var(--flate-3); color: var(--tekst); font-weight: 500; }
+.listepunkt .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+.listepunkt.mer { color: var(--dempet); font-size: 13px; }
+.sidepanel-prosjekt { display: flex; align-items: center; padding-right: 2px; border-radius: var(--r-s); }
+.sidepanel-prosjekt:hover { background: var(--flate-hover); }
+.sidepanel-prosjekt.aktiv { background: var(--flate-3); }
+.sidepanel-prosjekt .listepunkt { flex: 1; min-width: 0; background: none; }
+.sidepanel-prosjekt .svar-meny-ramme { flex: none; }
+
+.sidepanel-bunn { padding: 8px; border-top: 1px solid var(--linje); flex: none; }
+.borealis-prikk { margin-left: auto; }
+
+/* Sammenslått (bare bred skjerm): bare ikoner. Knappen som viser panelet igjen står under logoen.
+   Velgerne treffer bare tekstspennene i menyen – ikke knapper med varianten .knapp.tekst. */
+@media not all and (max-width: 860px) {
+  .app.sammenslatt { grid-template-columns: 56px minmax(0, 1fr); }
+  .app.sammenslatt .sidepanel .menypunkt > .tekst,
+  .app.sammenslatt .sidepanel .merke-navn,
+  .app.sammenslatt .sidepanel-lister { display: none; }
+  .app.sammenslatt .sidepanel-topp { flex-direction: column; justify-content: center; gap: 8px; height: auto; padding: 15px 0 6px; }
+  .app.sammenslatt .merke { gap: 0; }
+  .app.sammenslatt .meny-hoved, .app.sammenslatt .sidepanel-bunn { padding-left: 8px; padding-right: 8px; }
+  .app.sammenslatt .menypunkt { justify-content: center; padding: 0; }
+  .app.sammenslatt .sidepanel-bunn { margin-top: auto; }
+  .app.sammenslatt .borealis-prikk { position: absolute; margin: 0; transform: translate(10px, -9px); }
+  .app.sammenslatt .sidepanel-bunn .menypunkt { position: relative; }
+}
+
+/* ---------- Innhold ---------- */
+.hovedinnhold { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--flate); }
+.hovedinnhold:focus { outline: none; } /* får fokus fra «Hopp til innhold» */
+.mobiltopp { display: none; }
+
+/* Vanlige sider */
+.side { flex: 1; overflow-y: auto; min-height: 0; }
+.side-innhold { max-width: 1040px; margin: 0 auto; padding: 40px 32px 80px; }
+.side-innhold.smal { max-width: 760px; }
+.side-topp { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.side-topp h1 { margin: 0; font-size: 24px; }
+.side-topp p { color: var(--dempet); margin: 4px 0 0; max-width: 640px; font-size: 14px; }
+
+.skuff-bakgrunn { display: none; }
+
+/* ---------- Smal skjerm og mobil ---------- */
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  /* Lukket skuff er skjult for tastatur og skjermleser (også inert fra App), åpen skuff er en modal. */
+  .sidepanel { position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); z-index: 90; transform: translateX(-102%); visibility: hidden; transition: transform 0.2s ease, visibility 0s linear 0.2s; }
+  .sidepanel.apen { transform: none; visibility: visible; box-shadow: var(--skygge-modal); transition: transform 0.2s ease; }
+  .sammenslaa { display: none; }
+  .skuff-bakgrunn { display: block; position: fixed; inset: 0; background: rgba(6, 19, 40, 0.4); z-index: 80; }
+  .mobiltopp { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 8px; border-bottom: 1px solid var(--linje); background: var(--flate); flex: none; }
+  .side-innhold { padding: 20px 16px 48px; }
+}
+
+/* Mens en side lastes (React.lazy): rolig, tom flate. I veiviseren er den mørk som himmelen. */
+.side-laster { flex: 1; min-height: 0; }
+.side-laster.mork { height: 100%; background: #03060f; }

@@ -1,0 +1,478 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "09-adm-saksframlegget",
+  "tittel": "Saksframlegget",
+  "beskrivelse": "Lag et saksframlegg med forslaget først, be om alle tall og hvor de kommer fra, og legg selv inn kilden som mangler.",
+  "varighet": 112.5,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Saken", "stillbilde": 12.5 },
+    { "start": 16, "tittel": "Strukturen", "stillbilde": 52.5 },
+    { "start": 56, "tittel": "Forsvarlig utredet", "stillbilde": 65.5 },
+    { "start": 72, "tittel": "Hvert tall med kilde", "stillbilde": 103 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Saksframlegget.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Saksframlegget", "undertittel": "Forslaget først, og kilde for hvert tall." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 38.5,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Tor Eide, utvalgssekretær i Fjordvik kommune, har prosjektet Kulturskolen – flere elevplasser åpent i Leiv." },
+        { "t": 4.6, "tekst": "Over Leiv åpner han prosjektmappen med kulturskolen-2026.csv, notat-fra-rektor.docx og venteliste.csv." },
+        { "t": 11.2, "tekst": "Tor skriver i prosjektet: Lag utkast til saksframlegg om 20 nye elevplasser. Bruk ferdigheten Saksframlegg og notat." },
+        { "t": 15.6, "tekst": "Resten av oppdraget: Forslag til vedtak først, og kilde for hvert tall. Merk UTKAST." },
+        { "t": 19.4, "tekst": "Tor åpner verktøylinjen. Leiv følger ferdigheten, leser de tre filene, slår opp kommuneloven § 13-1 og språkvasker med NB Borealis." },
+        { "t": 28.2, "tekst": "Leiv ber om lov til å opprette saksframlegg-UTKAST.md. Tor klikker Vis. Forhåndsvisningen starter med forslaget til vedtak." },
+        { "t": 37.2, "tekst": "Tor klikker Tillat. Utkastet er lagret." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 5, "zoom": 1 },
+        { "t": 6.2, "mal": "map", "zoom": 1.25 },
+        { "t": 9.6, "mal": "map", "zoom": 1.26, "kurve": "sine" },
+        { "t": 10.8, "zoom": 1 },
+        { "t": 11.4, "zoom": 1 },
+        { "t": 12.6, "mal": "app.prosjekt.ny", "zoom": 1.4 },
+        { "t": 18.6, "mal": "app.prosjekt.ny", "zoom": 1.4, "kurve": "sine" },
+        { "t": 19.6, "zoom": 1 },
+        { "t": 21.4, "zoom": 1 },
+        { "t": 22.6, "fokus": [1000, 470], "zoom": 1.4 },
+        { "t": 29.4, "fokus": [1000, 470], "zoom": 1.4, "kurve": "sine" },
+        { "t": 30.4, "zoom": 1 },
+        { "t": 32.6, "zoom": 1 },
+        { "t": 33.8, "mal": "app.godkjenning", "zoom": 1.35 },
+        { "t": 37.4, "mal": "app.godkjenning", "zoom": 1.36, "kurve": "sine" },
+        { "t": 38.4, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 11.2, "mal": "app.prosjekt.ny", "handling": "klikk" },
+        { "t": 11.8, "handling": "skjul" },
+        { "t": 18.4, "mal": "app.prosjekt.send", "handling": "klikk" },
+        { "t": 19, "handling": "skjul" },
+        { "t": 20.8, "mal": "app.v1.linje", "handling": "klikk" },
+        { "t": 21.4, "handling": "skjul" },
+        { "t": 32.4, "mal": "app.godkjenning.vis", "handling": "klikk" },
+        { "t": 37.2, "mal": "app.godkjenning.tillat", "handling": "klikk" },
+        { "t": 37.8, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.2,
+          "flytt": [
+            { "t": 0, "plass": [304, 184, 1312, 708], "varighet": 0.01 },
+            { "t": 3.9, "plass": "vindu", "varighet": 0.8 }
+          ],
+          "sidepanel": {
+            "prosjekter": ["Kulturskolen – flere elevplasser", "Oppvekstutvalget"],
+            "samtaler": [
+              { "tittel": "Innkalling til oppvekstutvalget" },
+              { "tittel": "Referat fra avdelingsmøtet" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "visning": {
+                "type": "prosjekt",
+                "navn": "Kulturskolen – flere elevplasser",
+                "mappe": "kulturskolen-elevplasser",
+                "samtaler": ["Oversikt over ventelisten"],
+                "skrivefelt": {
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 12.6,
+                      "tekst": "Lag utkast til saksframlegg om 20 nye elevplasser. Bruk ferdigheten Saksframlegg og notat. Forslag til vedtak først, og kilde for hvert tall. Merk UTKAST.",
+                      "fart": 38
+                    },
+                    { "type": "send", "t": 18.4 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 18.7,
+              "overgang": "via",
+              "aktiv": "prosjekt:Kulturskolen – flere elevplasser",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag utkast til saksframlegg om 20 nye elevplasser. Bruk …",
+                "mappe": "kulturskolen-elevplasser",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 18.7,
+                    "tekst": "Lag utkast til saksframlegg om 20 nye elevplasser. Bruk ferdigheten Saksframlegg og notat. Forslag til vedtak først, og kilde for hvert tall. Merk UTKAST."
+                  },
+                  { "type": "leiv", "id": "s1", "t": 19.4, "tekst": "Jeg følger ferdigheten, leser filene i prosjektet og skriver utkastet." },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 20,
+                    "ferdig": 37.4,
+                    "utfoldet": 20.95,
+                    "steg": [
+                      { "t": 20, "verktoy": "last_ferdighet", "ferdighet": "Saksframlegg og notat" },
+                      { "t": 20.6, "verktoy": "list_mappe" },
+                      { "t": 21.2, "verktoy": "les_fil", "fil": "kulturskolen-2026.csv" },
+                      { "t": 21.8, "verktoy": "les_fil", "fil": "notat-fra-rektor.docx" },
+                      { "t": 22.4, "verktoy": "les_fil", "fil": "venteliste.csv" },
+                      { "t": 23.2, "verktoy": "hent_paragraf", "lov": "kommuneloven", "paragraf": "13-1" },
+                      { "t": 25, "verktoy": "sprakvask", "ferdig": 27.4 },
+                      { "t": 27.8, "verktoy": "skriv_fil", "fil": "saksframlegg-UTKAST.md" }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 28.2,
+                    "verktoy": "skriv_fil",
+                    "fil": "saksframlegg-UTKAST.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 32.55,
+                      "innhold": "## UTKAST: Saksframlegg om 20 nye elevplasser i kulturskolen\n\n### Forslag til vedtak\n1. Kommunestyret vedtar 20 nye elevplasser i kulturskolen fra høsten 2027.\n2. Kostnaden på 328 000 kr i året dekkes av [post].\n\n### Saksopplysninger\n86 barn står på venteliste (venteliste.csv, rad 2–5). Ventetiden er i snitt 14 måneder.\n\n### Økonomiske konsekvenser\n| Tall | Kilde |\n|---|---|\n| 16 400 kr per elevplass | notat-fra-rektor.docx |\n| 328 000 kr i året | Utregning: 20 × 16 400 kr |\n| Lønn: 118 400 kr over budsjett i 2026 | kulturskolen-2026.csv, rad 2 |\n\n### Vurdering\nFlere plasser gir kortere ventetid. Alternativene er 10 nye plasser eller dagens tilbud."
+                    },
+                    "svar": { "t": 37.2, "valg": "tillat" }
+                  },
+                  { "type": "leiv", "id": "s2", "t": 37.9, "tekst": "Utkastet er lagret i **saksframlegg-UTKAST.md**." }
+                ],
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "kulturskolen-elevplasser"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [1000, 296, 760, 344],
+          "lag": 3,
+          "fra": 4.6,
+          "til": 10.4,
+          "sti": "~/Leiv/kulturskolen-elevplasser",
+          "filer": [
+            { "navn": "kulturskolen-2026.csv", "storrelse": "1 kB" },
+            { "navn": "notat-fra-rektor.docx", "storrelse": "24 kB" },
+            { "navn": "venteliste.csv", "storrelse": "1 kB" }
+          ]
+        },
+        { "type": "personkort", "navn": "Tor Eide", "rolle": "Utvalgssekretær, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "utheving", "mal": "app.godkjenning", "fra": 30.4, "til": 32.2, "stil": "ring", "farge": "signal" },
+        { "type": "bildetekst", "fra": 0.9, "til": 4.4, "tekst": "Tor skal lage sak til kommunestyret." },
+        { "type": "bildetekst", "fra": 6.2, "til": 9.8, "tekst": "Tallene ligger i tre filer i prosjektmappen." },
+        { "type": "bildetekst", "fra": 12.8, "til": 16.8, "tekst": "Tor ber Leiv bruke ferdigheten Saksframlegg og notat." },
+        { "type": "bildetekst", "fra": 17, "til": 21.4, "tekst": "Be om forslaget først og en kilde for hvert tall." },
+        { "type": "bildetekst", "fra": 22.8, "til": 26.4, "tekst": "Leiv leser filene og slår opp kommuneloven." },
+        { "type": "bildetekst", "fra": 26.8, "til": 30.9, "tekst": "Saken blir offentlig. Leiv vasker språket med NB Borealis." },
+        { "type": "bildetekst", "fra": 34, "til": 37.2, "tekst": "Forslaget til vedtak står først." }
+      ]
+    },
+    {
+      "id": "utkast",
+      "varighet": 12.5,
+      "alt": [
+        { "t": 0, "tekst": "Utkastet saksframlegg-UTKAST.md med stempelet UTKAST: forslag til vedtak, saksopplysninger, økonomiske konsekvenser og vurdering." },
+        { "t": 4.6, "tekst": "Tabellen i økonomidelen: 16 400 kr per elevplass fra notat-fra-rektor.docx, 328 000 kr i året som utregning og lønn 118 400 kr over budsjett fra kulturskolen-2026.csv, rad 2." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 4.4, "zoom": 1 },
+        { "t": 5.6, "mal": "sf.blokk:5", "zoom": 1.3 },
+        { "t": 12.5, "mal": "sf.blokk:5", "zoom": 1.31, "kurve": "sine" }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "sf",
+          "plass": [360, 64, 1200, 832],
+          "fra": 0.2,
+          "variant": "notat",
+          "filnavn": "saksframlegg-UTKAST.md",
+          "tittel": "Saksframlegg om 20 nye elevplasser i kulturskolen",
+          "blokker": [
+            { "type": "overskrift", "tekst": "Forslag til vedtak" },
+            {
+              "type": "punkter",
+              "nummerert": true,
+              "punkter": [
+                "Kommunestyret vedtar 20 nye elevplasser i kulturskolen fra høsten 2027.",
+                "Kostnaden på 328 000 kr i året dekkes av [post]."
+              ]
+            },
+            { "type": "overskrift", "tekst": "Saksopplysninger" },
+            { "type": "avsnitt", "tekst": "86 barn står på venteliste (venteliste.csv, rad 2–5). Ventetiden er i snitt 14 måneder." },
+            { "type": "overskrift", "tekst": "Økonomiske konsekvenser" },
+            {
+              "type": "tabell",
+              "kolonner": ["Tall", "Kilde"],
+              "rader": [
+                ["16 400 kr per elevplass", "notat-fra-rektor.docx"],
+                ["328 000 kr i året", "Utregning: 20 × 16 400 kr"],
+                ["Lønn: 118 400 kr over budsjett i 2026", "kulturskolen-2026.csv, rad 2"]
+              ]
+            },
+            { "type": "overskrift", "tekst": "Vurdering" },
+            { "type": "strek", "linjer": 2 }
+          ]
+        },
+        { "type": "stempel", "tekst": "UTKAST", "mal": "sf.side", "farge": "dempet", "fra": 0.9 },
+        { "type": "bildetekst", "fra": 1.2, "til": 4.2, "tekst": "Utkastet er merket UTKAST." },
+        { "type": "bildetekst", "fra": 5.8, "til": 10.2, "tekst": "I delen om økonomi står kilden ved hvert tall." }
+      ]
+    },
+    {
+      "id": "lov",
+      "varighet": 14,
+      "alt": [
+        { "t": 0, "tekst": "Lovdata-kortet for kommuneloven § 13-1 tredje ledd: Kommunedirektøren skal påse at saker som legges fram for folkevalgte organer, er forsvarlig utredet." },
+        { "t": 6.2, "tekst": "Neste setning blir uthevet: Utredningen skal gi et faktisk og rettslig grunnlag for å treffe vedtak." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.4, "zoom": 1 },
+        { "t": 1.4, "mal": "lov.kort", "zoom": 1.25 },
+        { "t": 14, "mal": "lov.kort", "zoom": 1.26, "kurve": "sine" }
+      ],
+      "elementer": [
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [400, 200, 1120, 520],
+          "fra": 0.2,
+          "lov": "Kommuneloven",
+          "paragraf": "13-1",
+          "leddnr": 3,
+          "overskrift": "Kommunedirektør. Myndighet og oppgaver",
+          "ledd": [
+            "Kommunedirektøren skal påse at saker som legges fram for folkevalgte organer, er forsvarlig utredet. Utredningen skal gi et faktisk og rettslig grunnlag for å treffe vedtak."
+          ],
+          "kilde": { "lov": "kommuneloven", "paragraf": "13-1", "kontrollert": "2026-12-04" },
+          "uthev": [
+            { "t": 1.8, "ledd": 0, "tekst": "Kommunedirektøren skal påse at saker som legges fram for folkevalgte organer, er forsvarlig utredet." },
+            { "t": 6.2, "ledd": 0, "tekst": "Utredningen skal gi et faktisk og rettslig grunnlag for å treffe vedtak." }
+          ]
+        },
+        { "type": "bildetekst", "fra": 1.6, "til": 5.6, "tekst": "Kommuneloven krever at saken er forsvarlig utredet." },
+        { "type": "bildetekst", "fra": 6, "til": 10.2, "tekst": "Utredningen skal gi et faktisk og rettslig grunnlag." },
+        { "type": "bildetekst", "fra": 10.4, "til": 13.6, "tekst": "Tall uten kilde kan ingen kontrollere." }
+      ]
+    },
+    {
+      "id": "kontroll",
+      "varighet": 20.5,
+      "alt": [
+        { "t": 0, "tekst": "Tilbake i samtalen i prosjektet. Tor skriver: List alle tall i saken og hvor de kommer fra." },
+        { "t": 6.2, "tekst": "Leiv søker i filene og svarer med en tabell. Fire tall har kilde. 14 måneders ventetid har ingen kilde." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 2.0, "zoom": 1 },
+        { "t": 3.2, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 5.4, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 6.4, "zoom": 1 },
+        { "t": 10.6, "zoom": 1 },
+        { "t": 11.8, "mal": "app.s4.tabell", "zoom": 1.28 },
+        { "t": 20.5, "mal": "app.s4.tabell", "zoom": 1.29, "kurve": "sine" }
+      ],
+      "peker": [
+        { "t": 2, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 2.6, "handling": "skjul" },
+        { "t": 5.2, "mal": "app.send", "handling": "klikk" },
+        { "t": 5.8, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Kulturskolen – flere elevplasser", "Oppvekstutvalget"],
+            "samtaler": [
+              { "tittel": "Innkalling til oppvekstutvalget" },
+              { "tittel": "Referat fra avdelingsmøtet" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Kulturskolen – flere elevplasser",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag utkast til saksframlegg om 20 nye elevplasser. Bruk …",
+                "mappe": "kulturskolen-elevplasser",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Lag utkast til saksframlegg om 20 nye elevplasser. Bruk ferdigheten Saksframlegg og notat. Forslag til vedtak først, og kilde for hvert tall. Merk UTKAST."
+                  },
+                  { "type": "leiv", "id": "s1", "t": 0, "strom": 0, "tekst": "Jeg følger ferdigheten, leser filene i prosjektet og skriver utkastet." },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 0,
+                    "ferdig": 0,
+                    "utfoldet": true,
+                    "steg": [
+                      { "t": 0, "verktoy": "last_ferdighet", "ferdighet": "Saksframlegg og notat" },
+                      { "t": 0, "verktoy": "list_mappe" },
+                      { "t": 0, "verktoy": "les_fil", "fil": "kulturskolen-2026.csv" },
+                      { "t": 0, "verktoy": "les_fil", "fil": "notat-fra-rektor.docx" },
+                      { "t": 0, "verktoy": "les_fil", "fil": "venteliste.csv" },
+                      { "t": 0, "verktoy": "hent_paragraf", "lov": "kommuneloven", "paragraf": "13-1" },
+                      { "t": 0, "verktoy": "sprakvask" },
+                      { "t": 0, "verktoy": "skriv_fil", "fil": "saksframlegg-UTKAST.md" }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 0,
+                    "verktoy": "skriv_fil",
+                    "fil": "saksframlegg-UTKAST.md",
+                    "beskrivelse": "Opprett",
+                    "svar": { "t": 0, "valg": "tillat" }
+                  },
+                  { "type": "leiv", "id": "s2", "t": 0, "strom": 0, "tekst": "Utkastet er lagret i **saksframlegg-UTKAST.md**." },
+                  { "type": "bruker", "t": 5.5, "tekst": "List alle tall i saken og hvor de kommer fra." },
+                  { "type": "leiv", "id": "s3", "t": 6.2, "tekst": "Jeg søker etter kilden til hvert tall i utkastet." },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 6.9,
+                    "ferdig": 8.2,
+                    "steg": [{ "t": 6.9, "verktoy": "sok_i_filer" }]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s4",
+                    "t": 8.6,
+                    "tekst": "Tallene i **saksframlegg-UTKAST.md** og hvor de kommer fra:\n\n| Tall | Kilde |\n|---|---|\n| 86 på venteliste | venteliste.csv, rad 2–5 |\n| 16 400 kr per elevplass | notat-fra-rektor.docx |\n| 328 000 kr i året | Utregning: 20 × 16 400 kr |\n| 118 400 kr over budsjett | kulturskolen-2026.csv, rad 2 |\n| 14 måneders ventetid | Ingen kilde |",
+                    "markeringer": [{ "id": "ingen", "t": 15.8, "tekst": "Ingen kilde", "stil": "gul" }]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "kulturskolen-elevplasser",
+                  "hendelser": [
+                    { "type": "skriv", "t": 2.6, "tekst": "List alle tall i saken og hvor de kommer fra.", "fart": 30 },
+                    { "type": "send", "t": 5.2 }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        { "type": "bildetekst", "fra": 3, "til": 7, "tekst": "Be om alle tall og hvor de kommer fra." },
+        { "type": "bildetekst", "fra": 12, "til": 15.6, "tekst": "Fire tall har kilde. Ett har ingen." },
+        { "type": "bildetekst", "fra": 16, "til": 19.8, "tekst": "Tor leter selv etter kilden til ventetiden." }
+      ]
+    },
+    {
+      "id": "kilden",
+      "varighet": 14.5,
+      "alt": [
+        { "t": 0, "tekst": "Til venstre notatet fra rektor, til høyre saksframlegget. Rektor skriver: Elevene venter i snitt fjorten måneder på plass." },
+        { "t": 4.6, "tekst": "En pil går fra setningen i notatet til ventetiden i saksframlegget." },
+        { "t": 8.4, "tekst": "Tor legger inn kilden selv: Ventetiden er i snitt 14 måneder (notat-fra-rektor.docx)." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 7, "zoom": 1 },
+        { "t": 8.2, "mal": "sf.blokk:3", "zoom": 1.3 },
+        { "t": 14.5, "mal": "sf.blokk:3", "zoom": 1.31, "kurve": "sine" }
+      ],
+      "peker": [
+        { "t": 8.6, "mal": "sf.blokk:3", "handling": "klikk" },
+        { "t": 9.2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "notat",
+          "plass": [96, 96, 784, 760],
+          "fra": 0.2,
+          "variant": "notat",
+          "filnavn": "notat-fra-rektor.docx",
+          "avsender": { "navn": "Fjordvik kulturskole", "logo": "kommune" },
+          "tittel": "Søkning og kapasitet",
+          "meta": [["Fra", "Rektor"], ["Dato", "12. november 2026"]],
+          "blokker": [
+            { "type": "avsnitt", "tekst": "Søkningen har økt tre år på rad. Elevene venter i snitt fjorten måneder på plass." },
+            { "type": "avsnitt", "tekst": "En ny elevplass koster om lag 16 400 kr i året, mest lønn." },
+            { "type": "avsnitt", "tekst": "Vi har ledige rom på ettermiddagen ved Fjordvik skole." },
+            { "type": "strek", "linjer": 2 }
+          ],
+          "markeringer": [{ "id": "fjorten", "t": 1.8, "tekst": "Elevene venter i snitt fjorten måneder på plass.", "stil": "gul" }]
+        },
+        {
+          "type": "dokument",
+          "id": "sf",
+          "plass": [928, 96, 896, 760],
+          "fra": 0.6,
+          "variant": "notat",
+          "filnavn": "saksframlegg-UTKAST.md",
+          "tittel": "Saksframlegg om 20 nye elevplasser i kulturskolen",
+          "blokker": [
+            { "type": "overskrift", "tekst": "Forslag til vedtak" },
+            {
+              "type": "punkter",
+              "nummerert": true,
+              "punkter": [
+                "Kommunestyret vedtar 20 nye elevplasser i kulturskolen fra høsten 2027.",
+                "Kostnaden på 328 000 kr i året dekkes av [post]."
+              ]
+            },
+            { "type": "overskrift", "tekst": "Saksopplysninger" },
+            { "type": "avsnitt", "tekst": "86 barn står på venteliste (venteliste.csv, rad 2–5). Ventetiden er i snitt 14 måneder." },
+            { "type": "overskrift", "tekst": "Økonomiske konsekvenser" },
+            {
+              "type": "tabell",
+              "kolonner": ["Tall", "Kilde"],
+              "rader": [
+                ["16 400 kr per elevplass", "notat-fra-rektor.docx"],
+                ["328 000 kr i året", "Utregning: 20 × 16 400 kr"],
+                ["Lønn: 118 400 kr over budsjett i 2026", "kulturskolen-2026.csv, rad 2"]
+              ]
+            },
+            { "type": "overskrift", "tekst": "Vurdering" },
+            { "type": "strek", "linjer": 2 }
+          ],
+          "erstatt": [{ "t": 8.8, "fra": "14 måneder.", "til": "14 måneder (notat-fra-rektor.docx).", "fart": 24 }]
+        },
+        { "type": "stempel", "tekst": "UTKAST", "mal": "sf.side", "farge": "dempet", "fra": 0.6, "inn": "ingen" },
+        { "type": "pil", "start": "notat.merk:fjorten", "mal": "sf.blokk:3", "fra": 4.6, "til": 7, "bue": 0.2 },
+        { "type": "bildetekst", "fra": 1.2, "til": 5.4, "tekst": "Tallet står i notatet fra rektor, skrevet med bokstaver." },
+        { "type": "bildetekst", "fra": 10.2, "til": 14.1, "tekst": "Ett tall manglet kilde. Nå har det kilde." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Sett forslaget først, og gi hvert tall en kilde. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Sett forslaget først, og gi hvert tall en kilde." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "A2, kontrollert av forfatteren mot appen og kontaktarket" }
+}

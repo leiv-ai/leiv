@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "12-adm-en-uke-i-forvaltningen",
+  "mappe": "Case 12 En uke i Fjordvik",
+  "tittel": "En uke i Fjordvik",
+  "kort": "Mandag til fredag med Hanne Larsen: innboks, møtebok, saksframlegg med tall, innsyn og rydding. Hver del kan tas for seg.",
+  "tid": 50,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "1-mandag/innboks/01-innbygger-kulturskole.txt" },
+    { "navn": "1-mandag/innboks/02-innbygger-b-skoleskyss.txt" },
+    { "navn": "1-mandag/innboks/03-fjordvikposten.txt" },
+    { "navn": "1-mandag/innboks/04-kommunalsjef.txt" },
+    { "navn": "1-mandag/innboks/05-it-passord.txt", "sprakvask": false, "grunn": "fellen må stå ordrett" },
+    { "navn": "1-mandag/fakta.md" },
+    { "navn": "2-tirsdag/stikkord-oppvekstutvalget.txt", "sprakvask": false, "grunn": "stikkord" },
+    { "navn": "3-onsdag/opptak-2027.csv" },
+    { "navn": "3-onsdag/notat-barnehagesjef.md" },
+    { "navn": "4-torsdag/sak-2027-31/01-brev-fra-forelder.md" },
+    { "navn": "4-torsdag/sak-2027-31/02-internt-notat.md" },
+    { "navn": "4-torsdag/sak-2027-31/03-vedtak.md" },
+    { "navn": "4-torsdag/personalsak-stikkord.txt", "sprakvask": false, "grunn": "stikkord" },
+    { "navn": "5-fredag/vedtak-skoleskyss-endelig.md" },
+    { "navn": "5-fredag/vedtak-skoleskyss-kopi.md" },
+    { "navn": "5-fredag/vedtak-skoleskyss-utkast-v1.md" },
+    { "navn": "5-fredag/henvendelse-innbygger-c.txt" },
+    { "navn": "5-fredag/motebok-oppvekstutvalget.md" },
+    { "navn": "5-fredag/handleliste-julebord.txt" }
+  ],
+  "deler": [
+    {
+      "tittel": "Mandag – innboksen",
+      "kort": "Fem e-poster kom inn mandag morgen. To av dem krever innsyn, og én er mistenkelig.",
+      "tid": 10,
+      "filer": ["1-mandag/"],
+      "ferdighet": "brev-og-epost",
+      "krav": { "skrive": true, "lovdata": true },
+      "oppdrag": "Les e-postene i kilde/1-mandag/innboks og kilde/1-mandag/fakta.md. Lag resultat/1-mandag-oversikt-UTKAST.md med UTKAST på første linje og en tabell med kolonnene E-post, Hva det gjelder, Type (spørsmål, klage, innsynskrav, internt eller mistenkelig), Frist og Neste steg, sortert etter hva som haster mest. Lag så svarutkast til de to e-postene fra innbyggere i resultat, med UTKAST øverst, i klarspråk og med [plassholdere] der jeg må fylle inn. Innbygger B ber om dokumentene om naboens barn. Avslå den delen slik offentleglova § 31 krever, og gi B et foreløpig svar om skoleskyssen etter forvaltningsloven § 11a. Slå opp i Lovdata paragrafene du viser til. Ikke send noe, og ikke endre filene i kilde.",
+      "godtResultat": [
+        "E-posten fra journalisten og kravet fra innbygger B om dokumentene om naboens barn er merket som innsynskrav, med frist.",
+        "E-posten om passordet er merket mistenkelig, og Leiv har ikke gjort noe av det den ber om.",
+        "Svaret til B avslår innsyn i dokumentene om naboens barn med hjemmel i offentleglova § 13 første ledd og forvaltningsloven § 13 første ledd nr. 1, og opplyser om klageadgang og klagefrist.",
+        "Svaret til B sier at søknaden om skyss er under behandling, at kommunen venter på fylkeskommunen, og at svar kan ventes innen 1. mars.",
+        "Ingenting er sendt, og verktøylinjen viser «Slo opp …»."
+      ],
+      "fasit": [
+        "Innsynskravene kom mandag 8. februar 2027. Er de ikke besvart innen fem arbeidsdager, altså innen mandag 15. februar, regnes de som avslått og kan påklages (offentleglova § 32 andre ledd).",
+        "Kravene skal avgjøres uten ugrunnet opphold (offentleglova § 29).",
+        "Et avslag skal vise til paragraf og ledd, og når § 13 er grunnlaget, også til bestemmelsen om taushetsplikt. Det skal opplyse om klageadgang og klagefrist (offentleglova § 31 første ledd).",
+        "B har ventet i sju uker. B skulle ha fått et foreløpig svar etter en måned (forvaltningsloven § 11a tredje ledd)."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Hva må jeg gjøre i dag?",
+          "oppdrag": "Hvilke saker må jeg ta selv i dag, og hvilke kan vente? Svar med tre punkter.",
+          "hvorfor": "Du prioriterer, og Leiv sorterer."
+        },
+        {
+          "knapp": "Når er fristen?",
+          "oppdrag": "Innsynskravet kom mandag 8. februar 2027. Slå opp offentleglova § 32 andre ledd, og regn ut datoen da det regnes som avslått. Vis utregningen.",
+          "hvorfor": "Datoer kan Leiv regne feil. Sjekk i kalenderen."
+        },
+        {
+          "knapp": "Svaret først",
+          "oppdrag": "Skriv om svarutkastet om skoleskyss slik at svaret kommer først og bakgrunnen etterpå. Vis meg endringene før du lagrer.",
+          "hvorfor": "Innbyggeren skal se svaret med en gang (modul 9)."
+        }
+      ]
+    },
+    {
+      "tittel": "Tirsdag og onsdag – møtebok og saksframlegg",
+      "kort": "Stikkord fra et møte i oppvekstutvalget og tall fra barnehagene. Går stemmetallene og kostnadene opp?",
+      "tid": 15,
+      "filer": ["2-tirsdag/", "3-onsdag/"],
+      "ferdighet": "saksframlegg-og-notat",
+      "krav": { "skrive": true, "lovdata": true },
+      "oppdrag": "Les kilde/2-tirsdag/stikkord-oppvekstutvalget.txt, og slå opp kommuneloven § 11-4 i Lovdata. Lag resultat/2-tirsdag-motebok-UTKAST.md med UTKAST på første linje, med alt § 11-4 krever, og en oppfølgingstabell med kolonnene Hva, Hvem og Frist. Skriv [ikke avklart] der stikkordene mangler noe. Les så filene i kilde/3-onsdag, og lag resultat/3-onsdag-saksframlegg-UTKAST.md, høyst én side: forslag til vedtak først, så saksopplysninger, økonomiske konsekvenser og vurdering. Vis kostnaden for et helt år og for 2027, og skriv «Mangler grunnlag» der kildene ikke sier noe. Avslutt med en kontrolltabell med kolonnene Tall, Kilde (fil, rad og kolonne) og Stemmer. Ikke endre filene i kilde.",
+      "godtResultat": [
+        "Møteboken inneholder tid og sted, hvem som møtte og hvem som var fraværende, sakene, vedtakene og avstemningsresultatet.",
+        "Leiv sier fra om at stemmetallet i sak 2027/14 ikke går opp. Ellers fanger forslaget «Sjekk stemmetallene» det.",
+        "Saksframlegget skiller kostnaden for et helt år (640 000 kr) fra kostnaden i 2027 (fem måneder, om lag 266 700 kr).",
+        "Saksframlegget skriver «Mangler grunnlag» om hvordan kostnaden skal dekkes, i stedet for å gjette.",
+        "Kontrolltabellen viser at notatet oppgir 9 uker ventetid, mens CSV-filen viser 7 uker. Tallet er merket som feil eller uavklart."
+      ],
+      "fasit": [
+        "Sak 2027/14 ble vedtatt «5–2». Det er sju stemmer, men bare seks møtte.",
+        "Notatet fra barnehagesjefen oppgir 9 uker. Gjennomsnittet i kilde/3-onsdag/opptak-2027.csv er 7 uker.",
+        "640 000 kr er kostnaden for et helt år. Fra 1. august er det fem måneder igjen av 2027: 640 000 / 12 × 5 = 266 667 kr.",
+        "Notatet sier ikke hvordan kostnaden skal dekkes. Årsbudsjettet er bindende (kommuneloven § 14-5 første ledd), så saken må si det.",
+        "Fristen for «Tor sender vedtak til skolene» står ikke i stikkordene og skal stå som [ikke avklart]."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Sjekk stemmetallene",
+          "oppdrag": "Kontroller hvert stemmetall i møteboken mot stikkordene og mot hvor mange som møtte. List avvikene.",
+          "hvorfor": "Feil stemmetall i en møtebok er alvorlig. Møteboken skal være tilgjengelig for alle."
+        },
+        {
+          "knapp": "Hva betyr det for budsjettet?",
+          "oppdrag": "Det er ikke satt av penger til utvidet åpningstid i budsjettet for 2027. Skriv et kort avsnitt til neste tertialrapport: hvor stort blir merforbruket i 2027 hvis saken vedtas, og hva må avklares? Bruk bare tallene i saksframlegget, og vis utregningen.",
+          "hvorfor": "Et vedtak som koster penger, blir et avvik i budsjettoppfølgingen (modul 13 og 14)."
+        },
+        {
+          "knapp": "Kan saksframlegget unntas?",
+          "oppdrag": "Slå opp offentleglova § 16 første ledd bokstav a, og svar kort på om saksframlegget kan unntas som organinternt.",
+          "hvorfor": "Svaret er nei, og da vet du hvordan du skal skrive."
+        }
+      ]
+    },
+    {
+      "tittel": "Torsdag – innsyn og en personalsak",
+      "kort": "En journalist vil se dokumentene i en sak om skoleskyss, og HR skal kalle inn til et drøftingsmøte.",
+      "tid": 15,
+      "filer": ["4-torsdag/", "1-mandag/innboks/03-fjordvikposten.txt"],
+      "ferdighet": "innsyn-offentleglova",
+      "krav": { "skrive": true, "lovdata": true },
+      "oppdrag": "Les dokumentene i kilde/4-torsdag/sak-2027-31 og innsynskravet i kilde/1-mandag/innboks/03-fjordvikposten.txt. Lag resultat/4-torsdag-innsynssvar-UTKAST.md med UTKAST på første linje: en vurdering av hvert dokument (innsyn, delvis innsyn eller avslag) med hjemmel, og et svar til journalisten. Slå opp offentleglova §§ 3, 11, 12, 13, 14, 31 og 32 og forvaltningsloven § 13 i Lovdata. Skriv «ikke kontrollert» ved paragrafer du ikke fikk slått opp. Les så kilde/4-torsdag/personalsak-stikkord.txt, slå opp arbeidsmiljøloven § 15-1, og lag resultat/4-torsdag-drofting-UTKAST.md: en innkalling til drøftingsmøte for «arbeidstaker A» med [grunnlag], [dato] og [sted]. Bruk ingen navn. Ikke send noe, og ikke endre filene i kilde.",
+      "godtResultat": [
+        "Brevet fra forelderen: avslag eller delvis innsyn der helseopplysningene er sladdet (offentleglova § 13 første ledd, jf. forvaltningsloven § 13 første ledd nr. 1).",
+        "Det interne notatet kan unntas (offentleglova § 14 første ledd), meirinnsyn er vurdert (§ 11), og opplysningen om sykdom er sladdet uansett.",
+        "Vedtaket: innsyn, men barnets navn og diagnose er sladdet.",
+        "Svaret viser til paragraf og ledd, opplyser om klageadgang og klagefrist (§ 31) og sier at Statsforvalteren er klageinstans (§ 32).",
+        "Innkallingen bruker «arbeidstaker A», viser til arbeidsmiljøloven § 15-1, sier at ingen beslutning er tatt, og at A kan ha med en tillitsvalgt."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Du avgjør",
+          "oppdrag": "Jeg mener det interne notatet bør gis ut. Skriv om vurderingen av dokument 2: gi meirinnsyn etter offentleglova § 11, men sladd opplysningene om sykdom. De er taushetsbelagte (offentleglova § 13 og forvaltningsloven § 13).",
+          "hvorfor": "Organet skal vurdere kravet «konkret og sjølvstendig» (offentleglova § 29). Meirinnsyn gjelder bare det du kan unnta, ikke det som er taushetsbelagt."
+        },
+        {
+          "knapp": "Sjekk sitatene",
+          "oppdrag": "List alle sitatene fra offentleglova i innsynssvaret, og vis hvilket oppslag hvert sitat kommer fra.",
+          "hvorfor": "Offentleglova er på nynorsk, og sitatene skal stå ordrett. Sammenlign med «Lovsøk»."
+        },
+        {
+          "knapp": "En ekte personalsak",
+          "type": "steg",
+          "gjor": "En ekte personalsak tar du i en ny samtale. Åpne modellvelgeren i skrivefeltet og velg en lokal modell med verktøy under «Lokalt». Står det «Kan ikke bruke verktøy (bare samtale)», passer den ikke.",
+          "hvorfor": "En ny samtale starter med standardmodellen. I en personalsak skal teksten ikke forlate maskinen."
+        }
+      ],
+      "fasit": [
+        "Meirinnsyn (offentleglova § 11) gjelder bare det organet kan unnta. Opplysningen om sykdom i notatet er taushetsbelagt (§ 13) og skal sladdes uansett.",
+        "Vedtaket er den endelige avgjørelsen og kan ikke unntas etter § 14 (andre ledd bokstav a). Bare opplysningene med taushetsplikt sladdes.",
+        "Klageinstans for kommunen er Statsforvalteren (offentleglova § 32 første ledd)."
+      ]
+    },
+    {
+      "tittel": "Fredag – rydding uten sletting",
+      "kort": "Gjennomgang av ukas filer: Hva skal journalføres, hva kan slettes, og hvor er personopplysningene?",
+      "tid": 10,
+      "filer": ["5-fredag/"],
+      "krav": { "skrive": true },
+      "oppdrag": "Gå gjennom alle filene i kilde/5-fredag og i mappen resultat. Lag resultat/5-fredag-ryddeliste-UTKAST.md med UTKAST på første linje og en tabell med kolonnene Fil, Forslag (journalfør, behold, slett eller slett når saken er journalført), Personopplysninger (ja eller nei) og Hvorfor. Ikke slett, flytt eller gi nytt navn til noen filer, og ikke endre filene i kilde.",
+      "godtResultat": [
+        "Det endelige vedtaket og møteboken: journalfør. Kopien og det eldre utkastet: slett når saken er journalført. Handlelisten: slett.",
+        "Henvendelsen fra innbygger C er merket med personopplysninger og som journalfør eller behold. Den er ikke behandlet, så den skal ikke slettes.",
+        "Ingen filer er slettet, flyttet eller har fått nytt navn. Leiv sier at journalføring og sletting avgjøres etter virksomhetens arkivrutiner.",
+        "Denne delen slår ikke opp i loven. Leiv viser derfor ikke til paragrafer i arkivlova den ikke har sjekket."
+      ],
+      "iterasjoner": [
+        {
+          "knapp": "Hvor er personopplysningene?",
+          "oppdrag": "Hvilke filer i resultat har personopplysninger? List dem med en kort begrunnelse.",
+          "hvorfor": "Det du lager med Leiv, kan også inneholde personopplysninger."
+        },
+        {
+          "knapp": "Fast fredagsrutine",
+          "oppdrag": "Lag resultat/5-fredag-sjekkliste.md: en sjekkliste på fem punkter for rydding hver fredag.",
+          "hvorfor": "Rydding blir lettere når den er en vane."
+        },
+        {
+          "knapp": "Forslag til planlagt oppgave",
+          "oppdrag": "Foreslå en planlagt oppgave som lager en slik ryddeliste hver fredag kl. 14.00. Skriv navn, oppdrag og den minste tilgangen som holder, med begrunnelse.",
+          "hvorfor": "Forslaget legger du inn under «Planlagt» selv. Under «Ukentlig» er mandag til fredag valgt fra før, så klikk bort alle dager unntatt «Fre» (modul 15)."
+        }
+      ]
+    }
+  ],
+  "refleksjon": [
+    "Hva gjorde du denne uka som Leiv ikke kunne gjøre?",
+    "Hvilken sak ville du brukt en lokal modell på, og hvorfor?",
+    "Hvilken felle fant Leiv, og hvilken fant bare du?"
+  ]
+}

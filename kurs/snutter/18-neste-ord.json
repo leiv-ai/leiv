@@ -1,0 +1,521 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "18-neste-ord",
+ "tittel": "Ett ord om gangen",
+ "beskrivelse": "Se hvordan en språkmodell bygger et svar ord for ord, og hvorfor et flytende svar likevel kan være gjettet.",
+ "varighet": 89.4,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Spørsmålet",
+   "stillbilde": 12.8
+  },
+  {
+   "start": 15.4,
+   "tittel": "Trent på tekst",
+   "stillbilde": 22.7
+  },
+  {
+   "start": 25.8,
+   "tittel": "Ord for ord",
+   "stillbilde": 43.0
+  },
+  {
+   "start": 57.8,
+   "tittel": "Gjettet svar",
+   "stillbilde": 65.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.4,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Ett ord om gangen.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Ett ord om gangen",
+     "undertittel": "Slik skriver en språkmodell."
+    }
+   ]
+  },
+  {
+   "id": "sporsmal",
+   "varighet": 10,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Hanne Larsen spør en språkmodell uten verktøy: «Når åpner biblioteket i Fjordvik på lørdager?» Fjordvik er et oppdiktet sted."
+    }
+   ],
+   "elementer": [
+    {
+     "type": "kort",
+     "id": "sporsmal",
+     "plass": [
+      560,
+      300,
+      800,
+      260
+     ],
+     "flytt": [
+      {
+       "t": 0,
+       "plass": [
+        360,
+        250,
+        1200,
+        390
+       ],
+       "varighet": 0.1
+      }
+     ],
+     "fra": 0.3,
+     "etikett": "SPØRSMÅL",
+     "ikon": "Samtale",
+     "tittel": "Når åpner biblioteket i Fjordvik på lørdager?",
+     "tekst": "Fjordvik er et oppdiktet sted."
+    },
+    {
+     "type": "personkort",
+     "navn": "Hanne Larsen",
+     "rolle": "Saksbehandler, Fjordvik kommune",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.8,
+     "til": 4.8,
+     "tekst": "Hanne spør en språkmodell om biblioteket i Fjordvik."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.2,
+     "til": 9.6,
+     "tekst": "Modellen har ingen verktøy. Den kan bare skrive."
+    }
+   ]
+  },
+  {
+   "id": "trening",
+   "varighet": 10.4,
+   "kamera": [
+    {
+     "t": 0,
+     "fokus": [
+      960,
+      420
+     ],
+     "zoom": 1.25
+    }
+   ],
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Tre kort: bøker, nettsider og artikler. Under dem et kort for språkmodellen, som har lært hvilke ord som pleier å følge hverandre."
+    }
+   ],
+   "elementer": [
+    {
+     "type": "gruppe",
+     "id": "tekster",
+     "plass": [
+      260,
+      200,
+      1400,
+      520
+     ],
+     "retning": "kolonne",
+     "mellomrom": 48,
+     "justering": "midt",
+     "barn": [
+      {
+       "type": "gruppe",
+       "id": "kilder",
+       "retning": "rad",
+       "mellomrom": 32,
+       "justering": "midt",
+       "barn": [
+        {
+         "type": "kort",
+         "fra": 0.3,
+         "etikett": "TEKST",
+         "ikon": "Kurs",
+         "tittel": "Bøker"
+        },
+        {
+         "type": "kort",
+         "fra": 0.6,
+         "etikett": "TEKST",
+         "ikon": "Globus",
+         "tittel": "Nettsider"
+        },
+        {
+         "type": "kort",
+         "fra": 0.9,
+         "etikett": "TEKST",
+         "ikon": "Fil",
+         "tittel": "Artikler"
+        }
+       ]
+      },
+      {
+       "type": "kort",
+       "fra": 4.6,
+       "etikett": "SPRÅKMODELL",
+       "ikon": "Chip",
+       "tittel": "Har lært mønstre i språket",
+       "tekst": "Hvilke ord pleier å følge hverandre?"
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.4,
+     "tekst": "En språkmodell er trent på svært mye tekst."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.8,
+     "til": 9.8,
+     "tekst": "Den har lært hvilke ord som pleier å komme etter hverandre."
+    }
+   ]
+  },
+  {
+   "id": "ordforord",
+   "varighet": 32,
+   "kamera": [
+    {
+     "t": 0,
+     "fokus": [
+      960,
+      420
+     ],
+     "zoom": 1.35,
+     "midt": "flate"
+    }
+   ],
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Svaret begynner: «Biblioteket åpner …». Et søylediagram viser neste ord: klokka 58 %, ikke 24 %, først 18 %. Klokka blir valgt."
+    },
+    {
+     "t": 9.6,
+     "tekst": "«Biblioteket åpner klokka …». Neste ord: 10 er 41 %, 11 er 33 % og 12 er 26 %. 10 blir valgt."
+    },
+    {
+     "t": 21.6,
+     "tekst": "Hele svaret står: «Biblioteket åpner klokka 10 på lørdager.»"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "tekst",
+     "plass": [
+      160,
+      170,
+      1600,
+      100
+     ],
+     "fra": 0.3,
+     "stil": "tittel",
+     "justering": "midt",
+     "tekst": "Biblioteket åpner …",
+     "til": 9.4
+    },
+    {
+     "type": "diagram",
+     "id": "d1",
+     "plass": [
+      390,
+      270,
+      1140,
+      470
+     ],
+     "fra": 1.0,
+     "til": 9.4,
+     "variant": "liggendeSoyle",
+     "tittel": "Neste ord",
+     "kategorier": [
+      "klokka",
+      "ikke",
+      "først"
+     ],
+     "serier": [
+      {
+       "navn": "Sannsynlighet",
+       "verdier": [
+        58,
+        24,
+        18
+       ]
+      }
+     ],
+     "verdiakse": {
+      "min": 0,
+      "max": 75,
+      "steg": 25
+     },
+     "verdietiketter": true,
+     "desimaler": 0,
+     "enhet": "%",
+     "tegn": {
+      "t": 1.4,
+      "varighet": 1.2
+     },
+     "uthev": [
+      {
+       "t": 6.0,
+       "indeks": 0
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.8,
+     "til": 4.6,
+     "tekst": "Modellen gjetter hvilket ord som kommer etter."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.0,
+     "til": 9.0,
+     "tekst": "«klokka» er mest sannsynlig. Det blir valgt."
+    },
+    {
+     "type": "tekst",
+     "plass": [
+      160,
+      170,
+      1600,
+      100
+     ],
+     "fra": 9.6,
+     "stil": "tittel",
+     "justering": "midt",
+     "tekst": "Biblioteket åpner klokka …",
+     "til": 21.4
+    },
+    {
+     "type": "diagram",
+     "id": "d2",
+     "plass": [
+      390,
+      270,
+      1140,
+      470
+     ],
+     "fra": 10.0,
+     "til": 21.4,
+     "variant": "liggendeSoyle",
+     "tittel": "Neste ord",
+     "kategorier": [
+      "10",
+      "11",
+      "12"
+     ],
+     "serier": [
+      {
+       "navn": "Sannsynlighet",
+       "verdier": [
+        41,
+        33,
+        26
+       ]
+      }
+     ],
+     "verdiakse": {
+      "min": 0,
+      "max": 75,
+      "steg": 25
+     },
+     "verdietiketter": true,
+     "desimaler": 0,
+     "enhet": "%",
+     "tegn": {
+      "t": 10.4,
+      "varighet": 1.2
+     },
+     "uthev": [
+      {
+       "t": 16.0,
+       "indeks": 0
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.2,
+     "til": 14.4,
+     "tekst": "Hvilket tall? Modellen vet det ikke."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 14.8,
+     "til": 19.6,
+     "tekst": "«10» pleier å passe best. Det blir valgt."
+    },
+    {
+     "type": "tekst",
+     "plass": [
+      160,
+      170,
+      1600,
+      100
+     ],
+     "fra": 21.6,
+     "stil": "tittel",
+     "justering": "midt",
+     "tekst": "Biblioteket åpner klokka 10 på lørdager."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.0,
+     "til": 26.6,
+     "tekst": "Slik fortsetter den, bit for bit, til svaret er ferdig."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 27.0,
+     "til": 31.4,
+     "tekst": "Svaret er flytende og høres sikkert ut."
+    }
+   ]
+  },
+  {
+   "id": "gjettet",
+   "varighet": 15.6,
+   "kamera": [
+    {
+     "t": 0,
+     "fokus": [
+      960,
+      440
+     ],
+     "zoom": 1.2,
+     "midt": "flate"
+    }
+   ],
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Til venstre modellens svar: «Biblioteket åpner klokka 10 på lørdager.» Til høyre åpningstidene fra biblioteket (oppdiktet): Lørdag: stengt."
+    },
+    {
+     "t": 5.0,
+     "tekst": "Svaret får stempelet «Gjettet»."
+    }
+   ],
+   "elementer": [
+    {
+     "type": "kort",
+     "id": "modellsvar",
+     "plass": [
+      240,
+      330,
+      680,
+      260
+     ],
+     "fra": 0.3,
+     "etikett": "MODELLENS SVAR",
+     "ikon": "Samtale",
+     "tittel": "Biblioteket åpner klokka 10 på lørdager."
+    },
+    {
+     "type": "kort",
+     "id": "kilde",
+     "plass": [
+      1000,
+      330,
+      680,
+      260
+     ],
+     "fra": 1.2,
+     "etikett": "ÅPNINGSTIDER",
+     "ikon": "Kalender",
+     "tittel": "Lørdag: stengt",
+     "tekst": "Fra bibliotekets nettside. Oppdiktet eksempel."
+    },
+    {
+     "type": "stempel",
+     "tekst": "Gjettet",
+     "plass": [
+      410,
+      620,
+      340,
+      100
+     ],
+     "farge": "dempet",
+     "fra": 5.4
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.6,
+     "tekst": "I dette eksempelet er biblioteket stengt på lørdager."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.0,
+     "til": 9.4,
+     "tekst": "Modellen fant ikke svaret. Den gjettet det."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.8,
+     "til": 14.8,
+     "tekst": "Det som høres riktig ut, er ikke alltid riktig."
+    }
+   ]
+  },
+  {
+   "id": "rad",
+   "varighet": 9.4,
+   "alt": "Stor tekst: Flytende er ikke det samme som riktig. Under: Be om kilden, eller la et verktøy slå opp.",
+   "elementer": [
+    {
+     "type": "utsagn",
+     "fra": 0.4,
+     "til": 9.0,
+     "tekst": "Flytende er ikke det samme som riktig.",
+     "under": "Be om kilden, eller la et verktøy slå opp."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.6,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": "Natthimmel med nordlys. Modellen gjetter neste ord. Sjekk fakta i en kilde. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Modellen gjetter neste ord. Sjekk fakta i en kilde."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-12-04",
+  "leiv": "c881f57",
+  "av": "G0, kontrollert av forfatteren mot appen og kontaktarket"
+ }
+}

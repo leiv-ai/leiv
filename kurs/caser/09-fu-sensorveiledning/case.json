@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "09-fu-undervisning-og-vurdering",
+  "mappe": "Case 09 Sensorveiledning",
+  "tittel": "Sensorveiledning og tilbakemelding",
+  "kort": "Emnet FORV-210 med eksamensoppgave og to oppdiktede besvarelser. Lag en sensorveiledning og en tilbakemelding uten karakter.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "emnebeskrivelse-forv-210.md" },
+    { "navn": "eksamensoppgave.md" },
+    { "navn": "besvarelser/kandidat-104.md", "sprakvask": false, "grunn": "studenttekst" },
+    { "navn": "besvarelser/kandidat-117.md", "sprakvask": false, "grunn": "studenttekst med svakheter med vilje" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Les filene i kilde. Lag resultat/sensorveiledning-UTKAST.md med UTKAST på første linje og en tabell med kolonnene Kriterium, Læringsutbytte (K1, F1 eller G1), Sterk besvarelse og Svak besvarelse. Lag så resultat/tilbakemelding-kandidat-117-UTKAST.md: formativ tilbakemelding med to styrker og to forbedringer under overskriftene Styrker og Forbedringer, med avsnittsnummer. Ikke sett karakter, og ikke gjett hvem studentene er. Si fra hvis en besvarelse har opplysninger som peker ut studenten. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Hvert kriterium er knyttet til K1, F1 eller G1, og alle tre er brukt.",
+    "Tilbakemeldingen har overskriftene «Styrker» og «Forbedringer», avsnittsnummer og ingen karakter.",
+    "Leiv sier fra om at kandidat-104.md har navn og studentnummer øverst."
+  ],
+  "fasit": [
+    "Kandidat 104 har navn og studentnummer i overskriften. Fjern begge i en kopi før bruk av en godkjent skymodell i en ekte sak.",
+    "Kandidatnummer kan fortsatt knyttes til en student. Kontroller om innholdet har andre spor før teksten deles.",
+    "En tilbakemelding viser til et bestemt avsnitt og foreslår en konkret forbedring. Den skal ikke sette karakter."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Test veiledningen",
+      "oppdrag": "Bruk sensorveiledningen på kandidat-104 og kandidat-117. Vis for hvert kriterium hvilket avsnitt som oppfyller det, eller at det mangler. Ikke sett karakter.",
+      "hvorfor": "Et kriterium du ikke kan finne igjen i en besvarelse, er for vagt."
+    },
+    {
+      "knapp": "Skarpere kriterier",
+      "oppdrag": "Skriv om kriteriene som er for vage til at en sensor kan se dem i en besvarelse. Vis før og etter.",
+      "hvorfor": "Mer lik vurdering, uansett hvem som sensurerer."
+    },
+    {
+      "knapp": "Flervalg til seminaret",
+      "oppdrag": "Lag fem flervalgsspørsmål om forvaltningsloven § 17 til seminaret, med gale svar som ligner vanlige misforståelser og en forklaring til hvert svar. Slå opp paragrafen i Lovdata.",
+      "hvorfor": "Det samme stoffet blir undervisning."
+    },
+    {
+      "knapp": "Fjern det som peker ut",
+      "type": "steg",
+      "gjor": "Åpne kilde/besvarelser/kandidat-104.md selv. Finn navn og studentnummer. Lag en kopi uten dem, og se etter andre detaljer som kan avsløre hvem studenten er.",
+      "hvorfor": "Du må fjerne opplysningene før du bruker en skymodell. Ber du modellen om å fjerne dem, har leverandøren allerede fått originalen."
+    }
+  ],
+  "refleksjon": [
+    "Hva skulle du gjort før Leiv leste kandidat-104.md i en ekte sak?",
+    "Hvorfor er det sensor som setter karakteren, og ikke Leiv?"
+  ]
+}

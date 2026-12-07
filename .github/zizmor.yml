@@ -1,0 +1,11 @@
+# Oppsett for zizmor, som kontrollerer arbeidsflytene i .github/workflows/ (https://docs.zizmor.sh).
+# Kjør lokalt med: pipx run zizmor --offline .github
+#
+# Alle actions skal være festet til en full commit-SHA med versjonen i en kommentar, for eksempel
+#   uses: actions/checkout@<40 tegn> # v7.0.1
+# Det gjelder også actions fra GitHub selv. Dependabot oppdaterer festene (.github/dependabot.yml).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "*": hash-pin

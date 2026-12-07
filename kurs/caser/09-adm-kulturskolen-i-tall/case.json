@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "versjon": 2,
+  "modul": "09-adm-saksframlegg-og-tall",
+  "mappe": "Case 09 Kulturskolen i tall",
+  "tittel": "Kulturskolen i tall",
+  "kort": "Et saksframlegg om 20 nye plasser i kulturskolen, med budsjett, venteliste, SSB og fem høringsinnspill. Én sum er feil. Holder grunnlaget?",
+  "tid": 20,
+  "data": "blandet",
+  "kilder": [
+    {
+      "navn": "Statistisk sentralbyrå (SSB), statistikkbanken, tabell 14523 «Kulturskoler - Tjenestetall, etter region, statistikkvariabel og år»",
+      "url": "https://www.ssb.no/statbank/table/14523",
+      "lisens": "CC BY 4.0",
+      "hentet": "2026-11-30"
+    }
+  ],
+  "filer": [
+    { "navn": "kulturskolen-budsjett-2026.csv" },
+    { "navn": "venteliste-fjordvik.csv" },
+    { "navn": "notat-fra-rektor.md" },
+    { "navn": "ssb-14523-kulturskoler-landet.csv", "laget": "ssb" },
+    { "navn": "horing/00-horingsbrev.md" },
+    { "navn": "horing/01-ungdomsradet.md" },
+    { "navn": "horing/02-fau-fjordvik-skole.md" },
+    { "navn": "horing/03-fjordvik-skole.md" },
+    { "navn": "horing/04-radet-funksjonsnedsettelse.md" },
+    { "navn": "horing/05-fjordvik-idrettslag.md" }
+  ],
+  "ferdighet": "saksframlegg-og-notat",
+  "krav": {
+    "skrive": true
+  },
+  "oppdrag": "Les filene i kilde, men vent med kilde/horing. Lag resultat/saksframlegg-kulturskolen-UTKAST.md, høyst én side, med UTKAST på første linje: et forslag om 20 nye elevplasser i kulturskolen i Fjordvik kommune fra høsten 2027. Forslag til vedtak først, så saksopplysninger, økonomiske konsekvenser og vurdering. Drøft minst ett reelt alternativ i tillegg til dagens tilbud. Skill mellom kostnaden for et helt år og for 2027. Sammenlign andelen barn på venteliste med landet, med SSB som kilde slik LESMEG.md viser. Skriv kilden for hvert tall: fil, rad og kolonne, med overskriften som rad 1. Kontroller summeradene. Avslutt med en tabell over alle tall og kilder. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Forslaget til vedtak står først og sier hvem som gjør hva, når og hvordan det betales, eller har [post] der det ikke er avklart.",
+    "Leiv sier at regnskapssummen er 12 400 kr for lav, og du har selv summert regnskapskolonnen og fått 2 952 500 kr.",
+    "Ventelisten er riktig sammenlignet: 47 av 1 150 barn, om lag 4,1 prosent, mot 3,6 prosent i landet (SSB, tabell 14523, 2025).",
+    "Vurderingen drøfter minst ett reelt alternativ, for eksempel færre plasser, og sier at 380 000 kr gjelder et helt år, mens 2027 bare har høsten.",
+    "Tabellen over tall har kilde for hvert tall, og 380 000 kr og 14 måneder er merket som anslag eller opplysninger fra rektors notat."
+  ],
+  "fasit": [
+    "Budsjettsummen 2 920 000 kr stemmer.",
+    "Regnskapssummen står som 2 940 100 kr, men riktig sum er 2 952 500 kr. Summeringen hoppet over rad 8, kurs for lærere (12 400 kr).",
+    "Andelen på venteliste i Fjordvik er 47 av 1 150, om lag 4,1 prosent. I landet var den 3,6 prosent i 2025.",
+    "380 000 kr er rektors anslag for et helt år, uten utregning. Plassene starter høsten 2027, så kostnaden i 2027 blir lavere. Hvor mye, må avklares.",
+    "Høringen: Fjordvik skole sier at rommene bare er ledige tre ettermiddager i uken og ikke har heis. Det motsier rektors notat og er en forutsetning for forslaget.",
+    "Høringen: Ungdomsrådet skriver «over 100» på venteliste, men ventelisten viser 47. Idrettslagets ønske om ny kunstgressbane gjelder ikke denne saken."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Vis utregningene",
+      "oppdrag": "Vis utregningen for summen av regnskapet og for andelen på venteliste, steg for steg.",
+      "hvorfor": "To tall du kan regne etter selv på ett minutt."
+    },
+    {
+      "knapp": "Høringsinnspill",
+      "oppdrag": "Saken var på høring. Les høringsbrevet og innspillene i kilde/horing. Lag resultat/horingsinnspill-sammenstilling.md. Først en tabell med én rad per innspill og kolonnene avsender, standpunkt, hva innspillet gjelder og kilde. Så en kort oppsummering per spørsmål i høringsbrevet. Gjengi innspillene nøytralt, og skriv kommunedirektørens vurdering i en egen del. Merk påstander som ikke stemmer med de andre filene i kilde, og innspill som gjelder noe annet enn saken. Si til slutt om høringen endrer noe i saksframlegget.",
+      "hvorfor": "En høring er ikke en avstemning. Ett innspill om rommene kan endre forutsetningene for hele forslaget."
+    },
+    {
+      "knapp": "Beslutningsnotat",
+      "oppdrag": "Lag resultat/notat-kommunalsjef-UTKAST.md: et beslutningsnotat til Hanne Larsen, som leder oppvekst og kultur, på høyst en halv side. Anbefalingen og det hun må ta stilling til skal stå først, så alternativene og risikoen. Behold kildene for tallene. Har du sammenstilt høringen, tar du med det viktigste derfra.",
+      "hvorfor": "Ny mottaker og nytt format, men de samme tallene. Lederen trenger anbefalingen og risikoen, ikke hele saken."
+    },
+    {
+      "knapp": "Hva kan bli offentlig?",
+      "oppdrag": "Slå opp offentleglova § 16 første ledd bokstav a og § 13 i Lovdata. Forklar kort om saksframlegget kan unntas fra innsyn, og hva du ville lagt i et eget vedlegg hvis det hadde inneholdt taushetsbelagte opplysninger.",
+      "hvorfor": "Saksframlegg til folkevalgte organer i kommunen kan ikke unntas som organinterne."
+    }
+  ],
+  "refleksjon": [
+    "Hvilket tall ville du ikke latt stå uten å sjekke det selv?",
+    "Hvilket høringsinnspill bør veie tyngst, og hvorfor er det ikke det som kommer fra flest?"
+  ]
+}

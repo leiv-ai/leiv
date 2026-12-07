@@ -1,0 +1,600 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "23-adm-notatet-ma-stemme",
+  "tittel": "Notatet må stemme",
+  "beskrivelse": "Leiv kontrollerer tallene i en kollegas utkast mot tabellene og finner to feil. Så får lederen et kort notat med konklusjonen først.",
+  "varighet": 84.0,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Utkastet",
+      "stillbilde": 16.5
+    },
+    {
+      "start": 20.5,
+      "tittel": "Tallkontroll",
+      "stillbilde": 50.5
+    },
+    {
+      "start": 57.5,
+      "tittel": "Konklusjonen først",
+      "stillbilde": 66.5
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Notatet må stemme. Hvert tall skal ha en kilde.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Notatet må stemme",
+          "undertittel": "Hvert tall skal ha en kilde."
+        }
+      ]
+    },
+    {
+      "id": "utkast",
+      "varighet": 15,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Utkastet til notat fra Jonas Berg, konsulent i Fjordvik kulturhus, med bakgrunn, prognose og konklusjon."
+        },
+        {
+          "t": 5,
+          "tekst": "Regnskapet for januar–september står som 3 181 900 kroner. Konklusjonen til slutt: et merforbruk på 63 400 kroner, så lite at ingen tiltak trengs."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 4.4,
+          "zoom": 1
+        },
+        {
+          "t": 5.4,
+          "fokus": [
+            960,
+            520
+          ],
+          "zoom": 1.18
+        },
+        {
+          "t": 14.2,
+          "fokus": [
+            960,
+            520
+          ],
+          "zoom": 1.19,
+          "kurve": "sine"
+        },
+        {
+          "t": 15,
+          "zoom": 1
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            400,
+            80,
+            1120,
+            920
+          ],
+          "fra": 0.2,
+          "variant": "notat",
+          "filnavn": "utkast-notat-fra-kollega.md",
+          "tittel": "Økonomien i Fjordvik kulturhus etter september",
+          "meta": [
+            [
+              "Til",
+              "Siri Haugen"
+            ],
+            [
+              "Fra",
+              "Jonas Berg"
+            ],
+            [
+              "Dato",
+              "9. oktober 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "overskrift",
+              "tekst": "Bakgrunn"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Driftsbudsjettet er 4 260 000 kroner i 2026. Regnskapet for januar–september er 3 181 900 kroner, mot 3 054 000 kroner i budsjettet. Det er 64 900 kroner mer enn budsjettert."
+            },
+            {
+              "type": "overskrift",
+              "tekst": "Prognose for året"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Prognosen for året er 4 323 400 kroner."
+            },
+            {
+              "type": "overskrift",
+              "tekst": "Konklusjon"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi ligger an til et merforbruk på 63 400 kroner, eller 1,5 prosent. Det er så lite at vi ikke trenger å gjøre noe nå."
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "hittil",
+              "t": 5.4,
+              "tekst": "3 181 900 kroner",
+              "stil": "ring"
+            },
+            {
+              "id": "konkl",
+              "t": 9.6,
+              "tekst": "Det er så lite at vi ikke trenger å gjøre noe nå.",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.4,
+          "tekst": "Kollegaens utkast til notat."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.6,
+          "til": 9.4,
+          "tekst": "Stemmer tallene med tabellene?"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.8,
+          "til": 14.4,
+          "tekst": "Og konklusjonen står helt til slutt."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 37,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "I Leiv skriver Fatima: Kontroller tallene i utkast-notat-fra-kollega.md mot regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md."
+        },
+        {
+          "t": 6.4,
+          "tekst": "Hun skriver videre: List hvert tall med kilde, og skriv om det stemmer."
+        },
+        {
+          "t": 11.6,
+          "tekst": "Leiv leser utkastet, de to tabellene og kjente-forhold.md, og svarer med en kontrolltabell."
+        },
+        {
+          "t": 17,
+          "tekst": "3 181 900 stemmer ikke: summen er 3 118 900. Prognosen på 4 323 400 mangler lysbordet på 95 000 kr i november."
+        },
+        {
+          "t": 26,
+          "tekst": "Leiv skriver: Med lysbordet er merforbruket 158 400 kr i lav prognose, ikke 63 400. Det endrer konklusjonen."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.4,
+          "zoom": 1
+        },
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 10.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 11.4,
+          "zoom": 1
+        },
+        {
+          "t": 15,
+          "zoom": 1
+        },
+        {
+          "t": 16,
+          "mal": "app.s2.tabell",
+          "zoom": 1.12
+        },
+        {
+          "t": 25.4,
+          "mal": "app.s2.tabell",
+          "zoom": 1.13,
+          "kurve": "sine"
+        },
+        {
+          "t": 26.4,
+          "mal": "app.s2.merk:konkl",
+          "zoom": 1.18
+        },
+        {
+          "t": 36,
+          "mal": "app.s2.merk:konkl",
+          "zoom": 1.19,
+          "kurve": "sine"
+        },
+        {
+          "t": 37,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 0.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 1,
+          "handling": "skjul"
+        },
+        {
+          "t": 10.4,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 11,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Økonomi kulturhuset"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Kontroller tallene i utkast-notat-fra …",
+                "t": 10.8
+              },
+              {
+                "tittel": "Lag en prognose for 2026 per post …"
+              },
+              {
+                "tittel": "Avvik etter andre tertial"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Økonomi kulturhuset",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 0.8,
+                      "tekst": "Kontroller tallene i utkast-notat-fra-kollega.md mot regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md. List hvert tall med kilde, og skriv om det stemmer.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 10.4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10.8,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Kontroller tallene i utkast-notat-fra …",
+                "mappe": "Økonomi kulturhuset",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 10.8,
+                    "tekst": "Kontroller tallene i utkast-notat-fra-kollega.md mot regnskap-jan-sep.csv, budsjett-2026.csv og kjente-forhold.md. List hvert tall med kilde, og skriv om det stemmer."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 11.4,
+                    "ferdig": 14.4,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 11.4,
+                        "verktoy": "les_fil",
+                        "fil": "utkast-notat-fra-kollega.md"
+                      },
+                      {
+                        "t": 12.2,
+                        "verktoy": "les_tabell",
+                        "fil": "regnskap-jan-sep.csv"
+                      },
+                      {
+                        "t": 13,
+                        "verktoy": "les_tabell",
+                        "fil": "budsjett-2026.csv"
+                      },
+                      {
+                        "t": 13.8,
+                        "verktoy": "les_fil",
+                        "fil": "kjente-forhold.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 14.8,
+                    "tekst": "| Tall i notatet | Kilde | Stemmer? |\n|---|---|---|\n| 4 260 000 | budsjett-2026.csv, sum av Årsbudsjett | Ja |\n| 3 181 900 | regnskap-jan-sep.csv, sum januar–september er 3 118 900 | Nei |\n| 3 054 000 | budsjett-2026.csv, sum januar–september | Ja |\n| 64 900 | 3 118 900 − 3 054 000 | Ja |\n| 4 323 400 | Mangler lysbordet på 95 000 i november (kjente-forhold.md) | Nei |\n\nTo feil. Regnskapet hittil er 3 118 900 kr. Med lysbordet er merforbruket 158 400 kr i lav prognose, ikke 63 400. Det endrer konklusjonen.",
+                    "markeringer": [
+                      {
+                        "id": "konkl",
+                        "t": 26.6,
+                        "tekst": "Det endrer konklusjonen.",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Økonomi kulturhuset"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.8,
+          "til": 6.2,
+          "tekst": "Be Leiv kontrollere tallene mot tabellene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.6,
+          "til": 10.4,
+          "tekst": "Hvert tall med kilde."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.4,
+          "til": 21,
+          "tekst": "3 181 900 skal være 3 118 900."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 21.2,
+          "til": 25.6,
+          "tekst": "Prognosen mangler lysbordet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 27,
+          "til": 31.4,
+          "tekst": "Feilen endrer konklusjonen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 31.4,
+          "til": 35.8,
+          "tekst": "Sjekk én sum selv før du stoler på den."
+        }
+      ]
+    },
+    {
+      "id": "nytt",
+      "varighet": 19,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatimas nye notat-til-leder-UTKAST.md. Konklusjonen står først: merforbruk på 158 400–243 300 kr, hovedgrunnen er lysbordet, og avviket bør meldes."
+        },
+        {
+          "t": 7,
+          "tekst": "Under står en liten tabell med lav og høy prognose og budsjettet, og forutsetningene som punkter. Notatet er under én side."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 19,
+          "zoom": 1.02,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            400,
+            60,
+            1120,
+            960
+          ],
+          "fra": 0.2,
+          "variant": "notat",
+          "filnavn": "notat-til-leder-UTKAST.md",
+          "tittel": "Prognose for Fjordvik kulturhus 2026",
+          "meta": [
+            [
+              "Til",
+              "Siri Haugen"
+            ],
+            [
+              "Fra",
+              "Fatima Ali"
+            ],
+            [
+              "Dato",
+              "12. oktober 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "overskrift",
+              "tekst": "Konklusjon"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Kulturhuset ligger an til å bruke 158 400–243 300 kroner mer enn budsjettet i 2026. Hovedgrunnen er et nytt lysbord til 95 000 kroner. Jeg foreslår at avviket meldes i neste økonomirapport."
+            },
+            {
+              "type": "overskrift",
+              "tekst": "Prognose"
+            },
+            {
+              "type": "tabell",
+              "kolonner": [
+                "",
+                "Lav",
+                "Høy"
+              ],
+              "rader": [
+                [
+                  "Prognose",
+                  "4 418 400",
+                  "4 503 300"
+                ],
+                [
+                  "Budsjett",
+                  "4 260 000",
+                  "4 260 000"
+                ],
+                [
+                  "Merforbruk",
+                  "158 400",
+                  "243 300"
+                ]
+              ]
+            },
+            {
+              "type": "overskrift",
+              "tekst": "Forutsetninger"
+            },
+            {
+              "type": "punkter",
+              "punkter": [
+                "Lysbordet faktureres i november.",
+                "Høy: julearrangement og 15 prosent dyrere strøm.",
+                "Høy: vikarer som snittet hittil i år."
+              ]
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "konkl",
+              "t": 1.6,
+              "tekst": "158 400–243 300 kroner",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.4,
+          "til": 6.6,
+          "tekst": "Konklusjonen først."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7,
+          "til": 12.4,
+          "tekst": "Lav og høy, med forutsetningene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.8,
+          "til": 18.4,
+          "tekst": "Si fra til kollegaen, med kilde."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Hvert tall i notatet skal stemme med tabellen. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Hvert tall i notatet skal stemme med tabellen."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K5, kontrollert av forfatteren mot appen og kontaktarket"
+  }
+}

@@ -1,0 +1,1013 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "09-fu-seminarplan",
+ "tittel": "Fra læringsutbytte til seminarplan",
+ "beskrivelse": "Lag en seminarplan og oppdiktede caser i et prosjekt, der hver uke viser til læringsutbyttet, og juster selv.",
+ "varighet": 101,
+ "fiktiv": true,
+ "plakat": 4.5,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Prosjektet",
+   "stillbilde": 16.4
+  },
+  {
+   "start": 18,
+   "tittel": "Planen",
+   "stillbilde": 38.0
+  },
+  {
+   "start": 52,
+   "tittel": "Casene",
+   "stillbilde": 66.0
+  },
+  {
+   "start": 72,
+   "tittel": "Lagre og juster",
+   "stillbilde": 92.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Fra læringsutbytte til seminarplan. Mål, plan og caser.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Fra læringsutbytte til seminarplan",
+     "undertittel": "Mål, plan og caser."
+    }
+   ]
+  },
+  {
+   "id": "emne",
+   "varighet": 8.0,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Amir Rahimi, førsteamanuensis. Emnebeskrivelsen for FORV-210 Forvaltning i praksis, høsten 2027."
+    },
+    {
+     "t": 5.2,
+     "tekst": "Under Læringsutbytte står tre mål, som blir markert ett for ett: K1 kunnskap, F1 ferdigheter og G1 generell kompetanse."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 3.9,
+     "zoom": 1.02,
+     "kurve": "sine"
+    },
+    {
+     "t": 5.1,
+     "fokus": [
+      960,
+      700
+     ],
+     "zoom": 1.35
+    },
+    {
+     "t": 8.0,
+     "fokus": [
+      960,
+      700
+     ],
+     "zoom": 1.36,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "beskrivelse",
+     "variant": "rapport",
+     "filnavn": "emnebeskrivelse.docx",
+     "plass": [
+      360,
+      208,
+      1200,
+      696
+     ],
+     "avsender": {
+      "navn": "Nordlys universitet",
+      "enhet": "Institutt for statsvitenskap",
+      "logo": "universitet"
+     },
+     "tittel": "FORV-210 Forvaltning i praksis",
+     "meta": [
+      [
+       "Studiepoeng",
+       "10"
+      ],
+      [
+       "Undervisning",
+       "Høst 2027"
+      ],
+      [
+       "Nivå",
+       "Bachelor, 1. år"
+      ]
+     ],
+     "blokker": [
+      {
+       "type": "overskrift",
+       "tekst": "Læringsutbytte"
+      },
+      {
+       "type": "punkter",
+       "punkter": [
+        "K1 Kunnskap: kjenner hovedreglene for saksbehandling i forvaltningsloven.",
+        "F1 Ferdigheter: kan bruke reglene på en konkret sak.",
+        "G1 Generell kompetanse: kan drøfte forvaltningens rolle overfor innbyggerne."
+       ]
+      },
+      {
+       "type": "overskrift",
+       "tekst": "Vurdering"
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      }
+     ],
+     "markeringer": [
+      {
+       "id": "mk1",
+       "t": 5.6,
+       "tekst": "K1",
+       "stil": "gul"
+      },
+      {
+       "id": "mf1",
+       "t": 6.0,
+       "tekst": "F1",
+       "stil": "gul"
+      },
+      {
+       "id": "mg1",
+       "t": 6.4,
+       "tekst": "G1",
+       "stil": "gul"
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Amir Rahimi",
+     "rolle": "Førsteamanuensis, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.0,
+     "tekst": "Amir skal planlegge emnet FORV-210 til høsten."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.2,
+     "til": 7.9,
+     "tekst": "Læringsutbyttet står i emnebeskrivelsen."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 72.5,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Leiv-vinduet med prosjektet FORV-210 høst 2027. Instruksene: førsteårsstudenter, bokmål, oppdiktede caser og ingen ekte personer, og vis til K1, F1 og G1."
+    },
+    {
+     "t": 7.0,
+     "tekst": "Amir ber om en seminarplan for tolv uker, i en tabell med kolonnene Uke, Tema, Aktivitet og Læringsutbytte."
+    },
+    {
+     "t": 16.2,
+     "tekst": "Leiv ser i mappen og leser emnebeskrivelse.docx. Svaret er en tabell med tolv uker."
+    },
+    {
+     "t": 22.6,
+     "tekst": "Kolonnen Læringsutbytte markeres rad for rad. Hver uke viser til K1, F1 eller G1."
+    },
+    {
+     "t": 39.0,
+     "tekst": "Amir ber om tre korte caser fra en oppdiktet kommune til uke 4–6."
+    },
+    {
+     "t": 47.6,
+     "tekst": "Leiv-vinduet glir til venstre. Tre kort med etiketten CASE: Fjordvik og den forsinkede byggesaken, Innsynskravet fra lokalavisen og Klagen på skoleskyss."
+    },
+    {
+     "t": 59.0,
+     "tekst": "Amir ber Leiv lagre planen og casene. Leiv spør: Opprette seminarplan.md? og Opprette caser-uke-4-6.md? Amir trykker Tillat på begge."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.8,
+     "zoom": 1
+    },
+    {
+     "t": 2.0,
+     "mal": "app.prosjekt.instrukser",
+     "zoom": 1.3
+    },
+    {
+     "t": 5.6,
+     "mal": "app.prosjekt.instrukser",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 6.8,
+     "mal": "app.prosjekt.ny",
+     "zoom": 1.3
+    },
+    {
+     "t": 15.5,
+     "mal": "app.prosjekt.ny",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 16.7,
+     "zoom": 1
+    },
+    {
+     "t": 21.4,
+     "zoom": 1
+    },
+    {
+     "t": 22.6,
+     "mal": "app.svar2.merk:lu6",
+     "zoom": 1.3
+    },
+    {
+     "t": 31.4,
+     "mal": "app.svar2.merk:lu6",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 32.6,
+     "zoom": 1
+    },
+    {
+     "t": 37.8,
+     "zoom": 1
+    },
+    {
+     "t": 39.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 42.6,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 43.8,
+     "zoom": 1
+    },
+    {
+     "t": 59.8,
+     "zoom": 1
+    },
+    {
+     "t": 61.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 63.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 64.2,
+     "zoom": 1
+    },
+    {
+     "t": 64.8,
+     "zoom": 1
+    },
+    {
+     "t": 66.0,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 67.6,
+     "mal": "app.g1",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 68.6,
+     "mal": "app.g2",
+     "zoom": 1.3
+    },
+    {
+     "t": 70.4,
+     "mal": "app.g2",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 71.6,
+     "zoom": 1
+    }
+   ],
+   "peker": [
+    {
+     "t": 7.0,
+     "mal": "app.prosjekt.ny",
+     "handling": "klikk"
+    },
+    {
+     "t": 7.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 14.6,
+     "mal": "app.prosjekt.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 15.4,
+     "mal": "app.prosjekt.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 15.7,
+     "handling": "skjul"
+    },
+    {
+     "t": 41.8,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 42.6,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 43.1,
+     "handling": "skjul"
+    },
+    {
+     "t": 62.2,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 63.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 63.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 66.4,
+     "mal": "app.g1.tillat",
+     "handling": "vis",
+     "forskyvning": [
+      140,
+      90
+     ]
+    },
+    {
+     "t": 67.2,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 70.2,
+     "mal": "app.g2.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 70.8,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "flytt": [
+      {
+       "t": 47.6,
+       "plass": "venstre",
+       "varighet": 0.8
+      },
+      {
+       "t": 59.0,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ],
+     "sidepanel": {
+      "prosjekter": [
+       "FORV-210 høst 2027"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag en seminarplan for tolv uker ut fra …",
+        "t": 15.7
+       },
+       {
+        "tittel": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort …"
+       },
+       {
+        "tittel": "Lag et søylediagram over snittskår per tema"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:FORV-210 høst 2027",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "FORV-210 høst 2027",
+        "mappe": "~/Undervisning/FORV-210",
+        "instrukser": "Førsteårsstudenter. Bokmål. Oppdiktede caser, ingen ekte personer. Vis til læringsutbyttet (K1, F1, G1) i alt du lager.",
+        "instrukserApen": true,
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "FORV-210",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 7.2,
+           "tekst": "Lag en seminarplan for tolv uker ut fra emnebeskrivelsen. Bruk en tabell med kolonnene Uke, Tema, Aktivitet og Læringsutbytte. Hver uke skal vise til minst ett læringsutbytte.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 15.4
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 15.7,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag en seminarplan for tolv uker ut fra …",
+        "mappe": "FORV-210",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 15.7,
+          "tekst": "Lag en seminarplan for tolv uker ut fra emnebeskrivelsen. Bruk en tabell med kolonnene Uke, Tema, Aktivitet og Læringsutbytte. Hver uke skal vise til minst ett læringsutbytte."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 16.2,
+          "tekst": "Jeg leser emnebeskrivelsen og lager en plan for tolv uker."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 17.0,
+          "ferdig": 18.8,
+          "steg": [
+           {
+            "t": 17.0,
+            "verktoy": "list_mappe"
+           },
+           {
+            "t": 17.8,
+            "verktoy": "les_fil",
+            "fil": "emnebeskrivelse.docx"
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 19.0,
+          "tekst": "Her er planen. Hver uke viser til minst ett læringsutbytte.\n\n| Uke | Tema | Aktivitet | Læringsutbytte |\n|---|---|---|---|\n| 1 | Hva er forvaltningen? | Forelesning | K1 |\n| 2 | Forvaltningsloven i hovedtrekk | Forelesning og quiz | K1 |\n| 3 | Saksbehandling steg for steg | Seminar | K1, F1 |\n| 4 | Byggesak og frister | Casearbeid | F1 |\n| 5 | Innsyn og offentlighet | Casearbeid | F1 |\n| 6 | Klage og skoleskyss | Casearbeid | F1, G1 |\n| 7 | Gjesteforelesning fra kommunen | Forelesning | G1 |\n| 8 | Forvaltningsetikk | Forelesning | G1 |\n| 9 | Klage og omgjøring | Rollespill | F1 |\n| 10 | Klarspråk i vedtak | Skriveøvelse | F1, G1 |\n| 11 | Digital forvaltning | Debatt | G1 |\n| 12 | Repetisjon før eksamen | Spørretime | K1, F1, G1 |",
+          "markeringer": [
+           {
+            "id": "lu1",
+            "t": 22.7,
+            "tekst": "K1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu2",
+            "t": 22.7,
+            "tekst": "K1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu3",
+            "t": 22.7,
+            "tekst": "K1, F1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu4",
+            "t": 22.7,
+            "tekst": "F1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu5",
+            "t": 22.7,
+            "tekst": "F1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu6",
+            "t": 22.8,
+            "tekst": "F1, G1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu7",
+            "t": 22.95,
+            "tekst": "G1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu8",
+            "t": 23.1,
+            "tekst": "G1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu9",
+            "t": 23.25,
+            "tekst": "F1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu10",
+            "t": 23.4,
+            "tekst": "F1, G1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu11",
+            "t": 23.55,
+            "tekst": "G1",
+            "stil": "gul"
+           },
+           {
+            "id": "lu12",
+            "t": 23.7,
+            "tekst": "K1, F1, G1",
+            "stil": "gul"
+           }
+          ]
+         },
+         {
+          "type": "bruker",
+          "t": 42.9,
+          "tekst": "Lag tre korte caser fra en oppdiktet kommune til uke 4–6."
+         },
+         {
+          "type": "leiv",
+          "id": "svar3",
+          "t": 43.4,
+          "tekst": "Her er tre caser fra den oppdiktede Fjordvik kommune:\n\n1. **Fjordvik og den forsinkede byggesaken** (uke 4). En familie har ventet fem måneder på svar om et tilbygg.\n2. **Innsynskravet fra lokalavisen** (uke 5). Avisen ber om e-postene om den nye skolen.\n3. **Klagen på skoleskyss** (uke 6). En forelder klager på at skyssen er tatt bort.",
+          "strom": 20
+         },
+         {
+          "type": "bruker",
+          "t": 63.3,
+          "tekst": "Lagre planen og casene som to filer."
+         },
+         {
+          "type": "leiv",
+          "id": "svar4",
+          "t": 64.0,
+          "tekst": "Jeg lagrer planen og casene i prosjektmappen."
+         },
+         {
+          "type": "verktoy",
+          "id": "v2",
+          "t": 64.6,
+          "ferdig": 70.6,
+          "steg": [
+           {
+            "t": 64.6,
+            "verktoy": "skriv_fil",
+            "fil": "seminarplan.md"
+           },
+           {
+            "t": 68.0,
+            "verktoy": "skriv_fil",
+            "fil": "caser-uke-4-6.md"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 64.8,
+          "verktoy": "skriv_fil",
+          "fil": "seminarplan.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "innhold": "# Seminarplan FORV-210 høst 2027\n\n| Uke | Tema | Aktivitet | Læringsutbytte |\n|---|---|---|---|\n| 1 | Hva er forvaltningen? | Forelesning | K1 |\n| 2 | Forvaltningsloven i hovedtrekk | Forelesning og quiz | K1 |\n| 3 | Saksbehandling steg for steg | Seminar | K1, F1 |\n| 4 | Byggesak og frister | Casearbeid | F1 |"
+          },
+          "svar": {
+           "t": 67.2,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "godkjenning",
+          "id": "g2",
+          "t": 68.2,
+          "verktoy": "skriv_fil",
+          "fil": "caser-uke-4-6.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "innhold": "# Caser til uke 4–6\n\n## Fjordvik og den forsinkede byggesaken\nUke 4. En familie har ventet fem måneder på svar om et tilbygg.\n\n## Innsynskravet fra lokalavisen\nUke 5. Avisen ber om e-postene om den nye skolen.\n\n## Klagen på skoleskyss\nUke 6. En forelder klager på at skyssen er tatt bort."
+          },
+          "svar": {
+           "t": 70.2,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar5",
+          "t": 70.8,
+          "tekst": "Ferdig. **seminarplan.md** og **caser-uke-4-6.md** ligger i prosjektmappen."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "FORV-210",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 39.0,
+           "tekst": "Lag tre korte caser fra en oppdiktet kommune til uke 4–6.",
+           "fart": 26
+          },
+          {
+           "type": "send",
+           "t": 42.6
+          },
+          {
+           "type": "skriv",
+           "t": 60.5,
+           "tekst": "Lagre planen og casene som to filer.",
+           "fart": 24
+          },
+          {
+           "type": "send",
+           "t": 63.0
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "kort",
+     "id": "case1",
+     "etikett": "CASE",
+     "tittel": "Fjordvik og den forsinkede byggesaken",
+     "tekst": "Uke 4. En familie har ventet fem måneder på svar om et tilbygg.",
+     "plass": [
+      984,
+      144,
+      840,
+      208
+     ],
+     "fra": 48.8,
+     "til": 58.6
+    },
+    {
+     "type": "kort",
+     "id": "case2",
+     "etikett": "CASE",
+     "tittel": "Innsynskravet fra lokalavisen",
+     "tekst": "Uke 5. Avisen ber om e-postene om den nye skolen.",
+     "plass": [
+      984,
+      376,
+      840,
+      208
+     ],
+     "fra": 49.6,
+     "til": 58.6
+    },
+    {
+     "type": "kort",
+     "id": "case3",
+     "etikett": "CASE",
+     "tittel": "Klagen på skoleskyss",
+     "tekst": "Uke 6. En forelder klager på at skyssen er tatt bort.",
+     "plass": [
+      984,
+      608,
+      840,
+      208
+     ],
+     "fra": 50.4,
+     "til": 58.6
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.1,
+     "til": 5.8,
+     "tekst": "Instruksene handler om nivå, målform og oppdiktede caser."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 7.2,
+     "til": 11.9,
+     "tekst": "Be om en tabell der hver uke viser til et mål."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.8,
+     "til": 20.0,
+     "tekst": "Leiv leser emnebeskrivelsen og følger instruksene."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.6,
+     "til": 26.2,
+     "tekst": "Hver uke peker tilbake på et mål."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 26.6,
+     "til": 31.4,
+     "tekst": "Da ser du om noe mangler eller får for mye plass."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 32.8,
+     "til": 36.4,
+     "tekst": "Planen er et forslag, ikke en fasit."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 39.4,
+     "til": 42.8,
+     "tekst": "Be om caser fra en oppdiktet kommune."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 43.8,
+     "til": 47.4,
+     "tekst": "Leiv lager casene til ukene med casearbeid."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 51.4,
+     "til": 54.8,
+     "tekst": "Casene er oppdiktet, uten ekte personer."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 55.2,
+     "til": 58.6,
+     "tekst": "Det står i instruksene til prosjektet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 61.0,
+     "til": 64.0,
+     "tekst": "Lagre det som skal brukes videre."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 66.0,
+     "til": 69.2,
+     "tekst": "Leiv spør før hver fil lagres."
+    }
+   ]
+  },
+  {
+   "id": "juster",
+   "varighet": 8.5,
+   "alt": "seminarplan.md er åpnet. Amir bytter selv om uke 7 og 8: gjesteforelesningen fra kommunen flyttes til uke 8, og forvaltningsetikk til uke 7.",
+   "kamera": [
+    {
+     "t": 0.0,
+     "fokus": [
+      960,
+      572
+     ],
+     "zoom": 1.25
+    },
+    {
+     "t": 8.5,
+     "fokus": [
+      960,
+      572
+     ],
+     "zoom": 1.26,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "dok",
+     "variant": "notat",
+     "filnavn": "seminarplan.md",
+     "plass": [
+      360,
+      56,
+      1200,
+      848
+     ],
+     "tittel": "Seminarplan FORV-210 høst 2027",
+     "blokker": [
+      {
+       "type": "tabell",
+       "kolonner": [
+        "Uke",
+        "Tema",
+        "Aktivitet",
+        "Læringsutbytte"
+       ],
+       "rader": [
+        [
+         "1",
+         "Hva er forvaltningen?",
+         "Forelesning",
+         "K1"
+        ],
+        [
+         "2",
+         "Forvaltningsloven i hovedtrekk",
+         "Forelesning og quiz",
+         "K1"
+        ],
+        [
+         "3",
+         "Saksbehandling steg for steg",
+         "Seminar",
+         "K1, F1"
+        ],
+        [
+         "4",
+         "Byggesak og frister",
+         "Casearbeid",
+         "F1"
+        ],
+        [
+         "5",
+         "Innsyn og offentlighet",
+         "Casearbeid",
+         "F1"
+        ],
+        [
+         "6",
+         "Klage og skoleskyss",
+         "Casearbeid",
+         "F1, G1"
+        ],
+        [
+         "7",
+         "Gjesteforelesning fra kommunen",
+         "Forelesning",
+         "G1"
+        ],
+        [
+         "8",
+         "Forvaltningsetikk",
+         "Forelesning",
+         "G1"
+        ],
+        [
+         "9",
+         "Klage og omgjøring",
+         "Rollespill",
+         "F1"
+        ],
+        [
+         "10",
+         "Klarspråk i vedtak",
+         "Skriveøvelse",
+         "F1, G1"
+        ],
+        [
+         "11",
+         "Digital forvaltning",
+         "Debatt",
+         "G1"
+        ],
+        [
+         "12",
+         "Repetisjon før eksamen",
+         "Spørretime",
+         "K1, F1, G1"
+        ]
+       ]
+      }
+     ],
+     "erstatt": [
+      {
+       "t": 2.5,
+       "fra": "Forvaltningsetikk",
+       "til": "Gjesteforelesning fra kommunen",
+       "fart": 26
+      },
+      {
+       "t": 4.5,
+       "fra": "Gjesteforelesning fra kommunen",
+       "til": "Forvaltningsetikk",
+       "fart": 26
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.4,
+     "til": 4.4,
+     "tekst": "Gjesten fra kommunen kan bare komme i uke 8."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.8,
+     "til": 8.2,
+     "tekst": "Du kjenner emnet best. Juster planen selv."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 7,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Fra mål til plan på minutter. Du har siste ord. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Fra mål til plan på minutter. Du har siste ord."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "9aa4ccc",
+  "av": "D4b, kontrollert av uavhengig kontrollør"
+ }
+}

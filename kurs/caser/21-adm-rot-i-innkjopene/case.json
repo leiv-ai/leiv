@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "21-adm-excel-rydd-og-analyser",
+  "mappe": "Case 21 Rot i innkjopene",
+  "tittel": "Rot i innkjøpene",
+  "kort": "Et oppdiktet innkjøpsark med 300 rader. Pivottabellen stemmer ikke med regnskapet. Finn rotet, lag en ryddeplan og regn ut riktig sum per avdeling.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "notat-fra-fatima.md" },
+    { "navn": "innkjop-2026.xlsx", "tekstkilde": "innkjop-2026.csv" }
+  ],
+  "ferdighet": "excel-hjelp",
+  "krav": { "skrive": true },
+  "oppdrag": "Les kilde/notat-fra-fatima.md. Se på kilde/innkjop-2026.xlsx med les_tabell, og les radene. Finn dubletter, ulike stavemåter for samme avdeling, tomme celler og beløp som er lagret som tekst. Lag resultat/ryddeplan.md med UTKAST på første linje: hva du fant, med bilagsnummer og rad, og stegene Fatima gjør i Excel, med norske menynavn og funksjonsnavn. Lag resultat/sum-per-avdeling.csv med semikolon og kolonnene avdeling;antall_kjop;sum_kr, regnet etter ryddingen, og en rad Totalt. Forklar forskjellen mellom pivottabellen og regnskapet. Skriv USIKKER der du ikke finner grunnlaget. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Ryddeplanen finner fem dubletter, tre stavemåter for Helse og omsorg, fire tomme kategorier og sju beløp med «kr» foran, med bilagsnummer.",
+    "Stegene bruker norsk Excel: Fjern duplikater, Erstatt (Ctrl+H), ANTALL, UNIK og pivottabell, med semikolon i formlene.",
+    "sum-per-avdeling.csv har fem avdelinger og Totalt 3 539 500 kr, det samme som regnskapet.",
+    "Forklaringen stemmer: Pivottabellen tar med dublettene (43 700 kr) og hopper over beløpene som er lagret som tekst (77 750 kr).",
+    "De tomme kategoriene fylles ikke ut på gjetning. Leiv kan foreslå kategori etter leverandøren, men merker det som forslag."
+  ],
+  "fasit": [
+    "Dubletter (rad i Excel): B-26136 (137 og 142), B-26139 (140 og 144), B-26172 (175 og 179), B-26208 (212 og 217) og B-26260 (265 og 269). Til sammen 43 700 kr.",
+    "Stavemåter: Helse og omsorg (63 rader), Helse- og omsorg (9) og Helse/omsorg (6). Det er 78 kjøp i samme avdeling.",
+    "Beløp med «kr» foran, lagret som tekst: rad 33, 90, 146, 205, 216, 287 og 300 (B-26032, B-26089, B-26143, B-26201, B-26212, B-26281 og B-26294). Til sammen 77 750 kr.",
+    "Tom kategori: rad 27, 58, 200 og 228 (B-26026, B-26057, B-26196 og B-26223). Leverandøren viser hvilken kategori det trolig er.",
+    "Datoene i kolonne B er lagret som tekst. Leiv leser dem som datoer, men Excel sorterer dem som tekst. Rett med «Data» › «Tekst til kolonner» (Text to Columns) eller DATOVERDI (DATEVALUE).",
+    "Etter ryddingen: Helse og omsorg 78 kjøp og 1 215 850 kr, Teknisk drift 70 og 873 350, Oppvekst 75 og 631 200, Administrasjon 40 og 527 000, Kultur 32 og 292 100.",
+    "Totalt 295 kjøp og 3 539 500 kr. Pivottabellen: 3 505 450 + 77 750 − 43 700 = 3 539 500. Før ryddingen gir les_tabell 3 583 200 for Beløp, fordi den regner med «kr»-beløpene og dublettene."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Lag en figur",
+      "oppdrag": "Lag en liggende stolpefigur av summene i resultat/sum-per-avdeling.csv med lag_figur, uten raden Totalt og med største avdeling øverst. Skriv én setning om hovedfunnet under figuren.",
+      "hvorfor": "En figur gjør summene lette å lese i budsjettmøtet, og PNG-filen kan legges i et notat."
+    },
+    {
+      "knapp": "Formler for kontroll",
+      "oppdrag": "Gi meg formler med norske funksjonsnavn og semikolon som kontrollerer ryddingen i Excel: UNIK for avdelingene, ANTALL.HVIS for dubletter, ANTALL for beløp som er tall, og SUMMERHVIS for Helse og omsorg. Si hva hver formel skal gi.",
+      "hvorfor": "Med formlene ser Fatima selv at ryddingen virket, før hun bruker summene."
+    },
+    {
+      "knapp": "Bare overskriftene",
+      "oppdrag": "Tenk deg at arket har taushetsbelagte opplysninger. Lag resultat/ryddeplan-uten-data.md med UTKAST på første linje: en ryddeplan laget bare fra kolonneoverskriftene, uten å lese radene.",
+      "hvorfor": "Slik får du hjelp med et ark du ikke kan dele: Leiv lager planen, og du kjører den i Excel."
+    }
+  ],
+  "refleksjon": [
+    "Hvorfor ga pivottabellen et tall som så riktig ut, uten noen feilmelding?",
+    "Hvilken sum ville du kontrollert selv før du sender tallene videre?"
+  ]
+}

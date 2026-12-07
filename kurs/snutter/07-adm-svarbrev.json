@@ -1,0 +1,818 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "07-adm-svarbrev",
+  "tittel": "Svarbrev på fem minutter",
+  "beskrivelse": "Bruk snarveien Skriv, la Leiv slå opp forvaltningsloven § 11a, og fyll inn plassholderne selv før du sender svaret.",
+  "varighet": 92,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Henvendelsen",
+      "stillbilde": 12.6
+    },
+    {
+      "start": 16,
+      "tittel": "Oppdraget",
+      "stillbilde": 26.2
+    },
+    {
+      "start": 28,
+      "tittel": "Leiv slår opp",
+      "stillbilde": 40.8
+    },
+    {
+      "start": 46,
+      "tittel": "Utkastet",
+      "stillbilde": 53.4
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Svarbrev på fem minutter.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Svarbrev på fem minutter",
+          "undertittel": "Et foreløpig svar når saken tar tid."
+        }
+      ]
+    },
+    {
+      "id": "henvendelse",
+      "varighet": 10,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler i Fjordvik kommune, får en e-post fra Innbygger B med emnet «Hvor blir det av svaret??»."
+        },
+        {
+          "t": 5.4,
+          "tekst": "Innbygger B søkte om skoleskyss for datteren for seks uker siden og har ikke hørt noe. Saken er ikke klar ennå."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 4.7,
+          "zoom": 1
+        },
+        {
+          "t": 5.7,
+          "fokus": [
+            960,
+            456
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 10,
+          "fokus": [
+            960,
+            456
+          ],
+          "zoom": 1.31,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "epost",
+          "id": "post",
+          "plass": [
+            460,
+            236,
+            1000,
+            440
+          ],
+          "fra": 0.4,
+          "modus": "les",
+          "avsender": "Innbygger B (oppdiktet)",
+          "mottaker": "oppvekst@fjordvik.example",
+          "emne": "Hvor blir det av svaret??",
+          "dato": "30. november 2026 kl. 08.02",
+          "tekst": "Hei,\n\nJeg søkte om skoleskyss for datteren min for seks uker siden, men har ikke hørt noe. Hvor lenge må vi vente?\n\nHilsen innbygger B"
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 1.2,
+          "til": 4.6
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 5,
+          "tekst": "En innbygger har ventet seks uker på svar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.4,
+          "til": 9.9,
+          "tekst": "Saken er ikke klar. Hanne vil gi et foreløpig svar."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 44.6,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv-vinduet. Hanne klikker snarveien Skriv. Brikken Klarspråk og teksten «Hjelp meg å skrive» kommer i feltet."
+        },
+        {
+          "t": 3.3,
+          "tekst": "Hun fullfører: «… et foreløpig svar. Vi venter på busstider fra fylket. Bruk plassholdere og merk UTKAST.» Hun legger ved henvendelse.txt med @ og sender."
+        },
+        {
+          "t": 11.8,
+          "tekst": "Leiv henter selv ferdigheten Brev og e-post og slår opp forvaltningsloven § 11a."
+        },
+        {
+          "t": 17.4,
+          "tekst": "Forvaltningsloven § 11a andre ledd fra Lovdata: Svaret skal forklare hvorfor saken ikke kan behandles tidligere, og om mulig si når svar kan ventes."
+        },
+        {
+          "t": 30,
+          "tekst": "Leiv ber om lov til å opprette svar-skoleskyss-UTKAST.md. Hanne klikker Vis. Svaret står først, med plassholdere for sak, dato og navn."
+        },
+        {
+          "t": 40.4,
+          "tekst": "Hanne klikker Tillat. Leiv svarer at utkastet er lagret, og at hun må fylle inn sak, dato og navn før hun sender."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1.9,
+          "zoom": 1
+        },
+        {
+          "t": 3.1,
+          "fokus": [
+            1050,
+            440
+          ],
+          "zoom": 1.36
+        },
+        {
+          "t": 10.8,
+          "fokus": [
+            1050,
+            440
+          ],
+          "zoom": 1.37,
+          "kurve": "sine"
+        },
+        {
+          "t": 11.9,
+          "zoom": 1
+        },
+        {
+          "t": 12.6,
+          "zoom": 1
+        },
+        {
+          "t": 13.8,
+          "fokus": [
+            1020,
+            470
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 16.8,
+          "fokus": [
+            1020,
+            470
+          ],
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 17.8,
+          "zoom": 1
+        },
+        {
+          "t": 21.8,
+          "zoom": 1
+        },
+        {
+          "t": 22.8,
+          "fokus": [
+            1300,
+            540
+          ],
+          "zoom": 1.2
+        },
+        {
+          "t": 27.2,
+          "fokus": [
+            1300,
+            540
+          ],
+          "zoom": 1.21,
+          "kurve": "sine"
+        },
+        {
+          "t": 28.2,
+          "zoom": 1
+        },
+        {
+          "t": 32.2,
+          "zoom": 1
+        },
+        {
+          "t": 33.4,
+          "fokus": [
+            1020,
+            455
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 40.6,
+          "fokus": [
+            1020,
+            455
+          ],
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 41.6,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.6,
+          "mal": "app.snarvei:Skriv",
+          "handling": "klikk"
+        },
+        {
+          "t": 2.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 9.3,
+          "mal": "app.filvelger.fil:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.8,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 11.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 31.6,
+          "mal": "app.godkjenning.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 32.3,
+          "handling": "skjul"
+        },
+        {
+          "t": 40.4,
+          "mal": "app.godkjenning.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 41,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.45,
+          "flytt": [
+            {
+              "t": 17.4,
+              "plass": "venstre",
+              "varighet": 0.8
+            },
+            {
+              "t": 28.8,
+              "plass": "vindu",
+              "varighet": 0.8
+            }
+          ],
+          "sidepanel": {
+            "prosjekter": [
+              "Barnehagevedtekter"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Hjelp meg å skrive et foreløpig svar. Vi venter på …",
+                "t": 11.1
+              },
+              {
+                "tittel": "Oversikt over søknader om skoleskyss"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Skoleskyss",
+                  "hendelser": [
+                    {
+                      "type": "snarvei",
+                      "t": 1.6,
+                      "navn": "Skriv"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 3.3,
+                      "tekst": "et foreløpig svar. Vi venter på busstider fra fylket. Bruk plassholdere og merk UTKAST.",
+                      "fart": 28
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 7.6,
+                      "tekst": " @hen",
+                      "fart": 14
+                    },
+                    {
+                      "type": "filvelger",
+                      "t": 8.1,
+                      "til": 9.3,
+                      "filer": [
+                        "henvendelse.txt"
+                      ],
+                      "valgt": 0
+                    },
+                    {
+                      "type": "vedlegg",
+                      "t": 9.3,
+                      "fil": "henvendelse.txt"
+                    },
+                    {
+                      "type": "send",
+                      "t": 10.8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 11.1,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hjelp meg å skrive et foreløpig svar. Vi venter på …",
+                "mappe": "Skoleskyss",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 11.1,
+                    "tekst": "Hjelp meg å skrive et foreløpig svar. Vi venter på busstider fra fylket. Bruk plassholdere og merk UTKAST.",
+                    "vedlegg": [
+                      "henvendelse.txt"
+                    ],
+                    "ferdighet": "Klarspråk"
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s1",
+                    "t": 11.8,
+                    "tekst": "Jeg slår opp hva loven krever av et foreløpig svar, og skriver et utkast."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 12.4,
+                    "ferdig": 40.7,
+                    "steg": [
+                      {
+                        "t": 12.4,
+                        "verktoy": "last_ferdighet",
+                        "ferdighet": "Brev og e-post",
+                        "ferdig": 16.6
+                      },
+                      {
+                        "t": 16.8,
+                        "verktoy": "hent_paragraf",
+                        "lov": "forvaltningsloven",
+                        "paragraf": "11a",
+                        "ferdig": 18.6
+                      },
+                      {
+                        "t": 29.6,
+                        "verktoy": "skriv_fil",
+                        "fil": "svar-skoleskyss-UTKAST.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 30,
+                    "verktoy": "skriv_fil",
+                    "fil": "svar-skoleskyss-UTKAST.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 31.6,
+                      "innhold": "UTKAST\n\n**Foreløpig svar om skoleskyss**  \nSak [saksnummer]\n\nDu får svar på søknaden om skoleskyss innen [dato].\n\nVi beklager ventetiden. Vi venter på busstider fra fylkeskommunen.\n\nHar du spørsmål, kan du svare på denne e-posten.\n\nVennlig hilsen  \n[navn], Fjordvik kommune"
+                    },
+                    "svar": {
+                      "t": 40.4,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 41,
+                    "tekst": "Ferdig. Utkastet ligger i **svar-skoleskyss-UTKAST.md**. Fyll inn sak, dato og navn før du sender."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Skoleskyss"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": "hoyre",
+          "fra": 18.4,
+          "til": 28.4,
+          "lov": "Forvaltningsloven",
+          "kort": "fvl",
+          "paragraf": "11a",
+          "overskrift": "saksbehandlingstid, foreløpig svar",
+          "ledd": [
+            "Dersom det må ventes at det vil ta uforholdsmessig lang tid før en henvendelse kan besvares, skal det forvaltningsorganet som mottok henvendelsen, snarest mulig gi et foreløpig svar. I svaret skal det gjøres rede for grunnen til at henvendelsen ikke kan behandles tidligere, og såvidt mulig angis når svar kan ventes. Foreløpig svar kan unnlates dersom det må anses som åpenbart unødvendig."
+          ],
+          "kilde": {
+            "lov": "forvaltningsloven",
+            "paragraf": "11a",
+            "kontrollert": "2026-11-30"
+          },
+          "uthev": [
+            {
+              "t": 19.6,
+              "ledd": 0,
+              "tekst": "I svaret skal det gjøres rede for grunnen til at henvendelsen ikke kan behandles tidligere, og såvidt mulig angis når svar kan ventes."
+            }
+          ],
+          "leddnr": 2
+        },
+        {
+          "type": "utheving",
+          "mal": "app.v1.linje",
+          "fra": 14,
+          "til": 16.5,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.godkjenning",
+          "fra": 30.3,
+          "til": 31.6,
+          "stil": "ring",
+          "farge": "signal"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.8,
+          "til": 5.6,
+          "tekst": "Snarveien Skriv velger ferdigheten Klarspråk."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6,
+          "til": 10.4,
+          "tekst": "Si hvorfor saken tar tid. Det vet bare du."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 13.6,
+          "til": 17,
+          "tekst": "Leiv henter selv ferdigheten Brev og e-post."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 17.9,
+          "til": 22.1,
+          "tekst": "Leiv sjekker hva loven krever av et foreløpig svar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 22.5,
+          "til": 27.2,
+          "tekst": "Si hvorfor det tar tid, og om mulig når svar kommer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 30.8,
+          "til": 34.2,
+          "tekst": "Leiv viser utkastet før det lagres."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.8,
+          "til": 39.8,
+          "tekst": "Svaret står først, og plassholdere viser hva du fyller inn."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 40.9,
+          "til": 44.3,
+          "tekst": "Leiv lagrer først når du sier ja."
+        }
+      ],
+      "pekerStart": [
+        1420,
+        760
+      ]
+    },
+    {
+      "id": "fyll",
+      "varighet": 12,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Utkastet svar-skoleskyss-UTKAST.md med stempelet UTKAST. Hanne erstatter [saksnummer] med 2026/1184, [dato] med 18. desember og [navn] med Hanne Larsen."
+        },
+        {
+          "t": 6,
+          "tekst": "Hun leser over. Ingen plassholdere står igjen, og stempelet blir «✓ Kontrollert»."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1.2,
+          "zoom": 1
+        },
+        {
+          "t": 2.4,
+          "fokus": [
+            960,
+            430
+          ],
+          "zoom": 1.28
+        },
+        {
+          "t": 12,
+          "fokus": [
+            960,
+            430
+          ],
+          "zoom": 1.29,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            440,
+            150,
+            1040,
+            560
+          ],
+          "variant": "brev",
+          "filnavn": "svar-skoleskyss-UTKAST.md",
+          "tittel": "Foreløpig svar om skoleskyss",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Sak [saksnummer]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Du får svar på søknaden om skoleskyss innen [dato]."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vi beklager ventetiden. Vi venter på busstider fra fylkeskommunen."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Har du spørsmål, kan du svare på denne e-posten."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vennlig hilsen"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "[navn], Fjordvik kommune"
+            }
+          ],
+          "erstatt": [
+            {
+              "t": 2.6,
+              "fra": "[saksnummer]",
+              "til": "2026/1184"
+            },
+            {
+              "t": 3.7,
+              "fra": "[dato]",
+              "til": "18. desember"
+            },
+            {
+              "t": 4.8,
+              "fra": "[navn]",
+              "til": "Hanne Larsen"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "UTKAST",
+          "mal": "dok.tittel",
+          "farge": "dempet",
+          "fra": 0.6,
+          "til": 9
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Kontrollert",
+          "mal": "dok.tittel",
+          "farge": "ok",
+          "fra": 9.4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.1,
+          "til": 5.8,
+          "tekst": "Hanne fyller inn det bare hun vet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6,
+          "til": 10.4,
+          "tekst": "Les over. Ingen plassholdere skal stå igjen."
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "varighet": 12.9,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "E-postprogrammet. Svaret til innbygger.b@epost.example med emnet «Foreløpig svar om skoleskyss, sak 2026/1184». Teksten er limt inn."
+        },
+        {
+          "t": 6.8,
+          "tekst": "Hanne klikker Send. Statusen blir «Sendt kl. 08.07», fem minutter etter at e-posten kom."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 4.8,
+          "zoom": 1
+        },
+        {
+          "t": 6,
+          "fokus": [
+            960,
+            490
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 12.9,
+          "fokus": [
+            960,
+            490
+          ],
+          "zoom": 1.31,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 6.8,
+          "mal": "svar.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 7.4,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "epost",
+          "id": "svar",
+          "plass": [
+            420,
+            170,
+            1080,
+            560
+          ],
+          "modus": "utkast",
+          "mottaker": "innbygger.b@epost.example",
+          "emne": "Foreløpig svar om skoleskyss, sak 2026/1184",
+          "tekst": "Du får svar på søknaden om skoleskyss innen 18. desember.\n\nVi beklager ventetiden. Vi venter på busstider fra fylkeskommunen.\n\nHar du spørsmål, kan du svare på denne e-posten.\n\nVennlig hilsen  \nHanne Larsen, Fjordvik kommune",
+          "send": 6.8,
+          "status": {
+            "t": 7.1,
+            "tekst": "Sendt kl. 08.07"
+          }
+        },
+        {
+          "type": "utheving",
+          "mal": "svar.status",
+          "fra": 7.4,
+          "til": 10,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.6,
+          "tekst": "Hun limer teksten inn i svaret og sender selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.8,
+          "til": 12.4,
+          "tekst": "Innbyggeren får svar fem minutter etter at e-posten kom."
+        }
+      ],
+      "pekerStart": [
+        1640,
+        740
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Leiv skriver utkastet. Du fyller inn og sender. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Leiv skriver utkastet. Du fyller inn og sender."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D5a, kontrollert av uavhengig kontrollør"
+  }
+}

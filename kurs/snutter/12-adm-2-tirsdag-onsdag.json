@@ -1,0 +1,600 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-adm-2-tirsdag-onsdag",
+  "tittel": "Tirsdag og onsdag: møte og saksframlegg",
+  "beskrivelse": "Innkalling med egen ferdighet, møtebok fra stikkord og saksframlegg med hjemmel, kostnad for et helt år og for 2027, og kontrolltabell.",
+  "varighet": 115,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Innkallingen", "stillbilde": 25.2},
+    {"start": 36, "tittel": "Møteboken", "stillbilde": 50},
+    {"start": 52, "tittel": "Saksframlegget", "stillbilde": 80},
+    {"start": 82, "tittel": "Tallkontroll", "stillbilde": 106.4}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Tirsdag og onsdag: møte og saksframlegg.",
+      "elementer": [{"type": "tittelkort", "tittel": "Tirsdag og onsdag: møte og saksframlegg", "undertittel": "Med hjemmel og kilde."}]
+    },
+    {
+      "id": "innkalling",
+      "varighet": 30.4,
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": [
+        {"t": 0, "tekst": "Tirsdag kl. 09.00. Tor Eide er utvalgssekretær i Fjordvik kommune og skal kalle inn til neste møte i oppvekstutvalget."},
+        {
+          "t": 4.8,
+          "tekst": "Tor skriver skråstrek og velger sin egen ferdighet Møteinnkalling. Han ber om innkalling og saksliste til neste møte 9. mars."
+        },
+        {
+          "t": 12.9,
+          "tekst": "Leiv ser i mappen Saker, leser en sak og slår opp kommuneloven § 11-3. Et kort med paragrafen glir inn til høyre, og setningen om saksliste og dokumenter blir markert."
+        },
+        {"t": 21.0, "tekst": "Svaret er en innkalling med tre saker på sakslisten og linjen «Dokumentene i sakene er vedlagt.»"}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 7, "zoom": 1},
+        {"t": 8, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 12, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 13, "zoom": 1},
+        {"t": 16.9, "zoom": 1},
+        {"t": 18.1, "mal": "lov", "zoom": 1.3},
+        {"t": 21.5, "mal": "lov", "zoom": 1.31, "kurve": "sine"},
+        {"t": 22.5, "fokus": [738, 436], "zoom": 1.3},
+        {"t": 30.4, "fokus": [738, 436], "zoom": 1.31, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 4.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 12.6, "mal": "app.send", "handling": "klikk"},
+        {"t": 13.2, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.3, "til": 3, "tekst": "Tirsdag 09.00", "klokke": {"fra": "08.40", "til": "09.00"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.4,
+          "plass": [380, 56, 1160, 840],
+          "skala": 1.15,
+          "flytt": [{"t": 16.0, "plass": [96, 56, 1160, 840], "varighet": 0.8}],
+          "sidepanel": {
+            "prosjekter": ["Oppvekstutvalget", "Kulturutvalget"],
+            "samtaler": [
+              {"tittel": "Lag innkalling og saksliste til oppvekstutvalgets neste …", "t": 12.9},
+              {"tittel": "Referat fra oppvekstutvalget"},
+              {"tittel": "Saksframlegg om parkering"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "hendelser": [
+                    {"type": "skriv", "t": 5.2, "tekst": "/møte", "fart": 14},
+                    {"type": "ferdighetsvelger", "t": 5.8, "til": 7, "ferdigheter": ["Møteinnkalling", "Møtereferat og protokoll"], "valgt": 0},
+                    {"type": "ferdighet", "t": 7, "navn": "Møteinnkalling"},
+                    {
+                      "type": "skriv",
+                      "t": 7.6,
+                      "tekst": "Lag innkalling og saksliste til oppvekstutvalgets neste møte 9. mars kl. 13.00. Sakene ligger i mappen Saker.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 12.6}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 12.9,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag innkalling og saksliste til oppvekstutvalgets neste …",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 12.9,
+                    "tekst": "Lag innkalling og saksliste til oppvekstutvalgets neste møte 9. mars kl. 13.00. Sakene ligger i mappen Saker.",
+                    "ferdighet": "Møteinnkalling"
+                  },
+                  {"type": "leiv", "id": "svar1", "t": 13.6, "tekst": "Jeg ser i mappen Saker og lager innkallingen etter ferdigheten din."},
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 14.4,
+                    "ferdig": 17.6,
+                    "steg": [
+                      {"t": 14.4, "verktoy": "list_mappe", "ferdig": 15.0},
+                      {"t": 15.0, "verktoy": "les_fil", "fil": "Saker/sak-07-skoleskyss-kvitbygda.docx", "ferdig": 15.8},
+                      {"t": 15.8, "verktoy": "hent_paragraf", "lov": "kommuneloven", "paragraf": "11-3", "ferdig": 17.4}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 21.8,
+                    "strom": 16,
+                    "tekst": "**Innkalling – Oppvekstutvalget**  \nTirsdag 9. mars 2027 kl. 13.00\n\n**Saksliste**\n1. Sak 6/27 Godkjenning av innkalling og saksliste\n2. Sak 7/27 Skoleskyss til Kvitbygda skole\n3. Sak 8/27 Budsjettinnspill 2028\n\nDokumentene i sakene er vedlagt."
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}}
+              }
+            }
+          ]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [1304, 200, 520, 520],
+          "fra": 17.0,
+          "til": 21.9,
+          "ut": {"type": "ton", "varighet": 0.3},
+          "lov": "Kommuneloven",
+          "paragraf": "11-3",
+          "leddnr": 1,
+          "overskrift": "Innkalling og saksliste",
+          "ledd": [
+            "Lederen av et folkevalgt organ setter opp saksliste for hvert enkelt møte. Innkalling til møtet skal sendes til organets medlemmer med rimelig varsel. Innkallingen skal inneholde en liste over de sakene som skal behandles, og dokumentene i sakene. En sak skal settes på sakslisten hvis minst 1/3 av organets medlemmer krever det."
+          ],
+          "kilde": {"lov": "kommuneloven", "paragraf": "11-3", "kontrollert": "2026-11-30"},
+          "uthev": [
+            {"t": 19.2, "ledd": 0, "tekst": "Innkallingen skal inneholde en liste over de sakene som skal behandles, og dokumentene i sakene."}
+          ]
+        },
+        {"type": "personkort", "navn": "Tor Eide", "rolle": "Utvalgssekretær, Fjordvik kommune", "fra": 0.4, "til": 3.4},
+        {"type": "bildetekst", "fra": 3.5, "til": 7.3, "tekst": "Tor kaller inn til neste møte i oppvekstutvalget."},
+        {"type": "bildetekst", "fra": 8.4, "til": 12.2, "tekst": "Tor bruker sin egen ferdighet fra modul 8."},
+        {"type": "bildetekst", "fra": 13.4, "til": 17.2, "tekst": "Leiv følger ferdigheten og leser sakene."},
+        {"type": "bildetekst", "fra": 17.8, "til": 21.8, "tekst": "Innkallingen skal ha saksliste og dokumentene i sakene."},
+        {"type": "bildetekst", "fra": 22.2, "til": 26.6, "tekst": "Leiv slår opp loven. Tor sjekker at alt er med."},
+        {"type": "bildetekst", "fra": 27.0, "til": 30.2, "tekst": "Det er Tor som sender innkallingen."}
+      ]
+    },
+    {
+      "id": "motebok",
+      "varighet": 16,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tirsdag kl. 15.30, etter møtet i oppvekstutvalget. Tor klikker snarveien «Referat» på forsiden og legger ved stikkordene fra møtet med @."
+        },
+        {
+          "t": 8.7,
+          "tekst": "Leiv lager en møtebok etter ferdigheten Møtereferat og protokoll, med fremmøte, vedtak, stemmetall og en oppfølgingstabell. Vedtaket understrekes."
+        }
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 11.2, "zoom": 1},
+        {"t": 12.4, "mal": "app.mb", "zoom": 1.25},
+        {"t": 16, "mal": "app.mb", "zoom": 1.26, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 4.4, "mal": "app.snarvei:Referat", "handling": "klikk"},
+        {"t": 6.9, "mal": "app.filvelger.fil:0", "handling": "klikk"},
+        {"t": 8.4, "mal": "app.send", "handling": "klikk"},
+        {"t": 9.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.2, "til": 2.8, "tekst": "Tirsdag 15.30", "klokke": {"fra": "09.00", "til": "15.30"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.0,
+          "plass": [380, 56, 1160, 840],
+          "skala": 1.15,
+          "sidepanel": {
+            "prosjekter": ["Oppvekstutvalget", "Kulturutvalget"],
+            "samtaler": [
+              {"tittel": "Lag et referat fra stikkordene. stikkord-9-februar.docx", "t": 8.7},
+              {"tittel": "Lag innkalling og saksliste til oppvekstutvalgets neste …"},
+              {"tittel": "Referat fra oppvekstutvalget"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "hendelser": [
+                    {"type": "snarvei", "t": 4.4, "navn": "Referat"},
+                    {"type": "skriv", "t": 5.3, "tekst": "@stik", "fart": 14},
+                    {"type": "filvelger", "t": 5.9, "til": 6.9, "filer": ["stikkord-9-februar.docx"], "valgt": 0},
+                    {"type": "vedlegg", "t": 6.9, "fil": "stikkord-9-februar.docx"},
+                    {"type": "skriv", "t": 7.2, "tekst": "stikkordene.", "fart": 20},
+                    {"type": "send", "t": 8.4}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 8.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag et referat fra stikkordene. stikkord-9-februar.docx",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 8.7,
+                    "tekst": "Lag et referat fra stikkordene.",
+                    "vedlegg": ["stikkord-9-februar.docx"],
+                    "ferdighet": "Møtereferat og protokoll"
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "mb",
+                    "t": 9.6,
+                    "strom": 24,
+                    "tekst": "**Møtebok – Oppvekstutvalget**  \nTirsdag 9. februar 2027 kl. 13.00–15.00, kommunestyresalen  \nMøtt: Gunn Rindal (leder), Kjell Aune, Sara Mo, Ivar Hegg, Lene Tangen, Odd Fure og Marit Svee. Forfall: ingen.\n\n**Sak 5/27 Tilskudd til Fjordvik skolekorps**  \nVedtak: Skolekorpset får 40 000 kroner i tilskudd for 2027. Vedtatt med 6 mot 1 stemme.\n\n**Oppfølging**\n\n| Hva | Hvem | Frist |\n|---|---|---|\n| Sende vedtaket til skolekorpset | Hanne | 12. februar |\n| Svare om skoleskyss til Kvitbygda | Tor | 19. februar |",
+                    "markeringer": [
+                      {
+                        "id": "vedtak",
+                        "t": 13.2,
+                        "tekst": "Skolekorpset får 40 000 kroner i tilskudd for 2027. Vedtatt med 6 mot 1 stemme.",
+                        "stil": "understrek"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}}
+              }
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 3.2, "til": 6.8, "tekst": "Etter møtet i oppvekstutvalget har Tor stikkord."},
+        {"type": "bildetekst", "fra": 7.0, "til": 10.8, "tekst": "Tor velger «Referat» og legger ved stikkordene."},
+        {"type": "bildetekst", "fra": 12.1, "til": 15.8, "tekst": "Møteboken er klar. Tor kontrollerer vedtak og stemmetall."}
+      ]
+    },
+    {
+      "id": "onsdag",
+      "varighet": 30,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Onsdag kl. 09.00. Hanne Larsen, saksbehandler, skriver saksframlegget i tiden hun satte av mandag. Hun er i prosjektet Åpningstid barnehager."
+        },
+        {
+          "t": 3.8,
+          "tekst": "Hanne velger ferdigheten Saksframlegg og notat. Hun ber om saksframlegg om utvidet åpningstid med notatet og tallene, og om kostnaden for 2027 og for et helt år."
+        },
+        {
+          "t": 11.3,
+          "tekst": "Leiv leser notatet og tabellen og slår opp barnehageloven § 8. Kortet til høyre viser at vedtektene skal si noe om åpningstiden. Hanne tillater at utkastet lagres."
+        },
+        {
+          "t": 22.2,
+          "tekst": "Saksframlegget vises med forslag til vedtak og kostnaden: 640 000 kroner for et helt år, 266 667 kroner i 2027 og Mangler grunnlag om dekningen. Stemplet UTKAST."
+        }
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 7.1, "zoom": 1},
+        {"t": 8.1, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 10.9, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 11.9, "zoom": 1},
+        {"t": 15.0, "zoom": 1},
+        {"t": 16.2, "mal": "lov", "zoom": 1.3},
+        {"t": 19.9, "mal": "lov", "zoom": 1.31, "kurve": "sine"},
+        {"t": 20.9, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 4.0, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 11.0, "mal": "app.send", "handling": "klikk"},
+        {"t": 11.6, "handling": "skjul"},
+        {"t": 21.0, "mal": "app.g1.tillat", "handling": "klikk"},
+        {"t": 21.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.2, "til": 2.8, "tekst": "Onsdag 09.00", "klokke": {"fra": "08.40", "til": "09.00"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.2,
+          "til": 22.0,
+          "ut": {"type": "ton", "varighet": 0.4},
+          "plass": [380, 56, 1160, 840],
+          "skala": 1.15,
+          "flytt": [{"t": 14.0, "plass": [96, 56, 1160, 840], "varighet": 0.8}],
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Åpningstid barnehager",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Åpningstid barnehager",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "mappe": "Åpningstid barnehager",
+                  "hendelser": [
+                    {"type": "skriv", "t": 4.2, "tekst": "/saks", "fart": 14},
+                    {"type": "ferdighetsvelger", "t": 4.8, "til": 5.8, "ferdigheter": ["Saksframlegg og notat"], "valgt": 0},
+                    {"type": "ferdighet", "t": 5.8, "navn": "Saksframlegg og notat"},
+                    {
+                      "type": "skriv",
+                      "t": 6.0,
+                      "tekst": "Lag saksframlegg om utvidet åpningstid. Bruk notat-barnehagesjef.md og opptak-2027.csv. Forslag til vedtak først. Vis kostnaden for 2027 og for et helt år. Merk UTKAST.",
+                      "fart": 56
+                    },
+                    {"type": "send", "t": 11.0}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 11.3,
+              "overgang": "via",
+              "aktiv": "prosjekt:Åpningstid barnehager",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag saksframlegg om utvidet åpningstid. Bruk notat-barnehage…",
+                "mappe": "Åpningstid barnehager",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 11.3,
+                    "tekst": "Lag saksframlegg om utvidet åpningstid. Bruk notat-barnehagesjef.md og opptak-2027.csv. Forslag til vedtak først. Vis kostnaden for 2027 og for et helt år. Merk UTKAST.",
+                    "ferdighet": "Saksframlegg og notat"
+                  },
+                  {"type": "leiv", "id": "s1", "t": 11.8, "tekst": "Jeg leser notatet og tallene, slår opp hjemmelen og lager et utkast."},
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 12.4,
+                    "ferdig": 21.0,
+                    "steg": [
+                      {"t": 12.4, "verktoy": "les_fil", "fil": "notat-barnehagesjef.md", "ferdig": 13.0},
+                      {"t": 13.0, "verktoy": "les_fil", "fil": "opptak-2027.csv", "ferdig": 13.6},
+                      {"t": 13.6, "verktoy": "hent_paragraf", "lov": "barnehageloven", "paragraf": "8", "ferdig": 14.8},
+                      {"t": 15.6, "verktoy": "skriv_fil", "fil": "saksframlegg-apningstid.md"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 15.8,
+                    "verktoy": "skriv_fil",
+                    "fil": "saksframlegg-apningstid.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "innhold": "# Utvidet åpningstid i Fjordtun og Sentrum barnehage\n\nUTKAST\n\n## Forslag til vedtak\n1. Fjordtun og Sentrum barnehage får åpningstid kl. 07.00–17.30 fra 1. august 2027.\n2. Vedtektene endres tilsvarende."
+                    },
+                    "svar": {"t": 21.0, "valg": "tillat"}
+                  },
+                  {"type": "leiv", "id": "s2", "t": 21.4, "tekst": "Utkastet er lagret."}
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}, "mappe": "Åpningstid barnehager"}
+              }
+            }
+          ]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [1304, 150, 520, 640],
+          "fra": 15.0,
+          "til": 21.6,
+          "lov": "Barnehageloven",
+          "kort": "bhl",
+          "paragraf": "8",
+          "overskrift": "Krav til vedtekter",
+          "ledd": [
+            "Kommunale og private barnehager skal ha vedtekter. Vedtektene skal gi opplysninger som er av betydning for foreldrenes forhold til barnehagen, herunder om",
+            {
+              "punkter": [
+                "eierforhold",
+                "formål, jf. §§ 1 og 1 a",
+                "opptakskriterier",
+                "antall medlemmer i samarbeidsutvalget",
+                "barnehagens åpningstid."
+              ],
+              "nummerering": "a"
+            }
+          ],
+          "kilde": {"lov": "barnehageloven", "paragraf": "8", "kontrollert": "2026-11-30"},
+          "uthev": [
+            {"t": 17.0, "ledd": 0, "tekst": "Vedtektene skal gi opplysninger som er av betydning for foreldrenes forhold til barnehagen"},
+            {"t": 17.8, "ledd": 1, "tekst": "barnehagens åpningstid"}
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "sf",
+          "plass": [360, 56, 1200, 840],
+          "fra": 22.4,
+          "variant": "notat",
+          "filnavn": "saksframlegg-apningstid.md",
+          "avsender": {"navn": "Fjordvik kommune", "enhet": "Oppvekst og kultur", "logo": "kommune"},
+          "tittel": "Utvidet åpningstid i Fjordtun og Sentrum barnehage",
+          "meta": [["Sak", "2027/96"], ["Saksbehandler", "Hanne Larsen"]],
+          "blokker": [
+            {"type": "overskrift", "tekst": "Forslag til vedtak"},
+            {
+              "type": "punkter",
+              "nummerert": true,
+              "punkter": [
+                "Fjordtun og Sentrum barnehage får åpningstid kl. 07.00–17.30 fra 1. august 2027.",
+                "Vedtektene endres tilsvarende (barnehageloven § 8 bokstav e)."
+              ]
+            },
+            {"type": "overskrift", "tekst": "Økonomiske konsekvenser"},
+            {
+              "type": "punkter",
+              "punkter": [
+                "Et helt år: 640 000 kr (notat-barnehagesjef.md, avsnitt 2).",
+                "2027, august–desember: 640 000 / 12 × 5 = 266 667 kr.",
+                "Dekning: Mangler grunnlag."
+              ]
+            },
+            {"type": "overskrift", "tekst": "Saksopplysninger"},
+            {"type": "avsnitt", "tekst": "Gjennomsnittlig ventetid er 9 uker (notat-barnehagesjef.md, avsnitt 3)."}
+          ],
+          "skriv": {"t": 22.6, "fart": 18}
+        },
+        {"type": "stempel", "tekst": "UTKAST", "mal": "sf.side", "farge": "dempet", "fra": 26.4},
+        {"type": "personkort", "navn": "Hanne Larsen", "rolle": "Saksbehandler, Fjordvik kommune", "fra": 0.4, "til": 3.2},
+        {"type": "bildetekst", "fra": 3.6, "til": 7.4, "tekst": "Hanne skriver saksframlegget i tiden hun satte av."},
+        {"type": "bildetekst", "fra": 7.8, "til": 11.2, "tekst": "Oppdraget sier hvilke kilder Leiv skal bruke."},
+        {"type": "bildetekst", "fra": 11.6, "til": 15.2, "tekst": "Leiv leser kildene og slår opp loven."},
+        {"type": "bildetekst", "fra": 16.2, "til": 19.9, "tekst": "Åpningstiden står i vedtektene (barnehageloven § 8)."},
+        {"type": "bildetekst", "fra": 22.6, "til": 26.3, "tekst": "Kostnaden for et helt år og for 2027."},
+        {"type": "bildetekst", "fra": 26.6, "til": 30.0, "tekst": "«Mangler grunnlag» er bedre enn en gjetning."}
+      ]
+    },
+    {
+      "id": "kontroll",
+      "varighet": 26,
+      "alt": [
+        {"t": 0, "tekst": "Samme samtale. Hanne ber om en kontrolltabell: hvert tall i saksframlegget, kilden og om tallet stemmer."},
+        {"t": 4.4, "tekst": "Leiv leser saksframlegget, notatet og opptak-2027.csv."},
+        {
+          "t": 7.0,
+          "tekst": "Leiv svarer med en tabell. Tre tall stemmer. Ventetiden på 9 uker stemmer ikke: Snittet i tabellen er 7 uker. Raden blir markert."
+        },
+        {"t": 21.8, "tekst": "Hanne kontrollerer selv to av tallene i kildene før saken sendes videre."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 10.6, "zoom": 1},
+        {"t": 11.6, "mal": "app.tall.tabell", "zoom": 1.3},
+        {"t": 26, "mal": "app.tall.tabell", "zoom": 1.32, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 4.2, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.8, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": "ingen",
+          "plass": [380, 56, 1160, 840],
+          "skala": 1.15,
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Åpningstid barnehager",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag saksframlegg om utvidet åpningstid. Bruk notat-barnehage…",
+                "mappe": "Åpningstid barnehager",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Lag saksframlegg om utvidet åpningstid. Bruk notat-barnehagesjef.md og opptak-2027.csv. Forslag til vedtak først. Vis kostnaden for 2027 og for et helt år. Merk UTKAST.",
+                    "ferdighet": "Saksframlegg og notat"
+                  },
+                  {"type": "leiv", "id": "s1", "t": 0, "strom": 0, "tekst": "Jeg leser notatet og tallene, slår opp hjemmelen og lager et utkast."},
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 0,
+                    "ferdig": 0,
+                    "steg": [
+                      {"t": 0, "verktoy": "les_fil", "fil": "notat-barnehagesjef.md"},
+                      {"t": 0, "verktoy": "les_fil", "fil": "opptak-2027.csv"},
+                      {"t": 0, "verktoy": "hent_paragraf", "lov": "barnehageloven", "paragraf": "8"},
+                      {"t": 0, "verktoy": "skriv_fil", "fil": "saksframlegg-apningstid.md"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 0,
+                    "verktoy": "skriv_fil",
+                    "fil": "saksframlegg-apningstid.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "innhold": "# Utvidet åpningstid i Fjordtun og Sentrum barnehage\n\nUTKAST\n\n## Forslag til vedtak\n1. Fjordtun og Sentrum barnehage får åpningstid kl. 07.00–17.30 fra 1. august 2027.\n2. Vedtektene endres tilsvarende."
+                    },
+                    "svar": {"t": 0, "valg": "tillat"}
+                  },
+                  {"type": "leiv", "id": "s2", "t": 0, "strom": 0, "tekst": "Utkastet er lagret."},
+                  {"type": "bruker", "t": 4.4, "tekst": "Lag en kontrolltabell: hvert tall i saksframlegget, kilden og om tallet stemmer."},
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 4.8,
+                    "ferdig": 7.0,
+                    "steg": [
+                      {"t": 4.8, "verktoy": "les_fil", "fil": "saksframlegg-apningstid.md", "ferdig": 5.4},
+                      {"t": 5.4, "verktoy": "les_fil", "fil": "notat-barnehagesjef.md", "ferdig": 6.0},
+                      {"t": 6.0, "verktoy": "les_fil", "fil": "opptak-2027.csv", "ferdig": 7.0}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "tall",
+                    "t": 7.2,
+                    "strom": 22,
+                    "tekst": "Kontrolltabell for saksframlegget:\n\n| Tall i saken | Kilde | Stemmer? |\n|---|---|---|\n| 640 000 kr i året | notat-barnehagesjef.md, avsnitt 2 | Ja |\n| 266 667 kr i 2027 | 640 000 / 12 × 5 | Ja |\n| 88 og 79 søkere | opptak-2027.csv, rad 3 og 6, kolonne C | Ja |\n| 9 uker ventetid | Snittet i opptak-2027.csv, kolonne D, er 7 uker | Nei |",
+                    "markeringer": [{"id": "nei", "t": 16.6, "tekst": "Snittet i opptak-2027.csv, kolonne D, er 7 uker", "stil": "gul"}]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "mappe": "Åpningstid barnehager",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 0.8,
+                      "tekst": "Lag en kontrolltabell: hvert tall i saksframlegget, kilden og om tallet stemmer.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 4.2}
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 0.6, "til": 4.4, "tekst": "Til slutt ber Hanne om en kontrolltabell."},
+        {"type": "bildetekst", "fra": 7.2, "til": 10.6, "tekst": "Leiv leser tabellen og regner på nytt."},
+        {"type": "bildetekst", "fra": 12.0, "til": 16.0, "tekst": "Hvert tall har en kilde du kan sjekke."},
+        {"type": "bildetekst", "fra": 16.8, "til": 21.4, "tekst": "Ett tall stemmer ikke. Hanne finner ut hvorfor."},
+        {"type": "bildetekst", "fra": 21.8, "til": 25.8, "tekst": "Kontroller selv minst to av tallene."}
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": "Natthimmel med nordlys. Leiv lager innkalling, møtebok og saksframlegg. Du kontrollerer hjemmel og tall.",
+      "elementer": [{"type": "sluttkort", "tekst": "Leiv lager innkalling, møtebok og saksframlegg. Du kontrollerer hjemmel og tall.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-12-04", "leiv": "c881f57", "av": "A3, kontrollert mot appen (Planlagt, ModellVelger) og kontaktarket"}
+}

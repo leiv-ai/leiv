@@ -1,0 +1,8 @@
+Post;Beløp
+Lokaler;6000
+Mat og drikke;7500
+Honorar;3000
+Trykk;800
+Reise;500
+Diverse;200
+Sum;=SUM(B2:B7)

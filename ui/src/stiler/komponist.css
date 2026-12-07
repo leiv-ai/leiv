@@ -1,0 +1,423 @@
+/* =====================================================================
+   Skrivefeltet (Komponist.tsx, ModellVelger.tsx) – DESIGN.md §5.3
+   Rolig, hvit boks med én rad nederst: [+] [⚙] … modell (↑).
+   Alle klasser har prefikset kp- så de ikke kolliderer med samtale.css.
+   ===================================================================== */
+
+.kp-ramme { width: 100%; max-width: 760px; margin: 0 auto; position: relative; }
+
+/* ---------- Boksen ---------- */
+.kp-boks {
+  position: relative;
+  background: var(--flate);
+  border: 1px solid var(--linje-sterk);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.04), 0 4px 18px rgba(13, 23, 38, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kp-boks.fokus {
+  /* Rolig, men tydelig nok (3:1) – eneste fokusmarkering ved siden av skrivemarkøren. */
+  border-color: var(--linje-kontroll);
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.05), 0 6px 22px rgba(13, 23, 38, 0.09);
+}
+:root[data-tema="mork"] .kp-boks { box-shadow: var(--skygge-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="lys"]) .kp-boks { box-shadow: var(--skygge-2); } }
+
+/* ---------- Brikker ---------- */
+.kp-brikker { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 0; }
+.kp-brikke { height: 28px; max-width: 240px; gap: 6px; padding: 0 2px 0 4px; border-color: var(--linje-sterk); background: var(--flate-2); }
+.kp-brikke.ferdighet { border-color: var(--marine-200); background: var(--marine-50); padding-left: 8px; }
+.kp-brikke .filtype { width: 20px; height: 20px; font-size: 7.5px; border-radius: 4px; }
+.kp-brikke .fjern { width: 22px; height: 22px; }
+.kp-brikke .fjern .ikon, .kp-brikke .fjern svg { width: 13px; height: 13px; }
+.kp-brikke.laster .navn { color: var(--dempet); }
+.kp-brikke-spinner { width: 14px; height: 14px; margin: 0 3px; border-width: 1.5px; }
+.kp-brikke.feil { background: var(--signal-bg); }
+.kp-brikke.feil .fjern { color: var(--signal); }
+
+/* ---------- Tekstfeltet ---------- */
+.kp-tekst {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  resize: none;
+  padding: 14px 16px 4px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tekst);
+  min-height: 46px;
+  outline: none;
+}
+.kp-tekst:focus-visible { outline: none; }
+.kp-tekst::placeholder { color: var(--plassholder); }
+.kp-ramme.stor .kp-boks { border-radius: 22px; }
+.kp-ramme.stor .kp-tekst { padding: 18px 20px 6px; font-size: 16px; min-height: 78px; }
+
+/* ---------- Raden nederst ---------- */
+.kp-rad { display: flex; align-items: center; gap: 6px; padding: 6px 10px 10px; }
+.kp-ramme.stor .kp-rad { padding: 8px 12px 12px; }
+
+.kp-ikonknapp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex: none;
+  border: 1px solid var(--linje-sterk);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tekst-2);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.kp-ikonknapp:hover { background: var(--flate-hover); color: var(--tekst); }
+.kp-ikonknapp.apen { background: var(--flate-3); color: var(--tekst); }
+.kp-ikonknapp.liten { width: 28px; height: 28px; border-color: transparent; border-radius: 8px; }
+.kp-ikonknapp.kp-full { color: var(--signal); border-color: var(--signal-linje); background: var(--signal-bg); }
+.kp-ikonknapp.kp-full:hover { border-color: var(--signal); }
+/* «Full tilgang» står som tekst ved låsen, så den ikke overses i en ny samtale. «Full» under 560 px. */
+.kp-ikonknapp.kp-full { display: inline-flex; align-items: center; gap: 5px; width: auto; padding: 0 10px 0 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.kp-ikonknapp.kp-full svg { flex: none; }
+/* «Spør først i denne samtalen …» over skrivefeltet en kort stund (samme form som beskjeden ved mikrofonen). */
+.kp-tilgangsmelding {
+  position: absolute;
+  left: 8px;
+  bottom: calc(100% + 8px);
+  z-index: 61;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border: 1px solid var(--linje);
+  border-radius: 10px;
+  background: var(--flate);
+  box-shadow: var(--skygge-pop);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tekst-2);
+  white-space: normal;
+  pointer-events: none;
+  animation: inn 0.12s ease-out;
+}
+/* På forsiden står overskriften over skrivefeltet: beskjeden står under i stedet. */
+.kp-ramme.stor .kp-tilgangsmelding { bottom: auto; top: calc(100% + 8px); }
+/* Arbeidsmappen (bare på forsiden): mappeikon + navn, dempet */
+.kp-mappeknapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  min-width: 0;
+  max-width: 200px;
+  padding: 0 9px 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dempet);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kp-mappeknapp svg { flex: none; }
+.kp-mappenavn { overflow: hidden; text-overflow: ellipsis; }
+.kp-mappeknapp:hover { background: var(--flate-hover); color: var(--tekst); }
+.kp-mappeknapp:focus-visible { outline-offset: 1px; }
+.kp-merke { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--marine-500); box-shadow: 0 0 0 2px var(--flate); }
+
+/* Modellvelgeren: liten tekstknapp */
+.kp-anker { position: static; display: inline-flex; min-width: 0; }
+.kp-modellknapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  min-width: 0;
+  max-width: 230px;
+  padding: 0 7px 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tekst-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kp-modellknapp:hover, .kp-modellknapp.apen { background: var(--flate-hover); color: var(--tekst); }
+.kp-modellnavn { overflow: hidden; text-overflow: ellipsis; }
+.kp-modellknapp .kp-pil { color: var(--dempet); flex: none; }
+.kp-modellknapp.utilgjengelig .kp-modellnavn { color: var(--dempet); }
+/* Styrken (eller «Ultracode»/«Ultra») dempet etter navnet: «Claude Opus 5.5 · Høy». */
+.kp-modelltillegg { flex: none; font-weight: 400; color: var(--dempet); }
+.kp-modelltillegg::before { content: "·"; margin-right: 5px; }
+.kp-modellknapp.med-tillegg { max-width: 320px; }
+.kp-sted { flex: none; }
+.kp-sted.lokal { color: var(--lokal); }
+.kp-sted.sky { color: var(--dempet); }
+.kp-sted.borealis { color: var(--borealis-tekst); }
+
+/* Send / Stopp */
+.kp-send {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primar);
+  color: var(--primar-tekst);
+  transition: background 0.12s, opacity 0.12s;
+}
+.kp-send svg { stroke-width: 2.2; }
+.kp-send.beskjed { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px; border-radius: 18px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.kp-beskjed { margin: 0 16px 4px; color: var(--tekst-2); font-size: 13px; }
+.kp-beskjed.feil { color: var(--signal); }
+.kp-send:hover:not(:disabled) { background: var(--primar-hover); }
+.kp-send:disabled { background: var(--flate-3); color: var(--plassholder); }
+.kp-send:focus-visible, .kp-ikonknapp:focus-visible, .kp-modellknapp:focus-visible { outline-offset: 1px; }
+
+/* «Leiv kan ta feil.» – bare når samtalen har meldinger */
+.kp-forbehold { margin: 7px 0 0; text-align: center; font-size: 12px; line-height: 1.3; color: var(--plassholder); }
+/* Modellen kan ikke bruke verktøy: én linje, like rolig, kuttes med … på smale skjermer (hele teksten i title). */
+.kp-uten-verktoy { color: var(--dempet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kp-ramme.stor .kp-uten-verktoy { margin-top: 9px; }
+
+/* ---------- Popovere ---------- */
+.kp-boks .kp-pop { bottom: calc(100% + 8px); min-width: 0; border-radius: 14px; }
+.kp-boks.pop-ned .kp-pop { bottom: auto; top: calc(100% + 8px); }
+.kp-pop-kropp { max-height: min(var(--pop-maks, 420px), 360px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.kp-undermeny .kp-pop-kropp { max-height: min(calc(var(--pop-maks, 420px) - 46px), 320px); }
+.kp-pop mark { background: transparent; color: inherit; font-weight: 600; padding: 0; }
+
+.kp-gruppetittel { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; color: var(--dempet); letter-spacing: 0.01em; }
+.kp-tom { display: flex; justify-content: center; margin: 0; padding: 12px; font-size: 13px; color: var(--dempet); }
+
+/* Menypunkt: ikon + ett–to ord (+ pil/bryter til høyre) */
+.kp-meny { display: flex; flex-direction: column; gap: 1px; padding: 6px; }
+.kp-meny .meny-skille { margin: 4px 6px; }
+.kp-menyvalg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tekst);
+  font-size: 14px;
+  text-align: left;
+}
+.kp-menyvalg > svg:first-child { flex: none; color: var(--tekst-2); }
+.kp-menyvalg > span:not(.bryter) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kp-menyvalg:hover, .kp-menyvalg:focus-visible { background: var(--flate-hover); }
+.kp-menyvalg:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.kp-pil-hoyre { flex: none; color: var(--dempet); }
+.kp-menyvalg .bryter { flex: none; }
+.kp-menyvalg > span.kp-menyvalg-verdi { flex: 0 1 auto; max-width: 50%; font-size: 13px; color: var(--dempet); }
+.kp-menyvalg.full > svg:first-child { color: var(--signal); }
+.kp-menyvalg.full .bryter.pa { background: var(--signal); }
+/* «Full tilgang» med en dempet linje under om hva valget gjelder. */
+.kp-menyvalg.kp-menyvalg-tilgang { height: auto; min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+.kp-menyvalg > span.kp-menyvalg-tekst { display: flex; flex-direction: column; gap: 1px; white-space: normal; overflow: visible; }
+.kp-menyvalg-tekst small { font-size: 12px; line-height: 1.35; color: var(--dempet); }
+
+/* [⚙] Verktøy */
+.kp-verktoy { padding: 2px 6px 6px; outline: none; }
+.kp-bryterrad.fast { cursor: default; }
+.kp-bryterrad.fast .bryter { opacity: 0.45; }
+.kp-bryterrad[aria-checked="false"] > svg:first-child, .kp-bryterrad[aria-checked="false"] > span:not(.bryter) { color: var(--dempet); }
+
+/* Undermeny: søk + liste */
+.kp-undermeny { display: flex; flex-direction: column; }
+.kp-sokrad { display: flex; align-items: center; gap: 4px; padding: 6px; border-bottom: 1px solid var(--linje); }
+.kp-sokfelt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 9px; border-radius: 8px; background: var(--flate-2); color: var(--dempet); }
+.kp-sokfelt:focus-within { box-shadow: inset 0 0 0 1px var(--linje-kontroll); }
+.kp-sokfelt input { flex: 1; min-width: 0; height: 100%; border: 0; padding: 0; background: transparent; outline: none; font-size: 14px; color: var(--tekst); }
+.kp-sokfelt input::placeholder { color: var(--plassholder); }
+.kp-sokfelt input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* Rader i listene (filer, ferdigheter) */
+.kp-liste { padding: 4px; }
+.kp-valg { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--tekst); }
+.kp-valg.aktiv { background: var(--flate-hover); }
+/* Når tastaturet styrer (Enter velger dette valget): samme ring som i modellvelgeren. */
+.kp-liste.ring .kp-valg.aktiv { box-shadow: inset 0 0 0 2px var(--fokus); }
+.kp-valg .filtype { width: 22px; height: 22px; font-size: 8px; border-radius: 5px; }
+.kp-valg-ikon { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--dempet); }
+.kp-valg[aria-checked="true"] .kp-valg-ikon { color: var(--primar); }
+.kp-valg-navn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kp-valg-sti { flex: 0 1 auto; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--dempet); }
+.kp-hake { flex: none; color: var(--marine-600); }
+.kp-hake-plass { width: 15px; flex: none; }
+
+/* @ og / – over (eller under) hele boksen */
+.kp-omtale { left: 0; width: min(420px, 100%); }
+
+/* Modellvelgeren */
+.kp-pop-bunn { padding: 4px 6px 6px; border-top: 1px solid var(--linje); }
+.kp-pop-bunn .kp-menyvalg > svg:first-child { color: var(--dempet); }
+.kp-modellbekreft { padding: 10px 12px; border-top: 1px solid var(--linje); background: var(--flate-2); }
+.kp-modellbekreft strong { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.kp-modellbekreft p { margin: 2px 0 8px; font-size: 13px; color: var(--dempet); }
+.kp-knapperad { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* ---------- Full tilgang (dialog) ---------- */
+.kp-fulltilgang p { margin: 0 0 6px; font-size: 14px; color: var(--tekst-2); }
+.kp-fulltilgang ul { margin: 0; padding-left: 20px; font-size: 14.5px; }
+.kp-fulltilgang li { margin: 3px 0; }
+.kp-fulltilgang ul + p { margin: 10px 0 0; }
+.kp-fulltilgang p.kp-fulltilgang-personvern { margin: 10px 0 0; }
+/* «Gi full tilgang» er dempet til klikksperren er over (0,7 s), som knappene på godkjenningskortene. */
+.knapp.kp-fulltilgang-gi { transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.2s ease-out; }
+.knapp.fare.kp-fulltilgang-gi.sperret { opacity: 0.45; cursor: default; transition: none; }
+.knapp.fare.kp-fulltilgang-gi.sperret:hover { filter: none; }
+
+/* ---------- Slippsone: rolig overlegg over hele samtalen ---------- */
+/* Forelderen (samtalen) må ha position: relative. Overlegget slipper musen gjennom. */
+.kp-slippsone {
+  position: absolute;
+  inset: 0;
+  z-index: 75;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--flate) 86%, transparent);
+  backdrop-filter: blur(2px);
+  animation: inn 0.12s ease-out;
+}
+.kp-slippsone::before { content: ""; position: absolute; inset: 12px; border: 1.5px dashed var(--marine-200); border-radius: 18px; }
+.kp-slipp-innhold { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--tekst); }
+.kp-slipp-ikon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 4px; border-radius: 50%; background: var(--marine-50); color: var(--marine-700); }
+.kp-slipp-innhold strong { font-size: 16px; font-weight: 600; }
+.kp-slipp-antall, .kp-slipp-sky { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--dempet); }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 560px) {
+  .kp-modellknapp { max-width: 150px; }
+  .kp-modellknapp.med-tillegg { max-width: 200px; }
+  /* Tillegget krymper sammen med navnet, så navnet ikke blir «Cl…» (bare her: i full bredde står tillegget helt). */
+  .kp-modelltillegg { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .kp-mappeknapp { max-width: 120px; }
+  .kp-ramme.stor .kp-tekst { padding: 16px 16px 4px; min-height: 64px; }
+  /* «Full» i stedet for «Full tilgang», så modellnavnet får plass. Hele navnet står i title og for skjermlesere. */
+  .kp-full-tillegg { display: none; }
+  .kp-ikonknapp.kp-full { padding: 0 8px 0 7px; gap: 4px; }
+}
+@media (max-width: 420px) {
+  .kp-rad:has(.kp-send.beskjed) { flex-wrap: wrap; }
+  .kp-mappenavn { display: none; }
+  .kp-mappeknapp { padding: 0 8px; }
+  .kp-modelltillegg { display: none; }
+  .kp-modellknapp.med-tillegg { max-width: 150px; }
+}
+@media (max-width: 360px) {
+  .kp-modellnavn { display: none; }
+}
+
+/* ---------- Tale: mikrofonen til venstre for Send ---------- */
+.kp-tale { position: relative; display: inline-flex; flex: none; }
+.kp-mikrofon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--tekst-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.kp-mikrofon:hover, .kp-mikrofon.apen { background: var(--flate-hover); color: var(--tekst); }
+.kp-mikrofon:focus-visible { outline-offset: 1px; }
+.kp-mikrofon.feil { color: var(--feil); }
+/* Ikke klar (av, talepakken mangler, installerer): litt dempet */
+.kp-mikrofon.ikke-klar { color: var(--dempet); }
+/* Mikrofonikonet med sky-merke nede til høyre når lyden forlater maskinen */
+.kp-mik-ikon { position: relative; display: inline-flex; }
+.kp-mik-sky {
+  position: absolute;
+  right: -7px;
+  bottom: -3px;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--flate);
+  box-sizing: content-box;
+}
+.kp-mikrofon:hover .kp-mik-sky, .kp-mikrofon.apen .kp-mik-sky { background: var(--flate-hover); }
+/* Venter på mikrofonen (tillatelsen): mikrofonen pulserer svakt, ikke rødt og ingen tid */
+.kp-mikrofon.starter { color: var(--tekst); background: var(--flate-hover); cursor: progress; }
+.kp-mikrofon.starter .kp-mik-ikon > svg:first-child { animation: kp-tale-venter 1.4s ease-in-out infinite; }
+@keyframes kp-tale-venter { 50% { opacity: 0.35; } }
+/* Opptak og «skriver ned»: samme pille (samme bredde), så ingenting glir inn under pekeren ved stopp */
+.kp-mikrofon.pille { padding: 0 11px 0 10px; }
+.kp-mikrofon.opptak, .kp-mikrofon.opptak:hover { border-color: var(--signal-linje); background: var(--signal-bg); color: var(--signal); }
+.kp-mikrofon.opptak:hover { border-color: var(--signal); }
+.kp-tale-prikk { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--signal); animation: kp-tale-puls 1.2s ease-in-out infinite; }
+.kp-tale-tid { min-width: 27px; text-align: left; letter-spacing: 0.01em; }
+.kp-tale-niva { position: relative; width: 26px; height: 3px; flex: none; overflow: hidden; border-radius: 2px; background: var(--signal-linje); }
+.kp-tale-niva > i { position: absolute; inset: 0; border-radius: inherit; background: var(--signal); transform: scaleX(var(--niva, 0)); transform-origin: left center; transition: transform 90ms linear; }
+.kp-tale-sky { flex: none; margin-left: -2px; }
+/* Skriver ned: «…» midt i den samme pillen, dempet */
+.kp-mikrofon.skriver, .kp-mikrofon.skriver:hover { border-color: var(--linje); background: var(--flate-2); color: var(--dempet); cursor: progress; }
+.kp-mikrofon.skriver > :not(.kp-tale-vent) { visibility: hidden; }
+.kp-tale-vent { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3px; }
+.kp-tale-vent > i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: kp-tale-vent 1.1s ease-in-out infinite; }
+.kp-tale-vent > i:nth-child(2) { animation-delay: 0.15s; }
+.kp-tale-vent > i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes kp-tale-puls { 50% { opacity: 0.35; transform: scale(0.78); } }
+@keyframes kp-tale-vent { 0%, 70%, 100% { opacity: 0.25; } 35% { opacity: 1; } }
+/* Kort beskjed over knappen («Hørte ingen tale», feil). Brytes over to linjer om den er lang. */
+.kp-talemelding {
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 8px);
+  z-index: 61;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border: 1px solid var(--linje);
+  border-radius: 10px;
+  background: var(--flate);
+  box-shadow: var(--skygge-pop);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tekst-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: inn 0.12s ease-out;
+}
+.kp-talemelding.feil { color: var(--feil); }
+/* Foreløpig tekst fra nettleserens talegjenkjenning */
+.kp-forelopig { margin: 0; padding: 0 16px 2px; font-size: 14px; line-height: 1.5; color: var(--dempet); overflow-wrap: anywhere; }
+.kp-ramme.stor .kp-forelopig { padding: 0 20px 2px; }
+/* «Tale er av» / «Talepakken mangler» med Installer (og fremdrift) rett i popoveren */
+.kp-boks .kp-talepop { left: auto; width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; }
+.kp-talepop:focus { outline: none; }
+.kp-talepop-ikon { flex: none; color: var(--dempet); }
+.kp-talepop-tittel { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--tekst); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kp-talepop-tittel.feil { max-width: 260px; color: var(--feil); }
+.kp-talepop .knapp { flex: none; }
+.kp-talepop .fremdrift { flex: none; width: 120px; height: 6px; }
+.kp-talepop-tall { flex: none; min-width: 34px; padding-right: 4px; text-align: right; font-size: 12.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.kp-talepop .kp-talepop-mer { flex: none; color: var(--dempet); }
+@media (max-width: 420px) {
+  .kp-mikrofon.pille { gap: 5px; padding: 0 9px 0 8px; }
+  /* Smal skjerm: sky-merket går foran nivåstreken (prikken viser fortsatt at opptaket går). */
+  .kp-mikrofon.pille.sky .kp-tale-niva { display: none; }
+  .kp-tale-niva { width: 18px; }
+}

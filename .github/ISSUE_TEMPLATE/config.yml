@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sikkerhetsfeil
+    url: https://github.com/leiv-ai/leiv/security/policy
+    about: Meld sårbarheter privat, ikke i en sak. Se SECURITY.md for hvordan.
+  - name: Dokumentasjon
+    url: https://github.com/leiv-ai/leiv/tree/main/docs
+    about: Installasjon, kontoer og modeller, koblinger, personvern og utvikling.

@@ -1,0 +1,253 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "22-adm-avvik-som-ikke-er-avvik",
+  "tittel": "Avvik som ikke er avvik",
+  "beskrivelse": "Lisensene ser ut som et stort avvik etter august. Se hvorfor det ikke er et avvik for året, og hvordan du kontrollerer det måned for måned.",
+  "varighet": 79.5,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Avviket", "stillbilde": 13 },
+    { "start": 22.5, "tittel": "Spør Leiv", "stillbilde": 44 },
+    { "start": 52.5, "tittel": "Måned for måned", "stillbilde": 66 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Avvik som ikke er avvik. Når ble pengene brukt?",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Avvik som ikke er avvik", "undertittel": "Når ble pengene brukt?" }
+      ]
+    },
+    {
+      "id": "avvik",
+      "varighet": 17,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Arket avvik-jan-aug.xlsx for Fjordvik bibliotek med budsjett, regnskap og avvik for januar–august per post. Summen er 158 100 kr over budsjett." },
+        { "t": 5.4, "tekst": "Raden Lisenser og programvare er markert: budsjett 120 000, regnskap 169 000, avvik 49 000 kr, eller 40,8 prosent." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 5, "zoom": 1 },
+        { "t": 6, "mal": "ark.celle:B5", "zoom": 1.5 },
+        { "t": 16, "mal": "ark.celle:B5", "zoom": 1.51, "kurve": "sine" },
+        { "t": 17, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 5, "mal": "ark.celle:D5", "handling": "klikk" },
+        { "t": 5.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [260, 120, 1400, 760],
+          "lag": 0,
+          "fra": 0.2,
+          "filnavn": "avvik-jan-aug.xlsx",
+          "ark": ["Avvik"],
+          "statuslinje": "Fjordvik bibliotek · januar–august 2026",
+          "kolonner": ["Post", "Budsjett jan–aug", "Regnskap jan–aug", "Avvik", "Avvik %"],
+          "format": ["tekst", "tall", "tall", "tall", "prosent"],
+          "desimaler": [0, 0, 0, 0, 1],
+          "kolonnebredder": [3.2, 2, 2, 1.6, 1.4],
+          "rader": [
+            ["Lønn faste stillinger", 2800000, 2848400, 48400, 0.017],
+            ["Vikarer og ekstrahjelp", 230000, 289400, 59400, 0.258],
+            ["Bøker og andre medier", 320000, 312600, -7400, -0.023],
+            ["Lisenser og programvare", 120000, 169000, 49000, 0.408],
+            ["Arrangementer", 80000, 51300, -28700, -0.359],
+            ["Strøm og oppvarming", 135000, 171200, 36200, 0.268],
+            ["Inventar og utstyr", 40000, 41200, 1200, 0.03]
+          ],
+          "sumrad": { "etikett": "Sum", "kolonner": [1, 2, 3] },
+          "valgt": [{ "t": 5.2, "celle": "D5", "formel": "=C5-B5" }],
+          "uthev": [
+            { "t": 5.4, "til": 16.4, "omrade": "A5:E5", "stil": "varsel" }
+          ]
+        },
+        { "type": "personkort", "navn": "Fatima Ali", "rolle": "Økonomirådgiver, Fjordvik kommune", "fra": 0.4, "til": 4 },
+        { "type": "bildetekst", "fra": 1, "til": 4.8, "tekst": "Budsjett mot regnskap, januar–august." },
+        { "type": "bildetekst", "fra": 6.2, "til": 10.8, "tekst": "Lisensene: 49 000 kr over budsjett." },
+        { "type": "bildetekst", "fra": 11.2, "til": 16.2, "tekst": "Men gjelder avviket hele året?" }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 30,
+      "alt": [
+        { "t": 0, "tekst": "I Leiv skriver Fatima: Lisenser og programvare er 49 000 kr over budsjett etter august. Gjelder avviket hele året? Bruk bare filene i mappen." },
+        { "t": 8.6, "tekst": "Leiv leser tabellene budsjett-2026.xlsx og regnskap-jan-aug.csv og filen notater-fra-enhetsleder.md." },
+        { "t": 11.4, "tekst": "Leiv svarer: Nei, trolig ikke. Årslisensen på 149 000 kr betales i mars for hele året, mens budsjettet er fordelt likt med 15 000 kr per måned." },
+        { "t": 19.4, "tekst": "For året ventes 179 000 kr mot 180 000 kr i budsjettet. Avviket skyldes når regningen er betalt, ikke merforbruk." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.6, "zoom": 1 },
+        { "t": 1.6, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 7.6, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 8.6, "zoom": 1 },
+        { "t": 11, "zoom": 1 },
+        { "t": 12.2, "mal": "app.s2.avsnitt:0", "zoom": 1.3 },
+        { "t": 18.6, "mal": "app.s2.avsnitt:0", "zoom": 1.31, "kurve": "sine" },
+        { "t": 19.6, "mal": "app.s2.avsnitt:2", "zoom": 1.3 },
+        { "t": 29, "mal": "app.s2.avsnitt:2", "zoom": 1.31, "kurve": "sine" },
+        { "t": 30, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.4, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 1, "handling": "skjul" },
+        { "t": 7.6, "mal": "app.send", "handling": "klikk" },
+        { "t": 8.2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Tertialrapport 2"],
+            "samtaler": [
+              { "tittel": "Lisenser og programvare er 49 000 kr …", "t": 8 },
+              { "tittel": "Lag en tabell med avvik per post …" },
+              { "tittel": "Månedsrapport juli" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Tertialrapport 2",
+                  "hendelser": [
+                    { "type": "skriv", "t": 0.8, "tekst": "Lisenser og programvare er 49 000 kr over budsjett etter august. Gjelder avviket hele året? Bruk bare filene i mappen.", "fart": 28 },
+                    { "type": "send", "t": 7.6 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 8,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lisenser og programvare er 49 000 kr …",
+                "mappe": "Tertialrapport 2",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 8,
+                    "tekst": "Lisenser og programvare er 49 000 kr over budsjett etter august. Gjelder avviket hele året? Bruk bare filene i mappen."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 8.6,
+                    "ferdig": 11,
+                    "utfoldet": true,
+                    "steg": [
+                      { "t": 8.6, "verktoy": "les_tabell", "fil": "budsjett-2026.xlsx" },
+                      { "t": 9.4, "verktoy": "les_tabell", "fil": "regnskap-jan-aug.csv" },
+                      { "t": 10.2, "verktoy": "les_fil", "fil": "notater-fra-enhetsleder.md" }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 11.4,
+                    "tekst": "Nei, trolig ikke. Årslisensen for bibliotekssystemet, 149 000 kr, betales i mars for hele året (notater-fra-enhetsleder.md, «Lisenser»). Budsjettet er fordelt likt med 15 000 kr per måned.\n\nResten av året ventes om lag 2 500 kr per måned. Da blir året 179 000 kr mot 180 000 kr i budsjettet.\n\nAvviket skyldes når regningen er betalt (periodisering), ikke merforbruk.",
+                    "markeringer": [
+                      { "id": "periodisering", "t": 21, "tekst": "Avviket skyldes når regningen er betalt (periodisering), ikke merforbruk.", "stil": "gul" }
+                    ]
+                  }
+                ],
+                "skrivefelt": { "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" }, "mappe": "Tertialrapport 2" }
+              }
+            }
+          ]
+        },
+        { "type": "bildetekst", "fra": 1.8, "til": 7.4, "tekst": "Spør om avviket gjelder hele året." },
+        { "type": "bildetekst", "fra": 12.4, "til": 18.4, "tekst": "Årslisensen betales i mars, for hele året." },
+        { "type": "bildetekst", "fra": 21.4, "til": 28.6, "tekst": "Pengene er brukt tidligere, ikke mer." }
+      ]
+    },
+    {
+      "id": "maned",
+      "varighet": 19.5,
+      "alt": [
+        { "t": 0, "tekst": "Fatima kontrollerer selv i arket Lisenser per måned: budsjett 15 000 kr hver måned, regnskap 2 500 kr de fleste måneder." },
+        { "t": 2, "tekst": "Mars er markert: 151 500 kr. Der er årslisensen betalt." },
+        { "t": 9.4, "tekst": "September til desember er ventede tall. Summeraden viser 180 000 i budsjett og 179 000 for året." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 1.8, "zoom": 1 },
+        { "t": 2.6, "mal": "ark.celle:B4", "zoom": 1.5 },
+        { "t": 8.8, "mal": "ark.celle:B4", "zoom": 1.51, "kurve": "sine" },
+        { "t": 9.6, "mal": "ark.celle:B14", "zoom": 1.5 },
+        { "t": 18.8, "mal": "ark.celle:B14", "zoom": 1.51, "kurve": "sine" },
+        { "t": 19.5, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 1.4, "mal": "ark.celle:C4", "handling": "klikk" },
+        { "t": 2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [360, 60, 1200, 940],
+          "lag": 0,
+          "filnavn": "avvik-jan-aug.xlsx",
+          "ark": ["Avvik", "Lisenser per måned"],
+          "statuslinje": "September–desember er ventede tall",
+          "kolonner": ["Måned", "Budsjett", "Regnskap og ventet"],
+          "format": ["tekst", "tall", "tall"],
+          "desimaler": [0, 0, 0],
+          "kolonnebredder": [2.4, 1.6, 2],
+          "rader": [
+            ["Januar", 15000, 2500],
+            ["Februar", 15000, 2500],
+            ["Mars", 15000, 151500],
+            ["April", 15000, 2500],
+            ["Mai", 15000, 2500],
+            ["Juni", 15000, 2500],
+            ["Juli", 15000, 2500],
+            ["August", 15000, 2500],
+            ["September (ventet)", 15000, 2500],
+            ["Oktober (ventet)", 15000, 2500],
+            ["November (ventet)", 15000, 2500],
+            ["Desember (ventet)", 15000, 2500]
+          ],
+          "sumrad": { "etikett": "Året", "kolonner": [1, 2] },
+          "valgt": [{ "t": 1.6, "celle": "C4" }],
+          "uthev": [
+            { "t": 2, "til": 8.8, "omrade": "A4:C4", "stil": "varsel" },
+            { "t": 9.6, "til": 18.8, "omrade": "A14:C14", "stil": "ring" }
+          ]
+        },
+        { "type": "bildetekst", "fra": 2.4, "til": 8.6, "tekst": "Mars: Årslisensen på 149 000 kr er betalt." },
+        { "type": "bildetekst", "fra": 9.8, "til": 14, "tekst": "For året: 179 000 mot 180 000 i budsjett." },
+        { "type": "bildetekst", "fra": 14.4, "til": 18.8, "tekst": "Neste år: Legg lisensen i mars i budsjettet." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Gjelder avviket hele året, eller bare måneden? Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Gjelder avviket hele året, eller bare måneden?" }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "K4, kontrollert av forfatteren mot appen og kontaktarket" }
+}

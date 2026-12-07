@@ -1,0 +1,5 @@
+[project]
+name = "leiv-mcp-server-fetch"
+version = "1.0.0"
+requires-python = ">=3.11.5"
+dependencies = ["mcp-server-fetch==2026.11.27"]

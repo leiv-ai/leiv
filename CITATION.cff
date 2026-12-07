@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Bruker du Leiv i forskning eller undervisning, kan du sitere programmet slik."
+type: software
+title: "Leiv: en trygg arbeidsflate for KI-agenter, laget for norsk arbeidsliv"
+abstract: >-
+  Leiv er en skrivebordsapp der KI-agenter gjør arbeidsoppgaver i brukerens egne mapper,
+  slår opp i gjeldende norsk lov og skriver godt norsk med NB Borealis. Brukeren velger
+  modell selv, også lokale modeller, og godkjenner endringer før de gjøres.
+authors:
+  - given-names: Fabian
+    family-names: Harang
+  - given-names: Erik
+    family-names: Almedal
+contact:
+  - name: "Leiv"
+    email: "hei@hentleiv.no"
+repository-code: "https://github.com/leiv-ai/leiv"
+url: "https://github.com/leiv-ai/leiv"
+license: MIT
+version: "0.3.0-beta.7"
+keywords:
+  - KI-agenter
+  - AI agents
+  - norsk språk
+  - NB Borealis
+  - Lovdata
+  - offentlig forvaltning
+  - klarspråk

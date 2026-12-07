@@ -1,0 +1,621 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-fu-4-skriv-og-undervis",
+  "tittel": "Fra funn til forelesning",
+  "beskrivelse": "Få kritiske kommentarer, sjekk kilden til hvert tall, vær åpen om KI og gjør funnene til undervisning.",
+  "varighet": 110,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Skrivingen", "stillbilde": 19.4},
+    {"start": 20, "tittel": "Tall og kilder", "stillbilde": 34},
+    {"start": 52, "tittel": "Åpenhet om KI", "stillbilde": 66.2},
+    {"start": 68, "tittel": "Undervisning og oppdatering", "stillbilde": 100.6}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen Fra funn til forelesning.",
+      "elementer": [{"type": "tittelkort", "tittel": "Fra funn til forelesning", "undertittel": "Fase 5 og 6 i forskningsløpet."}]
+    },
+    {
+      "id": "skriving",
+      "varighet": 14.4,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid Haugen, ph.d.-kandidat, har artikkelutkastet til venstre. Til høyre kommentarene fra Leiv."
+        },
+        {
+          "t": 4.6,
+          "tekst": "Kommentaren «¶4: Hva kan et tverrsnittsdesign ikke vise?» markeres, og en pil peker på avsnitt 4."
+        },
+        {
+          "t": 10.0,
+          "tekst": "Kameraet går inn på avsnitt 4. Ingrid skriver selv en setning: Det kan vise sammenhenger, men ikke årsaker."
+        }
+      ],
+      "elementer": [
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.6,
+          "til": 4
+        },
+        {
+          "type": "dokument",
+          "id": "utkast",
+          "variant": "rapport",
+          "plass": [96, 150, 840, 744],
+          "filnavn": "artikkel-utkast.md",
+          "tittel": "Skjermbruk og søvn",
+          "avsnittsnummer": true,
+          "blokker": [
+            {"type": "avsnitt", "tekst": "I Norge er 276 650 personer mellom 16 og 19 år (SSB, tabell 07459)."},
+            {"type": "avsnitt", "tekst": "Mange av dem bruker skjerm rett før leggetid."},
+            {"type": "avsnitt", "tekst": "Vi spurte 400 elever i videregående om skjermbruk og søvn."},
+            {"type": "avsnitt", "tekst": "Designet er tverrsnitt, med ett spørreskjema per elev."},
+            {"type": "avsnitt", "tekst": "Elevene sov i snitt 6,8 timer i eksamenstida og 7,4 timer ellers."},
+            {"type": "avsnitt", "tekst": "58 % sov under sju timer i eksamenstida."}
+          ],
+          "erstatt": [
+            {
+              "t": 10.3,
+              "fra": "per elev.",
+              "til": "per elev. Det kan vise sammenhenger, men ikke årsaker.",
+              "fart": 24
+            }
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "kommentarer",
+          "variant": "notat",
+          "plass": [984, 376, 840, 380],
+          "fra": 0.8,
+          "filnavn": "kommentarer-utkast.md",
+          "tittel": "Kommentarer fra Leiv",
+          "blokker": [
+            {
+              "type": "punkter",
+              "punkter": ["¶2: Hvor kommer «mange» fra?", "¶4: Hva kan et tverrsnittsdesign ikke vise?"]
+            }
+          ],
+          "markeringer": [{"id": "k4", "t": 4.6, "tekst": "¶4: Hva kan et tverrsnittsdesign ikke vise?", "stil": "gul"}]
+        },
+        {"type": "pil", "start": "kommentarer.merk:k4", "mal": "utkast.blokk:4", "fra": 5.2, "til": 9.2, "bue": 0.1},
+        {"type": "bildetekst", "fra": 0.8, "til": 4.4, "tekst": "Ingrid skriver. Leiv leser kritisk."},
+        {"type": "bildetekst", "fra": 5.0, "til": 9.0, "tekst": "Kommentarene peker på det hun bør se på."},
+        {"type": "bildetekst", "fra": 10.4, "til": 14.2, "tekst": "Ingrid retter selv. Teksten er hennes."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 9.2, "zoom": 1},
+        {"t": 10.2, "mal": "utkast.blokk:4", "zoom": 1.3},
+        {"t": 14.4, "mal": "utkast.blokk:4", "zoom": 1.32, "kurve": "sine"}
+      ]
+    },
+    {
+      "id": "tall",
+      "varighet": 32,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid ber om en liste over alle tall i utkastet og hvor de kommer fra."
+        },
+        {
+          "t": 6,
+          "tekst": "Leiv svarer med en tabell: tall, avsnitt og kilde. Ved 58 % i avsnitt 6 står «Fant ingen kilde», markert i gult."
+        },
+        {
+          "t": 16.2,
+          "tekst": "Ingrid ber om et populærsammendrag på bokmål og nynorsk. Verktøylinjen viser Språkvasket med NB Borealis."
+        },
+        {
+          "t": 23.4,
+          "tekst": "Sammendraget på bokmål og nynorsk har de samme tallene: 6,8 timer i eksamenstida, mot 7,4 ellers."
+        }
+      ],
+      "kamera": [
+        {"t": 0.3, "zoom": 1},
+        {"t": 1.3, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 4.5, "mal": "app.skrivefelt", "zoom": 1.32, "kurve": "sine"},
+        {"t": 5.3, "zoom": 1},
+        {"t": 6.2, "zoom": 1},
+        {"t": 7.4, "mal": "app.svar1.tabell", "zoom": 1.24},
+        {"t": 15.0, "mal": "app.svar1.tabell", "zoom": 1.26, "kurve": "sine"},
+        {"t": 15.8, "zoom": 1},
+        {"t": 23.4, "zoom": 1},
+        {"t": 24.6, "mal": "app.svar2", "zoom": 1.2},
+        {"t": 32, "mal": "app.svar2", "zoom": 1.22, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 3.7, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.3, "handling": "skjul"},
+        {"t": 16.2, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 20.3, "mal": "app.send", "handling": "klikk"},
+        {"t": 20.9, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "List alle tall i artikkel-utkast.md og hvor de kommer fra.", "t": 4.0},
+              {"tittel": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde."},
+              {"tittel": "Skriv analyse.py i 03-analyse"},
+              {"tittel": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil."}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.1,
+                      "tekst": "List alle tall i artikkel-utkast.md og hvor de kommer fra.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 3.7}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 4,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "List alle tall i artikkel-utkast.md og hvor de kommer fra.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {"type": "bruker", "t": 4.0, "tekst": "List alle tall i artikkel-utkast.md og hvor de kommer fra."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 4.5,
+                    "ferdig": 5.8,
+                    "steg": [
+                      {"t": 4.5, "verktoy": "Read", "fil": "04-tekst/artikkel-utkast.md"},
+                      {"t": 4.9, "verktoy": "Read", "fil": "03-analyse/resultater.csv"},
+                      {"t": 5.3, "verktoy": "Read", "fil": "LESMEG.md"}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 6,
+                    "tekst": "| Tall | Avsnitt | Kilde |\n|---|---|---|\n| 276 650 | ¶1 | SSB, tabell 07459 (oppgitt i teksten) |\n| 400 elever | ¶3 | LESMEG.md |\n| 6,8 og 7,4 timer | ¶5 | 03-analyse/resultater.csv |\n| 58 % | ¶6 | Fant ingen kilde |",
+                    "markeringer": [{"id": "ingen", "t": 11.4, "tekst": "Fant ingen kilde", "stil": "understrek"}]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 20.6,
+                    "tekst": "Lag et populærsammendrag på høyst 60 ord, på bokmål og nynorsk. Vask begge med NB Borealis."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 21.2,
+                    "ferdig": 23.2,
+                    "steg": [{"t": 21.2, "verktoy": "sprakvask"}, {"t": 22.2, "verktoy": "sprakvask"}]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 23.4,
+                    "tekst": "**Bokmål:** Ungdom som bruker skjerm rett før leggetid, sover litt kortere. I eksamenstida sov elevene 6,8 timer, mot 7,4 ellers. Studien viser en sammenheng, ikke en årsak.\n\n**Nynorsk:** Ungdom som brukar skjerm rett før leggetid, søv litt kortare. I eksamenstida sov elevane 6,8 timar, mot 7,4 elles. Studien viser ein samanheng, ikkje ei årsak."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 16.5,
+                      "tekst": "Lag et populærsammendrag på høyst 60 ord, på bokmål og nynorsk. Vask begge med NB Borealis.",
+                      "fart": 35
+                    },
+                    {"type": "send", "t": 20.3}
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar1.merk:ingen",
+          "fra": 11.6,
+          "til": 15.6,
+          "stil": "ring",
+          "farge": "varsel"
+        },
+        {"type": "bildetekst", "fra": 1.0, "til": 4.8, "tekst": "Hvert tall i teksten skal ha en kilde."},
+        {"type": "bildetekst", "fra": 7.6, "til": 11.2, "tekst": "Leiv viser hvor hvert tall kommer fra."},
+        {"type": "bildetekst", "fra": 11.6, "til": 15.3, "tekst": "Ingrid må finne kilden eller stryke tallet."},
+        {"type": "bildetekst", "fra": 16.4, "til": 20.4, "tekst": "Hun ber om en kort versjon for folk flest."},
+        {"type": "bildetekst", "fra": 24.6, "til": 28.0, "tekst": "NB Borealis vasker begge målformene."},
+        {"type": "bildetekst", "fra": 28.4, "til": 31.8, "tekst": "Tallene står likt i begge versjonene."}
+      ]
+    },
+    {
+      "id": "ki",
+      "varighet": 8,
+      "alt": "Ingrid ber Leiv lage et utkast til et metodeavsnitt om KI-bruken ut fra KI-logg.md. Leiv leser loggen og svarer med et kort avsnitt.",
+      "kamera": [
+        {"t": 0.0, "zoom": 1},
+        {"t": 1.0, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 3.8, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 4.6, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.7, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 4.0, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md.", "t": 4.3},
+              {"tittel": "List alle tall i artikkel-utkast.md og hvor de kommer fra."},
+              {"tittel": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde."},
+              {"tittel": "Skriv analyse.py i 03-analyse"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1,
+                      "tekst": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 4.0}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 4.3,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 4.3,
+                    "tekst": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 4.5,
+                    "ferdig": 4.9,
+                    "steg": [{"t": 4.5, "verktoy": "Read", "fil": "KI-logg.md"}]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 5,
+                    "tekst": "Utkast til metodeavsnitt:\n\n*Litteraturmatrisen og analysekoden ble laget med hjelp av KI, og språket ble vasket med NB Borealis. Forfatteren har kontrollert alle tall, kilder og funn.*"
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"}, "mappe": "Skjermtid"}
+              }
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 0.7, "til": 4.1, "tekst": "Ingrid har ført en logg over KI-bruken."},
+        {"type": "bildetekst", "fra": 4.6, "til": 8.0, "tekst": "Leiv lager et utkast ut fra loggen."}
+      ]
+    },
+    {
+      "id": "kidok",
+      "varighet": 8,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Artikkelutkastet, avsnittet Bruk av kunstig intelligens. Ingrid legger til Leiv med Claude Sonnet 5.5."
+        },
+        {"t": 4.0, "tekst": "Setningen om at forfatteren har kontrollert alle tall, kilder og funn, markeres."}
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "metode",
+          "variant": "rapport",
+          "plass": "midt",
+          "filnavn": "artikkel-utkast.md",
+          "tittel": "Bruk av kunstig intelligens",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Litteraturmatrisen og analysekoden ble laget med hjelp av KI, og språket ble vasket med NB Borealis. Forfatteren har kontrollert alle tall, kilder og funn."
+            },
+            {"type": "strek", "linjer": 3}
+          ],
+          "erstatt": [{"t": 1.4, "fra": "med hjelp av KI,", "til": "med hjelp av KI (Leiv med Claude Sonnet 5.5),"}],
+          "markeringer": [
+            {
+              "id": "kontroll",
+              "t": 4.4,
+              "tekst": "Forfatteren har kontrollert alle tall, kilder og funn.",
+              "stil": "gul"
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 0.6, "til": 3.7, "tekst": "Ingrid legger til verktøy og modell."},
+        {"type": "bildetekst", "fra": 4.1, "til": 7.9, "tekst": "Vær åpen om hvordan du har brukt KI."}
+      ],
+      "kamera": [{"t": 0, "fokus": [960, 400], "zoom": 1.28}, {"t": 8, "fokus": [960, 400], "zoom": 1.31, "kurve": "sine"}]
+    },
+    {
+      "id": "seminar",
+      "varighet": 17.4,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid ber om en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data."
+        },
+        {
+          "t": 5.3,
+          "tekst": "Leiv foreslår oppgaven Søvnloggen til klasse 2B (oppdiktet) med tre spørsmål. Leiv-vinduet glir til venstre, og casekortet kommer til høyre."
+        }
+      ],
+      "kamera": [
+        {"t": 0.6, "zoom": 1},
+        {"t": 1.6, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 4.1, "mal": "app.skrivefelt", "zoom": 1.32, "kurve": "sine"},
+        {"t": 4.9, "zoom": 1},
+        {"t": 5.4, "zoom": 1},
+        {"t": 6.4, "mal": "app.svar1", "zoom": 1.2},
+        {"t": 8.2, "mal": "app.svar1", "zoom": 1.21, "kurve": "sine"},
+        {"t": 8.9, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.7, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 4.3, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.9, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Lag en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data.", "t": 4.6},
+              {"tittel": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md."},
+              {"tittel": "List alle tall i artikkel-utkast.md og hvor de kommer fra."},
+              {"tittel": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde."}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1,
+                      "tekst": "Lag en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 4.3}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 4.6,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 4.6,
+                    "tekst": "Lag en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 5.2,
+                    "tekst": "Forslag til seminaroppgave (45 minutter):\n\n**Søvnloggen til klasse 2B (oppdiktet)**\nTjue elever har logget skjermtid og søvn i en uke.\n\n1. Lag et spredningsplott.\n2. Hva viser dataene, og hva viser de ikke?\n3. Hvorfor kan vi ikke si noe om årsak?"
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"}, "mappe": "Skjermtid"}
+              }
+            }
+          ],
+          "flytt": [{"t": 9.0, "plass": [96, 176, 1120, 605], "varighet": 0.8}]
+        },
+        {
+          "type": "kort",
+          "id": "case",
+          "fra": 10,
+          "plass": [1264, 318, 560, 320],
+          "etikett": "CASE",
+          "tittel": "Søvnloggen til klasse 2B (oppdiktet)",
+          "tekst": "Tjue elever har logget skjermtid og søvn i en uke. Hva viser dataene, og hva viser de ikke?"
+        },
+        {"type": "bildetekst", "fra": 1.3, "til": 4.4, "tekst": "Funnene blir en seminaroppgave for bachelorstudenter."},
+        {
+          "type": "bildetekst",
+          "fra": 10.4,
+          "til": 14.1,
+          "tekst": "Dataene i oppgaven er oppdiktet, ikke fra studien."
+        },
+        {"type": "bildetekst", "fra": 14.3, "til": 17.3, "tekst": "Studentene øver på sammenheng og årsak."}
+      ]
+    },
+    {
+      "id": "planlagt",
+      "varighet": 18.6,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ingrid åpner Planlagt, trykker Ny og fyller ut oppgaven Nye artikler: Se etter nye PDF-er i 01-litteratur og legg dem til i litteraturmatrisen."
+        },
+        {
+          "t": 8.0,
+          "tekst": "Ingrid slår på varsel. Tidsplan: Hver mandag kl. 08.00. Modell: Claude Sonnet 5.5. Tilgang: Lage og endre filer i arbeidsmappen. Hun klikker Lagre."
+        },
+        {"t": 13.0, "tekst": "Oppgaven Nye artikler står i listen med neste kjøring mandag 7. juni kl. 08.00."}
+      ],
+      "kamera": [
+        {"t": 2.4, "zoom": 1},
+        {"t": 3.4, "mal": "app.skjema.oppdrag", "zoom": 1.25},
+        {"t": 6.8, "mal": "app.skjema.oppdrag", "zoom": 1.26, "kurve": "sine"},
+        {"t": 8.4, "mal": "app.skjema.tilgang:filer", "zoom": 1.25},
+        {"t": 11.5, "mal": "app.skjema.tilgang:filer", "zoom": 1.26, "kurve": "sine"},
+        {"t": 12.3, "zoom": 1},
+        {"t": 13.1, "zoom": 1},
+        {"t": 13.9, "mal": "app.oppgave:0", "zoom": 1.3},
+        {"t": 18.6, "mal": "app.oppgave:0", "zoom": 1.32, "kurve": "sine"}
+      ],
+      "pekerStart": [760, 420],
+      "peker": [
+        {"t": 1.0, "mal": "app.sidepanel.planlagt", "handling": "klikk"},
+        {"t": 2.0, "mal": "app.ny", "handling": "klikk"},
+        {"t": 2.6, "handling": "skjul"},
+        {"t": 8.4, "mal": "app.skjema.varsle", "handling": "klikk"},
+        {"t": 12.6, "mal": "app.skjema.lagre", "handling": "klikk"},
+        {"t": 13.2, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Lag en seminaroppgave for bachelorstudenter ut fra funnene, med oppdiktede data."},
+              {"tittel": "Lag et utkast til et metodeavsnitt om KI-bruken, ut fra KI-logg.md."},
+              {"tittel": "List alle tall i artikkel-utkast.md og hvor de kommer fra."}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"}, "mappe": "Skjermtid"}
+              }
+            },
+            {
+              "fra": 1.25,
+              "overgang": "skyv",
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "eksempler": true,
+                "skjema": {
+                  "fra": 2.25,
+                  "til": 12.9,
+                  "navn": {"t": 3.0, "tekst": "Nye artikler"},
+                  "oppdrag": {
+                    "t": 3.9,
+                    "tekst": "Se etter nye PDF-er i 01-litteratur og legg dem til i litteraturmatrisen.",
+                    "fart": 26
+                  },
+                  "tidsplan": {"type": "ukentlig", "dager": [1], "klokkeslett": "08.00"},
+                  "forhandsvisning": "Hver mandag kl. 08.00 · neste mandag 7. juni kl. 08.00",
+                  "modell": {"navn": "Claude Sonnet 5.5 (API)", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "tilgang": "filer",
+                  "lagre": 12.6,
+                  "varsle": 8.4
+                }
+              }
+            },
+            {
+              "fra": 13.0,
+              "overgang": "via",
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Nye artikler",
+                    "nar": "Hver mandag kl. 08.00",
+                    "neste": "mandag 7. juni kl. 08.00",
+                    "modell": {"navn": "Claude Sonnet 5.5 (API)", "sted": "sky", "via": "api"},
+                    "tilgang": "filer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {"type": "utheving", "mal": "app.skjema.tilgang:filer", "fra": 9.8, "til": 11.2, "stil": "ring", "pad": 2},
+        {"type": "utheving", "mal": "app.oppgave:0", "fra": 13.9, "til": 18.0, "stil": "ring"},
+        {"type": "bildetekst", "fra": 3.1, "til": 7.1, "tekst": "Hver mandag legger Leiv nye PDF-er inn i matrisen."},
+        {"type": "bildetekst", "fra": 8.1, "til": 11.8, "tekst": "Leiv får lage og endre filer i arbeidsmappen."},
+        {
+          "type": "bildetekst",
+          "fra": 13.6,
+          "til": 18.4,
+          "tekst": "Oppgaven kjører bare når Leiv er åpen og maskinen er våken."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Hele løpet med Leiv. Ansvaret er ditt. Prøv selv i øvelsen.",
+      "elementer": [{"type": "sluttkort", "tekst": "Hele løpet med Leiv. Ansvaret er ditt."}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-11-30", "leiv": "362a5cc", "av": "D6, kontrollert av uavhengig kontrollør"}
+}

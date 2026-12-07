@@ -1,0 +1,935 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "21-adm-fra-tabell-til-svar",
+  "tittel": "Fra tabell til svar",
+  "beskrivelse": "Fatima rydder arket etter planen, får summen per avdeling som CSV og en figur fra Leiv, og kontrollerer én sum selv i Excel.",
+  "varighet": 93,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Rydd i Excel",
+      "stillbilde": 18
+    },
+    {
+      "start": 27.5,
+      "tittel": "Summen fra Leiv",
+      "stillbilde": 52
+    },
+    {
+      "start": 61.5,
+      "tittel": "Figuren",
+      "stillbilde": 68
+    },
+    {
+      "start": 73.5,
+      "tittel": "Kontrollen",
+      "stillbilde": 81
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Fra tabell til svar.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fra tabell til svar",
+          "undertittel": "Rydd, summer og kontroller."
+        }
+      ]
+    },
+    {
+      "id": "rydd",
+      "varighet": 22,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatima følger ryddeplanen i fire steg: fjern duplikater, rett stavemåter, fjern kr foran beløpene og kontroller."
+        },
+        {
+          "t": 9.6,
+          "tekst": "I celle H2 skriver hun =ANTALL(F2:F296), som heter COUNT i engelsk Excel, og får 295. Alle beløpene er nå tall."
+        },
+        {
+          "t": 15.4,
+          "tekst": "I H3 skriver hun =ANTALLA(UNIK(C2:C296)), på engelsk COUNTA og UNIQUE, og får 5. Det er fem avdelinger, slik det skal være."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 9.6,
+          "zoom": 1
+        },
+        {
+          "t": 10.4,
+          "mal": "ark.celle:H3",
+          "zoom": 1.25
+        },
+        {
+          "t": 22,
+          "mal": "ark.celle:H3",
+          "zoom": 1.26,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "steg",
+          "id": "plan",
+          "plass": [
+            380,
+            30,
+            1160,
+            150
+          ],
+          "retning": "rad",
+          "storrelse": "liten",
+          "fra": 0.2,
+          "punkter": [
+            "Fjern duplikater",
+            "Rett stavemåter",
+            "Fjern «kr»",
+            "Kontroller"
+          ],
+          "aktiv": [
+            {
+              "t": 0.6,
+              "indeks": 0
+            },
+            {
+              "t": 3.2,
+              "indeks": 1
+            },
+            {
+              "t": 5.8,
+              "indeks": 2
+            },
+            {
+              "t": 9.2,
+              "indeks": 3
+            }
+          ],
+          "ferdig": [
+            {
+              "t": 3.2,
+              "indeks": 0
+            },
+            {
+              "t": 5.8,
+              "indeks": 1
+            },
+            {
+              "t": 9.2,
+              "indeks": 2
+            },
+            {
+              "t": 19,
+              "indeks": 3
+            }
+          ]
+        },
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [
+            160,
+            200,
+            1600,
+            750
+          ],
+          "filnavn": "innkjop-2026.xlsx",
+          "ark": [
+            "Innkjop"
+          ],
+          "statuslinje": "Ryddet kopi · 295 rader",
+          "kolonner": [
+            "Bilagsnr",
+            "Dato",
+            "Avdeling",
+            "Leverandør",
+            "Kategori",
+            "Beløp",
+            "",
+            "Kontroll"
+          ],
+          "format": [
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tall",
+            "tekst",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kolonnebredder": [
+            1.1,
+            1.4,
+            1.6,
+            2.0,
+            1.8,
+            1.0,
+            0.25,
+            1.5
+          ],
+          "rader": [
+            [
+              "B-26001",
+              "02.01.2026",
+              "Oppvekst",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              15200,
+              null,
+              null
+            ],
+            [
+              "B-26002",
+              "03.01.2026",
+              "Oppvekst",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              13800,
+              null,
+              null
+            ],
+            [
+              "B-26003",
+              "04.01.2026",
+              "Helse og omsorg",
+              "Fjellet IT",
+              "IT-utstyr",
+              36300,
+              null,
+              null
+            ],
+            [
+              "B-26004",
+              "05.01.2026",
+              "Administrasjon",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              2650,
+              null,
+              null
+            ],
+            [
+              "B-26005",
+              "06.01.2026",
+              "Helse og omsorg",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              19200,
+              null,
+              null
+            ],
+            [
+              "B-26006",
+              "07.01.2026",
+              "Kultur",
+              "Havbris Catering",
+              "Mat og servering",
+              6450,
+              null,
+              null
+            ],
+            [
+              "B-26007",
+              "08.01.2026",
+              "Administrasjon",
+              "Fjellet IT",
+              "IT-utstyr",
+              10300,
+              null,
+              null
+            ],
+            [
+              "B-26008",
+              "09.01.2026",
+              "Administrasjon",
+              "Havbris Catering",
+              "Mat og servering",
+              10850,
+              null,
+              null
+            ]
+          ],
+          "formler": [
+            {
+              "t": 10.6,
+              "celle": "H2",
+              "tekst": "=ANTALL(F2:F296)",
+              "resultat": 295,
+              "fart": 30
+            },
+            {
+              "t": 16.2,
+              "celle": "H3",
+              "tekst": "=ANTALLA(UNIK(C2:C296))",
+              "resultat": 5,
+              "fart": 30
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.6
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 4.6,
+          "tekst": "Følg ryddeplanen fra Leiv, ett steg om gangen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5,
+          "til": 9.4,
+          "tekst": "Fjern duplikater under Data. Bruk Erstatt for resten."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 11.6,
+          "til": 15.4,
+          "tekst": "ANTALL (COUNT) gir 295: alle beløpene er tall."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 17.4,
+          "til": 21.6,
+          "tekst": "ANTALLA (COUNTA) og UNIK (UNIQUE) gir fem avdelinger."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 34,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "I Leiv skriver Fatima: Lag sum-per-avdeling.csv med semikolon og kolonnene avdeling;antall_kjop;sum_kr, etter ryddeplanen. Lag også en stolpefigur."
+        },
+        {
+          "t": 5.2,
+          "tekst": "Leiv leser tabellen og spør om lov til å opprette sum-per-avdeling.csv. Fatima trykker Vis: fem avdelinger og Totalt 295 kjøp og 3 539 500 kr. Hun trykker Tillat."
+        },
+        {
+          "t": 14,
+          "tekst": "Leiv spør om lov til å lagre figuren innkjop-per-avdeling.png. Fatima trykker Tillat."
+        },
+        {
+          "t": 19.4,
+          "tekst": "Leiv svarer at totalen er den samme som i regnskapet, forklarer hvordan stavemåtene og dublettene er håndtert, og ber henne kontrollere Helse og omsorg selv."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.6,
+          "zoom": 1
+        },
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 4.8,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 5.6,
+          "zoom": 1
+        },
+        {
+          "t": 6.8,
+          "zoom": 1
+        },
+        {
+          "t": 7.6,
+          "mal": "app.g1",
+          "zoom": 1.26
+        },
+        {
+          "t": 13.6,
+          "mal": "app.g1",
+          "zoom": 1.27,
+          "kurve": "sine"
+        },
+        {
+          "t": 14.4,
+          "mal": "app.g2",
+          "zoom": 1.26
+        },
+        {
+          "t": 17.0,
+          "mal": "app.g2",
+          "zoom": 1.27,
+          "kurve": "sine"
+        },
+        {
+          "t": 17.8,
+          "zoom": 1
+        },
+        {
+          "t": 18.6,
+          "zoom": 1
+        },
+        {
+          "t": 19.6,
+          "mal": "app.s2",
+          "zoom": 1.25
+        },
+        {
+          "t": 33,
+          "mal": "app.s2",
+          "zoom": 1.26,
+          "kurve": "sine"
+        },
+        {
+          "t": 34,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 0.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 1,
+          "handling": "skjul"
+        },
+        {
+          "t": 4.4,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 4.9,
+          "handling": "skjul"
+        },
+        {
+          "t": 7.8,
+          "mal": "app.g1.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 8.3,
+          "handling": "skjul"
+        },
+        {
+          "t": 13.2,
+          "mal": "app.g1.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 13.7,
+          "handling": "skjul"
+        },
+        {
+          "t": 16.6,
+          "mal": "app.g2.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 17.1,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Lag sum-per-avdeling.csv med semikolon …",
+                "t": 4.7
+              },
+              {
+                "tittel": "Se på innkjop-2026.xlsx. Finn dubletter …"
+              },
+              {
+                "tittel": "Månedsrapport november"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Innkjøp",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 0.8,
+                      "tekst": "Lag sum-per-avdeling.csv med semikolon og kolonnene avdeling;antall_kjop;sum_kr, etter ryddeplanen. Lag også en stolpefigur.",
+                      "fart": 60
+                    },
+                    {
+                      "type": "send",
+                      "t": 4.4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 4.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag sum-per-avdeling.csv med semikolon …",
+                "mappe": "Innkjøp",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 4.7,
+                    "tekst": "Lag sum-per-avdeling.csv med semikolon og kolonnene avdeling;antall_kjop;sum_kr, etter ryddeplanen. Lag også en stolpefigur."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 5.2,
+                    "ferdig": 18,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 5.2,
+                        "verktoy": "les_tabell",
+                        "fil": "innkjop-2026.xlsx"
+                      },
+                      {
+                        "t": 6.2,
+                        "verktoy": "skriv_fil",
+                        "fil": "sum-per-avdeling.csv"
+                      },
+                      {
+                        "t": 13.9,
+                        "verktoy": "lag_figur"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 6.4,
+                    "verktoy": "skriv_fil",
+                    "fil": "sum-per-avdeling.csv",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "kode",
+                      "sprak": "csv",
+                      "innhold": "avdeling;antall_kjop;sum_kr\nHelse og omsorg;78;1215850\nTeknisk drift;70;873350\nOppvekst;75;631200\nAdministrasjon;40;527000\nKultur;32;292100\nTotalt;295;3539500",
+                      "apen": 7.9
+                    },
+                    "svar": {
+                      "t": 13.2,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g2",
+                    "t": 13.9,
+                    "verktoy": "lag_figur",
+                    "fil": "innkjop-per-avdeling.png",
+                    "svar": {
+                      "t": 16.6,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 18.3,
+                    "tekst": "Ferdig. **sum-per-avdeling.csv** har fem avdelinger. Totalt er det 295 kjøp og 3 539 500 kr, det samme som i regnskapet.\n\nDe tre stavemåtene er slått sammen til Helse og omsorg, og de fem dublettene er trukket fra. Beløpene med «kr» er tatt med.\n\nKontroller én sum selv i det ryddede arket, for eksempel Helse og omsorg: 1 215 850 kr.",
+                    "markeringer": [
+                      {
+                        "id": "total",
+                        "t": 20.6,
+                        "tekst": "Totalt er det 295 kjøp og 3 539 500 kr, det samme som i regnskapet.",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Innkjøp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.6,
+          "til": 4.6,
+          "tekst": "CSV med semikolon og faste kolonner."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 8.2,
+          "til": 12.8,
+          "tekst": "Trykk Vis og se tallene før filen lagres."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.5,
+          "til": 17.0,
+          "tekst": "Også figuren krever lov."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 20,
+          "til": 24.8,
+          "tekst": "Totalt 3 539 500 kr, som i regnskapet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 25.4,
+          "til": 30.6,
+          "tekst": "Leiv sier hvordan rotet er håndtert."
+        }
+      ]
+    },
+    {
+      "id": "figur",
+      "varighet": 12,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Liggende stolpefigur: innkjøp per avdeling januar til oktober 2026. Helse og omsorg 1 215 850 kr, Teknisk drift 873 350, Oppvekst 631 200, Administrasjon 527 000 og Kultur 292 100.",
+      "elementer": [
+        {
+          "type": "diagram",
+          "id": "fig",
+          "plass": "midt",
+          "variant": "liggendeSoyle",
+          "tittel": "Innkjøp per avdeling i kroner, januar–oktober 2026",
+          "kategorier": [
+            "Helse og omsorg",
+            "Teknisk drift",
+            "Oppvekst",
+            "Administrasjon",
+            "Kultur"
+          ],
+          "serier": [
+            {
+              "navn": "Innkjøp",
+              "verdier": [
+                1215850,
+                873350,
+                631200,
+                527000,
+                292100
+              ]
+            }
+          ],
+          "verdietiketter": true,
+          "desimaler": 0,
+          "tegn": {
+            "t": 0.4,
+            "varighet": 2.2
+          }
+        },
+        {
+          "type": "bildetekst",
+          "fra": 3,
+          "til": 7.2,
+          "tekst": "Figuren vises i svaret og i panelet Filer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.6,
+          "til": 11.6,
+          "tekst": "PNG-filen kan legges i et notat."
+        }
+      ]
+    },
+    {
+      "id": "kontroll",
+      "varighet": 13,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Den ryddede kopien i Excel. H2 og H3 viser kontrollene fra før, 295 og 5."
+        },
+        {
+          "t": 1.4,
+          "tekst": "I H4 skriver Fatima =SUMMERHVIS(C2:C296;\"Helse og omsorg\";F2:F296), på engelsk SUMIF, og får 1 215 850, det samme som Leiv."
+        },
+        {
+          "t": 4.6,
+          "tekst": "Stempelet under kolonnen Kontroll: Stemmer med Leiv."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.2,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "fokus": [
+            1100,
+            520
+          ],
+          "zoom": 1.12
+        },
+        {
+          "t": 13,
+          "fokus": [
+            1100,
+            520
+          ],
+          "zoom": 1.13,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": "hel",
+          "filnavn": "innkjop-2026.xlsx",
+          "ark": [
+            "Innkjop"
+          ],
+          "statuslinje": "Ryddet kopi · 295 rader",
+          "kolonner": [
+            "Bilagsnr",
+            "Dato",
+            "Avdeling",
+            "Leverandør",
+            "Kategori",
+            "Beløp",
+            "",
+            "Kontroll"
+          ],
+          "format": [
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tall",
+            "tekst",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kolonnebredder": [
+            1.1,
+            1.4,
+            1.6,
+            2.0,
+            1.8,
+            1.0,
+            0.25,
+            1.5
+          ],
+          "rader": [
+            [
+              "B-26001",
+              "02.01.2026",
+              "Oppvekst",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              15200,
+              null,
+              295
+            ],
+            [
+              "B-26002",
+              "03.01.2026",
+              "Oppvekst",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              13800,
+              null,
+              5
+            ],
+            [
+              "B-26003",
+              "04.01.2026",
+              "Helse og omsorg",
+              "Fjellet IT",
+              "IT-utstyr",
+              36300,
+              null,
+              null
+            ],
+            [
+              "B-26004",
+              "05.01.2026",
+              "Administrasjon",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              2650,
+              null,
+              null
+            ],
+            [
+              "B-26005",
+              "06.01.2026",
+              "Helse og omsorg",
+              "Lyngheia Kompetanse",
+              "Kurs",
+              19200,
+              null,
+              null
+            ],
+            [
+              "B-26006",
+              "07.01.2026",
+              "Kultur",
+              "Havbris Catering",
+              "Mat og servering",
+              6450,
+              null,
+              null
+            ],
+            [
+              "B-26007",
+              "08.01.2026",
+              "Administrasjon",
+              "Fjellet IT",
+              "IT-utstyr",
+              10300,
+              null,
+              null
+            ],
+            [
+              "B-26008",
+              "09.01.2026",
+              "Administrasjon",
+              "Havbris Catering",
+              "Mat og servering",
+              10850,
+              null,
+              null
+            ]
+          ],
+          "formler": [
+            {
+              "t": 1.4,
+              "celle": "H4",
+              "tekst": "=SUMMERHVIS(C2:C296;\"Helse og omsorg\";F2:F296)",
+              "resultat": 1215850,
+              "fart": 40
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Stemmer med Leiv",
+          "mal": "ark.celle:H9",
+          "side": "under",
+          "fra": 4.6,
+          "farge": "ok"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 4.8,
+          "tekst": "Kontroller én sum selv med SUMMERHVIS (SUMIF)."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.4,
+          "til": 10.6,
+          "tekst": "1 215 850 kr, det samme som i CSV-filen."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Leiv regner og tegner. Du kontrollerer én sum. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Leiv regner og tegner. Du kontrollerer én sum."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K3, kontrollert av forfatteren mot appen, les_tabell og kontaktarket"
+  }
+}

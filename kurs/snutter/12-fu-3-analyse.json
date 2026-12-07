@@ -1,0 +1,619 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-fu-3-analyse",
+  "tittel": "Analyse du kan kjøre på nytt",
+  "beskrivelse": "La Leiv skrive skriptet mot en oppdiktet prøvefil, kjør det selv på dataene, kontroller ett tall og lagre README og en git-versjon.",
+  "varighet": 115,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Dataene", "stillbilde": 13.5},
+    {"start": 16, "tittel": "Skriptet", "stillbilde": 47.4},
+    {"start": 48, "tittel": "Figuren", "stillbilde": 56.5},
+    {"start": 66, "tittel": "SSB og README", "stillbilde": 105}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen Analyse du kan kjøre på nytt.",
+      "elementer": [{"type": "tittelkort", "tittel": "Analyse du kan kjøre på nytt", "undertittel": "Fase 4 i forskningsløpet."}]
+    },
+    {
+      "id": "data",
+      "varighet": 10.4,
+      "alt": "Ingrid Haugen, ph.d.-kandidat, har de pseudonymiserte svarene i svar-pseudo.csv: id, alder, skjermtid om kvelden, søvn og eksamensperiode. Radene ruller forbi.",
+      "elementer": [
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.6,
+          "til": 4
+        },
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [360, 176, 1200, 700],
+          "filnavn": "svar-pseudo.csv",
+          "kolonner": ["id", "alder", "skjermtid_kveld", "sovn_timer", "eksamensperiode"],
+          "format": ["tekst", "tall", "tall", "tall", "tekst"],
+          "desimaler": [0, 0, 1, 1, 0],
+          "rader": [
+            ["D001",17,3.2,7.1,"ja"],["D002",16,3.2,8.1,"nei"],["D003",16,2.8,7.1,"ja"],["D004",19,1.6,6.7,"nei"],
+            ["D005",18,3.2,7.3,"ja"],["D006",17,2.6,6.6,"nei"],["D007",16,1.3,7.9,"ja"],["D008",18,2.0,9.4,"nei"],
+            ["D009",16,1.1,6.3,"ja"],["D010",17,2.9,7.0,"nei"],["D011",16,2.0,6.3,"ja"],["D012",17,3.2,8.5,"nei"],
+            ["D013",16,1.7,5.5,"ja"],["D014",19,1.8,8.4,"nei"],["D015",19,3.3,7.6,"ja"],["D016",16,1.8,8.0,"nei"],
+            ["D017",16,3.4,5.9,"ja"],["D018",18,2.9,6.0,"nei"],["D019",19,2.8,7.3,"ja"],["D020",16,2.5,7.7,"nei"],
+            ["D021",18,3.5,5.1,"ja"],["D022",18,4.8,7.7,"nei"],["D023",17,3.2,7.1,"ja"],["D024",18,2.7,7.4,"nei"],
+            ["D025",19,2.9,6.4,"ja"],["D026",18,1.9,8.0,"nei"],["D027",18,1.3,6.9,"ja"],["D028",18,2.2,7.9,"nei"],
+            ["D029",17,3.2,7.0,"ja"],["D030",18,1.3,7.4,"nei"],["D031",19,1.9,8.3,"ja"],["D032",18,3.7,7.7,"nei"],
+            ["D033",19,2.2,6.5,"ja"],["D034",16,1.6,6.8,"nei"],["D035",17,2.7,9.8,"ja"],["D036",17,2.0,9.4,"nei"],
+            ["D037",19,3.0,7.1,"ja"],["D038",16,1.0,7.4,"nei"],["D039",19,1.3,6.8,"ja"],["D040",17,2.0,8.3,"nei"],
+            ["D041",18,2.9,6.2,"ja"],["D042",18,1.7,7.0,"nei"],["D043",19,2.5,7.5,"ja"],["D044",19,1.9,9.0,"nei"],
+            ["D045",18,3.7,6.2,"ja"],["D046",18,1.3,7.1,"nei"],["D047",16,2.1,6.6,"ja"],["D048",18,1.8,7.0,"nei"],
+            ["D049",17,3.1,6.7,"ja"],["D050",19,0.1,7.2,"nei"],["D051",16,0.8,7.6,"ja"],["D052",17,2.2,8.7,"nei"],
+            ["D053",19,0.8,6.9,"ja"],["D054",18,1.7,6.2,"nei"],["D055",16,2.7,5.7,"ja"],["D056",18,1.3,7.8,"nei"],
+            ["D057",16,2.1,6.7,"ja"],["D058",17,0.5,6.4,"nei"],["D059",16,2.7,7.7,"ja"],["D060",18,1.7,6.4,"nei"]
+          ],
+          "statuslinje": "400 rader",
+          "rull": [{"t": 4.6, "til": 9.0, "tilRad": 46}]
+        },
+        {"type": "bildetekst", "fra": 1.0, "til": 4.6, "tekst": "Dataene er pseudonymisert og klare for analyse."},
+        {"type": "bildetekst", "fra": 5.4, "til": 9.8, "tekst": "Målet: en analyse som kan kjøres på nytt."}
+      ]
+    },
+    {
+      "id": "skript",
+      "varighet": 32,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid ber om analyse.py med snitt, korrelasjon og spredningsplott, testet på den oppdiktede prove.csv."
+        },
+        {"t": 6.3, "tekst": "Leiv leser bare prøvefilen og legger fram en plan i fire punkter."},
+        {
+          "t": 13.8,
+          "tekst": "Ingrid svarer ja. Leiv viser koden og ber om lov til å lagre analyse.py, og så om lov til å kjøre den på prøvefilen. Ingrid tillater begge."
+        },
+        {
+          "t": 25.4,
+          "tekst": "Leiv svarer at skriptet virker, og viser kommandoen for de ekte dataene. Ingrid kjører den selv i terminalen: 400 elever, søvn 7,1 timer i snitt, korrelasjon −0,31."
+        }
+      ],
+      "kamera": [
+        {"t": 0.8, "zoom": 1},
+        {"t": 1.9, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 6.1, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 6.9, "zoom": 1},
+        {"t": 7.6, "zoom": 1},
+        {"t": 8.8, "mal": "app.svar1", "zoom": 1.2},
+        {"t": 11.9, "mal": "app.svar1", "zoom": 1.22, "kurve": "sine"},
+        {"t": 12.7, "zoom": 1},
+        {"t": 15.8, "zoom": 1},
+        {"t": 17.0, "mal": "app.godkjenning1", "zoom": 1.26},
+        {"t": 20.6, "mal": "app.godkjenning1", "zoom": 1.28, "kurve": "sine"},
+        {"t": 21.8, "mal": "app.godkjenning2", "zoom": 1.28},
+        {"t": 24.4, "mal": "app.godkjenning2", "zoom": 1.3, "kurve": "sine"},
+        {"t": 25.2, "zoom": 1},
+        {"t": 25.6, "zoom": 1},
+        {"t": 26.6, "fokus": [960, 600], "zoom": 1.12},
+        {"t": 32, "fokus": [960, 600], "zoom": 1.14, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 6.3, "mal": "app.send", "handling": "klikk"},
+        {"t": 6.9, "handling": "skjul"},
+        {"t": 13.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 15.1, "mal": "app.send", "handling": "klikk"},
+        {"t": 17.0, "mal": "app.godkjenning1.vis", "handling": "klikk"},
+        {"t": 20.6, "mal": "app.godkjenning1.tillat", "handling": "klikk"},
+        {"t": 22.4, "mal": "app.godkjenning2.vis", "handling": "klikk"},
+        {"t": 24.4, "mal": "app.godkjenning2.tillat", "handling": "klikk"},
+        {"t": 25.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {
+                "tittel": "Skriv analyse.py i 03-analyse: snitt, korrelasjon og spredningsplott. Test på prove.csv, ikke på de ekte dataene. Vis planen først.",
+                "t": 6.6
+              },
+              {"tittel": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil."},
+              {"tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen?"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.1,
+                      "tekst": "Skriv analyse.py i 03-analyse: snitt, korrelasjon og spredningsplott. Test på prove.csv, ikke på de ekte dataene. Vis planen først.",
+                      "fart": 44
+                    },
+                    {"type": "send", "t": 6.3}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 6.6,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Skriv analyse.py i 03-analyse: snitt, korrelasjon og spredningsplott. Test på prove.csv, ikke på de ekte dataene. Vis planen først.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 6.6,
+                    "tekst": "Skriv analyse.py i 03-analyse: snitt, korrelasjon og spredningsplott. Test på prove.csv, ikke på de ekte dataene. Vis planen først."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 6.9,
+                    "ferdig": 7.6,
+                    "steg": [{"t": 6.9, "verktoy": "Read", "fil": "03-analyse/prove.csv"}]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 7.8,
+                    "tekst": "Plan for **analyse.py**:\n1. Les CSV-filen som oppgis når skriptet kjøres\n2. Snitt for søvn, i og utenfor eksamenstida\n3. Korrelasjon mellom skjermtid og søvn\n4. Spredningsplott i figur-1.png og tall i resultater.csv\n\nJeg tester på prove.csv og leser ikke de ekte dataene. Skal jeg skrive skriptet?",
+                    "markeringer": [
+                      {
+                        "id": "prove",
+                        "t": 12.2,
+                        "tekst": "Jeg tester på prove.csv og leser ikke de ekte dataene.",
+                        "stil": "gul"
+                      }
+                    ]
+                  },
+                  {"type": "bruker", "t": 15.4, "tekst": "Ja, skriv det."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 15.8,
+                    "ferdig": 25,
+                    "steg": [
+                      {"t": 15.8, "verktoy": "Write", "fil": "03-analyse/analyse.py"},
+                      {"t": 21.4, "verktoy": "Bash", "kommando": "python3 03-analyse/analyse.py 03-analyse/prove.csv"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 16,
+                    "verktoy": "Write",
+                    "fil": "03-analyse/analyse.py",
+                    "forhandsvisning": {
+                      "type": "kode",
+                      "sprak": "python",
+                      "apen": 17,
+                      "innhold": "import sys\nimport pandas as pd\n\nd = pd.read_csv(sys.argv[1])\nsnitt = d.groupby(\"eksamensperiode\").sovn_timer.mean()\nsnitt[\"korrelasjon\"] = r = d.skjermtid_kveld.corr(d.sovn_timer)\nsnitt.round(2).to_csv(\"03-analyse/resultater.csv\")\nax = d.plot.scatter(x=\"skjermtid_kveld\", y=\"sovn_timer\")\nax.figure.savefig(\"03-analyse/figur-1.png\", dpi=200)\nprint(f\"Elever: {len(d)} · søvn {d.sovn_timer.mean():.1f} t · r = {r:.2f}\")"
+                    },
+                    "svar": {"t": 20.6, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 21.6,
+                    "verktoy": "Bash",
+                    "kommando": "python3 03-analyse/analyse.py 03-analyse/prove.csv",
+                    "forhandsvisning": {
+                      "type": "kommando",
+                      "apen": 22.4,
+                      "innhold": "python3 03-analyse/analyse.py 03-analyse/prove.csv"
+                    },
+                    "svar": {"t": 24.4, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 25.4,
+                    "tekst": "Ferdig. Skriptet virker på prøvefilen. Kjør det selv på de ekte dataene:\n\n`python3 03-analyse/analyse.py 02-data/svar-pseudo.csv`"
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [{"type": "skriv", "t": 14.1, "tekst": "Ja, skriv det.", "fart": 32}, {"type": "send", "t": 15.1}]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "terminal",
+          "id": "egen",
+          "fra": 27.2,
+          "plass": [420, 220, 1080, 240],
+          "tittel": "Terminal",
+          "linjer": [
+            {
+              "t": 27.9,
+              "type": "kommando",
+              "tekst": "python3 03-analyse/analyse.py 02-data/svar-pseudo.csv",
+              "fart": 34
+            },
+            {"t": 29.9, "type": "utdata", "tekst": "Elever: 400 · søvn 7.1 t · r = -0.31"}
+          ]
+        },
+        {"type": "utheving", "mal": "app.godkjenning2", "fra": 22.2, "til": 24.0, "stil": "ring", "farge": "signal"},
+        {
+          "type": "bildetekst",
+          "fra": 1.6,
+          "til": 5.4,
+          "tekst": "Pseudonymiserte data er fortsatt personopplysninger."
+        },
+        {"type": "bildetekst", "fra": 8.5, "til": 12.2, "tekst": "Leiv legger fram planen før den skriver koden."},
+        {"type": "bildetekst", "fra": 12.4, "til": 15.6, "tekst": "Leiv leser bare den oppdiktede prøvefilen."},
+        {"type": "bildetekst", "fra": 16.7, "til": 20.4, "tekst": "Du ser koden før filen lagres."},
+        {"type": "bildetekst", "fra": 21.5, "til": 24.7, "tekst": "Leiv skriver og tester. Du godkjenner."},
+        {"type": "bildetekst", "fra": 28.0, "til": 31.8, "tekst": "Skriptet kjører Ingrid selv på de ekte dataene."}
+      ]
+    },
+    {
+      "id": "figur",
+      "varighet": 10,
+      "alt": "Til venstre et spredningsplott med 400 punkter fra Ingrids kjøring. Mer skjermtid om kvelden går sammen med litt kortere søvn. Til høyre tabellen med resultatene.",
+      "elementer": [
+        {
+          "type": "diagram",
+          "id": "plott",
+          "plass": "venstre",
+          "variant": "spredning",
+          "tittel": "Skjermtid om kvelden og søvn",
+          "punkter": [
+            [3.2,7.1],[3.2,8.1],[2.8,7.1],[1.6,6.7],[3.2,7.3],[2.6,6.6],[1.3,7.9],[2.0,9.4],[1.1,6.3],[2.9,7.0],
+            [2.0,6.3],[3.2,8.5],[1.7,5.5],[1.8,8.4],[3.3,7.6],[1.8,8.0],[3.4,5.9],[2.9,6.0],[2.8,7.3],[2.5,7.7],
+            [3.5,5.1],[4.8,7.7],[3.2,7.1],[2.7,7.4],[2.9,6.4],[1.9,8.0],[1.3,6.9],[2.2,7.9],[3.2,7.0],[1.3,7.4],
+            [1.9,8.3],[3.7,7.7],[2.2,6.5],[1.6,6.8],[2.7,9.8],[2.0,9.4],[3.0,7.1],[1.0,7.4],[1.3,6.8],[2.0,8.3],
+            [2.9,6.2],[1.7,7.0],[2.5,7.5],[1.9,9.0],[3.7,6.2],[1.3,7.1],[2.1,6.6],[1.8,7.0],[3.1,6.7],[0.1,7.2],
+            [0.8,7.6],[2.2,8.7],[0.8,6.9],[1.7,6.2],[2.7,5.7],[1.3,7.8],[2.1,6.7],[0.5,6.4],[2.7,7.7],[1.7,6.4],
+            [1.9,6.1],[0.8,6.6],[1.4,6.7],[3.6,8.5],[1.3,7.4],[1.3,8.7],[1.2,6.8],[0.6,7.5],[2.5,7.3],[2.5,5.4],
+            [2.6,7.1],[2.6,7.1],[2.7,7.8],[3.1,6.6],[1.3,8.0],[3.2,7.8],[2.6,5.4],[1.7,7.8],[3.2,6.0],[0.8,9.5],
+            [2.3,5.2],[3.6,6.0],[3.1,7.8],[0.4,7.4],[2.1,6.5],[1.7,8.3],[4.9,5.7],[1.1,8.6],[2.4,6.7],[0.7,8.1],
+            [1.3,7.3],[2.9,7.0],[1.7,7.3],[1.7,7.7],[2.3,5.2],[3.8,6.5],[1.5,6.7],[1.0,7.2],[1.0,8.5],[1.5,7.7],
+            [3.9,6.8],[3.9,8.7],[0.5,7.9],[1.6,7.0],[2.7,6.8],[2.8,6.3],[2.6,6.0],[1.4,7.8],[1.2,7.7],[2.7,7.1],
+            [2.2,5.6],[2.9,6.8],[3.3,5.8],[1.3,6.5],[1.1,8.9],[3.7,5.7],[2.4,6.5],[2.3,7.3],[1.4,7.7],[2.2,7.2],
+            [1.0,5.7],[3.4,5.4],[3.6,7.2],[1.0,9.1],[1.9,7.4],[3.0,7.5],[2.8,5.3],[0.5,7.2],[3.2,8.8],[3.3,6.4],
+            [1.7,7.0],[2.8,7.9],[2.9,7.7],[2.5,6.9],[3.7,5.5],[1.6,7.5],[4.1,8.6],[3.9,6.0],[1.6,6.6],[4.6,6.6],
+            [1.4,7.4],[2.2,6.8],[2.3,5.9],[1.9,6.1],[3.2,7.7],[1.9,9.3],[2.1,5.3],[2.0,5.9],[3.2,6.9],[1.3,7.5],
+            [2.4,6.3],[0.8,9.1],[1.4,6.3],[3.5,8.4],[1.5,6.9],[3.2,6.7],[1.6,7.5],[0.4,8.0],[2.3,7.1],[3.0,6.1],
+            [3.3,6.2],[2.6,8.2],[2.4,6.7],[1.0,8.5],[3.9,6.1],[2.3,8.1],[0.8,7.2],[3.4,7.5],[2.4,6.4],[1.5,6.3],
+            [1.3,7.9],[4.0,5.6],[1.7,8.3],[1.6,7.3],[3.0,5.5],[3.6,6.6],[1.7,7.4],[1.8,7.5],[1.7,7.3],[2.8,6.6],
+            [2.9,6.6],[2.5,7.7],[0.8,7.5],[1.3,9.1],[3.0,7.4],[2.4,8.3],[1.8,6.8],[1.4,6.0],[2.0,5.2],[1.3,6.5],
+            [4.4,6.1],[3.1,8.0],[2.6,6.3],[2.5,6.9],[1.8,6.0],[1.2,8.4],[1.8,7.5],[2.9,7.5],[2.7,7.2],[4.0,6.1],
+            [0.9,6.2],[2.2,6.4],[1.1,7.3],[0.0,6.8],[1.8,7.3],[3.4,8.4],[4.9,5.3],[3.8,8.1],[2.2,6.8],[2.1,6.2],
+            [3.7,5.7],[0.8,8.6],[1.9,6.1],[3.9,7.8],[2.5,7.3],[2.8,8.1],[3.8,6.6],[1.8,7.3],[2.7,6.3],[2.9,9.8],
+            [2.2,5.8],[3.9,6.6],[2.4,8.3],[3.5,6.9],[1.7,7.8],[0.4,7.0],[1.8,6.5],[2.5,8.3],[2.6,6.9],[2.8,6.2],
+            [1.4,6.3],[0.5,9.3],[2.3,6.9],[2.3,9.1],[3.3,6.4],[3.4,6.8],[2.0,7.2],[3.3,6.7],[2.2,7.9],[2.4,6.8],
+            [3.1,7.5],[1.4,7.1],[2.3,6.4],[2.3,7.9],[3.6,5.7],[1.8,8.2],[2.1,6.9],[2.5,7.3],[2.0,5.6],[1.9,9.0],
+            [3.1,7.0],[4.1,6.2],[4.0,7.4],[2.0,6.5],[3.0,6.1],[1.4,7.9],[3.6,7.5],[0.2,9.4],[1.1,8.1],[5.3,5.5],
+            [3.4,6.7],[3.9,6.0],[3.3,7.3],[2.7,6.4],[4.1,6.6],[3.3,6.0],[0.8,8.1],[2.4,7.3],[4.2,7.4],[3.5,5.2],
+            [2.1,6.6],[1.6,6.6],[2.9,5.9],[2.5,7.3],[3.3,5.5],[2.0,7.8],[3.6,7.3],[3.9,8.1],[1.3,7.3],[4.2,7.2],
+            [3.0,5.3],[1.0,8.1],[1.8,5.7],[2.4,6.9],[2.0,5.8],[1.5,7.1],[3.6,6.4],[3.4,7.2],[2.5,6.5],[2.7,6.7],
+            [1.9,7.3],[2.8,6.5],[2.4,5.5],[2.4,7.2],[3.1,7.1],[1.6,7.7],[1.6,6.9],[1.0,6.9],[2.6,5.7],[1.6,7.4],
+            [1.6,8.2],[0.2,8.0],[3.3,6.2],[3.0,7.1],[4.9,5.7],[2.3,7.2],[4.4,6.9],[3.3,6.4],[2.3,5.8],[0.6,7.9],
+            [0.3,7.7],[2.8,7.9],[2.0,7.9],[2.3,8.1],[2.3,7.2],[1.3,7.6],[1.7,7.9],[3.6,7.6],[2.0,8.2],[2.8,9.2],
+            [0.5,8.4],[2.8,6.8],[2.8,7.5],[2.8,8.6],[2.0,6.7],[1.1,8.4],[2.3,7.5],[1.1,7.5],[2.5,8.1],[2.3,6.1],
+            [3.6,5.7],[4.2,7.1],[3.6,5.2],[3.4,8.8],[4.1,7.1],[2.4,6.0],[1.7,6.3],[0.9,8.4],[3.4,6.2],[1.2,9.0],
+            [1.2,7.4],[4.2,5.7],[2.1,7.9],[2.1,8.0],[2.0,6.7],[2.8,7.1],[1.1,6.0],[3.9,6.8],[4.0,7.7],[4.4,7.3],
+            [2.5,6.7],[1.2,7.6],[1.8,7.2],[3.6,8.3],[4.0,5.1],[3.4,7.2],[2.1,6.1],[2.3,6.8],[2.9,6.4],[1.3,7.0],
+            [4.2,7.0],[1.3,7.0],[2.5,6.4],[1.7,7.4],[3.9,6.5],[2.3,8.0],[2.4,6.7],[0.6,7.6],[1.8,8.4],[2.2,8.8],
+            [1.7,7.7],[3.0,8.0],[1.5,6.8],[1.2,9.6],[2.1,6.2],[2.8,6.6],[4.0,6.4],[3.2,8.3],[3.6,6.6],[1.6,7.8],
+            [2.3,7.6],[2.1,7.8],[2.7,6.3],[2.8,6.9],[3.3,6.7],[0.9,8.5],[1.7,6.9],[2.0,4.8],[4.9,5.0],[3.2,8.4],
+            [3.7,5.6],[3.3,7.5],[2.1,6.5],[2.5,7.0],[1.4,5.1],[1.4,8.3],[2.5,6.6],[3.5,7.7],[3.4,7.0],[4.6,5.8]
+          ],
+          "kategoriakse": {"tittel": "Skjermtid om kvelden (timer)", "min": 0, "max": 6, "steg": 1},
+          "verdiakse": {"tittel": "Søvn (timer)", "min": 4, "max": 10, "steg": 1},
+          "desimaler": 1,
+          "tegn": {"t": 0.4, "varighet": 3}
+        },
+        {
+          "type": "tabell",
+          "id": "tall",
+          "fra": 3.2,
+          "plass": [984, 240, 840, 420],
+          "kolonner": ["Mål", "Verdi"],
+          "rader": [
+            ["Elever", "400"],
+            ["Søvn, snitt", "7,1 t"],
+            ["Søvn i eksamenstida", "6,8 t"],
+            ["Søvn ellers", "7,4 t"],
+            ["Korrelasjon skjermtid–søvn", "−0,31"]
+          ],
+          "radvis": {"t": 3.6, "mellom": 0.12}
+        },
+        {"type": "bildetekst", "fra": 1.0, "til": 4.8, "tekst": "Figur og tabell lagres i 03-analyse."},
+        {"type": "bildetekst", "fra": 5.4, "til": 9.6, "tekst": "Figuren viser en sammenheng, ikke en årsak."}
+      ]
+    },
+    {
+      "id": "kontroll",
+      "varighet": 8,
+      "alt": "Regnearket svar-pseudo.csv. Ingrid skriver GJENNOMSNITT for søvnkolonnen i celle G2 og får 7,1, det samme som skriptet. Stempelet Kontrollert.",
+      "kamera": [
+        {"t": 0.4, "zoom": 1},
+        {"t": 1.4, "mal": "ark.celle:G2", "zoom": 1.22},
+        {"t": 8, "mal": "ark.celle:G2", "zoom": 1.24, "kurve": "sine"}
+      ],
+      "peker": [{"t": 1.8, "mal": "ark.celle:G2", "handling": "klikk"}, {"t": 2.4, "handling": "skjul"}],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": "midt",
+          "filnavn": "svar-pseudo.csv",
+          "kolonner": ["id", "alder", "skjermtid_kveld", "sovn_timer", "eksamensperiode", "", "Kontroll"],
+          "format": ["tekst", "tall", "tall", "tall", "tekst", "tekst", "tall"],
+          "desimaler": [0, 0, 1, 1, 0, 0, 1],
+          "rader": [
+            ["D001",17,3.2,7.1,"ja",null,null],["D002",16,3.2,8.1,"nei",null,null],["D003",16,2.8,7.1,"ja",null,null],
+            ["D004",19,1.6,6.7,"nei",null,null],["D005",18,3.2,7.3,"ja",null,null],
+            ["D006",17,2.6,6.6,"nei",null,null],["D007",16,1.3,7.9,"ja",null,null],
+            ["D008",18,2.0,9.4,"nei",null,null],["D009",16,1.1,6.3,"ja",null,null],
+            ["D010",17,2.9,7.0,"nei",null,null],["D011",16,2.0,6.3,"ja",null,null],
+            ["D012",17,3.2,8.5,"nei",null,null]
+          ],
+          "statuslinje": "400 rader",
+          "formler": [{"t": 2.1, "celle": "G2", "tekst": "=GJENNOMSNITT(D2:D401)", "resultat": "7,1", "fart": 30}],
+          "kolonnebredder": [0.8, 0.7, 1.55, 1.2, 1.7, 0.3, 2.7]
+        },
+        {"type": "utheving", "mal": "ark.celle:G2", "fra": 3.4, "til": 7.4, "stil": "ring"},
+        {"type": "stempel", "tekst": "✓ Kontrollert", "mal": "ark.celle:G4", "fra": 3.9, "farge": "ok"},
+        {"type": "bildetekst", "fra": 1.1, "til": 3.8, "tekst": "Kontroller minst ett tall selv."},
+        {"type": "bildetekst", "fra": 4.3, "til": 7.8, "tekst": "Snittet stemmer med skriptet: 7,1 timer."}
+      ]
+    },
+    {
+      "id": "ssb",
+      "varighet": 31,
+      "alt": [
+        {"t": 0, "tekst": "Leiv i samme prosjekt. Ingrid ber om antall 16–19-åringer i Norge fra SSB, med kilde."},
+        {
+          "t": 5,
+          "tekst": "Verktøylinjen viser Brukte 1 verktøy. Svaret: 276 650 personer per 1. januar 2026, med kilde SSB, statistikkbanken, tabell 07459, og lenke."
+        },
+        {
+          "t": 15,
+          "tekst": "Ingrid ber om README.md og en git-versjon. Hun ser README og klikker Tillat, og så Tillat på kommandoen som lagrer versjonen «Analyse v1»."
+        }
+      ],
+      "kamera": [
+        {"t": 0.8, "zoom": 1},
+        {"t": 1.9, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 4.3, "mal": "app.skrivefelt", "zoom": 1.32, "kurve": "sine"},
+        {"t": 5.1, "zoom": 1},
+        {"t": 6.0, "zoom": 1},
+        {"t": 7.2, "mal": "app.svar1", "zoom": 1.26},
+        {"t": 15.2, "mal": "app.svar1", "zoom": 1.28, "kurve": "sine"},
+        {"t": 16.0, "zoom": 1},
+        {"t": 20.0, "zoom": 1},
+        {"t": 21.2, "mal": "app.godkjenning1", "zoom": 1.26},
+        {"t": 24.4, "mal": "app.godkjenning1", "zoom": 1.28, "kurve": "sine"},
+        {"t": 25.6, "mal": "app.godkjenning2", "zoom": 1.28},
+        {"t": 29.0, "mal": "app.godkjenning2", "zoom": 1.3, "kurve": "sine"},
+        {"t": 29.8, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 4.1, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.7, "handling": "skjul"},
+        {"t": 15.1, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 19.4, "mal": "app.send", "handling": "klikk"},
+        {"t": 21.3, "mal": "app.godkjenning1.vis", "handling": "klikk"},
+        {"t": 24.4, "mal": "app.godkjenning1.tillat", "handling": "klikk"},
+        {"t": 26.2, "mal": "app.godkjenning2.vis", "handling": "klikk"},
+        {"t": 29.0, "mal": "app.godkjenning2.tillat", "handling": "klikk"},
+        {"t": 29.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde.", "t": 4.4},
+              {
+                "tittel": "Skriv analyse.py i 03-analyse: snitt, korrelasjon og spredningsplott. Test på prove.csv, ikke på de ekte dataene. Vis planen først."
+              },
+              {"tittel": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil."},
+              {"tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen?"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.1,
+                      "tekst": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 4.1}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 4.4,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 4.4,
+                    "tekst": "Hent antall 16–19-åringer i Norge fra SSB til innledningen, med kilde."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 5,
+                    "ferdig": 5.8,
+                    "steg": [{"t": 5.0, "verktoy": "ssb__ssb_get_data"}]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 6.1,
+                    "tekst": "Per 1. januar 2026 bodde det **276 650** personer i alderen 16–19 år i Norge.\n\nKilde: Statistisk sentralbyrå, statistikkbanken, tabell 07459 ([ssb.no/statbank/table/07459](https://www.ssb.no/statbank/table/07459)).",
+                    "markeringer": [{"id": "kilde", "t": 11.4, "tekst": "tabell 07459", "stil": "understrek"}]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 19.7,
+                    "tekst": "Skriv README.md i 03-analyse om hvordan analysen kjøres. Lagre så en git-versjon av 03-analyse."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 20.1,
+                    "ferdig": 29.6,
+                    "steg": [
+                      {"t": 20.1, "verktoy": "Write", "fil": "03-analyse/README.md"},
+                      {"t": 25, "verktoy": "Bash", "kommando": "git add 03-analyse && git commit -m \"Analyse v1\""}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 20.3,
+                    "verktoy": "Write",
+                    "fil": "03-analyse/README.md",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 21.3,
+                      "innhold": "# Analyse: skjermbruk og søvn\n\nKjør: `python3 03-analyse/analyse.py 02-data/svar-pseudo.csv`\n\n- **analyse.py** regner snitt og korrelasjon\n- **prove.csv** er en oppdiktet prøvefil til testing\n- **resultater.csv** har tallene i artikkelen"
+                    },
+                    "svar": {"t": 24.4, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 25.2,
+                    "verktoy": "Bash",
+                    "kommando": "git add 03-analyse && git commit -m \"Analyse v1\"",
+                    "forhandsvisning": {
+                      "type": "kommando",
+                      "apen": 26.2,
+                      "innhold": "git add 03-analyse && git commit -m \"Analyse v1\""
+                    },
+                    "svar": {"t": 29.0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 29.8,
+                    "tekst": "Ferdig. README.md er lagret, og versjonen heter «Analyse v1»."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 15.3,
+                      "tekst": "Skriv README.md i 03-analyse om hvordan analysen kjøres. Lagre så en git-versjon av 03-analyse.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 19.4}
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 1.6, "til": 4.6, "tekst": "SSB-koblingen henter offisielle tall med kilde."},
+        {"type": "bildetekst", "fra": 7.4, "til": 11.0, "tekst": "Svaret har tall, tabellnummer og lenke."},
+        {"type": "bildetekst", "fra": 11.4, "til": 14.8, "tekst": "Med lenken kan du sjekke tallet selv."},
+        {"type": "bildetekst", "fra": 20.9, "til": 24.4, "tekst": "README forteller andre hvordan analysen kjøres."},
+        {"type": "bildetekst", "fra": 25.3, "til": 29.3, "tekst": "Git lagrer en versjon du kan gå tilbake til."}
+      ]
+    },
+    {
+      "id": "resultat",
+      "varighet": 12,
+      "alt": "Mappen 03-analyse med analyse.py, figur-1.png, prove.csv, README.md og resultater.csv. Ved siden av viser git log to versjoner: Analyse v1 og Prosjektstart.",
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "analyse",
+          "plass": [160, 240, 760, 420],
+          "sti": "~/Forskning/Skjermtid/03-analyse",
+          "filer": [
+            {"navn": "analyse.py"},
+            {"navn": "figur-1.png"},
+            {"navn": "prove.csv"},
+            {"navn": "README.md"},
+            {"navn": "resultater.csv"}
+          ]
+        },
+        {
+          "type": "terminal",
+          "id": "git",
+          "fra": 0.8,
+          "plass": [1000, 300, 760, 300],
+          "tittel": "Terminal",
+          "linjer": [
+            {"t": 1.4, "type": "kommando", "tekst": "git log --oneline"},
+            {"t": 2.6, "type": "utdata", "tekst": "4c1e2a7 Analyse v1"},
+            {"t": 2.7, "type": "utdata", "tekst": "9f3b8d0 Prosjektstart"}
+          ]
+        },
+        {"type": "utheving", "mal": "git.linje:2", "fra": 6.0, "til": 10.6, "stil": "markor"},
+        {"type": "utheving", "mal": "git.linje:3", "fra": 6.3, "til": 10.6, "stil": "markor"},
+        {"type": "bildetekst", "fra": 1.0, "til": 5.0, "tekst": "Skript, data og README gjør analysen etterprøvbar."},
+        {"type": "bildetekst", "fra": 5.9, "til": 10.6, "tekst": "Git viser både «Prosjektstart» og «Analyse v1»."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 5.0, "zoom": 1.01, "kurve": "sine"},
+        {"t": 6.2, "fokus": [960, 450], "zoom": 1.12},
+        {"t": 12, "fokus": [960, 450], "zoom": 1.14, "kurve": "sine"}
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Analysen kan kjøres på nytt – av deg og av andre.",
+      "elementer": [{"type": "sluttkort", "tekst": "Analysen kan kjøres på nytt – av deg og av andre.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-11-30", "leiv": "362a5cc", "av": "D6, kontrollert av uavhengig kontrollør"}
+}

@@ -1,0 +1,226 @@
+/* =====================================================================
+   Koblinger (sider/Koblinger.tsx): tilkoblede koblinger øverst, katalogen
+   under og oppsettsveiviseren i en dialog. Prefiks: kb-.
+   ===================================================================== */
+
+.kb-seksjon { margin-top: 4px; }
+.kb-seksjon + .kb-seksjon { margin-top: 40px; }
+.kb-overskrift { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
+.kb-tom { margin: 0; padding: 4px 0; font-size: 14px; color: var(--dempet); }
+.kb-mono { font-family: var(--font-mono); font-size: 13px; }
+input.felt.kb-mono { font-size: 13.5px; }
+
+/* Ikonflis (type) */
+.kb-ikon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--flate-3); color: var(--tekst-2); }
+.kb-ikon svg { width: 17px; height: 17px; }
+.kb-ikon.liten { width: 28px; height: 28px; border-radius: 8px; background: none; color: var(--dempet); }
+.kb-ikon.liten svg { width: 17px; height: 17px; }
+
+/* ---------- Tilkoblet: rolige rader med hårstrek ---------- */
+.kb-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linje); }
+.kb-rad { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linje); }
+.kb-rad > .kb-ikon { margin-top: 2px; }
+.kb-rad.av > .kb-ikon { opacity: 0.55; }
+.kb-rad-info { flex: 1; min-width: 0; }
+.kb-rad-navn { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-rad.av .kb-rad-navn { color: var(--dempet); }
+/* Metalinje med «·» mellom delene. Delen som starter en ny linje, får skilletegnet sitt skjøvet ut og klippet bort. */
+.kb-status { margin-top: 2px; overflow-x: clip; overflow-clip-margin: 3px; font-size: 12.5px; line-height: 1.5; color: var(--dempet); min-width: 0; }
+.kb-prikker { display: flex; align-items: center; flex-wrap: wrap; row-gap: 2px; margin: 0 0 0 -14px; }
+.kb-del { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.kb-del::before { content: "·"; flex: none; width: 14px; margin-right: -6px; text-align: center; color: var(--linje-kontroll); }
+.kb-status .prikk { width: 7px; height: 7px; }
+.kb-status .prikk.ok, .kb-status .prikk.rod { box-shadow: none; }
+.kb-status .spinner { width: 11px; height: 11px; border-width: 2px; }
+.kb-lenkeknapp { border: 0; background: none; padding: 0; font: inherit; color: var(--lenke); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px; }
+.kb-lenkeknapp:hover { text-decoration-color: currentColor; }
+.kb-lenkeknapp.sterk { font-weight: 600; }
+/* Godkjenningsregelen: dempet tekst med ⌄ som åpner valgene */
+.kb-regelknapp { display: inline-flex; align-items: center; gap: 3px; height: 22px; margin: 0 -6px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font: inherit; color: var(--tekst-2); }
+.kb-regelknapp:hover, .kb-regelknapp.aktiv { background: var(--flate-hover); color: var(--tekst); }
+.kb-regelknapp svg { width: 13px; height: 13px; color: var(--dempet); }
+.kb-rad-handlinger { display: flex; align-items: center; gap: 4px; flex: none; min-height: 36px; }
+.kb-rad-handlinger .bryter { margin-right: 4px; }
+.kb-linje { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-linje.feil { color: var(--feil); }
+
+/* ---------- Liten meny (⋯ og valg) ---------- */
+.kb-meny-ramme { position: relative; display: inline-flex; flex: none; }
+.kb-meny-ramme > .knapp.aktiv { background: var(--flate-hover); color: var(--tekst); }
+.kb-meny { position: fixed; z-index: 80; min-width: 180px; max-width: min(320px, calc(100vw - 16px)); padding: 5px; display: flex; flex-direction: column; gap: 1px; border-radius: var(--r-m); }
+.kb-meny.venstre { min-width: 240px; }
+.kb-meny [role^="menuitem"] { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 7px; background: none; font-size: 13.5px; font-weight: 500; color: var(--tekst); text-align: left; }
+.kb-meny [role^="menuitem"] > svg { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.kb-meny [role^="menuitem"]:hover:not(:disabled), .kb-meny [role^="menuitem"]:focus-visible { background: var(--flate-hover); }
+.kb-meny [role^="menuitem"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.kb-meny [role^="menuitem"]:disabled { opacity: 0.5; }
+.kb-meny [role^="menuitem"].fare, .kb-meny [role^="menuitem"].fare > svg { color: var(--signal); }
+.kb-meny-tekst { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; white-space: nowrap; }
+.kb-meny-tekst small { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--dempet); white-space: normal; }
+.kb-meny-hake { display: grid; place-items: center; width: 16px; flex: none; align-self: flex-start; margin-top: 1px; color: var(--marine-700); }
+.kb-meny [role="menuitemradio"] { align-items: flex-start; }
+.kb-meny-skille { height: 1px; background: var(--linje); margin: 4px; }
+
+/* ---------- Katalogen: rader i to kolonner ---------- */
+.kb-gruppe + .kb-gruppe { margin-top: 22px; }
+.kb-gruppetittel { margin-bottom: 4px; }
+.kb-katalog { list-style: none; margin: 0 -10px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 8px; }
+.kb-katalog > li { display: flex; min-width: 0; }
+.kb-katalograd {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px; text-align: left; font: inherit; color: var(--tekst);
+  background: none; border: 0; border-radius: var(--r-m); transition: background 0.12s;
+}
+.kb-katalograd:hover { background: var(--flate-hover); }
+.kb-katalograd .kb-ikon.liten { margin: 0 -4px 0 -6px; }
+.kb-katalograd.ikke-stottet .kb-ikon, .kb-katalograd.ikke-stottet .kb-katalog-navn { opacity: 0.62; }
+.kb-katalog-navn { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.kb-katalograd .etikett { flex: none; font-size: 11px; line-height: 16px; padding: 0 6px; }
+.kb-lagt-til { display: inline-grid; place-items: center; flex: none; color: var(--ok); }
+.kb-merker { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; }
+.kb-merker .etikett { white-space: normal; font-size: 11.5px; line-height: 17px; }
+.etikett.kb-kommer { background: var(--varsel-bg); color: var(--varsel); }
+/* Oppføringer Leiv ikke støtter ennå: sammenfoldet nederst. */
+.kb-kommer-snart > summary { width: fit-content; cursor: pointer; border-radius: 6px; }
+.kb-kommer-snart > summary:hover { color: var(--tekst); }
+.kb-kommer-snart[open] > summary { margin-bottom: 4px; }
+
+/* ---------- Veiviseren ---------- */
+.kb-modal .modal-kropp { padding-top: 4px; }
+.kb-skjema { display: flex; flex-direction: column; gap: 18px; }
+.kb-skjema > .felt-gruppe, .kb-felter > .felt-gruppe { margin-bottom: 0; }
+/* Personvern: hengelås i dialoghodet ved siden av Lukk, samme størrelse som Lukk-knappen. */
+.kb-modal .modal-hode .kb-personvern { flex: none; }
+.kb-modal .modal-hode .kb-personvern .info-knapp { width: 30px; height: 30px; border-radius: var(--r-xs); }
+/* Knappen står i høyre hjørne: boblen åpner mot venstre, inn over dialogen. */
+.kb-modal .modal-hode .kb-personvern .info-boble { left: auto; right: -6px; }
+.kb-merknad { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--tekst-2); }
+.kb-merknad svg { flex: none; margin-top: 2px; color: var(--varsel); }
+
+.kb-steg { list-style: none; counter-reset: kb-steg; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kb-steg li { counter-increment: kb-steg; position: relative; padding-left: 32px; font-size: 14px; line-height: 1.5; color: var(--tekst); overflow-wrap: anywhere; }
+.kb-steg li::before {
+  content: counter(kb-steg); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--marine-700); background: var(--marine-100);
+}
+.kb-veiledning { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: var(--r-m); background: var(--flate-2); }
+.kb-veiledning-tittel { margin: 0; font-size: 13.5px; font-weight: 600; }
+.kb-veiledning .segment { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.kb-veiledning .kb-steg li { font-size: 13.5px; }
+.kb-merknad-liten { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--dempet); }
+
+.kb-felter { display: flex; flex-direction: column; gap: 14px; }
+.kb-etikettrad { display: flex; align-items: center; gap: 4px; min-height: 22px; }
+.kb-etikettrad > label, .kb-etikettrad > .etikett-tekst { font-size: 13.5px; font-weight: 600; color: var(--tekst); }
+.kb-etikettrad .info-knapp { width: 22px; height: 22px; }
+.kb-etikettrad .info-knapp svg { width: 15px; height: 15px; }
+.kb-valgfritt { font-weight: 400; color: var(--dempet); }
+.kb-lagret { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ok); }
+.kb-feltfeil { margin: 0; font-size: 13px; line-height: 1.45; color: var(--feil); }
+.felt[aria-invalid="true"] { border-color: var(--signal); }
+.kb-skjemafeil { margin: 0; }
+.kb-legg-til-rad { align-self: flex-start; color: var(--lenke); padding-left: 6px; }
+
+.kb-passord { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
+.kb-passord .felt { padding-right: 40px; }
+.kb-passord .knapp { position: absolute; right: 4px; color: var(--dempet); }
+
+.kb-valg { border: 0; padding: 0; margin: 0; min-width: 0; gap: 6px; }
+.kb-legend { display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; color: var(--tekst); }
+.kb-valgpunkt, .felt-gruppe > .kb-valgpunkt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--linje-sterk); border-radius: var(--r-s); font-size: 14px; font-weight: 400; color: var(--tekst); cursor: pointer; background: var(--flate); }
+.kb-valgpunkt:hover { background: var(--flate-hover); }
+.kb-valgpunkt.valgt { border-color: var(--marine-500); background: var(--marine-50); }
+.kb-valgpunkt input { margin: 0; accent-color: var(--primar); flex: none; }
+
+.kb-kalenderrad { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.kb-kalenderrad .felt-gruppe { margin: 0; }
+
+.kb-segment-venstre { align-self: flex-start; }
+
+.kb-nokler { gap: 8px; }
+.kb-nokkelrad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 30px; gap: 8px; align-items: center; }
+.kb-lagrede { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0; font-size: 12.5px; color: var(--tekst-2); }
+.kb-lagrede svg { color: var(--ok); }
+
+.kb-detaljer > summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--tekst-2); width: fit-content; border-radius: 6px; }
+.kb-detaljer > summary:hover { color: var(--tekst); }
+.kb-detaljer[open] > summary { margin-bottom: 10px; }
+.kb-detaljer-innhold { display: flex; flex-direction: column; gap: 14px; }
+
+/* Nettleser */
+/* Valg som rolige radioknapper; forklaringen til det valgte står på én linje under. */
+.kb-modusvalg { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.kb-modus { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0 -10px; padding: 4px 10px; border-radius: var(--r-m); cursor: pointer; font-size: 14px; font-weight: 500; color: var(--tekst); }
+.kb-modus:hover { background: var(--flate-hover); }
+.kb-modus input { margin: 0; width: 16px; height: 16px; accent-color: var(--primar); flex: none; cursor: pointer; }
+.kb-modus input:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.kb-modus.valgt .kb-modus-navn { font-weight: 600; }
+.kb-modus-navn { min-width: 0; }
+.kb-modus .etikett { font-size: 11px; line-height: 16px; padding: 0 6px; }
+.kb-modus-forklaring { margin: 4px 0 0 26px; font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.kb-utvidelse { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.kb-utvidelse .knapp { text-decoration: none; }
+.kb-krav { font-size: 13px; color: var(--tekst-2); }
+.kb-krav .knapp.lenke { font-size: 13px; padding: 0 2px; }
+
+.kb-domener { gap: 8px; }
+.kb-domeneliste { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.kb-domeneliste .brikke { padding-left: 8px; }
+.kb-domeneliste .brikke svg { color: var(--dempet); flex: none; }
+.kb-domene-inn { display: flex; gap: 8px; }
+.kb-domene-inn .felt { flex: 1; min-width: 0; }
+
+.kb-sikkerhet { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--tekst-2); }
+.kb-sikkerhet > svg { flex: none; margin-top: 2px; color: var(--varsel); }
+.kb-sikkerhet .info-knapp, .kb-test-hode .info-knapp { width: 22px; height: 22px; }
+.kb-sikkerhet .info-knapp svg, .kb-test-hode .info-knapp svg { width: 15px; height: 15px; }
+.kb-sikkerhet .info { vertical-align: -6px; }
+
+/* Etter lagring: innlogging og test */
+.kb-etter { display: flex; flex-direction: column; gap: 18px; }
+.kb-lagret-linje { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 600; color: var(--ok); }
+.kb-lagret-linje.virker-ikke { color: var(--tekst-2); }
+.kb-test, .kb-innlogging { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--linje); }
+.kb-etter > :first-child { padding-top: 0; border-top: 0; }
+.kb-test-hode { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kb-test-hode h4 { display: flex; align-items: center; gap: 2px; margin: 0; font-size: 14px; font-weight: 600; }
+.kb-test-hode .spinner { width: 12px; height: 12px; }
+/* Testresultatet: én dempet linje med ✓, likt statuslinjen på siden. */
+.kb-test-linje { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--dempet); overflow-wrap: anywhere; }
+.kb-test-linje > svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--ok); }
+.kb-test-linje.feil, .kb-test-linje.feil > svg { color: var(--feil); }
+.knapp.kb-fot-venstre { margin-right: auto; }
+.kb-venter { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; color: var(--dempet); }
+
+/* Verktøyene: kort navn i klarspråk. Klikk på raden viser det tekniske navnet og beskrivelsen til modellen. */
+.kb-verktoy { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linje); }
+.kb-verktoy li { border-bottom: 1px solid var(--linje); }
+.kb-verktoy summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; padding: 6px 4px; cursor: pointer; list-style: none; border-radius: var(--r-s); }
+.kb-verktoy summary::-webkit-details-marker { display: none; }
+.kb-verktoy summary:hover { background: var(--flate-hover); }
+.kb-verktoy summary:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.kb-verktoy-navn { min-width: 0; font-size: 13.5px; color: var(--tekst); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-verktoy .etikett { flex: none; font-size: 11.5px; }
+.kb-verktoy-detaljer { display: flex; flex-direction: column; gap: 4px; padding: 2px 4px 10px; }
+.kb-verktoy-detaljer code { font-size: 12px; color: var(--tekst-2); overflow-wrap: anywhere; }
+.kb-verktoy-detaljer p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--dempet); overflow-wrap: anywhere; }
+
+.kb-kodeboks { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 16px 16px; border-radius: var(--r-l); background: var(--flate-2); border: 1px solid var(--linje); text-align: center; }
+.kb-kode-etikett { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--dempet); }
+.kb-kode { margin: -6px 0 0; font-family: var(--font-mono); font-size: 34px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.2; color: var(--tekst); user-select: all; overflow-wrap: anywhere; }
+.kb-kode-knapper { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.kb-kode-knapper .knapp { text-decoration: none; }
+.knapp.kb-kopier { height: 36px; padding: 0 14px; font-size: 14px; border-color: var(--linje-kontroll); background: var(--flate); color: var(--tekst); }
+.knapp.kb-kopier:hover:not(:disabled) { background: var(--flate-hover); }
+.kb-kode-lenke { margin: -4px 0 0; font-size: 12.5px; color: var(--dempet); }
+.kb-logg { margin: 0; max-height: 180px; overflow: auto; padding: 10px 12px; border-radius: var(--r-s); background: var(--flate-2); border: 1px solid var(--linje); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 640px) {
+  .kb-katalog { grid-template-columns: minmax(0, 1fr); }
+  .kb-rad { gap: 10px; }
+  .kb-kalenderrad { grid-template-columns: 1fr; gap: 8px; }
+  .kb-nokkelrad { grid-template-columns: minmax(0, 1fr) 30px; }
+  .kb-nokkelrad .kb-passord { grid-column: 1; grid-row: 2; }
+  .kb-nokkelrad > .knapp { grid-column: 2; grid-row: 1 / span 2; }
+  .kb-kode { font-size: 28px; }
+}

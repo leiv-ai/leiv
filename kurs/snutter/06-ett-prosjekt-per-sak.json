@@ -1,0 +1,824 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "06-ett-prosjekt-per-sak",
+ "tittel": "Ett prosjekt per sak",
+ "beskrivelse": "Lag et prosjekt med mappe og instrukser, så følger reglene med i alle nye samtaler.",
+ "varighet": 90,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Nytt prosjekt",
+   "stillbilde": 20.5
+  },
+  {
+   "start": 22,
+   "tittel": "Instrukser",
+   "stillbilde": 37.5
+  },
+  {
+   "start": 46,
+   "tittel": "Ny samtale",
+   "stillbilde": 52.4
+  },
+  {
+   "start": 64,
+   "tittel": "Instruksene virker",
+   "stillbilde": 70.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Ett prosjekt per sak.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Ett prosjekt per sak",
+     "undertittel": "Mappe, instrukser og samtaler."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "varighet": 78.4,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Ingrid Haugen, ph.d.-kandidat, skriver et nytt oppdrag og gjentar de samme reglene om kilder som før."
+    },
+    {
+     "t": 11.0,
+     "tekst": "Hun trykker + ved Prosjekter. På siden Nytt prosjekt skriver hun navnet Skjermtid og søvn. Mappen er ~/Forskning/Skjermtid."
+    },
+    {
+     "t": 20.1,
+     "tekst": "Hun klikker på ⓘ ved Instrukser og skriver fire korte linjer: bokmål, bare kildene i Litteratur, fil og side, ingen personopplysninger."
+    },
+    {
+     "t": 34.4,
+     "tekst": "Hun trykker Opprett. Prosjektsiden åpnes, og prosjektet står under Prosjekter i sidepanelet."
+    },
+    {
+     "t": 41.0,
+     "tekst": "På prosjektsiden skriver hun bare spørsmålet: «Hva vet vi om skjermbruk rett før leggetid?» Leiv leser tre PDF-er i Litteratur."
+    },
+    {
+     "t": 55.4,
+     "tekst": "Svaret har tre funn, hvert med fil og side, for eksempel (lie-2023.pdf, s. 6)."
+    },
+    {
+     "t": 67.8,
+     "tekst": "Tilbake på prosjektsiden ligger samtalen under Samtaler. Hun åpner Instrukser, der hun kan endre reglene."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 5.8,
+     "zoom": 1
+    },
+    {
+     "t": 6.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 10.1,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 11.1,
+     "zoom": 1
+    },
+    {
+     "t": 12.1,
+     "zoom": 1
+    },
+    {
+     "t": 13.3,
+     "fokus": [
+      960,
+      515
+     ],
+     "zoom": 1.15
+    },
+    {
+     "t": 20.1,
+     "fokus": [
+      960,
+      515
+     ],
+     "zoom": 1.16,
+     "kurve": "sine"
+    },
+    {
+     "t": 21.3,
+     "fokus": [
+      1168,
+      640
+     ],
+     "zoom": 1.32
+    },
+    {
+     "t": 34.9,
+     "fokus": [
+      1168,
+      640
+     ],
+     "zoom": 1.33,
+     "kurve": "sine"
+    },
+    {
+     "t": 36.1,
+     "zoom": 1
+    },
+    {
+     "t": 40.9,
+     "zoom": 1
+    },
+    {
+     "t": 42.1,
+     "fokus": [
+      1168,
+      303
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 49.3,
+     "fokus": [
+      1168,
+      303
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 50.5,
+     "fokus": [
+      960,
+      575
+     ],
+     "zoom": 1.21
+    },
+    {
+     "t": 66.6,
+     "fokus": [
+      960,
+      575
+     ],
+     "zoom": 1.22,
+     "kurve": "sine"
+    },
+    {
+     "t": 67.8,
+     "zoom": 1
+    },
+    {
+     "t": 69.0,
+     "zoom": 1
+    },
+    {
+     "t": 70.2,
+     "fokus": [
+      960,
+      482
+     ],
+     "zoom": 1.21
+    },
+    {
+     "t": 78.4,
+     "fokus": [
+      960,
+      482
+     ],
+     "zoom": 1.22,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 11.0,
+     "mal": "app.sidepanel.nyttProsjekt",
+     "forskyvning": [
+      120,
+      60
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 11.8,
+     "mal": "app.sidepanel.nyttProsjekt",
+     "handling": "klikk"
+    },
+    {
+     "t": 12.4,
+     "handling": "skjul"
+    },
+    {
+     "t": 21.3,
+     "mal": "app.ny.felt:2.info",
+     "forskyvning": [
+      120,
+      70
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 22.1,
+     "mal": "app.ny.felt:2.info",
+     "handling": "klikk"
+    },
+    {
+     "t": 26.2,
+     "mal": "app.ny.felt:2",
+     "forskyvning": [
+      300,
+      40
+     ],
+     "handling": "klikk"
+    },
+    {
+     "t": 26.8,
+     "handling": "skjul"
+    },
+    {
+     "t": 33.6,
+     "mal": "app.ny.knapp:Opprett",
+     "forskyvning": [
+      -150,
+      60
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 34.4,
+     "mal": "app.ny.knapp:Opprett",
+     "handling": "klikk"
+    },
+    {
+     "t": 35.0,
+     "handling": "skjul"
+    },
+    {
+     "t": 42.2,
+     "mal": "app.prosjekt.ny",
+     "forskyvning": [
+      300,
+      80
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 43.0,
+     "mal": "app.prosjekt.ny",
+     "forskyvning": [
+      240,
+      0
+     ],
+     "handling": "klikk"
+    },
+    {
+     "t": 43.6,
+     "handling": "skjul"
+    },
+    {
+     "t": 47.8,
+     "mal": "app.prosjekt.send",
+     "forskyvning": [
+      60,
+      80
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 48.6,
+     "mal": "app.prosjekt.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 49.2,
+     "handling": "skjul"
+    },
+    {
+     "t": 67.8,
+     "mal": "app.sidepanel.prosjekt:Skjermtid og søvn",
+     "forskyvning": [
+      140,
+      50
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 68.6,
+     "mal": "app.sidepanel.prosjekt:Skjermtid og søvn",
+     "handling": "klikk"
+    },
+    {
+     "t": 69.1,
+     "handling": "skjul"
+    },
+    {
+     "t": 73.2,
+     "mal": "app.prosjekt.instrukser",
+     "forskyvning": [
+      120,
+      70
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 74.0,
+     "mal": "app.prosjekt.instrukser",
+     "forskyvning": [
+      -380,
+      0
+     ],
+     "handling": "klikk"
+    },
+    {
+     "t": 74.8,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "plass": [
+      304,
+      192,
+      1312,
+      708.48
+     ],
+     "skala": 1.312,
+     "flytt": [
+      {
+       "t": 4.9,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ],
+     "sidepanel": {
+      "prosjekter": [
+       {
+        "navn": "Skjermtid og søvn",
+        "t": 34.65,
+        "status": [
+         {
+          "t": 48.85,
+          "til": 58,
+          "verdi": "arbeider"
+         }
+        ]
+       }
+      ],
+      "samtaler": [
+       {
+        "tittel": "Hva sier artiklene om skjermtid og søvn hos ungdom? Bruk …"
+       },
+       {
+        "tittel": "Gi meg fem forskningsartikler om skjermtid og søvn hos …"
+       },
+       {
+        "tittel": "Disposisjon til artikkel 2"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 1.0,
+           "tekst": "Hva sier artiklene om varsler om natten? Bruk bare PDF-ene i mappen Litteratur. Oppgi fil og side.",
+           "fart": 36
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 12.05,
+       "overgang": "via",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "Skjermtid og søvn",
+        "mappe": "~/Forskning/Skjermtid",
+        "ny": {
+         "felt": [
+          {
+           "type": "tekst",
+           "etikett": "Navn",
+           "skriv": {
+            "t": 13.4,
+            "tekst": "Skjermtid og søvn",
+            "fart": 16
+           }
+          },
+          {
+           "type": "mappe",
+           "etikett": "Mappe",
+           "sti": "~/Forskning/Skjermtid"
+          },
+          {
+           "type": "tekstomrade",
+           "etikett": "Instrukser",
+           "plassholder": "Valgfritt",
+           "tips": "Gjelder alle samtaler i prosjektet, f.eks. «Svar alltid på nynorsk.»",
+           "skriv": {
+            "t": 26.5,
+            "tekst": "Skriv på bokmål.\nBruk bare kildene i mappen Litteratur.\nOppgi fil og side.\nIngen personopplysninger.",
+            "fart": 24
+           }
+          }
+         ],
+         "knapper": [
+          "Avbryt",
+          "Opprett"
+         ]
+        }
+       }
+      },
+      {
+       "fra": 34.65,
+       "overgang": "via",
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "Skjermtid og søvn",
+        "mappe": "~/Forskning/Skjermtid",
+        "instrukser": "Skriv på bokmål.\nBruk bare kildene i mappen Litteratur.\nOppgi fil og side.\nIngen personopplysninger.",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 43.3,
+           "tekst": "Hva vet vi om skjermbruk rett før leggetid?",
+           "fart": 22
+          },
+          {
+           "type": "send",
+           "t": 48.75
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 48.85,
+       "overgang": "via",
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Hva vet vi om skjermbruk rett før leggetid?",
+        "mappe": "Skjermtid og søvn",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 48.85,
+          "tekst": "Hva vet vi om skjermbruk rett før leggetid?"
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 50.6,
+          "tekst": "Jeg leser kildene i mappen Litteratur."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 51.0,
+          "ferdig": 55.2,
+          "steg": [
+           {
+            "t": 51.0,
+            "verktoy": "Glob",
+            "ferdig": 51.9
+           },
+           {
+            "t": 52.0,
+            "verktoy": "Read",
+            "fil": "Litteratur/lie-2023.pdf",
+            "ferdig": 52.9
+           },
+           {
+            "t": 53.0,
+            "verktoy": "Read",
+            "fil": "Litteratur/nygaard-2022.pdf",
+            "ferdig": 53.9
+           },
+           {
+            "t": 54.0,
+            "verktoy": "Read",
+            "fil": "Litteratur/solheim-2024.pdf",
+            "ferdig": 55.1
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 55.6,
+          "tekst": "Dette sier kildene i Litteratur:\n\n- Skjermbruk etter kl. 22 henger sammen med kortere søvn (lie-2023.pdf, s. 6).\n- Varsler om natten gir flere oppvåkninger (nygaard-2022.pdf, s. 4).\n- En skjermfri kveld i uka ga litt lengre søvn (solheim-2024.pdf, s. 9).",
+          "strom": 16,
+          "markeringer": [
+           {
+            "id": "k1",
+            "t": 60.0,
+            "til": 66.4,
+            "tekst": "(lie-2023.pdf, s. 6)",
+            "stil": "understrek"
+           },
+           {
+            "id": "k2",
+            "t": 60.4,
+            "til": 66.4,
+            "tekst": "(nygaard-2022.pdf, s. 4)",
+            "stil": "understrek"
+           },
+           {
+            "id": "k3",
+            "t": 60.8,
+            "til": 66.4,
+            "tekst": "(solheim-2024.pdf, s. 9)",
+            "stil": "understrek"
+           }
+          ]
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid"
+        }
+       }
+      },
+      {
+       "fra": 68.85,
+       "overgang": "via",
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "Skjermtid og søvn",
+        "mappe": "~/Forskning/Skjermtid",
+        "instrukser": "Skriv på bokmål.\nBruk bare kildene i mappen Litteratur.\nOppgi fil og side.\nIngen personopplysninger.",
+        "samtaler": [
+         "Hva vet vi om skjermbruk rett før leggetid?"
+        ],
+        "tider": [
+         "10:42"
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid"
+        }
+       }
+      },
+      {
+       "fra": 74.2,
+       "overgang": "kutt",
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "Skjermtid og søvn",
+        "mappe": "~/Forskning/Skjermtid",
+        "instrukser": "Skriv på bokmål.\nBruk bare kildene i mappen Litteratur.\nOppgi fil og side.\nIngen personopplysninger.",
+        "samtaler": [
+         "Hva vet vi om skjermbruk rett før leggetid?"
+        ],
+        "tider": [
+         "10:42"
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid"
+        },
+        "instrukserApen": true
+       }
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Ingrid Haugen",
+     "rolle": "Ph.d.-kandidat, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "utheving",
+     "mal": [
+      1143,
+      336,
+      472,
+      28
+     ],
+     "plass": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "fra": 6.9,
+     "til": 9.6,
+     "stil": "understrek",
+     "pad": 2
+    },
+    {
+     "type": "utheving",
+     "mal": [
+      650,
+      376,
+      206,
+      28
+     ],
+     "plass": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "fra": 7.1,
+     "til": 9.6,
+     "stil": "understrek",
+     "pad": 2
+    },
+    {
+     "type": "utheving",
+     "mal": "app.ny.felt:1",
+     "fra": 17.4,
+     "til": 20.0,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.sidepanel.prosjekt:Skjermtid og søvn",
+     "fra": 36.3,
+     "til": 39.5,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.prosjekt.samtale:0",
+     "fra": 70.4,
+     "til": 73.4,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.9,
+     "til": 4.6,
+     "tekst": "Ingrid skriver de samme reglene i hvert oppdrag."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 7.0,
+     "til": 10.1,
+     "tekst": "Et prosjekt husker reglene for henne."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 13.4,
+     "til": 17.1,
+     "tekst": "Et prosjekt er en mappe, instrukser og samtaler."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 17.3,
+     "til": 20.0,
+     "tekst": "Mappen inneholder filene."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.4,
+     "til": 25.9,
+     "tekst": "Instruksene gjelder alle samtaler i prosjektet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 26.6,
+     "til": 30.3,
+     "tekst": "Skriv det du ellers måtte gjenta hver gang."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 30.7,
+     "til": 33.5,
+     "tekst": "Kort er bedre enn langt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 36.3,
+     "til": 39.5,
+     "tekst": "Prosjektet står nå under Prosjekter."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 42.3,
+     "til": 45.3,
+     "tekst": "Start nye samtaler fra prosjektsiden."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 45.6,
+     "til": 48.6,
+     "tekst": "Ingrid skriver bare spørsmålet, ingen regler."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 50.7,
+     "til": 53.9,
+     "tekst": "Leiv leser bare PDF-ene i Litteratur."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 54.3,
+     "til": 57.9,
+     "tekst": "Det står i instruksene, ikke i spørsmålet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 59.6,
+     "til": 62.8,
+     "tekst": "Hvert funn har fil og side."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 63.2,
+     "til": 66.4,
+     "tekst": "Kildekravet fulgte med av seg selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 70.4,
+     "til": 73.6,
+     "tekst": "Samtalen ligger nå i prosjektet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 74.6,
+     "til": 78.0,
+     "tekst": "Her endrer du instruksene når du vil."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.6,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Ett prosjekt per sak. Faste regler én gang. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Ett prosjekt per sak. Faste regler én gang."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "77e990c",
+  "av": "D2b, kontrollert av uavhengig kontrollør"
+ }
+}

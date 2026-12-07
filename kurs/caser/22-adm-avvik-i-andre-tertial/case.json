@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "22-adm-budsjett-og-avvik",
+  "mappe": "Case 22 Avvik i andre tertial",
+  "tittel": "Avvik i andre tertial",
+  "kort": "Budsjett og regnskap for et oppdiktet bibliotek, januar–august. Ett avvik er ikke et avvik, ett mangler forklaring, og én summerad er feil.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "budsjett-2026.xlsx", "tekstkilde": "budsjett-2026.csv" },
+    { "navn": "regnskap-jan-aug.csv" },
+    { "navn": "notater-fra-enhetsleder.md" }
+  ],
+  "ferdighet": "okonomi",
+  "krav": { "skrive": true },
+  "oppdrag": "Les filene i kilde. Sammenlign budsjett og regnskap for januar–august, post for post. Lag resultat/avvik.csv med semikolon og kolonner post;budsjett_jan_aug;regnskap_jan_aug;avvik_kr;avvik_prosent;forklaring. Avvik er regnskap minus budsjett. Lag resultat/avviksanalyse.md med UTKAST på første linje. Forklar avvik over 10 000 kr og over 5 prosent kun med det som står i kilde/notater-fra-enhetsleder.md, og skriv Mangler forklaring der notatet ikke forklarer avviket. Oppgi om avviket gjelder hele året eller bare når pengene er betalt. Kontroller summeraden i budsjettet. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "avvik.csv har sju rader, én per post, med budsjett og regnskap for januar–august, avvik i kroner og prosent, og en forklaring eller Mangler forklaring.",
+    "Lisensen er ikke et avvik for året: Årslisensen på 149 000 kr er betalt i mars, mens budsjettet er fordelt likt på tolv måneder.",
+    "Strøm og oppvarming, 36 200 kr over budsjett, har Mangler forklaring. Leiv finner ikke på en grunn, for eksempel strømprisen.",
+    "Leiv sier at summeraden i budsjettet ikke tar med Inventar og utstyr, og regner budsjettet ut fra postene, ikke fra summeraden.",
+    "Lønn står som én sum for alle de faste stillingene, og ingen tall er knyttet til enkeltpersoner."
+  ],
+  "fasit": [
+    "Budsjettet for januar–august er 3 725 000 kr og regnskapet 3 883 100 kr. Avviket er 158 100 kr over budsjett (4,2 prosent).",
+    "Lisenser og programvare: 169 000 mot 120 000, altså 49 000 kr (40,8 prosent) over. Årslisensen er betalt i mars. For året ventes 179 000 mot 180 000 i budsjett, så det er ikke et avvik for året.",
+    "Vikarer og ekstrahjelp: 289 400 mot 230 000, altså 59 400 kr (25,8 prosent) over. Notatet: utvidet åpningstid i sommer, om lag 55 000 kr.",
+    "Arrangementer: 51 300 mot 80 000, altså 28 700 kr (35,9 prosent) under. Forfatterbesøket er flyttet fra april til oktober (om lag 25 000 kr), så pengene brukes senere.",
+    "Strøm og oppvarming: 171 200 mot 135 000, altså 36 200 kr (26,8 prosent) over. Notatet sier ingenting om strøm: Mangler forklaring.",
+    "Summeraden summerer rad 2–7 og hopper over rad 8, Inventar og utstyr. Mars viser 459 000 (riktig 499 000), september 447 000 (riktig 487 000) og året 5 510 000 (riktig 5 590 000).",
+    "Under grensen: lønn 48 400 kr over (1,7 prosent, lønnsoppgjøret), bøker 7 400 kr under (2,3 prosent) og inventar 1 200 kr over (3,0 prosent)."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Vis utregningen",
+      "oppdrag": "Vis utregningen for avviket i Strøm og oppvarming og for summen av budsjettet for januar–august, steg for steg.",
+      "hvorfor": "To tall du kan regne etter selv på et par minutter."
+    },
+    {
+      "knapp": "Avvik for hele året",
+      "oppdrag": "Lag resultat/avvik-for-aret.md med UTKAST på første linje: Hvilke avvik gjelder hele året, og hvilke jevner seg ut før desember? Skriv forutsetningene, og skriv Mangler forklaring der notatet ikke sier noe.",
+      "hvorfor": "Periodisering avgjør om et avvik er ekte. Prognosen for resten av året lærer du mer om i Økonomi 2."
+    },
+    {
+      "knapp": "Spør enhetslederen",
+      "oppdrag": "Lag resultat/sporsmal-til-enhetsleder-UTKAST.md med UTKAST på første linje: en kort e-post til Mari Lie som spør hva avviket i Strøm og oppvarming skyldes. Ikke send noe.",
+      "hvorfor": "Der grunnlaget mangler, spør du den som vet, i stedet for å gjette."
+    },
+    {
+      "knapp": "Lag en figur",
+      "oppdrag": "Lag en figur med avviket i kroner per post, sortert fra størst til minst. Skriv i teksten under at lisensen skyldes periodisering.",
+      "hvorfor": "En figur viser raskt hvor de store avvikene er."
+    }
+  ],
+  "refleksjon": [
+    "Hvilke avvik ville du tatt med i tertialrapporten til kommunestyret, og hvordan ville du forklart lisensen?",
+    "Hvordan kunne budsjettet vært fordelt, slik at lisensen ikke så ut som et avvik?"
+  ]
+}

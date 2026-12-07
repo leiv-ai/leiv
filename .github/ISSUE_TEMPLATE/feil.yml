@@ -1,0 +1,74 @@
+name: Feil
+description: Noe i Leiv virker ikke som det skal.
+labels: ["feil"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for at du sier fra! Saken blir offentlig.
+
+        **Ikke lim inn personopplysninger, API-nøkler, passord eller dokumenter fra arbeidsmappen.** Bytt ut navn og tall med oppdiktede eksempler, og fjern nøkler fra logger og skjermbilder.
+
+        Er det en sårbarhet, meld den privat i stedet. Se [SECURITY.md](https://github.com/leiv-ai/leiv/security/policy).
+  - type: input
+    id: versjon
+    attributes:
+      label: Versjon av Leiv
+      description: Står i Innstillinger › Om. Bruker du kommandolinjen, viser «leiv versjon» den.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operativsystem
+      options:
+        - macOS med Apple-brikke
+        - macOS med Intel
+        - Windows 11
+        - Windows 10
+        - Linux (fra kildekoden)
+        - Annet
+    validations:
+      required: true
+  - type: input
+    id: modell
+    attributes:
+      label: Modell og tilbyder
+      description: Hvilken KI jobbet da feilen skjedde? Skriv «ingen» hvis det ikke gjelder.
+      placeholder: "For eksempel Claude API, OpenRouter eller NB Borealis i Ollama"
+  - type: textarea
+    id: hva-skjedde
+    attributes:
+      label: Hva skjedde?
+      description: Skriv også hva som stod i en eventuell feilmelding.
+    validations:
+      required: true
+  - type: textarea
+    id: forventet
+    attributes:
+      label: Hva ventet du skulle skje?
+    validations:
+      required: true
+  - type: textarea
+    id: trinn
+    attributes:
+      label: Slik får vi det til å skje
+      description: Trinn for trinn, så kort som mulig.
+      placeholder: |
+        1. Åpne …
+        2. Trykk på …
+        3. Se at …
+  - type: textarea
+    id: logg
+    attributes:
+      label: Logg
+      description: Hvis det passer, de siste linjene fra loggfila. Den ligger i ~/.leiv/logg/skrivebord.log på Mac og i C:\Users\<navn>\.leiv\logg\skrivebord.log på Windows. Les gjennom og fjern personopplysninger og nøkler først.
+      render: text
+  - type: checkboxes
+    id: personvern
+    attributes:
+      label: Før du sender
+      options:
+        - label: Saken inneholder ingen personopplysninger, nøkler eller dokumenter fra arbeidsmappen.
+          required: true
