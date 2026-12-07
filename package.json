@@ -75,14 +75,14 @@
     "codex"
   ],
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
+    "@anthropic-ai/sdk": "^1.15.0",
     "@modelcontextprotocol/client": "2.4.0",
-    "@napi-rs/canvas": "1.1.1",
+    "@napi-rs/canvas": "1.2.1",
     "@napi-rs/keyring": "2.1.2",
     "croner": "11.0.1",
     "imapflow": "2.12.2",
-    "node-ical": "0.27.6",
-    "nodemailer": "10.6.1",
+    "node-ical": "0.27.7",
+    "nodemailer": "10.6.2",
     "pdfjs-dist": "6.5.438",
     "postal-mime": "4.2.1",
     "proper-lockfile": "4.1.2"
