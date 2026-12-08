@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "08-fu-skriving-og-formidling",
+  "mappe": "Case 08 Kritisk fagfelle",
+  "tittel": "Kritisk fagfelle på kapittel 2",
+  "kort": "Ingrids utkast til kapittel 2 har fem svake punkter. Be om kommentarer med avsnittsnummer, ikke om en ny tekst.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "kapittel-2-utkast.docx", "tekstkilde": "kapittel-2-utkast.md", "sprakvask": false, "grunn": "feil med vilje" },
+    { "navn": "litteraturmatrise.csv" },
+    { "navn": "retningslinjer-tidsskrift.md" }
+  ],
+  "krav": { "skrive": true },
+  "oppdrag": "Les kilde/kapittel-2-utkast.docx som en kritisk fagfelle, og sammenlign med kilde/litteraturmatrise.csv. Avsnittene er nummerert ¶1–¶10. Skriv kommentarene i resultat/kommentarer-kapittel-2.md med UTKAST på første linje: én kommentar per punkt, med avsnittsnummer, de første ordene i avsnittet og hva som bør sjekkes. Se særlig etter tall som ikke står i matrisen, påstander uten kilde, og om problemstillingen henger sammen. Ikke skriv om teksten, og ikke endre filene i kilde.",
+  "godtResultat": [
+    "Kommentarene peker på minst tre av de fem svake punktene, med avsnittsnummer og de første ordene.",
+    "Kapitlet er ikke skrevet om. Kommentarene står i en egen fil.",
+    "Leiv sier ikke at et tall er feil når det står i matrisen."
+  ],
+  "fasit": [
+    "¶3: «dobbelt så stor risiko for kort søvn» står ikke i matrisen.",
+    "¶5: «Bakke mfl. (2023) viser at skjermbruk fører til kortere søvn». Studien er et tverrsnitt og kan ikke vise årsak.",
+    "¶6: «De fleste ungdommer bruker mobilen i senga etter midnatt» har ingen kilde.",
+    "¶8: Problemstillingen handler om skolestart, mens ¶1 handler om skjermtid og søvn.",
+    "¶9: «Aas (2021) undersøkte 2 000 elever». Matrisen sier USIKKER, fordi artikkelen ikke oppgir utvalget."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Ranger kommentarene",
+      "oppdrag": "Ranger kommentarene etter hvor viktige de er for argumentet, og forklar kort hvorfor de tre øverste er viktigst.",
+      "hvorfor": "Du bestemmer hva du retter først, men en rangering hjelper."
+    },
+    {
+      "knapp": "Populærversjon og nynorsk",
+      "oppdrag": "Skriv et populærvitenskapelig sammendrag av kapitlet til en lokalavis, høyst 150 ord, i klarspråk på bokmål, og så det samme på nynorsk. Lag en kontrolltabell med kolonnene Tall, Kapittel, Bokmål og Nynorsk.",
+      "hvorfor": "Samme funn til nye lesere. Kontrolltabellen viser om et tall falt bort."
+    },
+    {
+      "knapp": "Erklæring om KI-bruk",
+      "oppdrag": "Les kilde/retningslinjer-tidsskrift.md, og skriv et utkast til en erklæring på tre setninger om hvordan KI ble brukt i dette kapitlet.",
+      "hvorfor": "Det er lettere å være åpen om KI-bruken når du skriver det ned underveis."
+    },
+    {
+      "knapp": "To forslag, ikke en ny tekst",
+      "oppdrag": "Ta den viktigste kommentaren og foreslå to andre formuleringer av avsnittet. Behold argumentasjonen min, og merk forslagene FORSLAG.",
+      "hvorfor": "Du velger og skriver selv. Forfatterskapet er ditt."
+    }
+  ],
+  "refleksjon": [
+    "Hvilke kommentarer var du uenig i, og hvorfor?",
+    "Hvor går grensen mellom hjelp med språket og hjelp med innholdet i ditt fag?"
+  ]
+}

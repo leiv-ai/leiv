@@ -1,0 +1,26 @@
+# Felles oppsett for editorer (https://editorconfig.org). Koden bruker to mellomrom, LF og UTF-8.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# To mellomrom på slutten av en linje er et linjeskift i Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.py]
+indent_size = 4
+
+# Fiksturene og filene i casene sammenlignes byte for byte. Editoren skal ikke endre dem når de lagres.
+[{test/fixtures/**,test/fikstur/**,kurs/caser/*/filer/**,kurs/caser/*/tekstkilde/**}]
+charset = unset
+end_of_line = unset
+indent_style = unset
+indent_size = unset
+insert_final_newline = false
+trim_trailing_whitespace = false

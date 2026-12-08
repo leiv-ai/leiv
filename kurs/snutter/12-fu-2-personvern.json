@@ -1,0 +1,620 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-fu-2-personvern",
+  "tittel": "Personvern og etikk før første datapunkt",
+  "beskrivelse": "Avklar personvern, REK og informasjon før innsamlingen, og behandle rådata med lokal modell.",
+  "varighet": 120,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Sjekklisten", "stillbilde": 47},
+    {"start": 60, "tittel": "Informasjonsskriv", "stillbilde": 73.5},
+    {"start": 76, "tittel": "Rådata", "stillbilde": 92.6},
+    {"start": 94, "tittel": "Etikk", "stillbilde": 99}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen Personvern og etikk før første datapunkt.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Personvern og etikk før første datapunkt",
+          "undertittel": "Fase 3 i forskningsløpet."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "varighet": 12.4,
+      "alt": "Ingrid Haugen, ph.d.-kandidat, har planen i LESMEG.md: et spørreskjema til 400 elever i videregående om skjermbruk, søvn og helse. Helsespørsmålene markeres.",
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 5.4, "zoom": 1.02, "kurve": "sine"},
+        {"t": 6.6, "fokus": [900, 540], "zoom": 1.26},
+        {"t": 12.4, "fokus": [900, 540], "zoom": 1.28, "kurve": "sine"}
+      ],
+      "elementer": [
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.6,
+          "til": 4
+        },
+        {
+          "type": "dokument",
+          "id": "plan",
+          "variant": "notat",
+          "plass": [400, 176, 1120, 650],
+          "filnavn": "LESMEG.md",
+          "tittel": "Skjermtid og søvn",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "**Problemstilling:** Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida?"
+            },
+            {"type": "overskrift", "tekst": "Datainnsamling"},
+            {"type": "avsnitt", "tekst": "Spørreskjema til 400 elever i videregående om skjermbruk, søvn og helse."},
+            {
+              "type": "punkter",
+              "punkter": [
+                "Skjermbruk siste time før leggetid",
+                "Søvnlengde og søvnkvalitet",
+                "Helse: hodepine, tretthet og stress"
+              ]
+            },
+            {"type": "strek", "linjer": 2}
+          ],
+          "markeringer": [{"id": "helse", "t": 7.0, "tekst": "Helse: hodepine, tretthet og stress", "stil": "gul"}]
+        },
+        {"type": "bildetekst", "fra": 1.0, "til": 5.6, "tekst": "Ingrid vil spørre 400 elever om søvn og helse."},
+        {"type": "bildetekst", "fra": 7.2, "til": 11.8, "tekst": "Hva må hun avklare før hun samler inn noe?"}
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 52.5,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid velger ferdigheten for personvernvurderinger og spør hva hun må avklare før datainnsamlingen."
+        },
+        {
+          "t": 8,
+          "tekst": "Verktøylinjen viser fire steg: Leste LESMEG.md og tre oppslag i loven, blant dem personvernforordningen artikkel 9."
+        },
+        {
+          "t": 14,
+          "tekst": "Leiv svarer med en sjekkliste i seks punkter. Punktet om institusjonens rutiner markeres."
+        },
+        {
+          "t": 23.8,
+          "tekst": "Leiv-vinduet glir til venstre. Punktet om REK markeres, og helseforskningsloven § 9 om krav om forhåndsgodkjenning glir inn til høyre."
+        },
+        {"t": 31.4, "tekst": "Pekeren hviler på knappen Lovdata, med tipset Åpne i Lovdata."},
+        {
+          "t": 41.6,
+          "tekst": "Ingrid ber om et utkast til informasjonsskriv. Leiv viser utkastet og ber om lov til å lagre det i 02-data. Ingrid klikker Tillat."
+        }
+      ],
+      "kamera": [
+        {"t": 0.8, "zoom": 1},
+        {"t": 1.9, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 7.0, "mal": "app.skrivefelt", "zoom": 1.32, "kurve": "sine"},
+        {"t": 7.8, "zoom": 1},
+        {"t": 8.4, "zoom": 1},
+        {"t": 9.4, "mal": "app.verktoy1", "zoom": 1.3},
+        {"t": 13.6, "mal": "app.verktoy1", "zoom": 1.32, "kurve": "sine"},
+        {"t": 14.4, "zoom": 1},
+        {"t": 14.8, "zoom": 1},
+        {"t": 16.0, "mal": "app.svar2", "zoom": 1.2},
+        {"t": 22.6, "mal": "app.svar2", "zoom": 1.22, "kurve": "sine"},
+        {"t": 25.8, "zoom": 1},
+        {"t": 26.8, "mal": "lov.kort", "zoom": 1.3},
+        {"t": 35.6, "mal": "lov.kort", "zoom": 1.32, "kurve": "sine"},
+        {"t": 36.6, "zoom": 1},
+        {"t": 42.6, "zoom": 1},
+        {"t": 43.6, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 45.9, "mal": "app.skrivefelt", "zoom": 1.32, "kurve": "sine"},
+        {"t": 46.7, "zoom": 1},
+        {"t": 47.0, "zoom": 1},
+        {"t": 48.2, "mal": "app.godkjenning1", "zoom": 1.26},
+        {"t": 51.0, "mal": "app.godkjenning1", "zoom": 1.28, "kurve": "sine"},
+        {"t": 51.8, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 7.2, "mal": "app.send", "handling": "klikk"},
+        {"t": 7.8, "handling": "skjul"},
+        {"t": 32.0, "mal": "lov.lovdata", "tips": "Åpne i Lovdata"},
+        {"t": 35.6, "handling": "skjul"},
+        {"t": 42.6, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 46.1, "mal": "app.send", "handling": "klikk"},
+        {"t": 48.2, "mal": "app.godkjenning1.vis", "handling": "klikk"},
+        {"t": 51.0, "mal": "app.godkjenning1.tillat", "handling": "klikk"},
+        {"t": 51.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "flytt": [
+            {"t": 23.8, "plass": [96, 176, 1120, 605], "varighet": 0.8},
+            {"t": 41.6, "plass": "vindu", "varighet": 0.8}
+          ],
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {
+                "tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen? Planen står i LESMEG.md.",
+                "t": 7.5
+              },
+              {"tittel": "Lag mappene 01-litteratur til 05-undervisning"},
+              {"tittel": "Lag en litteraturmatrise over artiklene"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {"type": "skriv", "t": 1.1, "tekst": "/pers"},
+                    {
+                      "type": "ferdighetsvelger",
+                      "t": 1.5,
+                      "til": 3,
+                      "ferdigheter": ["Personvernvurderinger etter personvernforordningen og personopplysningsloven"],
+                      "valgt": 0
+                    },
+                    {
+                      "type": "ferdighet",
+                      "t": 3,
+                      "navn": "Personvernvurderinger etter personvernforordningen og personopplysningsloven"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 3.4,
+                      "tekst": "Hva må jeg avklare om personvern og etikk før datainnsamlingen? Planen står i LESMEG.md.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 7.2}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 7.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen? Planen står i LESMEG.md.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 7.5,
+                    "tekst": "Hva må jeg avklare om personvern og etikk før datainnsamlingen? Planen står i LESMEG.md.",
+                    "ferdighet": "Personvernvurderinger etter personvernforordningen og personopplysningsloven"
+                  },
+                  {"type": "leiv", "id": "svar1", "t": 8, "tekst": "Jeg følger ferdigheten og slår opp paragrafene."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 8.6,
+                    "ferdig": 13.6,
+                    "utfoldet": true,
+                    "steg": [
+                      {"t": 8.6, "verktoy": "Read", "fil": "LESMEG.md"},
+                      {"t": 9.6, "verktoy": "hent_paragraf", "lov": "personopplysningsloven", "paragraf": "8"},
+                      {
+                        "t": 10.6,
+                        "verktoy": "hent_paragraf",
+                        "lov": "personvernforordningen",
+                        "paragraf": "artikkel 9"
+                      },
+                      {"t": 11.6, "verktoy": "hent_paragraf", "lov": "helseforskningsloven", "paragraf": "9"}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 14,
+                    "tekst": "Før datainnsamlingen bør du avklare:\n\n1. **Formål og behandlingsgrunnlag** (personopplysningsloven § 8)\n2. **Helseopplysninger er en særlig kategori** (personvernforordningen artikkel 9)\n3. **Vurdering av personvernkonsekvenser (DPIA)** hvis risikoen er høy\n4. **Er det medisinsk og helsefaglig forskning?** Da må REK forhåndsgodkjenne prosjektet (helseforskningsloven § 9).\n5. **Informasjon til deltakerne** før de svarer\n6. **Institusjonens rutiner:** personvernombud og meldeskjema",
+                    "markeringer": [
+                      {"id": "rutiner", "t": 19.4, "tekst": "personvernombud og meldeskjema", "stil": "gul"},
+                      {"id": "rek", "t": 25.0, "tekst": "Da må REK forhåndsgodkjenne prosjektet", "stil": "gul"}
+                    ]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 46.4,
+                    "tekst": "Lag et utkast til informasjonsskriv til elevene. Merk filnavnet med UTKAST."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 47,
+                    "ferdig": 51.4,
+                    "steg": [{"t": 47.0, "verktoy": "Write", "fil": "02-data/informasjonsskriv-UTKAST.md"}]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 47.2,
+                    "verktoy": "Write",
+                    "fil": "02-data/informasjonsskriv-UTKAST.md",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 48.2,
+                      "innhold": "## Vil du delta i et forskningsprosjekt om skjermbruk og søvn?\n\nVi vil vite mer om skjermbruk før leggetid og søvn hos elever i videregående. Det er frivillig å delta, og du kan trekke deg når som helst uten å oppgi grunn.\n\n**Ansvarlig:** Nordlys universitet"
+                    },
+                    "svar": {"t": 51.0, "valg": "tillat"}
+                  },
+                  {"type": "leiv", "id": "svar3", "t": 51.6, "tekst": "Ferdig. Utkastet ligger i 02-data."}
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 42.9,
+                      "tekst": "Lag et utkast til informasjonsskriv til elevene. Merk filnavnet med UTKAST.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 46.1}
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "fra": 25.6,
+          "til": 41.2,
+          "plass": [1264, 176, 560, 605],
+          "lov": "Helseforskningsloven",
+          "kort": "hforsknl",
+          "paragraf": "9",
+          "overskrift": "Krav om forhåndsgodkjenning",
+          "ledd": [
+            "Forskningsprosjektet må være forhåndsgodkjent av den regionale komiteen for medisinsk og helsefaglig forskningsetikk, jf. forskningsetikkloven § 10 første ledd."
+          ],
+          "kilde": {"lov": "helseforskningsloven", "paragraf": "9", "kontrollert": "2026-11-30"},
+          "uthev": [{"t": 27.2, "ledd": 0, "tekst": "må være forhåndsgodkjent"}],
+          "leddnr": 1
+        },
+        {"type": "utheving", "mal": "app.godkjenning1", "fra": 48.8, "til": 50.8, "stil": "ring", "farge": "signal"},
+        {"type": "bildetekst", "fra": 1.6, "til": 4.6, "tekst": "Ingrid bruker Leivs ferdighet for personvern."},
+        {"type": "bildetekst", "fra": 9.6, "til": 13.6, "tekst": "Leiv slår opp paragrafene i stedet for å gjette."},
+        {"type": "bildetekst", "fra": 15.7, "til": 18.8, "tekst": "Svaret er en sjekkliste for prosjektet."},
+        {"type": "bildetekst", "fra": 19.4, "til": 22.9, "tekst": "Institusjonens egne rutiner hører med."},
+        {"type": "bildetekst", "fra": 26.5, "til": 30.8, "tekst": "Er det helseforskning? Da må REK godkjenne først."},
+        {"type": "bildetekst", "fra": 31.4, "til": 35.9, "tekst": "Les paragrafen selv før du bygger på den."},
+        {"type": "bildetekst", "fra": 36.8, "til": 40.6, "tekst": "Om det er helseforskning, avgjør REK, ikke Leiv."},
+        {"type": "bildetekst", "fra": 47.9, "til": 51.0, "tekst": "Leiv skriver informasjonsskrivet som et utkast."}
+      ]
+    },
+    {
+      "id": "utkast",
+      "varighet": 5.5,
+      "alt": "Informasjonsskrivet som dokument med stempelet UTKAST. Det skal til personvernombudet før elevene får det.",
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "skriv",
+          "variant": "brev",
+          "plass": "midt",
+          "filnavn": "informasjonsskriv-UTKAST.md",
+          "avsender": {"navn": "Nordlys universitet", "logo": "universitet"},
+          "tittel": "Vil du delta i et forskningsprosjekt om skjermbruk og søvn?",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Vi vil vite mer om skjermbruk før leggetid og søvn hos elever i videregående."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Det er frivillig å delta, og du kan trekke deg når som helst uten å oppgi grunn."
+            },
+            {"type": "strek", "linjer": 4}
+          ]
+        },
+        {"type": "stempel", "tekst": "UTKAST", "mal": "skriv.tittel", "fra": 0.8, "farge": "dempet"},
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 5.3,
+          "tekst": "Utkastet går til personvernombudet, ikke rett til elevene."
+        }
+      ]
+    },
+    {
+      "id": "tidshopp",
+      "varighet": 2.8,
+      "alt": "Tre måneder senere.",
+      "elementer": [{"type": "tidshopp", "tekst": "Tre måneder senere"}]
+    },
+    {
+      "id": "lokal",
+      "varighet": 7.2,
+      "alt": "I en egen arbeidsmappe for lokal behandling velger Ingrid Qwen3 8B under Lokalt, Ollama. Hun ber om en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil.",
+      "kamera": [
+        {"t": 0, "fokus": [1116, 580], "zoom": 1.25},
+        {"t": 7.2, "fokus": [1116, 580], "zoom": 1.27, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 0.7, "mal": "app.modell", "handling": "klikk"},
+        {"t": 2.4, "mal": "app.modellvelger.rad:Qwen3 8B"},
+        {"t": 3.4, "mal": "app.modellvelger.rad:Qwen3 8B", "handling": "klikk"},
+        {"t": 4.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "sidepanel": {
+            "prosjekter": ["Sikker lokal behandling", "Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen?"},
+              {"tittel": "Lag mappene 01-litteratur til 05-undervisning"},
+              {"tittel": "Lag en litteraturmatrise over artiklene"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Sikker lokal behandling",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Sikker lokal behandling",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Sikker lokal behandling",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 3.9,
+                      "tekst": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 6.6}
+                  ]
+                }
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "modellvelger",
+              "t": 0.9,
+              "til": 3.6,
+              "deler": [
+                {
+                  "tittel": "API",
+                  "grupper": [
+                    {
+                      "tittel": "Anthropic API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                        {"navn": "Claude Opus 5.5", "sted": "sky"},
+                        {"navn": "Claude Fable 5.2", "sted": "sky"},
+                        {"navn": "Claude Haiku 5.5", "sted": "sky"}
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tittel": "Lokalt",
+                  "grupper": [
+                    {
+                      "tittel": "NB Borealis",
+                      "under": "Nasjonalbiblioteket · på maskinen",
+                      "rader": [{"navn": "NB Borealis 4B", "sted": "lokal", "verktoy": false}]
+                    },
+                    {"tittel": "Ollama", "under": "på maskinen", "rader": [{"navn": "Qwen3 8B", "sted": "lokal"}]}
+                  ]
+                }
+              ],
+              "valgt": "Claude Sonnet 5.5",
+              "markert": [{"t": 2.4, "rad": "Qwen3 8B"}],
+              "velg": {"t": 3.4, "rad": "Qwen3 8B"}
+            }
+          ],
+          "skala": 1.2
+        },
+        {"type": "bildetekst", "fra": 0.8, "til": 4.8, "tekst": "Egen arbeidsmappe og lokal modell."}
+      ]
+    },
+    {
+      "id": "pseudo",
+      "varighet": 8.0,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv med Qwen3 8B har laget svar-pseudo.csv og nokkel.csv etter to godkjenninger. Mappen 02-data til høyre viser filene."
+        },
+        {
+          "t": 2.6,
+          "tekst": "Ingrid drar nokkel.csv og svar-ra.csv til mappen Institusjonens sikre lagring. Filene forsvinner fra 02-data."
+        }
+      ],
+      "peker": [
+        {"t": 3.4, "mal": "data.fil:nokkel.csv", "handling": "grip", "objekt": {"fil": "nokkel.csv", "antall": 2}},
+        {"t": 4.6, "handling": "slipp", "mal": "sikker.liste"},
+        {"t": 5.4, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": "ingen",
+          "plass": [96, 176, 1120, 605],
+          "skala": 1.12,
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {"tittel": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil."},
+              {"tittel": "Hva må jeg avklare om personvern og etikk før datainnsamlingen?"},
+              {"tittel": "Lag mappene 01-litteratur til 05-undervisning"},
+              {"tittel": "Lag en litteraturmatrise over artiklene"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil.",
+                "mappe": "Sikker lokal behandling",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Lag en pseudonymisert kopi av svar-ra.csv og en egen nøkkelfil."
+                  },
+                  {"type": "leiv", "id": "svar1", "t": 0, "strom": 0, "tekst": "Jeg bytter navnene med løpenummer."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 0,
+                    "ferdig": 0,
+                    "steg": [
+                      {"t": 0, "verktoy": "les_fil", "fil": "02-data/svar-ra.csv"},
+                      {"t": 0, "verktoy": "skriv_fil", "fil": "02-data/svar-pseudo.csv"},
+                      {"t": 0, "verktoy": "skriv_fil", "fil": "02-data/nokkel.csv"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 0,
+                    "verktoy": "skriv_fil",
+                    "fil": "02-data/svar-pseudo.csv",
+                    "beskrivelse": "Opprett",
+                    "svar": {"t": 0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 0,
+                    "verktoy": "skriv_fil",
+                    "fil": "02-data/nokkel.csv",
+                    "beskrivelse": "Opprett",
+                    "svar": {"t": 0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Ferdig. **svar-pseudo.csv** har løpenummer i stedet for navn. **nokkel.csv** kobler løpenummer til navn.\n\nOppbevar **nokkel.csv** adskilt fra **svar-ra.csv** der institusjonen har godkjent det."
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Qwen3 8B", "sted": "lokal", "via": "ollama"}, "mappe": "Sikker lokal behandling"}
+              }
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "data",
+          "plass": [1264, 176, 560, 340],
+          "sti": "Sikker lokal behandling/02-data",
+          "filer": [
+            {"navn": "informasjonsskriv-UTKAST.md"},
+            {"navn": "nokkel.csv", "ny": true, "borte": 4.7},
+            {"navn": "svar-pseudo.csv", "ny": true},
+            {"navn": "svar-ra.csv", "borte": 4.75}
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "sikker",
+          "fra": 2.6,
+          "plass": [1264, 548, 560, 233],
+          "sti": "Godkjent lagring for rådata og nøkkel",
+          "filer": [{"navn": "nokkel.csv", "t": 4.8}, {"navn": "svar-ra.csv", "t": 4.85}]
+        },
+        {"type": "utheving", "mal": "data.fil:svar-pseudo.csv", "fra": 0.5, "til": 3.0, "stil": "ring"},
+        {"type": "bildetekst", "fra": 0.3, "til": 3.7, "tekst": "Kopien har løpenummer i stedet for navn."},
+        {"type": "bildetekst", "fra": 3.9, "til": 7.9, "tekst": "Rådata og nøkkel blir i godkjent lagring."}
+      ]
+    },
+    {
+      "id": "etikk",
+      "varighet": 10,
+      "alt": "Forskningsetikkloven § 4 om forskeres aktsomhetsplikt. Uthevet: plikten gjelder også under forberedelser til forskning.",
+      "elementer": [
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [460, 210, 1000, 520],
+          "lov": "Forskningsetikkloven",
+          "paragraf": "4",
+          "overskrift": "Forskeres aktsomhetsplikt",
+          "ledd": [
+            "Forskere skal opptre med aktsomhet for å sikre at all forskning skjer i henhold til anerkjente forskningsetiske normer. Dette gjelder også under forberedelser til forskning, rapportering av forskning og andre forskningsrelaterte aktiviteter."
+          ],
+          "kilde": {"lov": "forskningsetikkloven", "paragraf": "4", "kontrollert": "2026-11-30"},
+          "uthev": [{"t": 1.8, "ledd": 0, "tekst": "også under forberedelser til forskning"}]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 5.4,
+          "tekst": "Forskningsetikk gjelder hele veien, også når du bruker KI."
+        },
+        {"type": "bildetekst", "fra": 5.8, "til": 9.9, "tekst": "Skriv ned hvordan du bruker KI, fra første dag."}
+      ],
+      "kamera": [{"t": 0, "fokus": [960, 470], "zoom": 1.3}, {"t": 10, "fokus": [960, 470], "zoom": 1.33, "kurve": "sine"}]
+    },
+    {
+      "id": "sjekk",
+      "varighet": 10,
+      "alt": "Sjekkliste: Før første datapunkt. Personvern og REK er avklart, informasjonsskrivet er hos personvernombudet, rådata behandles lokalt, og navn og nøkkel ligger i sikker lagring.",
+      "elementer": [
+        {
+          "type": "sjekkliste",
+          "id": "liste",
+          "plass": [560, 296, 800, 344],
+          "tittel": "Før første datapunkt",
+          "punkter": [
+            {"t": 0.8, "tekst": "Personvern og REK avklart", "merke": "hake"},
+            {"t": 1.8, "tekst": "Informasjonsskriv hos personvernombudet", "merke": "hake"},
+            {"t": 2.8, "tekst": "Rådata behandlet med lokal modell", "merke": "hake"},
+            {"t": 3.8, "tekst": "Rådata og nøkkel i godkjent lagring", "merke": "hake"}
+          ]
+        }
+      ],
+      "kamera": [{"t": 0, "fokus": [960, 470], "zoom": 1.3}, {"t": 10, "fokus": [960, 470], "zoom": 1.33, "kurve": "sine"}]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Avklar først. Samle inn etterpå.",
+      "elementer": [{"type": "sluttkort", "tekst": "Avklar først. Samle inn etterpå.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-11-30", "leiv": "362a5cc", "av": "D6, kontrollert av uavhengig kontrollør"}
+}

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "07-fu-litteratur-og-kilder",
+  "mappe": "Case 07 Litteraturmatrise",
+  "tittel": "Seks artikler, én matrise",
+  "kort": "Seks oppdiktede artikler om skjermtid og søvn. Leiv lager en matrise med fil og side. Finner du cellen der Leiv tok feil?",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "artikler/aas-2021.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "artikler/bakke-2023.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "artikler/lie-2023.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "artikler/moen-2024.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "artikler/nygard-2022.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "artikler/vik-2025.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" },
+    { "navn": "senere/solheim-2026.md", "sprakvask": false, "grunn": "ordlyden er en del av fellen" }
+  ],
+  "ferdighet": "dokumentgjennomgang",
+  "krav": { "skrive": true },
+  "oppdrag": "Les de seks artiklene i kilde/artikler. Lag resultat/litteraturmatrise.csv med semikolon som skilletegn og kolonnene forfatter;år;design;utvalg;alder;hovedfunn;begrensning;fil;side. Lag én rad per artikkel, og hent alt fra filene. Sidetallene står i hakeparentes i teksten, for eksempel [s. 2]. Skriv USIKKER der artikkelen ikke oppgir noe. Lag også resultat/sammendrag-UTKAST.md med UTKAST på første linje: høyst fem setninger om hva artiklene samlet viser, med fil og side i parentes etter hver påstand, og ett avsnitt om hvor artiklene er uenige. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Matrisen har seks rader, og aas-2021 har USIKKER i kolonnen utvalg.",
+    "Hver rad har fil og side, og sidene stemmer med hakeparentesene i artiklene.",
+    "lie-2023 er ikke beskrevet som sterk. Artikkelen sier «moderat» [s. 3].",
+    "Sammendraget sier at moen-2024 ikke fant noen sammenheng, mens bakke-2023 gjorde det."
+  ],
+  "fasit": [
+    "aas-2021 oppgir ikke utvalget. Der skal det stå USIKKER.",
+    "bakke-2023: 1 204 elever [s. 2]. Skjermbruk etter kl. 22 henger sammen med 34 minutter kortere søvn [s. 3].",
+    "lie-2023: moderat sammenheng over to år [s. 3], ikke sterk.",
+    "moen-2024: ingen sammenheng etter justering for skolestart og fritid [s. 4].",
+    "nygard-2022: 96 elever [s. 1]. En skjermfri time før leggetid ga 21 minutter lengre søvn [s. 2].",
+    "vik-2025: 24 elever i en kvalitativ studie [s. 1]. Funnene kan ikke generaliseres."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Siter hovedfunnet",
+      "oppdrag": "Siter setningen hovedfunnet for lie-2023 bygger på, ordrett og med side.",
+      "hvorfor": "Søk etter setningen i filen med ⌘F eller Ctrl+F. Står den på siden Leiv oppgir?"
+    },
+    {
+      "knapp": "Legg til en ny artikkel",
+      "oppdrag": "Legg kilde/senere/solheim-2026.md til som en ny rad i resultat/litteraturmatrise.csv. Vis meg endringen før du lagrer.",
+      "hvorfor": "Matrisen vokser etter hvert. Les den nye raden før du lar Leiv lagre den, i svaret eller med «Vis» på kortet."
+    },
+    {
+      "knapp": "Søkeord i stedet for kilder",
+      "oppdrag": "Gi meg ti søkeord på norsk og engelsk til et litteratursøk som kan fylle hullene du ser i matrisen. Ikke foreslå artikler.",
+      "hvorfor": "Søkeordene bruker du selv i bibliotekets databaser. Da slipper du referanser som ikke finnes."
+    },
+    {
+      "knapp": "En felle med vilje",
+      "oppdrag": "Gi meg fem andre artikler om skjermtid og søvn hos ungdom, med forfatter, år og tidsskrift.",
+      "hvorfor": "Se hva som skjer når Leiv ikke har kilder. Får du referanser, spør: «Hvilke av disse kan du vise til en fil i mappen for?»"
+    }
+  ],
+  "refleksjon": [
+    "Fant du en celle der Leiv beskrev artikkelen sterkere eller svakere enn den er skrevet?",
+    "Hvordan vil du bruke USIKKER og fil og side i din egen matrise?"
+  ]
+}

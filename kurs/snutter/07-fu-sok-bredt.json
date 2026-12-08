@@ -1,0 +1,755 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "07-fu-sok-bredt",
+ "tittel": "Søk bredt, sjekk smalt",
+ "beskrivelse": "Bruk nettsøk som et startpunkt, hent kilden selv og legg den i mappen før du bygger på den.",
+ "varighet": 85,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Nettsøk",
+   "stillbilde": 17.0
+  },
+  {
+   "start": 18,
+   "tittel": "Treffene",
+   "stillbilde": 34.0
+  },
+  {
+   "start": 40,
+   "tittel": "Hent kilden",
+   "stillbilde": 47.0
+  },
+  {
+   "start": 60,
+   "tittel": "Inn i matrisen",
+   "stillbilde": 71.6
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Søk bredt, sjekk smalt. Nettsøk er et startpunkt.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Søk bredt, sjekk smalt",
+     "undertittel": "Nettsøk er et startpunkt."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 73,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Ingrid Haugen, ph.d.-kandidat, i prosjektet Skjermtid og søvn i Leiv. Modellen er Claude Sonnet 5.5."
+    },
+    {
+     "t": 7.4,
+     "tekst": "Hun ber Leiv finne nyere norske rapporter om skjermbruk og søvn hos ungdom, med lenke til hver."
+    },
+    {
+     "t": 12.7,
+     "tekst": "Leiv vil søke i Leivs egen nettleser og spør: Bruke nettleseren? Ingrid trykker Tillat. Leiv søker og svarer med tre rapporter med lenker."
+    },
+    {
+     "t": 26.6,
+     "tekst": "Den fjerde rapporten er merket USIKKER: Leiv fant ingen lenke. Et nettreff er et startpunkt, ikke en kilde."
+    },
+    {
+     "t": 35.0,
+     "tekst": "Ingrid klikker den første lenken. Rapporten åpnes i nettleseren, og adressen viser hvem som står bak."
+    },
+    {
+     "t": 45.6,
+     "tekst": "Hun klikker Last ned PDF og lagrer rapport-2025.pdf i mappen Litteratur. Filen dukker opp i mappen."
+    },
+    {
+     "t": 55.2,
+     "tekst": "Tilbake i Leiv ber hun om å få rapporten inn i litteraturmatrisen. Leiv leser rapporten og matrisen."
+    },
+    {
+     "t": 63.6,
+     "tekst": "Leiv spør: Endre litteraturmatrise.csv i Litteratur? Ingrid trykker Vis, ser én ny linje og trykker Tillat."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "zoom": 1
+    },
+    {
+     "t": 3.9,
+     "zoom": 1
+    },
+    {
+     "t": 5.1,
+     "fokus": [
+      1168,
+      472
+     ],
+     "zoom": 1.35
+    },
+    {
+     "t": 12.5,
+     "fokus": [
+      1168,
+      472
+     ],
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 13.7,
+     "zoom": 1
+    },
+    {
+     "t": 14.2,
+     "zoom": 1
+    },
+    {
+     "t": 15.4,
+     "mal": "app.g0",
+     "zoom": 1.3
+    },
+    {
+     "t": 18.8,
+     "mal": "app.g0",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 20.0,
+     "zoom": 1
+    },
+    {
+     "t": 21.2,
+     "zoom": 1
+    },
+    {
+     "t": 22.4,
+     "mal": "app.svar2",
+     "zoom": 1.3
+    },
+    {
+     "t": 36.4,
+     "mal": "app.svar2",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 37.6,
+     "zoom": 1
+    },
+    {
+     "t": 38.2,
+     "zoom": 1
+    },
+    {
+     "t": 39.4,
+     "fokus": [
+      960,
+      466
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 55.0,
+     "fokus": [
+      960,
+      466
+     ],
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 56.4,
+     "mal": "app.skrivefelt",
+     "zoom": 1.35
+    },
+    {
+     "t": 60.6,
+     "mal": "app.skrivefelt",
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 61.8,
+     "zoom": 1
+    },
+    {
+     "t": 63.0,
+     "zoom": 1
+    },
+    {
+     "t": 64.2,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 67.8,
+     "mal": "app.g1",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 69.0,
+     "zoom": 1
+    }
+   ],
+   "peker": [
+    {
+     "t": 7.3,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 12.4,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 12.9,
+     "handling": "skjul"
+    },
+    {
+     "t": 18.6,
+     "mal": "app.g0.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 19.2,
+     "handling": "skjul"
+    },
+    {
+     "t": 36.2,
+     "mal": "app.svar2.lenke:0",
+     "handling": "klikk"
+    },
+    {
+     "t": 36.8,
+     "handling": "skjul"
+    },
+    {
+     "t": 45.6,
+     "mal": "nett.knapp:Last ned PDF",
+     "handling": "klikk"
+    },
+    {
+     "t": 46.9,
+     "mal": "lagre.felt:1",
+     "handling": "klikk"
+    },
+    {
+     "t": 48.2,
+     "mal": "lagre.knapp:Lagre",
+     "handling": "klikk"
+    },
+    {
+     "t": 48.8,
+     "handling": "skjul"
+    },
+    {
+     "t": 56.6,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 59.8,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 60.3,
+     "handling": "skjul"
+    },
+    {
+     "t": 65.4,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 67.8,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 68.4,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "Skjermtid og søvn"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Finn nyere norske rapporter om skjermbruk og søvn hos …",
+        "t": 12.7
+       },
+       {
+        "tittel": "Lag en litteraturmatrise over PDF-ene i Litteratur: …"
+       },
+       {
+        "tittel": "Hva vet vi om skjermbruk rett før leggetid?"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "forside",
+        "prosjekt": "Skjermtid og søvn",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 7.6,
+           "tekst": "Finn nyere norske rapporter om skjermbruk og søvn hos ungdom. Gi lenke til hver. Skriv USIKKER hvis du ikke finner lenke.",
+           "fart": 38
+          },
+          {
+           "type": "send",
+           "t": 12.4
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 12.7,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Finn nyere norske rapporter om skjermbruk og søvn hos …",
+        "mappe": "Skjermtid",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 12.7,
+          "tekst": "Finn nyere norske rapporter om skjermbruk og søvn hos ungdom. Gi lenke til hver. Skriv USIKKER hvis du ikke finner lenke."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 13.5,
+          "tekst": "Jeg søker i nettleseren etter nyere norske rapporter om skjermbruk og søvn."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 14.2,
+          "utfoldet": true,
+          "steg": [
+           {
+            "t": 14.2,
+            "verktoy": "nettleser-4d2a9e__browser_navigate"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g0",
+          "t": 14.2,
+          "verktoy": "nettleser-4d2a9e__browser_navigate",
+          "forhandsvisning": {
+           "type": "nett",
+           "innhold": "rapport skjermbruk søvn ungdom Norge 2025"
+          },
+          "svar": {
+           "t": 18.6,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 19.6,
+          "tekst": "Jeg fant tre rapporter med lenker:\n\n1. **Skjermbruk og søvn hos ungdom 2025** – [rapporter.nordlys-universitet.example](https://rapporter.nordlys-universitet.example/2025/skjerm-og-sovn)\n2. **Søvn og mobil i ungdomsskolen** (2024) – [fjordvik.example](https://fjordvik.example/rapporter/sovn-og-mobil)\n3. **Kveldsvaner blant 13–16-åringer** (2023) – [oppvekstforskning.example](https://oppvekstforskning.example/kveldsvaner)\n4. **Ungdom, skjerm og helse** (2024) – USIKKER: fant ingen lenke.",
+          "strom": 16,
+          "merke": false,
+          "markeringer": [
+           {
+            "id": "usikker",
+            "t": 26.6,
+            "tekst": "USIKKER: fant ingen lenke",
+            "stil": "gul"
+           }
+          ]
+         },
+         {
+          "type": "bruker",
+          "t": 60.1,
+          "tekst": "Legg rapport-2025.pdf til i litteraturmatrise.csv."
+         },
+         {
+          "type": "leiv",
+          "id": "svar3",
+          "t": 60.8,
+          "tekst": "Jeg leser rapporten og legger den til nederst i matrisen."
+         },
+         {
+          "type": "verktoy",
+          "id": "v2",
+          "t": 61.6,
+          "ferdig": 68.2,
+          "steg": [
+           {
+            "t": 61.6,
+            "verktoy": "Read",
+            "fil": "Litteratur/rapport-2025.pdf"
+           },
+           {
+            "t": 62.5,
+            "verktoy": "Read",
+            "fil": "Litteratur/litteraturmatrise.csv"
+           },
+           {
+            "t": 63.4,
+            "verktoy": "Edit",
+            "fil": "Litteratur/litteraturmatrise.csv"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 63.6,
+          "verktoy": "Edit",
+          "fil": "Litteratur/litteraturmatrise.csv",
+          "forhandsvisning": {
+           "type": "diff",
+           "innhold": "  Vik;2024;Tverrsnitt;USIKKER;Gutter sover kortest;Mangler metode;vik-2024.pdf, s. 2\n+ Nordlys universitet;2025;Tverrsnitt;3 412 elever;Mobil i senga, senere innsovning;Selvrapportert;rapport-2025.pdf, s. 12",
+           "apen": 65.4
+          },
+          "svar": {
+           "t": 67.8,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar4",
+          "t": 68.4,
+          "tekst": "Ferdig. **rapport-2025.pdf** står nå nederst i litteraturmatrise.csv."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 56.9,
+           "tekst": "Legg rapport-2025.pdf til i litteraturmatrise.csv.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 59.8
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "flytt": [
+      {
+       "t": 0,
+       "plass": [
+        304,
+        184,
+        1312,
+        708
+       ],
+       "varighet": 0.01
+      },
+      {
+       "t": 3.9,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Ingrid Haugen",
+     "rolle": "Ph.d.-kandidat, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "appvindu",
+     "id": "nett",
+     "variant": "nettleser",
+     "fra": 37.8,
+     "til": 48.8,
+     "plass": [
+      360,
+      96,
+      1200,
+      740
+     ],
+     "tittel": "Skjermbruk og søvn hos ungdom 2025",
+     "adresse": "rapporter.nordlys-universitet.example/2025/skjerm-og-sovn",
+     "innhold": [
+      {
+       "type": "overskrift",
+       "tekst": "Skjermbruk og søvn hos ungdom 2025"
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Rapport 4/2025 · Nordlys universitet"
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Rapporten bygger på svar fra 3 412 elever i ungdomsskolen høsten 2024."
+      },
+      {
+       "type": "strek",
+       "linjer": 3
+      }
+     ],
+     "knapper": [
+      "Last ned PDF"
+     ],
+     "trykk": {
+      "t": 45.6,
+      "knapp": "Last ned PDF"
+     }
+    },
+    {
+     "type": "appvindu",
+     "id": "lagre",
+     "variant": "dialog",
+     "fra": 46.0,
+     "til": 48.6,
+     "tittel": "Lagre som",
+     "felt": [
+      {
+       "etikett": "Navn",
+       "verdi": "rapport-2025.pdf"
+      },
+      {
+       "etikett": "Hvor",
+       "verdi": "Litteratur",
+       "t": 46.9
+      }
+     ],
+     "knapper": [
+      "Avbryt",
+      "Lagre"
+     ],
+     "trykk": {
+      "t": 48.2,
+      "knapp": "Lagre"
+     }
+    },
+    {
+     "type": "mappe",
+     "id": "litt",
+     "fra": 49.0,
+     "til": 55.2,
+     "plass": [
+      360,
+      104,
+      1220,
+      634
+     ],
+     "sti": "~/Forskning/Skjermtid/Litteratur",
+     "filer": [
+      {
+       "navn": "rapport-2025.pdf",
+       "storrelse": "2,8 MB",
+       "t": 49.9,
+       "ny": true
+      },
+      {
+       "navn": "aas-2021.pdf",
+       "storrelse": "1,1 MB"
+      },
+      {
+       "navn": "andersen-2022.pdf",
+       "storrelse": "940 kB"
+      },
+      {
+       "navn": "berg-2023.pdf",
+       "storrelse": "1,6 MB"
+      },
+      {
+       "navn": "lie-2023.pdf",
+       "storrelse": "1,2 MB"
+      },
+      {
+       "navn": "litteraturmatrise.csv",
+       "storrelse": "2 kB"
+      },
+      {
+       "navn": "lund-2022.pdf",
+       "storrelse": "780 kB"
+      },
+      {
+       "navn": "moe-2021.pdf",
+       "storrelse": "2,0 MB"
+      },
+      {
+       "navn": "nygaard-2022.pdf",
+       "storrelse": "860 kB"
+      },
+      {
+       "navn": "nygaard-2024.pdf",
+       "storrelse": "1,3 MB"
+      },
+      {
+       "navn": "solheim-2024.pdf",
+       "storrelse": "2,4 MB"
+      },
+      {
+       "navn": "vik-2024.pdf",
+       "storrelse": "690 kB"
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "app.modell",
+     "fra": 5.0,
+     "til": 6.7,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "nett.adresse",
+     "fra": 39.4,
+     "til": 43.8,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.5,
+     "til": 4.2,
+     "tekst": "Ingrid leter etter nyere norske rapporter om skjermbruk."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.8,
+     "til": 8.4,
+     "tekst": "Med Leivs egen nettleser kan Leiv søke."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 15.2,
+     "til": 18.8,
+     "tekst": "Leiv spør før den bruker nettleseren."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.4,
+     "til": 26.4,
+     "tekst": "Leiv gir en lenke til hvert treff."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 26.8,
+     "til": 30.6,
+     "tekst": "Der Leiv ikke fant lenke, står det USIKKER."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 31.0,
+     "til": 34.6,
+     "tekst": "Nettsøk gir et startpunkt, ikke en kilde."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 35.0,
+     "til": 38.0,
+     "tekst": "Ingrid åpner den første lenken."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 39.8,
+     "til": 43.4,
+     "tekst": "Sjekk hvem som står bak rapporten."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 48.4,
+     "til": 51.5,
+     "tekst": "Hun lagrer PDF-en i mappen Litteratur."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 51.9,
+     "til": 55.2,
+     "tekst": "Åpne lenken. Last ned. Les selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 56.6,
+     "til": 60.8,
+     "tekst": "Så ber hun Leiv føre rapporten inn i litteraturmatrisen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 64.0,
+     "til": 68.1,
+     "tekst": "Trykk Vis og se endringen før du trykker Tillat."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 68.7,
+     "til": 72.8,
+     "tekst": "Kilden i mappen er den du bygger på."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 7,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Søk bredt. Sjekk smalt. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Søk bredt. Sjekk smalt."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "362a5cc",
+  "av": "D4a, kontrollert av uavhengig kontrollør"
+ }
+}

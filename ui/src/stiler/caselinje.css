@@ -1,0 +1,104 @@
+/* =====================================================================
+   Caser i samtalen (DESIGN.md §5.9)
+   Etiketten og linjene under feltet på forsiden, og case-linjen over skrivefeltet med panelet «Neste steg».
+   Bare tokenene og de felles klassene, ingen nye farger. Prikken er --primar. Rødt brukes ikke: ingenting
+   venter på brukeren. Panelet ligger over samtalen og dytter den ikke.
+   ===================================================================== */
+
+/* ---------- Forsiden ---------- */
+/* Etiketten «Case · …» bruker formen til prosjektetiketten og kortes med ellipse. */
+.forside-prosjekt.cl-etikett { max-width: 100%; min-width: 0; }
+.cl-etikett > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-etikett .ikon { flex: none; }
+.cl-hint { max-width: 620px; margin: 12px auto 0; font-size: 12.5px; line-height: 1.5; color: var(--dempet); text-align: center; text-wrap: pretty; }
+.cl-hint + .cl-hint { margin-top: 4px; }
+.cl-hint a { color: var(--lenke); }
+
+/* ---------- Linjen ---------- */
+.cl { position: relative; max-width: 760px; margin: 0 auto; }
+.cl-linje { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 0 6px 6px; }
+.cl-navn { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--dempet); }
+.cl-navn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-navn .ikon { flex: none; }
+.knapp.cl-neste { flex: none; height: 28px; padding: 0 6px 0 9px; gap: 6px; font-size: 13px; font-weight: 500; color: var(--tekst-2); }
+.knapp.cl-neste:hover:not(:disabled), .knapp.cl-neste.aktiv { background: var(--flate-hover); color: var(--tekst); }
+.knapp.cl-neste .ikon { color: var(--dempet); }
+.cl-prikk { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--primar); }
+.cl-pil { transition: transform 0.15s; }
+.cl-pil.opp { transform: rotate(180deg); }
+
+/* Instruksen fra et forslag (`gjor`): én rolig linje rett over feltet. */
+.cl-gjor { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; padding: 7px 6px 7px 12px; border: 1px solid var(--linje); border-radius: var(--r-m); background: var(--flate-2); font-size: 13px; line-height: 1.5; color: var(--tekst-2); }
+.cl-gjor > .ikon { flex: none; margin-top: 2px; color: var(--dempet); }
+.cl-gjor-linje { flex: 1; min-width: 0; text-wrap: pretty; }
+.knapp.cl-gjor-lukk { flex: none; width: 26px; height: 26px; margin: -3px 0; padding: 0; color: var(--dempet); }
+
+/* ---------- Panelet ----------
+   Vokser oppover fra linjen, like bredt som skrivefeltet, høyst 50 vh, og ruller inni seg selv. */
+.cl-panel { position: absolute; left: 0; right: 0; bottom: calc(100% + 2px); z-index: 20; max-height: 50vh; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 14px 18px 12px; background: var(--flate); border: 1px solid var(--linje); border-radius: var(--r-l); box-shadow: var(--skygge-pop); color: var(--tekst); animation: cl-inn 0.14s ease-out; }
+.cl-panel[hidden] { display: none; }
+.cl-panel:focus { outline: none; }
+@keyframes cl-inn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.cl-seksjon + .cl-seksjon { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linje); }
+.cl-overskrift { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.005em; color: var(--dempet); }
+
+/* «Et godt resultat»: ekte avkrysningsbokser med etikett. */
+.cl-haker { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.cl-hake { display: flex; align-items: flex-start; gap: 10px; padding: 4px 6px; margin: 0 -6px; border-radius: var(--r-xs); font-size: 14px; line-height: 1.5; cursor: pointer; }
+.cl-hake:hover { background: var(--flate-hover); }
+.cl-hake input { width: 16px; height: 16px; margin: 3px 0 0; flex: none; accent-color: var(--primar); cursor: pointer; }
+.cl-liste { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.55; color: var(--tekst); }
+.cl-liste li + li { margin-top: 3px; }
+
+/* «Vis fasit ›» og «Forslag ›» */
+.knapp.lenke.cl-fold { margin: 6px 0 0 -6px; gap: 2px; font-size: 13px; font-weight: 500; }
+.cl-fold-pil { transition: transform 0.15s; }
+.cl-fold-pil.apen { transform: rotate(90deg); }
+
+/* «Forbedre» */
+.cl-endre { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; color: var(--tekst); }
+/* Knappene deler én kolonne (subgrid), så forklaringene står på linje under hverandre. */
+.cl-forslag { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(150px, max-content) 1fr; gap: 8px 14px; }
+.cl-forslag-rad { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: 4px; }
+.knapp.cl-forslag-knapp { justify-self: start; max-width: 100%; height: auto; min-height: 30px; padding: 4px 10px; white-space: normal; text-align: left; line-height: 1.3; }
+.cl-hvorfor { font-size: 13px; line-height: 1.45; color: var(--dempet); text-wrap: pretty; }
+.cl-erstatt, .cl-utfoldet { grid-column: 1 / -1; }
+.cl-erstatt { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px; border-radius: var(--r-s); background: var(--flate-2); font-size: 13.5px; color: var(--tekst); }
+.cl-erstatt-knapper { display: inline-flex; gap: 6px; }
+.cl-utfoldet { padding: 8px 12px 10px; border-left: 2px solid var(--linje-sterk); font-size: 13.5px; line-height: 1.55; color: var(--tekst-2); }
+.cl-gjor-tekst { margin: 0; text-wrap: pretty; }
+.cl-oppdrag { margin: 8px 0 0; padding: 8px 12px; border-radius: var(--r-s); background: var(--flate-2); color: var(--tekst); white-space: pre-wrap; }
+.cl-utfoldet-knapper { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cl-utfoldet > .knapp.lenke { margin: 6px 0 0 -6px; }
+
+/* «Filene» og «Tilbake til modul …» */
+.cl-filer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.cl-filliste { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.cl-fil-punkt { min-width: 0; max-width: 100%; }
+.brikke.cl-fil { height: 28px; max-width: 100%; padding: 0 8px 0 3px; gap: 6px; font-size: 12.5px; }
+button.brikke.cl-fil { cursor: pointer; }
+button.brikke.cl-fil:hover { background: var(--flate-hover); }
+.cl-fil .filtype { width: 20px; height: 20px; font-size: 8px; border-radius: 4px; }
+.cl-feil { margin: 6px 0 0; font-size: 13px; color: var(--feil); }
+.knapp.lenke.cl-tilbake { margin: 14px 0 0 -6px; gap: 2px; font-size: 13px; font-weight: 500; }
+
+/* ---------- Smal skjerm: arket nedenfra ---------- */
+.cl-bakgrunn { position: fixed; inset: 0; z-index: 84; background: rgba(6, 19, 40, 0.4); animation: inn 0.12s ease-out; }
+.cl-ark-hode { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px; margin: 0 -16px 4px; padding: 0 8px 0 16px; background: var(--flate); border-bottom: 1px solid var(--linje); }
+.cl-ark-tittel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--tekst); }
+
+@media (max-width: 860px) {
+  .cl-linje { padding-left: 4px; }
+  /* «Neste steg» er en ikonknapp (40 × 40) med prikken i hjørnet. */
+  .knapp.cl-neste { position: relative; width: 40px; height: 40px; padding: 0; margin: -4px 0; }
+  .cl-neste-tekst { display: none; }
+  .cl-neste .cl-prikk { position: absolute; top: 9px; right: 9px; }
+  .cl-panel.ark { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 85; max-height: 85vh; max-height: 85dvh; padding: 0 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-width: 1px 0 0; border-radius: 16px 16px 0 0; box-shadow: var(--skygge-modal); scroll-padding-top: 60px; animation: cl-inn-bunn 0.2s ease-out; }
+  /* Forslagene: knappen over forklaringen, og minst 40 px høy. */
+  .cl-forslag { grid-template-columns: 1fr; }
+  .knapp.cl-forslag-knapp { min-height: 40px; }
+  .cl-erstatt-knapper .knapp, .cl-endre .knapp, .cl-utfoldet-knapper .knapp { min-height: 40px; }
+  .cl-hake { padding: 7px 6px; }
+}
+@keyframes cl-inn-bunn { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }

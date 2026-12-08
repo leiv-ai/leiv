@@ -1,0 +1,285 @@
+/* =====================================================================
+   Svar i samtalen: bilder, fil-lenker, filkort, «Filer», matematikk og farger i kode.
+   Rolig: tynne linjer, dempet tekst, ingen nye farger.
+   Bilder har hvit bakgrunn i begge temaer, og ingenting inverteres.
+   ===================================================================== */
+
+/* ---------- Tokener (samme velgere som tokens.css) ---------- */
+:root {
+  --fv-lerret: var(--flate-2);
+  --fv-vises-bg: var(--marine-50);
+  --fv-vises-linje: var(--marine-200);
+  --kode-nokkelord: #1d4c8f;
+  --kode-streng: #1b6b3a;
+  --kode-tall: #8a5300;
+  --kode-funksjon: #6b3fa0;
+  --kode-kommentar: #5f6b7a;
+  --kode-type: #0f5f6e;
+  /* Filtyper som ikke står i tokens.css (hvit tekst, minst 4,5:1). */
+  --type-py: #33618f;
+  --type-tex: #4b5a3a;
+  --type-kode: #4a5568;
+  --type-bilde: #56657a;
+  --type-figur: #1d4c8f;
+}
+:root[data-tema="mork"] {
+  --fv-lerret: var(--bg);
+  --fv-vises-bg: var(--flate-valgt);
+  --fv-vises-linje: var(--linje-sterk);
+  --kode-nokkelord: #8db4f5;
+  --kode-streng: #7fd19b;
+  --kode-tall: #e6b35c;
+  --kode-funksjon: #c9a7f5;
+  --kode-kommentar: #8b97a8;
+  --kode-type: #7fd3e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) {
+    --fv-lerret: var(--bg);
+    --fv-vises-bg: var(--flate-valgt);
+    --fv-vises-linje: var(--linje-sterk);
+    --kode-nokkelord: #8db4f5;
+    --kode-streng: #7fd19b;
+    --kode-tall: #e6b35c;
+    --kode-funksjon: #c9a7f5;
+    --kode-kommentar: #8b97a8;
+    --kode-type: #7fd3e0;
+  }
+}
+
+.filtype.py { background: var(--type-py); }
+.filtype.tex { background: var(--type-tex); }
+.filtype.kode { background: var(--type-kode); }
+.filtype.bilde { background: var(--type-bilde); }
+/* Figurer: en linje i et diagram, tegnet i hvitt (som IkonFigur). */
+.filtype.figur { background: var(--type-figur) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='m7.5 14.5 3.5-4 3 2.5 5-6'/%3E%3C/svg%3E") center / 64% no-repeat; }
+
+/* ---------- Blokkene i svaret ---------- */
+.svar-markdown > .svar-blokk:first-child > :first-child { margin-top: 0; }
+.svar-markdown > .svar-blokk:last-of-type > :last-child { margin-bottom: 0; }
+/* Svært lange svar har blokkene i grupper (samleBlokker i markdown.ts): hver blokk i gruppen er en egen .svar-blokk. */
+.svar-markdown > .svar-blokk:first-child > .svar-blokk:first-child > :first-child { margin-top: 0; }
+.svar-markdown > .svar-blokk:last-of-type > .svar-blokk:last-child > :last-child { margin-bottom: 0; }
+/* Et bilde i et avsnitt står på egen linje. Et bilde som alt er vist, blir en fil-lenke i teksten. */
+.svar-markdown .leiv-fil[data-leiv-bilde]:has(> .svar-figur, > .svar-bildefeil, > .svar-filkort, > .svar-figurkort) { display: block; min-width: 0; }
+/* Tall i tabeller med «---:» står til høyre (grunn.css venstrestiller alle celler). */
+.svar-markdown th[align="right"], .svar-markdown td[align="right"] { text-align: right; font-variant-numeric: tabular-nums; }
+.svar-markdown th[align="center"], .svar-markdown td[align="center"] { text-align: center; }
+.svar-markdown div.leiv-fil[data-leiv-kort] { margin: 2px 0 12px; }
+/* Innholdet i et svar holder seg i sin egen boks og sitt eget lag. Det kan ikke tegnes over godkjenningskortene
+   (samtale.css legger dem i et lag over svaret) eller annet i Leiv. En blokk uten Leivs egne kort klippes i kanten
+   (`clip` endrer ikke margene). En blokk med kort klippes ikke, så menyene kan åpnes utenfor den. */
+.svar-markdown { isolation: isolate; }
+.svar-markdown .svar-blokk:not(:has(.leiv-fil)) { overflow: clip; overflow-clip-margin: 4px; }
+/* Leivs egne menyer i et svar åpnes i nettleserens øverste lag (popover, se Meny.tsx), over kortene. Svaret selv blir
+   liggende i sitt eget lag under kortene, også når en meny i det er åpen. */
+
+/* ---------- Matematikk (KaTeX er serif med vilje: matematikk er ikke grensesnittekst) ---------- */
+.svar-markdown .katex { font-size: 1.05em; }
+/* En formel tegnes bare innenfor sin egen boks: innhold som er flyttet ut av den, klippes bort. Formler i teksten er
+   egne bokser på linjen. En lang formel brytes inni boksen, og grunnlinjen står der den sto. */
+.svar-markdown :not(.katex-display) > .katex { display: inline-block; max-width: 100%; overflow: clip; overflow-clip-margin: 2px; contain: paint; }
+/* En bred formel ruller i sin egen boks. En svak skygge i kanten viser at mer av formelen ligger utenfor (skyggen
+   dekkes av flaten når man har rullet helt dit). */
+.svar-markdown .katex-display {
+  margin: 14px 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; contain: paint;
+  background:
+    linear-gradient(to right, var(--flate) 30%, transparent) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--flate) 30%, transparent) right center / 24px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--tekst) 16%, transparent), transparent) left center / 10px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--tekst) 16%, transparent), transparent) right center / 10px 100% no-repeat scroll;
+}
+.svar-markdown .katex-display > .katex { font-size: 1.15em; }
+.svar-markdown .leiv-mat-blokk { margin: 0 0 0.75em; overflow: clip; isolation: isolate; }
+.svar-markdown .leiv-mat-blokk > .katex-display { margin: 14px 0; }
+/* Til KaTeX er lastet, og for formler som ikke kan settes: kilden, dempet. Aldri rødt. */
+.leiv-mat { font-family: var(--font-mono); font-size: 0.86em; color: var(--dempet); overflow-wrap: anywhere; }
+.leiv-mat.blokk { display: block; margin: 14px 0; text-align: center; white-space: pre-wrap; }
+.leiv-mat.feil { cursor: help; }
+.svar-markdown pre.leiv-mat-kilde { margin: 14px 0; padding: 0; border: 0; background: none; color: var(--dempet); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Farger i kodeblokker (highlight.js) ---------- */
+.svar-markdown pre code.hljs { display: block; padding: 0; background: none; color: inherit; }
+.svar-markdown .hljs-keyword, .svar-markdown .hljs-literal, .svar-markdown .hljs-selector-tag, .svar-markdown .hljs-doctag { color: var(--kode-nokkelord); }
+.svar-markdown .hljs-string, .svar-markdown .hljs-regexp, .svar-markdown .hljs-symbol, .svar-markdown .hljs-addition, .svar-markdown .hljs-template-variable { color: var(--kode-streng); }
+.svar-markdown .hljs-number { color: var(--kode-tall); }
+.svar-markdown .hljs-title, .svar-markdown .hljs-section, .svar-markdown .hljs-title.function_ { color: var(--kode-funksjon); }
+.svar-markdown .hljs-type, .svar-markdown .hljs-built_in, .svar-markdown .hljs-title.class_, .svar-markdown .hljs-attr, .svar-markdown .hljs-attribute, .svar-markdown .hljs-name { color: var(--kode-type); }
+.svar-markdown .hljs-comment, .svar-markdown .hljs-quote { color: var(--kode-kommentar); font-style: italic; }
+.svar-markdown .hljs-meta { color: var(--kode-kommentar); }
+.svar-markdown .hljs-emphasis { font-style: italic; }
+.svar-markdown .hljs-strong { font-weight: 600; }
+
+/* ---------- Bilde fra nettet: bare en lenke ---------- */
+.svar-markdown .md-nettbilde { font-size: 0.95em; }
+.svar-markdown .md-lenkevert { color: var(--dempet); font-size: 0.9em; }
+
+/* ---------- Bilder ---------- */
+.svar-figur { --maks-h: 480px; margin: 6px 0 14px; min-width: 0; }
+.leiv-figurer { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 14px; margin: 6px 0 4px; }
+.leiv-figurer > .leiv-fil { display: block; flex: 1 1 100%; min-width: 0; }
+@container (min-width: 560px) {
+  .leiv-figurer[data-antall="2"] > .leiv-fil { flex-basis: calc(50% - 7px); }
+}
+/* Plassen holdes av med sideforholdet fra oppslaget: høyst spaltebredden, høyst --maks-h høyt, og små bilder i egen størrelse. */
+.svar-bilde-ramme { position: relative; width: min(100%, var(--bredde, 100%), calc(var(--maks-h) * var(--andel, 1.6))); max-width: 100%; }
+.svar-bilde { width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--linje); border-radius: 10px; background: #fff; }
+.svar-bilde img { display: block; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; opacity: 0; transition: opacity 0.12s ease-out; }
+.svar-bilde img.lastet { opacity: 1; }
+.svar-bilde.ukjent-mal { width: auto; height: auto; display: inline-block; max-width: 100%; }
+.svar-bilde.ukjent-mal img { width: auto; height: auto; max-width: 100%; max-height: var(--maks-h); }
+.svar-bilde-ramme:has(.ukjent-mal) { width: auto; display: inline-block; }
+/* Henter og venter: en tom, rolig ramme med vanlig sideforhold. */
+.svar-bilde.tom { width: min(100%, 480px); height: auto; aspect-ratio: 16 / 10; background: var(--flate-2); }
+.svar-figur.henter .svar-bilde.tom { border-color: transparent; }
+
+.svar-bilde-verktoy { position: absolute; top: 8px; right: 8px; display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 1px 3px rgba(13, 23, 38, 0.18); opacity: 0; transition: opacity 0.12s; }
+.svar-figur:hover .svar-bilde-verktoy, .svar-bilde-ramme:focus-within .svar-bilde-verktoy, .svar-bilde-verktoy:has([aria-expanded="true"]) { opacity: 1; }
+/* Verktøylinjen står på et hvitt bilde i begge temaer. */
+.svar-bilde-verktoy .svar-ikonknapp { color: #2f3b4e; }
+.svar-bilde-verktoy .svar-ikonknapp:hover:not(:disabled) { background: #edf0f4; color: #0d1726; }
+@media (hover: none) {
+  .svar-bilde-verktoy { opacity: 1; }
+  .svar-bilde-verktoy > button { display: none; }
+}
+
+.svar-figurtekst { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 7px; font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.svar-figurtekst .spinner { width: 11px; height: 11px; border-width: 1.5px; align-self: center; }
+.svar-figurtittel { color: var(--dempet); }
+.svar-figurtekst .svar-filnavn { font-family: var(--font-mono); font-size: 12px; color: var(--dempet); }
+.svar-figurtekst .svar-filnavn:hover { color: var(--lenke); }
+
+.svar-bildefeil { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; font-size: 13.5px; line-height: 1.4; color: var(--dempet); }
+.svar-bildefeil .ikon { flex: none; }
+
+/* ---------- Fil-lenke (i teksten og i steglinjen) ---------- */
+.svar-fillenke { display: inline; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; font: inherit; line-height: inherit; color: var(--tekst-2); text-align: inherit; white-space: normal; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--linje-sterk); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.svar-fillenke:hover { color: var(--lenke); text-decoration-color: currentColor; }
+.svar-fillenke-ikon { width: 0.95em; height: 0.95em; margin-right: 3px; vertical-align: -0.12em; color: var(--dempet); }
+.svar-fillenke:hover .svar-fillenke-ikon { color: currentColor; }
+
+/* ---------- Filkort ---------- */
+.svar-filkort { position: relative; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 6px 8px 10px; border: 1px solid var(--linje); border-radius: 12px; background: var(--flate); transition: background 0.12s, border-color 0.12s; }
+.svar-filkort:not(.uten-fil):hover { background: var(--flate-hover); }
+.svar-filkort.vises { background: var(--fv-vises-bg); border-color: var(--fv-vises-linje); }
+.svar-filkort.vises:hover { background: var(--fv-vises-bg); }
+/* Hele kortet er knappen «Vis …»; Last ned og ⋯ ligger over den. */
+.svar-filkort-vis { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.svar-filkort-vis:focus-visible { outline-offset: -2px; border-radius: inherit; }
+.svar-filkort > .filtype { width: 28px; height: 28px; border-radius: 6px; font-size: 9px; }
+.svar-miniatyr { flex: none; width: 44px; height: 28px; overflow: hidden; border: 1px solid var(--linje); border-radius: 4px; background: #fff; }
+.svar-miniatyr img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.svar-filkort-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; pointer-events: none; }
+.svar-filkort-navn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--tekst); }
+.svar-filkort-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.35; color: var(--dempet); }
+.svar-filkort-status { flex: none; padding: 0 4px; font-size: 13px; font-weight: 500; color: var(--tekst-2); opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.svar-filkort:hover .svar-filkort-status, .svar-filkort:focus-within .svar-filkort-status { opacity: 1; }
+.svar-filkort.vises .svar-filkort-status { opacity: 1; font-weight: 400; color: var(--dempet); }
+.svar-filkort > a, .svar-filkort > .svar-meny-ramme { position: relative; z-index: 1; }
+.svar-filkort.dempet .svar-filkort-navn { color: var(--tekst-2); font-weight: 500; }
+.svar-filkort.dempet > .filtype { opacity: 0.55; }
+.svar-ikonknapp { color: var(--dempet); }
+.svar-ikonknapp:hover:not(:disabled) { color: var(--tekst); }
+
+/* ---------- «Filer» nederst i svaret ---------- */
+.svar-filer { container-type: inline-size; }
+.svar-filer-tittel { margin: 4px 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--dempet); }
+.svar-filer-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@container (min-width: 560px) {
+  .svar-filer-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.svar-vis-alle { margin-top: 6px; padding: 0 2px; font-size: 13px; font-weight: 500; }
+
+/* ---------- ⋯ Flere valg ---------- */
+.svar-meny-ramme { position: relative; display: inline-flex; }
+/* Den åpne menyen ligger over kortene ved siden av og under. */
+.svar-meny-ramme:has(> .svar-meny) { z-index: 70; }
+.svar-meny { top: calc(100% + 4px); right: 0; min-width: 214px; padding: 5px; border-radius: var(--r-m); text-align: left; }
+.svar-meny.opp { top: auto; bottom: calc(100% + 4px); }
+.svar-meny [role="menuitem"] { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--tekst); font-size: 13.5px; font-weight: 500; text-align: left; text-decoration: none; white-space: nowrap; }
+.svar-meny [role="menuitem"] .ikon { flex: none; color: var(--dempet); }
+.svar-meny [role="menuitem"]:hover, .svar-meny [role="menuitem"]:focus-visible { background: var(--flate-hover); }
+.svar-meny [role="menuitem"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+
+/* ---------- Steglinjen: filnavnet er en lenke, resten av raden folder ut detaljene ---------- */
+.logg-steg-rad { position: relative; display: flex; align-items: center; min-height: 28px; border-radius: 6px; font-size: 13px; }
+.logg-steg-rad:not(.uten-detaljer):hover { background: var(--flate-2); }
+.logg-steg-rad > .logg-steg-knapp { position: static; width: auto; flex: none; padding-right: 4px; }
+.logg-steg-rad > .logg-steg-knapp:hover:not(:disabled) { background: none; }
+.logg-steg-rad > .logg-steg-knapp::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.logg-steg-rad > .svar-fillenke, .logg-steg-rad > .svar-fillenke-tekst { position: relative; z-index: 1; min-width: 0; margin-right: 8px; font-size: 13px; color: var(--tekst-2); }
+.logg-steg-rad > .svar-fillenke:hover { color: var(--lenke); }
+
+/* ---------- Forstørr (lysboks): mørkt slør i begge temaer ---------- */
+.svar-lysboks { position: fixed; inset: 0; z-index: 200; background: rgba(6, 19, 40, 0.88); animation: inn 0.12s ease-out; }
+.svar-lysboks-dialog { position: absolute; inset: 0; display: flex; flex-direction: column; color: #e8edf4; outline: none; }
+.svar-lysboks-topp { flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 10px 6px 20px; }
+.svar-lysboks-tittel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: #fff; }
+.svar-lysboks-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 34px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #dfe6f0; font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.svar-lysboks-knapp:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.svar-lysboks-knapp:focus-visible, .svar-lysboks-pil:focus-visible { outline: 2px solid #8db4f5; outline-offset: 1px; }
+.svar-lysboks-knapp:disabled { opacity: 0.4; }
+.svar-lysboks-knapp.med-tekst { padding: 0 10px; }
+.svar-lysboks-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
+.svar-lysboks-scene.forstorret { cursor: grab; }
+.svar-lysboks-scene.forstorret:active { cursor: grabbing; }
+.svar-lysboks-bilde { position: absolute; left: 50%; top: 50%; max-width: none; background: #fff; border-radius: 4px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45); user-select: none; -webkit-user-drag: none; }
+.svar-lysboks-pil { position: absolute; top: 50%; z-index: 1; width: 40px; height: 40px; margin-top: -20px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; background: rgba(10, 20, 36, 0.62); color: #fff; }
+.svar-lysboks-pil:hover { background: rgba(28, 40, 60, 0.85); }
+.svar-lysboks-pil.venstre { left: 16px; }
+.svar-lysboks-pil.hoyre { right: 16px; }
+.svar-lysboks-bunn { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 10px 12px 20px; }
+.svar-lysboks-figurtekst { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; color: #c3ccd9; }
+.svar-lysboks-zoom { flex: none; display: flex; align-items: center; gap: 2px; }
+
+/* ---------- Figurkort og HTML-kort ---------- */
+/* Samme ramme som lysbildekortet. Figuren står på flaten og følger temaet. Stillbildet (PNG) er alltid lyst. */
+.svar-figurkort { margin: 4px 0 10px; overflow: hidden; border: 1px solid var(--linje); border-radius: 14px; background: var(--flate); }
+.svar-figurkort-flate { position: relative; background: var(--flate); }
+.svar-figurkort-bilde { display: block; width: 100%; height: auto; background: #fff; }
+.svar-figurkort-tom { display: grid; place-items: center; aspect-ratio: 16 / 9; max-height: 480px; padding: 16px; background: var(--flate-2); color: var(--dempet); font-size: 13.5px; text-align: center; }
+.svar-figurkort-tomtittel { font-weight: 600; color: var(--tekst-2); }
+.svar-figurkort > .svar-kortfot { border: 0; border-top: 1px solid var(--linje); border-radius: 0; }
+.svar-kortfot > .svar-meny-ramme + .svar-meny-ramme { margin-left: -2px; }
+/* Mørkt tema: det lyse stillbildet står på lerretet med en svak skygge, som lysbilder. */
+:root[data-tema="mork"] .svar-figurkort-flate.med-bilde .vr-stillbilde { padding: 12px; background: var(--fv-lerret); }
+:root[data-tema="mork"] .svar-figurkort-flate.med-bilde .svar-figurkort-bilde { border-radius: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) .svar-figurkort-flate.med-bilde .vr-stillbilde { padding: 12px; background: var(--fv-lerret); }
+  :root:not([data-tema="lys"]) .svar-figurkort-flate.med-bilde .svar-figurkort-bilde { border-radius: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5); }
+}
+
+/* HTML-kortet: «Vis | Kilde» og «Uten nett» i en lav rad øverst, kilden som kode. */
+.svar-htmlkort-topp { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-bottom: 1px solid var(--linje); background: var(--flate); }
+.svar-htmlkort-segment button { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.svar-merke-dempet { margin-left: auto; font-size: 12px; color: var(--dempet); cursor: help; white-space: nowrap; }
+.svar-htmlkort-tom { display: grid; place-items: center; height: 160px; background: var(--flate); }
+:is(.svar-figurkort, .fv-figur-flate) .svar-kilde { display: block; margin: 0; padding: 10px 14px; overflow: auto; border: 0; border-radius: 0; background: var(--flate); color: var(--tekst); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre; tab-size: 2; }
+:is(.svar-figurkort, .fv-figur-flate) .svar-kilde.utdrag { height: 160px; overflow: hidden; color: var(--tekst-2); opacity: 0.75; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+:is(.svar-figurkort, .fv-figur-flate) .svar-kilde.hel { max-height: 480px; }
+:is(.svar-figurkort, .fv-figur-flate) .svar-kilde:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.svar-kilde .hljs-keyword, .svar-kilde .hljs-literal, .svar-kilde .hljs-selector-tag, .svar-kilde .hljs-doctag { color: var(--kode-nokkelord); }
+.svar-kilde .hljs-string, .svar-kilde .hljs-regexp, .svar-kilde .hljs-symbol, .svar-kilde .hljs-addition { color: var(--kode-streng); }
+.svar-kilde .hljs-number { color: var(--kode-tall); }
+.svar-kilde .hljs-title, .svar-kilde .hljs-section { color: var(--kode-funksjon); }
+.svar-kilde .hljs-type, .svar-kilde .hljs-built_in, .svar-kilde .hljs-attr, .svar-kilde .hljs-attribute, .svar-kilde .hljs-name, .svar-kilde .hljs-tag { color: var(--kode-type); }
+.svar-kilde .hljs-comment, .svar-kilde .hljs-quote, .svar-kilde .hljs-meta { color: var(--kode-kommentar); }
+
+/* Figuren i godkjenningskortet for lag_figur: høyst 320 px bred, lys som PNG-filen. */
+.logg-godkjenning-bilde { display: block; width: auto; max-width: min(320px, 100%); height: auto; margin: 8px 0 2px; border: 1px solid var(--linje); border-radius: 8px; background: #fff; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 860px) {
+  .svar-figur { --maks-h: 60vh; }
+  .svar-filkort { min-height: 56px; }
+  .svar-lysboks-topp { padding: 8px 6px 4px 14px; }
+  .svar-lysboks-bunn { padding: 4px 6px 10px 14px; }
+  .svar-lysboks-pil.venstre { left: 8px; }
+  .svar-lysboks-pil.hoyre { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svar-bilde img { opacity: 1; transition: none; }
+  .svar-lysboks { animation: none; }
+  .svar-bilde-verktoy, .svar-filkort, .svar-filkort-status { transition: none; }
+}

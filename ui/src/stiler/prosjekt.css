@@ -1,0 +1,169 @@
+/* =====================================================================
+   Prosjekt og søk (sider/Prosjekt.tsx, sider/Sok.tsx) – DESIGN.md §5.5
+   Rolig, sentrert kolonne. Prefiks pr- (prosjekt) og sk- (søk).
+   ===================================================================== */
+
+.pr-innhold, .sk-innhold { max-width: 720px; margin: 0 auto; padding: 56px 32px 80px; }
+
+/* ---------- Hode: navn, mappe, ⋯ ---------- */
+.pr-hode { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+.pr-hode-tekst { flex: 1; min-width: 0; }
+.pr-tittel { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin: 0; min-width: 0; }
+.pr-navneknapp {
+  display: block; max-width: calc(100% + 12px); margin: -3px -6px; padding: 3px 6px;
+  border: 0; border-radius: var(--r-s); background: none; font: inherit; color: inherit; letter-spacing: inherit;
+  text-align: left; cursor: text; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pr-navneknapp:hover { background: var(--flate-hover); }
+.pr-navnefelt {
+  display: block; width: calc(100% + 12px); height: 36px; margin: -3px -6px; padding: 0 6px;
+  border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); background: var(--flate); color: var(--tekst);
+  font-size: 24px; font-weight: 700; letter-spacing: -0.02em;
+}
+.pr-navnefelt:focus { outline: none; border-color: var(--fokus); box-shadow: var(--fokusring); }
+.pr-mappe { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--dempet); min-width: 0; }
+.pr-mappe svg { width: 14px; height: 14px; flex: none; }
+.pr-mappe span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- ⋯-meny ---------- */
+.pr-meny-ramme { position: relative; flex: none; margin-top: 1px; }
+.pr-mer.knapp.tekst { color: var(--dempet); }
+.pr-mer.knapp.tekst:hover, .pr-mer.aktiv { color: var(--tekst); background: var(--flate-3); }
+.pr-meny { right: 0; top: calc(100% + 6px); min-width: 200px; padding: 5px; display: flex; flex-direction: column; gap: 1px; border-radius: var(--r-m); }
+.pr-meny [role="menuitem"] { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: none; font-size: 13.5px; font-weight: 500; color: var(--tekst); text-align: left; white-space: nowrap; }
+.pr-meny [role="menuitem"] svg { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.pr-meny [role="menuitem"]:hover, .pr-meny [role="menuitem"]:focus-visible { background: var(--flate-hover); }
+.pr-meny [role="menuitem"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.pr-meny-skille { height: 1px; background: var(--linje); margin: 4px; }
+
+/* ---------- Skrivefelt-lignende start ---------- */
+.pr-start {
+  display: flex; align-items: flex-end; gap: 8px; padding: 9px 9px 9px 18px;
+  background: var(--flate); border: 1px solid var(--linje-sterk); border-radius: 20px; cursor: text;
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.04), 0 4px 18px rgba(13, 23, 38, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pr-start:focus-within {
+  border-color: color-mix(in srgb, var(--linje-sterk) 45%, var(--linje-kontroll));
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.05), 0 6px 22px rgba(13, 23, 38, 0.09);
+}
+:root[data-tema="mork"] .pr-start { box-shadow: var(--skygge-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="lys"]) .pr-start { box-shadow: var(--skygge-2); } }
+.pr-start-felt {
+  flex: 1; min-width: 0; min-height: 34px; max-height: 220px; padding: 6px 0; margin: 0;
+  border: 0; background: transparent; resize: none; outline: none;
+  font-size: 15.5px; line-height: 1.45; color: var(--tekst);
+}
+.pr-start-felt:focus-visible { outline: none; }
+.pr-start-felt::placeholder { color: var(--plassholder); }
+.pr-send {
+  display: grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0;
+  border: 0; border-radius: 50%; background: var(--primar); color: var(--primar-tekst);
+  transition: background 0.12s, color 0.12s;
+}
+.pr-send svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.pr-send:hover { background: var(--primar-hover); }
+.pr-send.tom { background: var(--flate-3); color: var(--dempet); }
+.pr-send.tom:hover { background: var(--flate-hover); color: var(--tekst); }
+.pr-send:focus-visible { outline-offset: 1px; }
+
+/* ---------- Instrukser (sammenfoldet) ---------- */
+.pr-instrukser { margin-top: 14px; }
+.pr-fold {
+  display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% + 8px); height: 30px; margin-left: -8px; padding: 0 10px 0 8px;
+  border: 0; border-radius: var(--r-s); background: none; font-size: 13.5px; font-weight: 500; color: var(--tekst-2);
+}
+.pr-fold:hover { background: var(--flate-hover); color: var(--tekst); }
+.pr-fold svg { width: 16px; height: 16px; color: var(--dempet); flex: none; transition: transform 0.15s; }
+.pr-fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+.pr-fold-hint { min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dempet); font-weight: 400; }
+.pr-instruks { margin-top: 6px; }
+.pr-instruks-felt.felt { min-height: 112px; font-size: 14px; }
+.pr-instruks-knapper { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 30px; margin-top: 8px; }
+.pr-lagret { font-size: 13px; color: var(--dempet); }
+.pr-feil { margin-top: 14px; }
+
+/* ---------- Samtalene i prosjektet ---------- */
+.pr-samtaler { margin-top: 36px; }
+.pr-seksjon { margin: 0 0 6px; padding: 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--dempet); }
+.pr-liste { list-style: none; margin: 0; padding: 0; }
+.pr-liste li + li { border-top: 1px solid var(--linje); }
+.pr-rad { display: flex; align-items: center; gap: 16px; min-height: 46px; padding: 0 10px; border-radius: var(--r-s); color: var(--tekst); text-decoration: none; font-size: 14.5px; }
+.pr-rad:hover { background: var(--flate-2); }
+.pr-liste li:hover, .pr-liste li:hover + li { border-top-color: transparent; }
+.pr-rad-tittel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-rad time { flex: none; font-size: 12.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+
+.pr-tom { margin: 0; color: var(--dempet); font-size: 14px; }
+
+/* ---------- Nytt prosjekt ---------- */
+.pr-skjema { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+.pr-etikett { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; color: var(--tekst); }
+.pr-etikett-rad { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.pr-etikett-rad .pr-etikett { margin-bottom: 0; }
+.pr-info .info-knapp { width: 22px; height: 22px; }
+.pr-info .info-knapp svg { width: 15px; height: 15px; }
+.pr-mappevalg {
+  display: flex; align-items: center; gap: 9px; width: 100%; height: 38px; padding: 0 12px;
+  border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); background: var(--flate); color: var(--tekst);
+  font-size: 14px; text-align: left;
+}
+.pr-mappevalg:hover { background: var(--flate-2); }
+.pr-mappevalg svg { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.pr-mappevalg-sti { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-mappevalg-bytt { flex: none; font-size: 13px; font-weight: 600; color: var(--lenke); }
+.pr-skjema-knapper { display: flex; justify-content: flex-end; gap: 8px; }
+.pr-knapp-spinner { width: 13px; height: 13px; border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+.pr-bekreft { margin: 0; font-size: 14.5px; color: var(--tekst-2); }
+
+/* ---------- Søk ---------- */
+.sk-innhold { padding-top: 40px; }
+.sk-felt-ramme { position: relative; }
+.sk-felt-ramme > svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--dempet); pointer-events: none; }
+.sk-felt {
+  width: 100%; height: 48px; padding: 0 48px 0 44px;
+  border: 1px solid var(--linje-sterk); border-radius: 14px; background: var(--flate); color: var(--tekst);
+  font-size: 15.5px; box-shadow: 0 1px 2px rgba(13, 23, 38, 0.04), 0 4px 18px rgba(13, 23, 38, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sk-felt::placeholder { color: var(--plassholder); }
+.sk-felt:focus { outline: none; border-color: var(--fokus); box-shadow: 0 1px 2px rgba(13, 23, 38, 0.05), 0 6px 22px rgba(13, 23, 38, 0.08); }
+.sk-felt::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.sk-tom-knapp {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--dempet);
+}
+.sk-tom-knapp svg { width: 16px; height: 16px; }
+.sk-tom-knapp:hover { background: var(--flate-hover); color: var(--tekst); }
+.sk-tom-knapp:focus-visible { outline-offset: 0; border-radius: 50%; }
+:root[data-tema="mork"] .sk-felt { box-shadow: var(--skygge-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="lys"]) .sk-felt { box-shadow: var(--skygge-2); } }
+
+.sk-treff { margin-top: 14px; }
+.sk-gruppe { padding: 14px 12px 4px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--dempet); }
+.sk-rad { position: relative; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border-radius: var(--r-m); color: var(--tekst); text-decoration: none; font-size: 14.5px; scroll-margin: 12px; }
+.sk-rad[aria-selected="true"] { background: var(--flate-3); }
+/* Valgt treff (det Enter åpner): tydelig strek i fokusfargen, ikke bare grå flate. */
+.sk-rad[aria-selected="true"]::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px;
+  border-radius: 0 2px 2px 0; background: var(--fokus);
+}
+@media (forced-colors: active) { .sk-rad[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.sk-rad > svg { width: 16px; height: 16px; color: var(--dempet); flex: none; }
+.sk-rad-tittel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-rad mark { background: none; color: var(--tekst); font-weight: 650; padding: 0; }
+.sk-meta { display: inline-flex; align-items: center; gap: 12px; flex: none; max-width: 45%; font-size: 12.5px; color: var(--dempet); }
+.sk-meta time { flex: none; font-variant-numeric: tabular-nums; }
+.sk-prosjekt { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.sk-prosjekt svg { width: 13px; height: 13px; flex: none; }
+.sk-prosjekt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-tom { margin: 22px 12px 0; font-size: 14px; color: var(--dempet); }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 860px) {
+  .pr-innhold, .sk-innhold { padding: 24px 16px 48px; }
+  .pr-tittel, .pr-navnefelt { font-size: 21px; }
+  .pr-samtaler { margin-top: 28px; }
+  .sk-meta .sk-prosjekt { display: none; }
+}

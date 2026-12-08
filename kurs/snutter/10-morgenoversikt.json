@@ -1,0 +1,694 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "10-morgenoversikt",
+  "tittel": "Morgenoversikt hver hverdag",
+  "beskrivelse": "Lag en planlagt oppgave fra et eksempel, velg tilgangen på forhånd og les resultatet neste morgen.",
+  "varighet": 100.0,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Eksempel",
+      "stillbilde": 12.4
+    },
+    {
+      "start": 16,
+      "tittel": "Tidsplan",
+      "stillbilde": 27.0
+    },
+    {
+      "start": 34,
+      "tittel": "Tilgang",
+      "stillbilde": 45.0
+    },
+    {
+      "start": 60,
+      "tittel": "Neste morgen",
+      "stillbilde": 85.6
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.4,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Morgenoversikt hver hverdag.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Morgenoversikt hver hverdag",
+          "undertittel": "Klar når du kommer på jobb."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 54.6,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "pekerStart": [
+        1500,
+        760
+      ],
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler, åpner Planlagt i Leiv. Under Eksempler står Morgenoversikt, Nye innsynskrav og Månedsrapport."
+        },
+        {
+          "t": 8.6,
+          "tekst": "Hun velger Morgenoversikt. Skjemaet er fylt ut med navn, oppdrag og tidsplan: hverdager kl. 07.30."
+        },
+        {
+          "t": 19.8,
+          "tekst": "Linjen under tidsplanen viser neste kjøring: i morgen kl. 07.30. Verktøytipset viser de tre neste."
+        },
+        {
+          "t": 29.8,
+          "tekst": "Under Tilgang er Lage og endre filer i arbeidsmappen valgt, med merket Anbefalt."
+        },
+        {
+          "t": 44.6,
+          "tekst": "Hun trykker Lagre. Oppgaven står i listen, og hun tester den med Kjør nå. Linjen under viser Fullført."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 4.7,
+          "zoom": 1
+        },
+        {
+          "t": 5.9,
+          "mal": "app.eksempel:1",
+          "zoom": 1.4
+        },
+        {
+          "t": 8.6,
+          "mal": "app.eksempel:1",
+          "zoom": 1.4
+        },
+        {
+          "t": 9.8,
+          "mal": "app.skjema.oppdrag",
+          "zoom": 1.4
+        },
+        {
+          "t": 15.0,
+          "mal": "app.skjema.oppdrag",
+          "zoom": 1.4
+        },
+        {
+          "t": 16.2,
+          "mal": "app.skjema.tidsplan",
+          "zoom": 1.4
+        },
+        {
+          "t": 28.6,
+          "mal": "app.skjema.tidsplan",
+          "zoom": 1.4
+        },
+        {
+          "t": 29.8,
+          "mal": "app.skjema.tilgang:filer",
+          "zoom": 1.4
+        },
+        {
+          "t": 41.8,
+          "mal": "app.skjema.tilgang:filer",
+          "zoom": 1.4
+        },
+        {
+          "t": 43.0,
+          "zoom": 1
+        },
+        {
+          "t": 45.0,
+          "zoom": 1
+        },
+        {
+          "t": 46.2,
+          "mal": "app.oppgave:0",
+          "zoom": 1.4
+        }
+      ],
+      "peker": [
+        {
+          "t": 8.6,
+          "mal": "app.eksempel:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 9.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 23.6,
+          "mal": "app.skjema.forhandsvisning",
+          "tips": "Neste kjøringer:\ni morgen kl. 07.30\nonsdag 2. desember kl. 07.30\ntorsdag 3. desember kl. 07.30",
+          "forskyvning": [
+            -70,
+            4
+          ]
+        },
+        {
+          "t": 28.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 44.6,
+          "mal": "app.skjema.lagre",
+          "handling": "klikk"
+        },
+        {
+          "t": 45.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 47.0,
+          "mal": "app.oppgave:0.kjor",
+          "tips": "Kjør nå"
+        },
+        {
+          "t": 47.8,
+          "mal": "app.oppgave:0.kjor",
+          "handling": "klikk"
+        },
+        {
+          "t": 48.4,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.0,
+          "sidepanel": {
+            "prosjekter": [
+              "Kulturmidler 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Svar til innbygger B"
+              },
+              {
+                "tittel": "Innsynskrav fra Fjordvikposten"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "eksempler": true,
+                "skjema": {
+                  "fra": 8.85,
+                  "navn": {
+                    "t": 0,
+                    "tekst": "Morgenoversikt"
+                  },
+                  "oppdrag": "Les e-posten og kalenderen min for i dag og lag en kort oversikt over møter, frister og det som haster. Lagre den som dagsoversikt.md.",
+                  "tidsplan": {
+                    "type": "ukentlig",
+                    "dager": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "klokkeslett": "07:30"
+                  },
+                  "forhandsvisning": "Hverdager kl. 07.30 · neste i morgen kl. 07.30",
+                  "mappe": "~/Leiv",
+                  "tilgang": "filer",
+                  "anbefalt": "filer",
+                  "varsle": true,
+                  "kjorHvisAv": true,
+                  "lagre": 44.6
+                }
+              }
+            },
+            {
+              "fra": 44.9,
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Morgenoversikt",
+                    "nar": "Hverdager kl. 07.30",
+                    "neste": "i morgen kl. 07.30",
+                    "tilgang": "filer",
+                    "varsle": true
+                  }
+                ],
+                "kjor": {
+                  "t": 47.8,
+                  "oppgave": 0,
+                  "varighet": 2.2,
+                  "resultat": "ok"
+                },
+                "kjoringer": [
+                  {
+                    "t": 50.0,
+                    "status": "ok",
+                    "nar": "i dag kl. 14.12",
+                    "oppgave": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 0,
+              "plass": [
+                304,
+                184,
+                1312,
+                708
+              ],
+              "varighet": 0.01
+            },
+            {
+              "t": 3.9,
+              "plass": "vindu",
+              "varighet": 0.8
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "utheving",
+          "mal": "app.skjema.forhandsvisning",
+          "fra": 19.8,
+          "til": 23.2,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.skjema.tilgang:filer",
+          "pad": -3,
+          "fra": 37.8,
+          "til": 41.4,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.oppgave:0",
+          "fra": 50.8,
+          "til": 54.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.0,
+          "til": 5.0,
+          "tekst": "Hver morgen bruker Hanne tid på innboks og kalender."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.6,
+          "til": 8.9,
+          "tekst": "Faste oppgaver kan Leiv gjøre selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.8,
+          "til": 14.8,
+          "tekst": "Oppdraget sier hva Leiv skal lese og lagre."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.4,
+          "til": 19.4,
+          "tekst": "Tidsplanen er hverdager kl. 07.30."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 19.8,
+          "til": 23.4,
+          "tekst": "Du ser neste kjøring før du lagrer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 23.8,
+          "til": 28.2,
+          "tekst": "Pek på linjen for å se de tre neste kjøringene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 30.2,
+          "til": 33.6,
+          "tekst": "Ingen er til stede for å godkjenne."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.0,
+          "til": 37.2,
+          "tekst": "Derfor velger du tilgangen på forhånd."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 37.6,
+          "til": 41.4,
+          "tekst": "Oppgaven lagrer en fil. Det krever dette valget."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 46.3,
+          "til": 50.3,
+          "tekst": "Test med Kjør nå før du stoler på den."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 50.6,
+          "til": 54.4,
+          "tekst": "Under oppgaven ser du at kjøringen er fullført."
+        }
+      ]
+    },
+    {
+      "id": "morgen",
+      "varighet": 4.6,
+      "alt": "Tidshopp til tirsdag kl. 07.30. Klokken går fram over natten.",
+      "elementer": [
+        {
+          "type": "tidshopp",
+          "fra": 0.2,
+          "til": 4.4,
+          "tekst": "Tirsdag 07.30",
+          "klokke": {
+            "fra": "14.12",
+            "til": "07.30"
+          }
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.4,
+          "tekst": "Leiv må kjøre, og maskinen må være våken."
+        }
+      ]
+    },
+    {
+      "id": "resultat",
+      "varighet": 29.4,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tirsdag morgen. Et varsel kommer: Leiv: «Morgenoversikt» er ferdig. Under står starten av oversikten."
+        },
+        {
+          "t": 7.8,
+          "tekst": "Under oppgaven står Fullført i dag kl. 07.30. Hanne trykker Åpne, og kjøringen åpnes som en samtale."
+        },
+        {
+          "t": 17.8,
+          "tekst": "Hun folder ut verktøylinjen: Så i kalenderen, Leste e-post, Opprettet dagsoversikt.md."
+        },
+        {
+          "t": 23.8,
+          "tekst": "Oversikten har møter, frister og det som haster. Innsynskravet fra Fjordvikposten blir markert i gult."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 1.2,
+          "zoom": 1
+        },
+        {
+          "t": 2.4,
+          "mal": "morgenvarsel",
+          "zoom": 1.3
+        },
+        {
+          "t": 6.6,
+          "mal": "morgenvarsel",
+          "zoom": 1.3
+        },
+        {
+          "t": 7.8,
+          "mal": "app.kjoring:0",
+          "zoom": 1.35
+        },
+        {
+          "t": 10.6,
+          "mal": "app.kjoring:0",
+          "zoom": 1.35
+        },
+        {
+          "t": 11.8,
+          "mal": "app.svar",
+          "zoom": 1.35
+        },
+        {
+          "t": 17.0,
+          "mal": "app.svar",
+          "zoom": 1.35
+        },
+        {
+          "t": 18.2,
+          "fokus": [
+            800,
+            400
+          ],
+          "zoom": 1.35
+        },
+        {
+          "t": 23.0,
+          "fokus": [
+            800,
+            400
+          ],
+          "zoom": 1.35
+        },
+        {
+          "t": 24.2,
+          "fokus": [
+            880,
+            504
+          ],
+          "zoom": 1.35
+        },
+        {
+          "t": 28.6,
+          "fokus": [
+            880,
+            504
+          ],
+          "zoom": 1.35
+        }
+      ],
+      "peker": [
+        {
+          "t": 10.6,
+          "mal": "app.kjoring:0.apne",
+          "handling": "klikk"
+        },
+        {
+          "t": 11.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 18.6,
+          "mal": "app.v1.linje",
+          "handling": "klikk"
+        },
+        {
+          "t": 19.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.2,
+          "sidepanel": {
+            "prosjekter": [
+              "Kulturmidler 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Svar til innbygger B"
+              },
+              {
+                "tittel": "Innsynskrav fra Fjordvikposten"
+              }
+            ],
+            "planlagte": [
+              {
+                "tittel": "Morgenoversikt – 1. desember kl. 07.30"
+              },
+              {
+                "tittel": "Morgenoversikt – 30. november kl. 14.12"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Morgenoversikt",
+                    "nar": "Hverdager kl. 07.30",
+                    "neste": "i morgen kl. 07.30",
+                    "tilgang": "filer",
+                    "varsle": true
+                  }
+                ],
+                "kjoringer": [
+                  {
+                    "status": "ok",
+                    "nar": "i dag kl. 07.30",
+                    "oppgave": 0
+                  }
+                ]
+              }
+            },
+            {
+              "fra": 10.85,
+              "overgang": "via",
+              "aktiv": "planlagt:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Morgenoversikt – 1. desember kl. 07.30",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Les e-posten og kalenderen min for i dag og lag en kort oversikt over møter, frister og det som haster. Lagre den som dagsoversikt.md."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 0,
+                    "ferdig": 0,
+                    "utfoldet": 18.8,
+                    "steg": [
+                      {
+                        "t": 0,
+                        "verktoy": "mcp__m365-9c03e7__get-calendar-view"
+                      },
+                      {
+                        "t": 0,
+                        "verktoy": "mcp__m365-9c03e7__list-mail-messages"
+                      },
+                      {
+                        "t": 0,
+                        "verktoy": "Write",
+                        "fil": "dagsoversikt.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Dagsoversikten for tirsdag 1. desember ligger i **dagsoversikt.md**.\n\n**Møter**\n- 09.00 Møte med rektor ved Fjordvik skole\n- 13.00 Saksgjennomgang i oppvekst og kultur\n\n**Frister**\n- Svar til innbygger B innen fredag 4. desember\n- Innspill til kulturplanen innen torsdag 10. desember\n\n**Haster**\n- Innsynskrav fra Fjordvikposten, mottatt i går",
+                    "markeringer": [
+                      {
+                        "id": "haster",
+                        "t": 24.6,
+                        "tekst": "Innsynskrav fra Fjordvikposten",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "varsel",
+          "id": "morgenvarsel",
+          "fra": 0.8,
+          "til": 7.0,
+          "tittel": "Leiv: «Morgenoversikt» er ferdig",
+          "tekst": "Dagsoversikten for tirsdag 1. desember ligger i dagsoversikt.md."
+        },
+        {
+          "type": "utheving",
+          "mal": "app.v1.steg:2",
+          "pad": -4,
+          "fra": 19.2,
+          "til": 23.0,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.6,
+          "til": 6.4,
+          "tekst": "Du får et varsel når oversikten er klar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.5,
+          "til": 10.9,
+          "tekst": "Åpne kjøringen for å lese resultatet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.8,
+          "til": 16.8,
+          "tekst": "Hver kjøring blir en samtale du kan fortsette."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 19.2,
+          "til": 23.0,
+          "tekst": "Oppgaven fikk lagre filen fordi du valgte det."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 24.6,
+          "til": 28.6,
+          "tekst": "Les oversikten, og sjekk det som haster selv."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.0,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Gi oppgaven bare den tilgangen den trenger. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Gi oppgaven bare den tilgangen den trenger."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D3a, kontrollert av uavhengig kontrollør"
+  }
+}

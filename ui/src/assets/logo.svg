@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Leiv">
+  <title>Leiv</title>
+  <defs>
+    <clipPath id="lv-form"><path d="M59.86 59.86C59.12 60.6 58.21 61.23 57.28 61.73C56.36 62.23 55.32 62.58 54.3 62.87C53.28 63.16 52.22 63.34 51.17 63.49C50.11 63.65 49.05 63.72 47.98 63.8C46.92 63.87 45.85 63.9 44.79 63.93C43.72 63.97 42.66 63.97 41.59 63.98C40.53 64 39.46 64 38.4 64C37.33 64 36.26 64 35.2 64C34.13 64 33.07 64 32 64C30.93 64 29.87 64 28.8 64C27.74 64 26.67 64 25.6 64C24.54 64 23.47 64 22.41 63.98C21.34 63.97 20.28 63.97 19.21 63.93C18.15 63.9 17.08 63.87 16.02 63.8C14.95 63.72 13.89 63.65 12.83 63.49C11.78 63.34 10.72 63.16 9.7 62.87C8.68 62.58 7.64 62.23 6.72 61.73C5.79 61.23 4.88 60.6 4.14 59.86C3.4 59.12 2.77 58.21 2.27 57.28C1.77 56.36 1.42 55.32 1.13 54.3C.84 53.28 .66 52.22 .51 51.17C.35 50.11 .28 49.05 .2 47.98C.13 46.92 .1 45.85 .07 44.79C.03 43.72 .03 42.66 .02 41.59C0 40.53 0 39.46 0 38.4C0 37.33 0 36.26 0 35.2C0 34.13 0 33.07 0 32C0 30.93 0 29.87 0 28.8C0 27.74 0 26.67 0 25.6C0 24.54 0 23.47 .02 22.41C.03 21.34 .03 20.28 .07 19.21C.1 18.15 .13 17.08 .2 16.02C.28 14.95 .35 13.89 .51 12.83C.66 11.78 .84 10.72 1.13 9.7C1.42 8.68 1.77 7.64 2.27 6.72C2.77 5.79 3.4 4.88 4.14 4.14C4.88 3.4 5.79 2.77 6.72 2.27C7.64 1.77 8.68 1.42 9.7 1.13C10.72 .84 11.78 .66 12.83 .51C13.89 .35 14.95 .28 16.02 .2C17.08 .13 18.15 .1 19.21 .07C20.28 .03 21.34 .03 22.41 .02C23.47 0 24.54 0 25.6 0C26.67 0 27.74 0 28.8 0C29.87 0 30.93 0 32 0C33.07 0 34.13 0 35.2 0C36.26 0 37.33 0 38.4 0C39.46 0 40.53 0 41.59 .02C42.66 .03 43.72 .03 44.79 .07C45.85 .1 46.92 .13 47.98 .2C49.05 .28 50.11 .35 51.17 .51C52.22 .66 53.28 .84 54.3 1.13C55.32 1.42 56.36 1.77 57.28 2.27C58.21 2.77 59.12 3.4 59.86 4.14C60.6 4.88 61.23 5.79 61.73 6.72C62.23 7.64 62.58 8.68 62.87 9.7C63.16 10.72 63.34 11.78 63.49 12.83C63.65 13.89 63.72 14.95 63.8 16.02C63.87 17.08 63.9 18.15 63.93 19.21C63.97 20.28 63.97 21.34 63.98 22.41C64 23.47 64 24.54 64 25.6C64 26.67 64 27.74 64 28.8C64 29.87 64 30.93 64 32C64 33.07 64 34.13 64 35.2C64 36.26 64 37.33 64 38.4C64 39.46 64 40.53 63.98 41.59C63.97 42.66 63.97 43.72 63.93 44.79C63.9 45.85 63.87 46.92 63.8 47.98C63.72 49.05 63.65 50.11 63.49 51.17C63.34 52.22 63.16 53.28 62.87 54.3C62.58 55.32 62.23 56.36 61.73 57.28C61.23 58.21 60.6 59.12 59.86 59.86Z"/></clipPath>
+    <linearGradient id="lv-straale" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#EFFFF7"/>
+      <stop offset=".05" stop-color="#A6FFD2"/>
+      <stop offset=".17" stop-color="#3DF0A0"/>
+      <stop offset=".4" stop-color="#22D9A6" stop-opacity=".86"/>
+      <stop offset=".6" stop-color="#1CB4B9" stop-opacity=".56"/>
+      <stop offset=".78" stop-color="#7E80F0" stop-opacity=".34"/>
+      <stop offset=".91" stop-color="#C47CE2" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#E77FC2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lv-himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#02050D"/>
+      <stop offset=".5" stop-color="#040C1E"/>
+      <stop offset=".85" stop-color="#06122D"/>
+      <stop offset="1" stop-color="#081736"/>
+    </linearGradient>
+    <linearGradient id="lv-rand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="lv-land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050B17"/>
+      <stop offset="1" stop-color="#010207"/>
+    </linearGradient>
+    <linearGradient id="lv-kam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+      <stop offset="0" stop-color="#7DFFBE" stop-opacity=".05"/>
+      <stop offset=".66" stop-color="#7DFFBE" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#7DFFBE" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="lv-horisont" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14325E" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#14325E" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#14325E" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="lv-skjaer" cx=".72" cy=".26" r=".55">
+      <stop offset="0" stop-color="#19C49A" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#19C49A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lv-glorie">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity=".45"/>
+      <stop offset=".35" stop-color="#CFE6FF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#CFE6FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lv-lysstraale" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset=".35" stop-color="#C9FFE4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#C9FFE4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lv-glod" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <filter id="lv-morke" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="lv-dis" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation=".9 2.2"/></filter>
+    <filter id="lv-myk" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".3"/></filter>
+    <g id="lv-straaler"><path d="M-4.2 49.2L-.67 48.9L-.45 40.72L-1.89 40.72Z" fill="url(#lv-straale)" opacity=".36"/><path d="M-1.07 48.9L3.61 47.99L3.62 38L1.65 38Z" fill="url(#lv-straale)" opacity=".42"/><path d="M3.21 47.99L6.45 47.1L6.75 36.28L5.45 36.28Z" fill="url(#lv-straale)" opacity=".53"/><path d="M6.05 47.1L9.86 45.76L10.01 33.24L8.44 33.24Z" fill="url(#lv-straale)" opacity=".59"/><path d="M9.46 45.76L14.22 43.71L13.81 31.68L11.8 31.68Z" fill="url(#lv-straale)" opacity=".71"/><path d="M13.82 43.71L17.43 42.05L17.31 26.24L15.83 26.24Z" fill="url(#lv-straale)" opacity=".76"/><path d="M17.03 42.05L20.85 40.23L20.54 20.38L18.97 20.38Z" fill="url(#lv-straale)" opacity=".95"/><path d="M20.45 40.23L23.85 38.63L23.21 22.2L21.83 22.2Z" fill="url(#lv-straale)" opacity=".96"/><path d="M23.45 38.63L28.06 36.47L26.75 18.64L24.82 18.64Z" fill="url(#lv-straale)" opacity=".99"/><path d="M27.66 36.47L32.32 34.43L30.5 15.11L28.55 15.11Z" fill="url(#lv-straale)" opacity=".83"/><path d="M31.92 34.43L36.75 32.49L34.51 15.92L32.47 15.92Z" fill="url(#lv-straale)" opacity=".87"/><path d="M36.35 32.49L41.19 30.75L37.97 7.59L35.92 7.59Z" fill="url(#lv-straale)" opacity=".88"/><path d="M40.79 30.75L44.92 29.45L41.1 4.56L39.38 4.56Z" fill="url(#lv-straale)" opacity=".93"/><path d="M44.52 29.45L48.97 28.19L44.53 4.01L42.66 4.01Z" fill="url(#lv-straale)" opacity=".85"/><path d="M48.57 28.19L52.85 27.14L46.82 -3.43L45.04 -3.43Z" fill="url(#lv-straale)" opacity=".93"/><path d="M52.45 27.14L56.25 26.32L50.41 .15L48.85 .15Z" fill="url(#lv-straale)" opacity=".96"/><path d="M55.85 26.32L59.21 25.7L51.22 -8.98L49.86 -8.98Z" fill="url(#lv-straale)" opacity=".89"/><path d="M58.81 25.7L63.12 24.97L54.26 -8.89L52.46 -8.89Z" fill="url(#lv-straale)" opacity=".9"/><path d="M62.72 24.97L66.24 24.48L55.68 -13.86L54.25 -13.86Z" fill="url(#lv-straale)" opacity=".82"/><path d="M65.84 24.48L70.55 24.2L59.33 -11.99L57.34 -11.99Z" fill="url(#lv-straale)" opacity=".87"/></g>
+  </defs>
+  <g clip-path="url(#lv-form)">
+    <rect width="64" height="64" fill="url(#lv-himmel)"/>
+    <rect y="36" width="64" height="20" fill="url(#lv-horisont)"/>
+    <rect width="64" height="64" fill="url(#lv-skjaer)"/>
+    <path d="M-4 49C16 48 27 29.5 68 24" transform="translate(0 8)" fill="none" stroke="#02040B" stroke-width="16" stroke-opacity=".7" filter="url(#lv-morke)"/>
+    <g fill="#EAF2FF"><circle cx="24" cy="7" r=".42" opacity=".6"/><circle cx="5.5" cy="25" r=".38" opacity=".45"/><circle cx="21" cy="19" r=".3" opacity=".35"/><circle cx="4.5" cy="9" r=".3" opacity=".4"/></g>
+    <circle cx="12.5" cy="12.5" r="3.4" fill="url(#lv-glorie)"/><path d="M12.5 7.6L12.8 12.5L12.5 17.4L12.2 12.5ZM8.8 12.5L12.5 12.2L16.2 12.5L12.5 12.8Z" fill="#DDEBFF" opacity=".8"/><path d="M12.5 11.45L13.55 12.5L12.5 13.55L11.45 12.5Z" fill="#F4FFFA"/>
+    <path d="M-4 49C16 48 27 29.5 68 24" transform="translate(0 -3.4)" fill="none" stroke="#2DEB97" stroke-width="6.5" stroke-opacity=".3" filter="url(#lv-glod)"/>
+    <use href="#lv-straaler" filter="url(#lv-dis)" opacity=".55"/>
+    <use href="#lv-straaler" filter="url(#lv-myk)"/>
+    <g filter="url(#lv-myk)" opacity=".6"><path d="M29.95 34.98L31.05 34.98L30.3 21.59L29.97 21.59Z" fill="url(#lv-lysstraale)"/><path d="M43.4 29.49L44.6 29.49L42.07 10.76L41.71 10.76Z" fill="url(#lv-lysstraale)"/><path d="M55.5 26.13L56.5 26.13L52.43 6.78L52.13 6.78Z" fill="url(#lv-lysstraale)"/></g>
+    <path d="M-4.01 48.83L-2.78 48.72L-1.57 48.58L-.38 48.39L.79 48.17L1.94 47.91L3.09 47.61L4.22 47.28L5.34 46.91L6.46 46.51L7.57 46.08L8.68 45.63L9.79 45.14L10.9 44.63L12.02 44.1L13.14 43.54L14.28 42.96L15.42 42.37L16.58 41.75L17.75 41.12L18.94 40.48L20.15 39.82L21.38 39.15L22.64 38.48L23.92 37.79L25.23 37.1L26.57 36.4L27.94 35.7L29.34 35L30.79 34.3L32.27 33.61L33.79 32.91L35.35 32.23L36.96 31.55L38.62 30.87L40.32 30.21L42.08 29.57L43.89 28.93L45.76 28.31L47.68 27.71L49.66 27.13L51.71 26.57L53.81 26.03L55.99 25.51L58.23 25.02L60.54 24.56L62.92 24.13L65.38 23.73L67.91 23.36L68.09 24.64L65.57 25L63.13 25.38L60.77 25.79L58.48 26.23L56.25 26.7L54.1 27.2L52.01 27.72L49.98 28.26L48.01 28.82L46.1 29.4L44.25 29.99L42.45 30.61L40.7 31.23L39.01 31.87L37.36 32.52L35.76 33.18L34.2 33.85L32.68 34.52L31.21 35.2L29.76 35.87L28.36 36.55L26.99 37.23L25.65 37.91L24.33 38.58L23.05 39.25L21.79 39.91L20.55 40.56L19.33 41.2L18.13 41.83L16.94 42.45L15.77 43.05L14.61 43.63L13.46 44.19L12.32 44.73L11.19 45.25L10.05 45.75L8.92 46.22L7.79 46.66L6.66 47.07L5.52 47.46L4.38 47.81L3.22 48.12L2.06 48.4L.88 48.64L-.31 48.84L-1.52 49L-2.74 49.11L-3.99 49.17Z" fill="#E2FFF1" opacity=".92"/>
+    <path d="M0 55.2L8 53.9L15 54.6L23 52.9L29 52.7L33.5 50.7L37.2 48.5L42 44.4L46.2 47.9L49.6 49.9L55 52.1L59.5 51.4L64 52.4V64H0Z" fill="url(#lv-land)"/>
+    <path d="M0 55.2L8 53.9L15 54.6L23 52.9L29 52.7L33.5 50.7L37.2 48.5L42 44.4L46.2 47.9L49.6 49.9L55 52.1L59.5 51.4L64 52.4" fill="none" stroke="url(#lv-kam)" stroke-width=".55" stroke-linejoin="round"/>
+  </g>
+  <path d="M59.86 59.86C59.12 60.6 58.21 61.23 57.28 61.73C56.36 62.23 55.32 62.58 54.3 62.87C53.28 63.16 52.22 63.34 51.17 63.49C50.11 63.65 49.05 63.72 47.98 63.8C46.92 63.87 45.85 63.9 44.79 63.93C43.72 63.97 42.66 63.97 41.59 63.98C40.53 64 39.46 64 38.4 64C37.33 64 36.26 64 35.2 64C34.13 64 33.07 64 32 64C30.93 64 29.87 64 28.8 64C27.74 64 26.67 64 25.6 64C24.54 64 23.47 64 22.41 63.98C21.34 63.97 20.28 63.97 19.21 63.93C18.15 63.9 17.08 63.87 16.02 63.8C14.95 63.72 13.89 63.65 12.83 63.49C11.78 63.34 10.72 63.16 9.7 62.87C8.68 62.58 7.64 62.23 6.72 61.73C5.79 61.23 4.88 60.6 4.14 59.86C3.4 59.12 2.77 58.21 2.27 57.28C1.77 56.36 1.42 55.32 1.13 54.3C.84 53.28 .66 52.22 .51 51.17C.35 50.11 .28 49.05 .2 47.98C.13 46.92 .1 45.85 .07 44.79C.03 43.72 .03 42.66 .02 41.59C0 40.53 0 39.46 0 38.4C0 37.33 0 36.26 0 35.2C0 34.13 0 33.07 0 32C0 30.93 0 29.87 0 28.8C0 27.74 0 26.67 0 25.6C0 24.54 0 23.47 .02 22.41C.03 21.34 .03 20.28 .07 19.21C.1 18.15 .13 17.08 .2 16.02C.28 14.95 .35 13.89 .51 12.83C.66 11.78 .84 10.72 1.13 9.7C1.42 8.68 1.77 7.64 2.27 6.72C2.77 5.79 3.4 4.88 4.14 4.14C4.88 3.4 5.79 2.77 6.72 2.27C7.64 1.77 8.68 1.42 9.7 1.13C10.72 .84 11.78 .66 12.83 .51C13.89 .35 14.95 .28 16.02 .2C17.08 .13 18.15 .1 19.21 .07C20.28 .03 21.34 .03 22.41 .02C23.47 0 24.54 0 25.6 0C26.67 0 27.74 0 28.8 0C29.87 0 30.93 0 32 0C33.07 0 34.13 0 35.2 0C36.26 0 37.33 0 38.4 0C39.46 0 40.53 0 41.59 .02C42.66 .03 43.72 .03 44.79 .07C45.85 .1 46.92 .13 47.98 .2C49.05 .28 50.11 .35 51.17 .51C52.22 .66 53.28 .84 54.3 1.13C55.32 1.42 56.36 1.77 57.28 2.27C58.21 2.77 59.12 3.4 59.86 4.14C60.6 4.88 61.23 5.79 61.73 6.72C62.23 7.64 62.58 8.68 62.87 9.7C63.16 10.72 63.34 11.78 63.49 12.83C63.65 13.89 63.72 14.95 63.8 16.02C63.87 17.08 63.9 18.15 63.93 19.21C63.97 20.28 63.97 21.34 63.98 22.41C64 23.47 64 24.54 64 25.6C64 26.67 64 27.74 64 28.8C64 29.87 64 30.93 64 32C64 33.07 64 34.13 64 35.2C64 36.26 64 37.33 64 38.4C64 39.46 64 40.53 63.98 41.59C63.97 42.66 63.97 43.72 63.93 44.79C63.9 45.85 63.87 46.92 63.8 47.98C63.72 49.05 63.65 50.11 63.49 51.17C63.34 52.22 63.16 53.28 62.87 54.3C62.58 55.32 62.23 56.36 61.73 57.28C61.23 58.21 60.6 59.12 59.86 59.86Z" fill="none" stroke="url(#lv-rand)" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(32 32) scale(0.992) translate(-32 -32)"/>
+</svg>

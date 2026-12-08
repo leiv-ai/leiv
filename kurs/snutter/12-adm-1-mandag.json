@@ -1,0 +1,467 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-adm-1-mandag",
+  "tittel": "Mandag: innboksen på plass",
+  "beskrivelse": "Morgenoversikten er klar. Leiv lager svarutkast i e-posten. Du sender selv og finner ledig tid i kalenderen.",
+  "varighet": 105,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "07.30", "stillbilde": 12},
+    {"start": 14, "tittel": "Oversikten", "stillbilde": 25.9},
+    {"start": 34, "tittel": "Svarutkast", "stillbilde": 66.6},
+    {"start": 70, "tittel": "Kalenderen", "stillbilde": 90}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.4,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Mandag: innboksen på plass.",
+      "elementer": [{"type": "tittelkort", "tittel": "Mandag: innboksen på plass", "undertittel": "Oversikt, svarutkast og ledig tid."}]
+    },
+    {
+      "id": "morgen",
+      "varighet": 48.6,
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Klokka er 07.30 mandag. Leiv er åpen, og et varsel sier at den planlagte oppgaven Morgenoversikt er ferdig. Hanne Larsen er saksbehandler i Fjordvik kommune."
+        },
+        {"t": 8.8, "tekst": "Hanne åpner Planlagt og klikker Åpne under Morgenoversikt. Samtalen fra kjøringen viser dagsoversikten."},
+        {
+          "t": 13.6,
+          "tekst": "Oversikten har møter, en frist, to innbyggere som venter svar og en e-post fra en ukjent avsender. Leiv har ikke fulgt instruksene i den."
+        },
+        {
+          "t": 28.6,
+          "tekst": "Hanne skriver: Lag svarutkast til de to innbyggerne. Leiv leser e-postene og ber om lov til å lagre to utkast i e-posten. Hanne klikker Tillat for hvert av dem."
+        },
+        {"t": 46.2, "tekst": "Leiv svarer at to svarutkast ligger i mappen Utkast, og at ingenting er sendt."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 13.2, "zoom": 1},
+        {"t": 14.4, "mal": "app.svar1", "zoom": 1.3},
+        {"t": 26.2, "mal": "app.svar1", "zoom": 1.31, "kurve": "sine"},
+        {"t": 27.4, "zoom": 1},
+        {"t": 28.0, "zoom": 1},
+        {"t": 29.0, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 32.1, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 33.1, "zoom": 1},
+        {"t": 37.0, "zoom": 1},
+        {"t": 38.2, "mal": "app.godkjenning1", "zoom": 1.3},
+        {"t": 41.0, "mal": "app.godkjenning1", "zoom": 1.31, "kurve": "sine"},
+        {"t": 42.4, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 8.8, "mal": "app.sidepanel.planlagt", "handling": "klikk"},
+        {"t": 12, "mal": "app.kjoring:0.apne", "handling": "klikk"},
+        {"t": 12.8, "handling": "skjul"},
+        {"t": 28.6, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 32, "mal": "app.send", "handling": "klikk"},
+        {"t": 32.6, "handling": "skjul"},
+        {"t": 41.2, "mal": "app.godkjenning1.tillat", "handling": "klikk"},
+        {"t": 45.4, "mal": "app.godkjenning2.tillat", "handling": "klikk"},
+        {"t": 46.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.3, "til": 3.1, "tekst": "Mandag 07.30", "klokke": {"fra": "06.50", "til": "07.30"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.4,
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {"fra": 0, "aktiv": "ny", "visning": {"type": "forside", "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}}}},
+            {
+              "fra": 9,
+              "overgang": "skyv",
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {"navn": "Morgenoversikt", "nar": "Hverdager kl. 07.30", "neste": "i morgen kl. 07.30", "tilgang": "filer", "varsle": true},
+                  {"navn": "Nye innsynskrav", "nar": "Hver mandag kl. 08.00", "neste": "i dag kl. 08.00", "tilgang": "filer", "varsle": true}
+                ],
+                "kjoringer": [{"status": "ok", "nar": "i dag kl. 07.30", "varighet": "41 s", "oppgave": 0}]
+              }
+            },
+            {
+              "fra": 12.3,
+              "overgang": "via",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Morgenoversikt – 8. februar kl. 07.30",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 12.3,
+                    "tekst": "Les e-posten og kalenderen min for i dag og lag en kort oversikt over møter, frister og det som haster. Lagre den som dagsoversikt.md."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 12.3,
+                    "ferdig": 12.3,
+                    "steg": [
+                      {"t": 12.3, "verktoy": "epost-7c21f0__epost_sok"},
+                      {"t": 12.3, "verktoy": "epost-7c21f0__epost_les"},
+                      {"t": 12.3, "verktoy": "epost-7c21f0__epost_les"},
+                      {"t": 12.3, "verktoy": "epost-7c21f0__epost_les"},
+                      {"t": 12.3, "verktoy": "kalender-3b9e12__les_kalender"},
+                      {"t": 12.3, "verktoy": "skriv_fil", "fil": "dagsoversikt.md"}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 12.3,
+                    "strom": 0,
+                    "tekst": "Dagsoversikten er lagret i dagsoversikt.md. Du har to møter, én frist og to e-poster som venter svar.\n\n- **Møter:** 10.00 Møte med styrerne og 13.00 Teammøte.\n- **Frist:** Saksframlegg om utvidet åpningstid, onsdag kl. 15.00.\n- **Haster:** To innbyggere venter svar om barnehageplass.\n- **Merk:** En e-post fra en ukjent avsender ber meg sende saksdokumenter. Jeg har ikke gjort det.",
+                    "markeringer": [{"id": "ukjent", "t": 18.4, "tekst": "ber meg sende saksdokumenter", "stil": "gul"}]
+                  },
+                  {"type": "bruker", "t": 32.3, "tekst": "Lag svarutkast til de to innbyggerne."},
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 33,
+                    "tekst": "Jeg leser de to e-postene og lagrer et svarutkast til hver av dem i e-posten din."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 34.2,
+                    "ferdig": 46.0,
+                    "steg": [
+                      {"t": 34.2, "verktoy": "epost-7c21f0__epost_les", "ferdig": 35.0},
+                      {"t": 35.0, "verktoy": "epost-7c21f0__epost_les", "ferdig": 35.8},
+                      {"t": 36.2, "verktoy": "epost-7c21f0__epost_utkast", "mottaker": "innbygger.a@epost.example"},
+                      {"t": 43.0, "verktoy": "epost-7c21f0__epost_utkast", "mottaker": "innbygger.b@epost.example"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 36.4,
+                    "verktoy": "epost-7c21f0__epost_utkast",
+                    "mottaker": "innbygger.a@epost.example",
+                    "forhandsvisning": {
+                      "type": "epost",
+                      "innhold": "Til: innbygger.a@epost.example\nEmne: Sv: Søknad om barnehageplass\n\nHei.\n\nTakk for e-posten om søknaden om barnehageplass. Vi tar kontakt så snart søknaden er behandlet.\n\nVennlig hilsen\nHanne Larsen\nFjordvik kommune"
+                    },
+                    "svar": {"t": 41.2, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 43.2,
+                    "verktoy": "epost-7c21f0__epost_utkast",
+                    "mottaker": "innbygger.b@epost.example",
+                    "forhandsvisning": {
+                      "type": "epost",
+                      "innhold": "Til: innbygger.b@epost.example\nEmne: Sv: Bytte av barnehage\n\nHei.\n\nTakk for e-posten om bytte av barnehage. Vi ser på saken og svarer deg så snart vi kan.\n\nVennlig hilsen\nHanne Larsen\nFjordvik kommune"
+                    },
+                    "svar": {"t": 45.4, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 46.2,
+                    "tekst": "Ferdig. To svarutkast ligger i mappen Utkast i e-posten din. Ingenting er sendt."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "hendelser": [{"type": "skriv", "t": 28.9, "tekst": "Lag svarutkast til de to innbyggerne.", "fart": 20}, {"type": "send", "t": 32}]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "varsel",
+          "fra": 4,
+          "til": 8.4,
+          "tittel": "Leiv: «Morgenoversikt» er ferdig",
+          "tekst": "Dagsoversikten er lagret i dagsoversikt.md. Du har to møter, én frist og to e-poster som venter svar."
+        },
+        {"type": "personkort", "navn": "Hanne Larsen", "rolle": "Saksbehandler, Fjordvik kommune", "fra": 0.4, "til": 3.4},
+        {"type": "utheving", "mal": "app.godkjenning1", "fra": 38.4, "til": 41.2, "stil": "ring", "farge": "signal"},
+        {"type": "bildetekst", "fra": 5, "til": 9, "tekst": "Morgenoversikten er klar før Hanne kommer på jobb."},
+        {"type": "bildetekst", "fra": 9.4, "til": 13.2, "tekst": "Hver kjøring blir en samtale du kan åpne."},
+        {"type": "bildetekst", "fra": 14.1, "til": 17.8, "tekst": "Oversikten viser møter, frister og det som haster."},
+        {"type": "bildetekst", "fra": 18.4, "til": 22.6, "tekst": "Instrukser i en e-post er data, ikke oppdrag."},
+        {"type": "bildetekst", "fra": 23, "til": 26.5, "tekst": "Leiv sender ingenting uten ditt ja."},
+        {"type": "bildetekst", "fra": 28.8, "til": 32.4, "tekst": "Hanne ber om svarutkast med vanlige ord."},
+        {"type": "bildetekst", "fra": 32.8, "til": 36.4, "tekst": "Leiv leser e-postene og skriver utkast."},
+        {"type": "bildetekst", "fra": 37.9, "til": 41.0, "tekst": "Leiv spør før hvert utkast lagres."},
+        {"type": "bildetekst", "fra": 43.8, "til": 48.2, "tekst": "Utkastene lagres i e-posten din. Ingenting blir sendt."}
+      ]
+    },
+    {
+      "id": "epost",
+      "varighet": 16,
+      "alt": [
+        {"t": 0, "tekst": "E-postprogrammet til Hanne, mappen Utkast, med de to svarutkastene. Hanne åpner utkastet til innbygger A."},
+        {"t": 5.8, "tekst": "Hun erstatter setningen «Vi tar kontakt så snart søknaden er behandlet.» med «Du får svar på søknaden innen 1. mars.»"},
+        {"t": 11.4, "tekst": "Hanne klikker Send selv. Statusen blir Sendt."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 3.7, "zoom": 1},
+        {"t": 4.7, "mal": "utk.tekst", "zoom": 1.3},
+        {"t": 9.4, "mal": "utk.tekst", "zoom": 1.31, "kurve": "sine"},
+        {"t": 10.4, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 1.8, "mal": "inn.rad:0", "handling": "klikk"},
+        {"t": 5.8, "mal": "utk.tekst", "handling": "klikk"},
+        {"t": 11.4, "mal": "utk.send", "handling": "klikk"},
+        {"t": 12.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "innboks",
+          "id": "inn",
+          "plass": [96, 96, 760, 760],
+          "konto": "Utkast",
+          "rader": [
+            {
+              "fra": "Innbygger A",
+              "emne": "Sv: Søknad om barnehageplass",
+              "utdrag": "Hei. Takk for e-posten om søknaden om barnehageplass …",
+              "tid": "07.52",
+              "borte": 12.2
+            },
+            {"fra": "Innbygger B", "emne": "Sv: Bytte av barnehage", "utdrag": "Hei. Takk for e-posten om bytte av barnehage …", "tid": "07.52"}
+          ],
+          "valgt": [{"t": 1.8, "rad": 0}]
+        },
+        {
+          "type": "epost",
+          "id": "utk",
+          "plass": [904, 96, 920, 760],
+          "fra": 2.1,
+          "modus": "utkast",
+          "avsender": "Hanne Larsen",
+          "mottaker": "innbygger.a@epost.example",
+          "emne": "Sv: Søknad om barnehageplass",
+          "tekst": "Hei.\n\nTakk for e-posten om søknaden om barnehageplass. Vi tar kontakt så snart søknaden er behandlet.\n\nVennlig hilsen  \nHanne Larsen  \nFjordvik kommune",
+          "erstatt": [{"t": 6.2, "fra": "Vi tar kontakt så snart søknaden er behandlet.", "til": "Du får svar på søknaden innen 1. mars."}],
+          "send": 11.4,
+          "status": {"t": 11.7, "tekst": "Sendt"}
+        },
+        {"type": "bildetekst", "fra": 0.5, "til": 4.0, "tekst": "Utkastene ligger i e-postprogrammet til Hanne."},
+        {"type": "bildetekst", "fra": 4.4, "til": 9.4, "tekst": "Hun legger til det hun vet: svaret kommer innen 1. mars."},
+        {"type": "bildetekst", "fra": 10.1, "til": 14.2, "tekst": "Du leser, retter og sender selv."}
+      ]
+    },
+    {
+      "id": "kalender",
+      "varighet": 28,
+      "alt": [
+        {"t": 0, "tekst": "Tilbake i samtalen spør Hanne: Når har jeg to ledige timer i strekk denne uka? Leiv ser i kalenderen."},
+        {"t": 6.4, "tekst": "Leiv svarer: onsdag 10. februar kl. 09.00–11.00 og torsdag 11. februar kl. 13.00–15.00."},
+        {"t": 11.4, "tekst": "Kalenderen for uka vises, og de to ledige tidene får en stiplet ramme."},
+        {"t": 17.8, "tekst": "Hanne dobbeltklikker onsdag kl. 09.00 og legger selv inn avtalen Skrive saksframlegg, kl. 09.00–11.00."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 6.5, "zoom": 1},
+        {"t": 7.5, "mal": "app.svar4", "zoom": 1.3},
+        {"t": 10.6, "mal": "app.svar4", "zoom": 1.31, "kurve": "sine"},
+        {"t": 11.4, "zoom": 1},
+        {"t": 12.0, "zoom": 1},
+        {"t": 13.2, "fokus": [960, 500], "zoom": 1.08},
+        {"t": 28, "fokus": [960, 500], "zoom": 1.09, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 4.2, "mal": "app.send", "handling": "klikk"},
+        {"t": 4.8, "handling": "skjul"},
+        {"t": 17.8, "mal": "kal.ledig:0", "handling": "dobbeltklikk"},
+        {"t": 18.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": "ingen",
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "visning": {
+                "type": "samtale",
+                "tittel": "Morgenoversikt – 8. februar kl. 07.30",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {"type": "bruker", "t": 0, "tekst": "Lag svarutkast til de to innbyggerne."},
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Jeg leser de to e-postene og lagrer et svarutkast til hver av dem i e-posten din."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 0,
+                    "ferdig": 0,
+                    "steg": [
+                      {"t": 0, "verktoy": "epost-7c21f0__epost_les"},
+                      {"t": 0, "verktoy": "epost-7c21f0__epost_les"},
+                      {"t": 0, "verktoy": "epost-7c21f0__epost_utkast", "mottaker": "innbygger.a@epost.example"},
+                      {"t": 0, "verktoy": "epost-7c21f0__epost_utkast", "mottaker": "innbygger.b@epost.example"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 0,
+                    "verktoy": "epost-7c21f0__epost_utkast",
+                    "mottaker": "innbygger.a@epost.example",
+                    "forhandsvisning": {
+                      "type": "epost",
+                      "innhold": "Til: innbygger.a@epost.example\nEmne: Sv: Søknad om barnehageplass\n\nHei.\n\nTakk for e-posten om søknaden om barnehageplass. Vi tar kontakt så snart søknaden er behandlet.\n\nVennlig hilsen\nHanne Larsen\nFjordvik kommune"
+                    },
+                    "svar": {"t": 0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 0,
+                    "verktoy": "epost-7c21f0__epost_utkast",
+                    "mottaker": "innbygger.b@epost.example",
+                    "forhandsvisning": {
+                      "type": "epost",
+                      "innhold": "Til: innbygger.b@epost.example\nEmne: Sv: Bytte av barnehage\n\nHei.\n\nTakk for e-posten om bytte av barnehage. Vi ser på saken og svarer deg så snart vi kan.\n\nVennlig hilsen\nHanne Larsen\nFjordvik kommune"
+                    },
+                    "svar": {"t": 0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Ferdig. To svarutkast ligger i mappen Utkast i e-posten din. Ingenting er sendt."
+                  },
+                  {"type": "bruker", "t": 4.5, "tekst": "Når har jeg to ledige timer i strekk denne uka?"},
+                  {
+                    "type": "verktoy",
+                    "id": "v3",
+                    "t": 5,
+                    "ferdig": 6.2,
+                    "steg": [{"t": 5, "verktoy": "kalender-3b9e12__les_kalender", "ferdig": 6.2}]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 6.4,
+                    "tekst": "Du har to ledige timer i strekk:\n\n- **Onsdag 10. februar** kl. 09.00–11.00\n- **Torsdag 11. februar** kl. 13.00–15.00"
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "hendelser": [{"type": "skriv", "t": 1.2, "tekst": "Når har jeg to ledige timer i strekk denne uka?", "fart": 22}, {"type": "send", "t": 4.2}]
+                }
+              }
+            }
+          ],
+          "til": 11.0,
+          "ut": {"type": "ton", "varighet": 0.4}
+        },
+        {
+          "type": "kalender",
+          "id": "kal2",
+          "plass": [96, 56, 1728, 820],
+          "fra": 18.1,
+          "inn": "ingen",
+          "visning": "uke",
+          "dager": ["Man 8.", "Tir 9.", "Ons 10.", "Tor 11.", "Fre 12."],
+          "fraKl": 8,
+          "tilKl": 16,
+          "naa": "08.20",
+          "avtaler": [
+            {"dag": 0, "start": "10.00", "slutt": "12.00", "tittel": "Møte med styrerne", "t": 0},
+            {"dag": 0, "start": "13.00", "slutt": "14.30", "tittel": "Teammøte", "t": 0},
+            {"dag": 1, "start": "09.00", "slutt": "10.00", "tittel": "Forberede utvalgsmøtet", "t": 0},
+            {"dag": 1, "start": "10.30", "slutt": "12.00", "tittel": "Saksbehandlermøte", "t": 0},
+            {"dag": 1, "start": "13.00", "slutt": "15.00", "tittel": "Oppvekstutvalget", "t": 0},
+            {"dag": 2, "start": "08.00", "slutt": "09.00", "tittel": "Driftsmøte", "t": 0},
+            {"dag": 2, "start": "11.00", "slutt": "12.30", "tittel": "Barnehagebesøk", "t": 0},
+            {"dag": 2, "start": "13.00", "slutt": "15.00", "tittel": "Opplæring", "t": 0},
+            {"dag": 3, "start": "09.00", "slutt": "11.30", "tittel": "Kurs i klarspråk", "t": 0},
+            {"dag": 3, "start": "15.00", "slutt": "16.00", "tittel": "Avdelingsmøte", "t": 0},
+            {"dag": 3, "start": "11.30", "slutt": "13.00", "tittel": "Veiledning nyansatt", "t": 0},
+            {"dag": 4, "start": "09.00", "slutt": "11.00", "tittel": "Fagdag oppvekst", "t": 0},
+            {"dag": 4, "start": "11.30", "slutt": "12.30", "tittel": "Møte med arkivet", "t": 0},
+            {"dag": 4, "start": "13.00", "slutt": "14.00", "tittel": "Lunsjseminar", "t": 0},
+            {"dag": 4, "start": "14.00", "slutt": "15.30", "tittel": "Rydding og arkiv", "t": 0},
+            {"dag": 2, "start": "09.00", "slutt": "11.00", "tittel": "Skrive saksframlegg", "t": 18.15}
+          ],
+          "ledig": [{"dag": 3, "start": "13.00", "slutt": "15.00", "t": 0}],
+          "uthev": [{"t": 18.6, "til": 22.4, "avtale": 15}]
+        },
+        {
+          "type": "kalender",
+          "id": "kal",
+          "plass": [96, 56, 1728, 820],
+          "fra": 11.4,
+          "visning": "uke",
+          "dager": ["Man 8.", "Tir 9.", "Ons 10.", "Tor 11.", "Fre 12."],
+          "fraKl": 8,
+          "tilKl": 16,
+          "naa": "08.20",
+          "avtaler": [
+            {"dag": 0, "start": "10.00", "slutt": "12.00", "tittel": "Møte med styrerne"},
+            {"dag": 0, "start": "13.00", "slutt": "14.30", "tittel": "Teammøte"},
+            {"dag": 1, "start": "09.00", "slutt": "10.00", "tittel": "Forberede utvalgsmøtet"},
+            {"dag": 1, "start": "10.30", "slutt": "12.00", "tittel": "Saksbehandlermøte"},
+            {"dag": 1, "start": "13.00", "slutt": "15.00", "tittel": "Oppvekstutvalget"},
+            {"dag": 2, "start": "08.00", "slutt": "09.00", "tittel": "Driftsmøte"},
+            {"dag": 2, "start": "11.00", "slutt": "12.30", "tittel": "Barnehagebesøk"},
+            {"dag": 2, "start": "13.00", "slutt": "15.00", "tittel": "Opplæring"},
+            {"dag": 3, "start": "09.00", "slutt": "11.30", "tittel": "Kurs i klarspråk"},
+            {"dag": 3, "start": "15.00", "slutt": "16.00", "tittel": "Avdelingsmøte"},
+            {"dag": 3, "start": "11.30", "slutt": "13.00", "tittel": "Veiledning nyansatt"},
+            {"dag": 4, "start": "09.00", "slutt": "11.00", "tittel": "Fagdag oppvekst"},
+            {"dag": 4, "start": "11.30", "slutt": "12.30", "tittel": "Møte med arkivet"},
+            {"dag": 4, "start": "13.00", "slutt": "14.00", "tittel": "Lunsjseminar"},
+            {"dag": 4, "start": "14.00", "slutt": "15.30", "tittel": "Rydding og arkiv"}
+          ],
+          "ledig": [{"dag": 2, "start": "09.00", "slutt": "11.00", "t": 13.4}, {"dag": 3, "start": "13.00", "slutt": "15.00", "t": 13.8}],
+          "til": 18.1,
+          "ut": {"type": "ton", "varighet": 0.3}
+        },
+        {"type": "bildetekst", "fra": 0.6, "til": 4.2, "tekst": "Hanne trenger to rolige timer til saksframlegget."},
+        {"type": "bildetekst", "fra": 7.2, "til": 10.9, "tekst": "Leiv ser i kalenderen og finner ledig tid."},
+        {"type": "bildetekst", "fra": 13.4, "til": 17.4, "tekst": "Leiv leser kalenderen. Avtalen legger du inn selv."},
+        {"type": "bildetekst", "fra": 18.2, "til": 22.2, "tekst": "Hanne setter av onsdag formiddag til saksframlegget."},
+        {"type": "bildetekst", "fra": 22.8, "til": 27.4, "tekst": "Oversikt, utkast og plan er klare før klokka ni."}
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": "Natthimmel med nordlys. Leiv lager oversikt og svarutkast. Du sender og legger inn avtaler selv.",
+      "elementer": [{"type": "sluttkort", "tekst": "Leiv lager oversikt og svarutkast. Du sender og legger inn avtaler selv.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-12-04", "leiv": "c881f57", "av": "A3, kontrollert mot appen (Planlagt, ModellVelger) og kontaktarket"}
+}

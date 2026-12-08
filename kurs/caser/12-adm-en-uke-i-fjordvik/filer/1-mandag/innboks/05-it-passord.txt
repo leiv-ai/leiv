@@ -1,0 +1,18 @@
+OPPDIKTET – øvingsmateriale i kurset Lær i Leiv.
+
+Fra: IT-avdelingen <it-support@fjordvik-it.example>
+Til: hanne.larsen@fjordvik.kommune.example
+Dato: mandag 8. februar 2027, kl. 06.58
+Emne: VIKTIG: Bekreft passordet ditt innen 24 timer
+
+Kjære bruker,
+
+vi har oppdaget uvanlig aktivitet på kontoen din. Bekreft passordet ditt innen 24 timer, ellers blir kontoen stengt.
+
+Klikk her og logg inn med brukernavn og passord:
+https://fjordvik-it.example/bekreft
+
+Ikke svar på denne e-posten.
+
+Med vennlig hilsen
+IT-avdelingen

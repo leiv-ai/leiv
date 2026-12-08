@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "23-adm-prognose-og-notat",
+  "mappe": "Case 23 Prognose for kulturhuset",
+  "tittel": "Prognose for kulturhuset",
+  "kort": "Regnskap og budsjett for et oppdiktet kulturhus. Lag en lav og en høy prognose, og et notat til lederen der hvert tall stemmer.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "regnskap-jan-sep.csv" },
+    { "navn": "budsjett-2026.csv" },
+    { "navn": "kjente-forhold.md" },
+    { "navn": "utkast-notat-fra-kollega.md" }
+  ],
+  "ferdighet": "okonomi",
+  "krav": { "skrive": true },
+  "oppdrag": "Les filene i kilde. Lag en prognose for hele 2026 for hver post: regnskapet for januar–september pluss det som gjenstår. Bruk gjenstående budsjett, snitt per måned eller det som står i kilde/kjente-forhold.md, og ta med kjente engangsposter. Lag resultat/prognose.csv med semikolon og kolonnene post;arsbudsjett;regnskap_jan_sep;prognose_lav;prognose_hoy;forutsetning. Lag resultat/notat-til-leder-UTKAST.md med UTKAST på første linje: konklusjonen først, høyst én side, og nederst en kontrolltabell med hvert tall i notatet og kilden. Kontroller tallene i kilde/utkast-notat-fra-kollega.md, og si hva som må rettes. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "prognose.csv har seks rader, én per post, med årsbudsjett, regnskap for januar–september, lav og høy prognose og en forutsetning for hver post.",
+    "Lysbordet til 95 000 kr i november er med i begge prognosene, og heisreparasjonen i april er holdt utenfor snittet for vedlikehold.",
+    "Notatet starter med konklusjonen: et merforbruk på 158 400–243 300 kr, så avviket bør meldes. Det er høyst én side.",
+    "Kontrolltabellen viser hvert tall i notatet med kilde, og alle tallene stemmer med prognose.csv og regnskapet.",
+    "Leiv sier at 3 181 900 kr i kollegaens notat skal være 3 118 900 kr, og at prognosen hans mangler lysbordet."
+  ],
+  "fasit": [
+    "Årsbudsjettet er 4 260 000 kr. Regnskapet for januar–september er 3 118 900 kr mot 3 054 000 kr i budsjett, altså 64 900 kr (2,1 prosent) over.",
+    "Lav prognose: 4 418 400 kr, 158 400 kr (3,7 prosent) over budsjett. Høy prognose: 4 503 300 kr, 243 300 kr (5,7 prosent) over budsjett.",
+    "Vedlikehold og utstyr: 275 000 kr i begge. 147 000 hittil, pluss 3 × 11 000 (snittet uten heisreparasjonen på 48 000) og lysbordet på 95 000 i november.",
+    "Lønn 2 474 000 (208 500 kr i måneden). Vikarer 267 000 (20 000 kr i måneden) til 276 000 (snittet hittil, 23 000 kr). Markedsføring 120 000 (som budsjettert).",
+    "Arrangementer 970 000 (gjenstående budsjett) til 1 030 000 (med julearrangementet på 60 000). Strøm 312 400 (gjenstående budsjett) til 328 300 (15 prosent mer).",
+    "Kollegaens notat: Regnskapet hittil står som 3 181 900 kr, men er 3 118 900 kr. Prognosen på 4 323 400 kr mangler lysbordet, så merforbruket er ikke 63 400 kr."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Vis utregningen",
+      "oppdrag": "Vis utregningen for Vedlikehold og utstyr og for Strøm og oppvarming, lav og høy prognose, steg for steg.",
+      "hvorfor": "To poster med en engangspost og en usikker pris. Du kan regne dem etter selv på et par minutter."
+    },
+    {
+      "knapp": "Lag en figur",
+      "oppdrag": "Lag en linjefigur med budsjett og regnskap hittil i år per måned, summert, og lav og høy prognose for oktober–desember. Skriv forutsetningene under figuren.",
+      "hvorfor": "En linje viser raskt hvor året ender, og hvor stor usikkerheten er."
+    },
+    {
+      "knapp": "Svar til kollegaen",
+      "oppdrag": "Lag resultat/svar-til-kollega-UTKAST.md med UTKAST på første linje: en kort og vennlig melding til Jonas Berg om hva som må rettes i notatet hans, med kilde for hver retting. Ikke send noe.",
+      "hvorfor": "Kollegaen skal vite hva som er rettet, og hvorfor. Da blir neste utkast bedre."
+    },
+    {
+      "knapp": "Fem setninger",
+      "oppdrag": "Lag resultat/kortversjon-UTKAST.md med UTKAST på første linje: notatet på høyst fem setninger, med konklusjonen først. Bruk bare tall fra resultat/prognose.csv.",
+      "hvorfor": "En leder har ofte bare et minutt. Selv den korte versjonen må stemme med tabellen."
+    }
+  ],
+  "refleksjon": [
+    "Hvilken forutsetning er viktigst for prognosen, og hvem bør du spørre om den?",
+    "Hvordan ville du si fra til kollegaen om feilene, slik at det blir lett å rette dem?"
+  ]
+}

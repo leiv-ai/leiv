@@ -1,0 +1,865 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "02-legg-ved",
+  "tittel": "Legg ved en fil",
+  "beskrivelse": "Dra en fil inn i Leiv eller velg den med @, be om rad og kolonne, og se hvor vedlegget havner.",
+  "varighet": 85,
+  "fiktiv": true,
+  "plakat": 5.1,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Dra og slipp",
+      "stillbilde": 20.2
+    },
+    {
+      "start": 30,
+      "tittel": "Spør om filen",
+      "stillbilde": 39.2
+    },
+    {
+      "start": 56,
+      "tittel": "Med @",
+      "stillbilde": 60.0
+    },
+    {
+      "start": 68,
+      "tittel": "Mappen vedlegg",
+      "stillbilde": 76.6
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen Legg ved en fil.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Legg ved en fil",
+          "undertittel": "Dra den inn, eller skriv @."
+        }
+      ]
+    },
+    {
+      "id": "app1",
+      "varighet": 36.4,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatima Ali, økonomirådgiver i Fjordvik kommune, har Leiv åpen med Claude Sonnet 5.5. Kulturbudsjettet går over, og hun vil vite hvor."
+        },
+        {
+          "t": 6.1,
+          "tekst": "Et filvindu viser mappen Nedlastinger med driftsbudsjett-kultur.csv og en lønnsslipp."
+        },
+        {
+          "t": 8.8,
+          "tekst": "Fatima drar CSV-filen inn i Leiv, og filvinduet toner ut. Leiv viser «Slipp for å legge ved» og «Sendes til Anthropic»."
+        },
+        {
+          "t": 16.6,
+          "tekst": "Hun slipper filen. Den står som en brikke over skrivefeltet."
+        },
+        {
+          "t": 24.6,
+          "tekst": "Fatima skriver: «Hvilke tre poster har størst avvik? Oppgi rad og kolonne.» Hun sender."
+        },
+        {
+          "t": 29.6,
+          "tekst": "Leiv svarer med en tabell: husleie, strøm og vikarer i kulturskolen, med budsjett, regnskap, avvik og rad."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 11.0,
+          "zoom": 1
+        },
+        {
+          "t": 12.2,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 36.4,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 8.0,
+          "punkt": [
+            420,
+            650
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 8.8,
+          "mal": "nedlast.fil:driftsbudsjett-kultur.csv",
+          "handling": "grip",
+          "objekt": {
+            "fil": "driftsbudsjett-kultur.csv"
+          }
+        },
+        {
+          "t": 10.4,
+          "punkt": [
+            1129,
+            380
+          ]
+        },
+        {
+          "t": 16.6,
+          "punkt": [
+            1131,
+            383
+          ],
+          "handling": "slipp"
+        },
+        {
+          "t": 17.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.04,
+          "plass": [
+            320,
+            192,
+            1280,
+            704
+          ],
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og …",
+                "t": 28.9
+              },
+              {
+                "tittel": "Månedsrapport for oktober"
+              },
+              {
+                "tittel": "Spørsmål om momskompensasjon"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "slippsone",
+                      "t": 9.8,
+                      "til": 16.7
+                    },
+                    {
+                      "type": "vedlegg",
+                      "t": 16.8,
+                      "fil": "driftsbudsjett-kultur.csv"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 24.6,
+                      "tekst": "Hvilke tre poster har størst avvik? Oppgi rad og kolonne.",
+                      "fart": 22
+                    },
+                    {
+                      "type": "send",
+                      "t": 28.6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 28.9,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og …",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 28.9,
+                    "tekst": "Hvilke tre poster har størst avvik? Oppgi rad og kolonne.",
+                    "vedlegg": [
+                      "driftsbudsjett-kultur.csv"
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 29.6,
+                    "tekst": "Jeg har gått gjennom **driftsbudsjett-kultur.csv**. Tallene står i kolonne B (Budsjett) og C (Regnskap).\n\n| Post | Budsjett | Regnskap | Avvik | Rad |\n|---|---|---|---|---|\n| Husleie | 1 200 000 | 1 318 400 | +118 400 | 7 |\n| Strøm | 310 000 | 384 900 | +74 900 | 9 |\n| Vikarer kulturskolen | 240 000 | 296 500 | +56 500 | 12 |"
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv"
+                }
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 5.0,
+              "plass": [
+                160,
+                28,
+                1600,
+                880
+              ],
+              "varighet": 0.8
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "nedlast",
+          "plass": [
+            96,
+            472,
+            400,
+            232
+          ],
+          "fra": 6.6,
+          "til": 10.9,
+          "ut": {
+            "type": "ton",
+            "varighet": 0.3
+          },
+          "sti": "~/Nedlastinger",
+          "filer": [
+            {
+              "navn": "driftsbudsjett-kultur.csv",
+              "storrelse": "4 kB"
+            },
+            {
+              "navn": "lønnsslipp-november.pdf",
+              "storrelse": "96 kB"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "utheving",
+          "mal": "app.brikke:0",
+          "fra": 17.6,
+          "til": 22.4,
+          "stil": "ring",
+          "pad": 6
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar1.tabell.kolonne:4",
+          "fra": 31.8,
+          "til": 35.6,
+          "stil": "ring",
+          "pad": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.2,
+          "til": 4.9,
+          "tekst": "Fatima må finne ut hvor kulturbudsjettet sprekker."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.2,
+          "til": 10.6,
+          "tekst": "Dra filen rett inn i Leiv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.6,
+          "til": 16.4,
+          "tekst": "Med en skymodell sendes innholdet til leverandøren."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 17.8,
+          "til": 22.4,
+          "tekst": "Filen blir en brikke og følger med neste melding."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 24.8,
+          "til": 29.4,
+          "tekst": "Be om rad og kolonne. Da kan du sjekke selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 31.8,
+          "til": 35.4,
+          "tekst": "Tabellen viser raden for hvert tall."
+        }
+      ]
+    },
+    {
+      "id": "sjekk",
+      "varighet": 13.6,
+      "alt": "Regnearket driftsbudsjett-kultur.csv. Rad 7, husleie, er markert. Fatima regner ut C7 minus B7 i D7 og får 118 400, det samme som Leiv oppga.",
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1.3,
+          "fokus": [
+            960,
+            415
+          ]
+        },
+        {
+          "t": 13.6,
+          "zoom": 1.3,
+          "fokus": [
+            960,
+            415
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 6.4,
+          "punkt": [
+            1150,
+            470
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 7.2,
+          "mal": "ark.celle:D7",
+          "handling": "klikk"
+        },
+        {
+          "t": 8.0,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [
+            340,
+            50,
+            1240,
+            620
+          ],
+          "filnavn": "driftsbudsjett-kultur.csv",
+          "kolonner": [
+            "Post",
+            "Budsjett",
+            "Regnskap",
+            "Kontroll"
+          ],
+          "format": [
+            "tekst",
+            "tall",
+            "tall",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rader": [
+            [
+              "Lønn faste stillinger",
+              4850000,
+              4861200,
+              null
+            ],
+            [
+              "Sosiale utgifter",
+              1310000,
+              1314800,
+              null
+            ],
+            [
+              "Kontorrekvisita",
+              45000,
+              41200,
+              null
+            ],
+            [
+              "Inventar og utstyr",
+              180000,
+              176900,
+              null
+            ],
+            [
+              "Bøker og medier",
+              260000,
+              255300,
+              null
+            ],
+            [
+              "Husleie",
+              1200000,
+              1318400,
+              null
+            ],
+            [
+              "Renhold",
+              220000,
+              228100,
+              null
+            ],
+            [
+              "Strøm",
+              310000,
+              384900,
+              null
+            ],
+            [
+              "Reiser og kurs",
+              90000,
+              83400,
+              null
+            ],
+            [
+              "Arrangementer",
+              450000,
+              461700,
+              null
+            ],
+            [
+              "Vikarer kulturskolen",
+              240000,
+              296500,
+              null
+            ],
+            [
+              "Tilskudd til lag",
+              600000,
+              600000,
+              null
+            ]
+          ],
+          "statuslinje": "12 poster",
+          "uthev": [
+            {
+              "t": 2.4,
+              "til": 7.6,
+              "omrade": "A7:C7",
+              "stil": "ring"
+            }
+          ],
+          "formler": [
+            {
+              "t": 7.75,
+              "celle": "D7",
+              "tekst": "=C7-B7",
+              "resultat": 118400,
+              "fart": 8
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Kontrollert",
+          "plass": [
+            1192,
+            468,
+            350,
+            86
+          ],
+          "farge": "ok",
+          "fra": 9.2
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.6,
+          "til": 6.2,
+          "tekst": "Fatima sjekker rad 7 i filen selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.0,
+          "til": 12.4,
+          "tekst": "Avviket stemmer med svaret fra Leiv."
+        }
+      ]
+    },
+    {
+      "id": "app2",
+      "varighet": 12.4,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tilbake i samtalen. Fatima skriver «@bud», og listen viser driftsbudsjett-kultur.csv i mappen vedlegg og budsjettnotat-2026.docx. Hun velger notatet."
+        },
+        {
+          "t": 6.4,
+          "tekst": "Hun spør: «Står avvikene forklart i notatet?» Leiv svarer at notatet forklarer husleien og strømmen, men ikke vikarene i kulturskolen."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            618
+          ]
+        },
+        {
+          "t": 6.5,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            618
+          ]
+        },
+        {
+          "t": 7.7,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            589
+          ]
+        },
+        {
+          "t": 12.4,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            589
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 4.0,
+          "punkt": [
+            1450,
+            560
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 4.9,
+          "mal": "app.filvelger.fil:1",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.3,
+          "plass": [
+            160,
+            28,
+            1600,
+            880
+          ],
+          "inn": "ingen",
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og …"
+              },
+              {
+                "tittel": "Månedsrapport for oktober"
+              },
+              {
+                "tittel": "Spørsmål om momskompensasjon"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og …",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Hvilke tre poster har størst avvik? Oppgi rad og kolonne.",
+                    "vedlegg": [
+                      "driftsbudsjett-kultur.csv"
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Jeg har gått gjennom **driftsbudsjett-kultur.csv**. Tallene står i kolonne B (Budsjett) og C (Regnskap).\n\n| Post | Budsjett | Regnskap | Avvik | Rad |\n|---|---|---|---|---|\n| Husleie | 1 200 000 | 1 318 400 | +118 400 | 7 |\n| Strøm | 310 000 | 384 900 | +74 900 | 9 |\n| Vikarer kulturskolen | 240 000 | 296 500 | +56 500 | 12 |"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 6.7,
+                    "tekst": "Står avvikene forklart i notatet?",
+                    "vedlegg": [
+                      "budsjettnotat-2026.docx"
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 7.4,
+                    "strom": 12,
+                    "tekst": "Notatet forklarer husleien og strømmen. Vikarer i kulturskolen er ikke nevnt."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.8,
+                      "tekst": "Står avvikene forklart i @bud",
+                      "fart": 20
+                    },
+                    {
+                      "type": "filvelger",
+                      "t": 3.5,
+                      "til": 5.1,
+                      "filer": [
+                        "vedlegg/driftsbudsjett-kultur.csv",
+                        "budsjettnotat-2026.docx"
+                      ],
+                      "valgt": 1
+                    },
+                    {
+                      "type": "vedlegg",
+                      "t": 5.1,
+                      "fil": "budsjettnotat-2026.docx"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 5.4,
+                      "tekst": "notatet?",
+                      "fart": 20
+                    },
+                    {
+                      "type": "send",
+                      "t": 6.4
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.0,
+          "til": 6.6,
+          "tekst": "Ligger filen allerede i mappen? Skriv @ og velg den."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 8.0,
+          "til": 12.2,
+          "tekst": "Nå vet Fatima hva hun må spørre kulturskolen om."
+        }
+      ]
+    },
+    {
+      "id": "vedlegg",
+      "varighet": 11.0,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Filvinduet viser arbeidsmappen Leiv. En ny mappe, vedlegg, dukker opp øverst."
+        },
+        {
+          "t": 5.3,
+          "tekst": "Filvinduet glir til venstre, og et nytt vindu viser innholdet i vedlegg: en kopi av driftsbudsjett-kultur.csv. Originalen ligger fortsatt i Nedlastinger."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1.25,
+          "fokus": [
+            960,
+            415
+          ]
+        },
+        {
+          "t": 11.0,
+          "zoom": 1.25,
+          "fokus": [
+            960,
+            415
+          ]
+        }
+      ],
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "arbeid",
+          "plass": [
+            640,
+            220,
+            640,
+            400
+          ],
+          "flytt": [
+            {
+              "t": 5.3,
+              "plass": [
+                256,
+                220,
+                640,
+                400
+              ],
+              "varighet": 0.8
+            }
+          ],
+          "sti": "~/Leiv",
+          "filer": [
+            {
+              "navn": "vedlegg/",
+              "t": 1,
+              "ny": true
+            },
+            {
+              "navn": "budsjettnotat-2026.docx",
+              "storrelse": "38 kB"
+            },
+            {
+              "navn": "investeringer-2027.xlsx",
+              "storrelse": "112 kB"
+            },
+            {
+              "navn": "månedsrapport-oktober.md",
+              "storrelse": "6 kB"
+            }
+          ],
+          "uthev": [
+            {
+              "t": 1.6,
+              "til": 10.6,
+              "fil": "vedlegg/"
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "vedleggsmappe",
+          "plass": [
+            1024,
+            220,
+            640,
+            400
+          ],
+          "fra": 6.1,
+          "sti": "~/Leiv/vedlegg",
+          "filer": [
+            {
+              "navn": "driftsbudsjett-kultur.csv",
+              "storrelse": "4 kB"
+            }
+          ]
+        },
+        {
+          "type": "pil",
+          "start": "arbeid.fil:vedlegg/",
+          "mal": "vedleggsmappe.fil:driftsbudsjett-kultur.csv",
+          "fra": 6.7,
+          "til": 10.8,
+          "bue": 0.2
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.4,
+          "til": 5.2,
+          "tekst": "Det du laster opp, havner i mappen vedlegg."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.9,
+          "til": 10.8,
+          "tekst": "Filen kopieres dit. Originalen blir der den var."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.0,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Legg ved det Leiv trenger, ikke mer. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Legg ved det Leiv trenger, ikke mer."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D1a, kontrollert av uavhengig kontrollør"
+  }
+}

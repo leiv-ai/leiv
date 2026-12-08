@@ -1,0 +1,901 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "09-fu-sensorveiledning",
+ "tittel": "Sensorveiledning og tilbakemelding",
+ "beskrivelse": "Lag et utkast til sensorveiledning, rett det selv, og gi formativ tilbakemelding med lokal modell innenfor reglene.",
+ "varighet": 105,
+ "fiktiv": true,
+ "plakat": 4.5,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Kriteriene",
+   "stillbilde": 32.5
+  },
+  {
+   "start": 42,
+   "tittel": "Du bestemmer",
+   "stillbilde": 52.6
+  },
+  {
+   "start": 56,
+   "tittel": "Formativ tilbakemelding",
+   "stillbilde": 74.3
+  },
+  {
+   "start": 76,
+   "tittel": "Grensene",
+   "stillbilde": 90.3
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Sensorveiledning og tilbakemelding. Kriterier, tilbakemelding og grenser.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Sensorveiledning og tilbakemelding",
+     "undertittel": "Kriterier, tilbakemelding og grenser."
+    }
+   ]
+  },
+  {
+   "id": "kriterier",
+   "varighet": 37,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Amir Rahimi, førsteamanuensis, i prosjektet FORV-210 høst 2027 i Leiv. Hjemmeeksamen skal vurderes av to sensorer."
+    },
+    {
+     "t": 9.6,
+     "tekst": "Amir ber om et utkast til sensorveiledning i sensorveiledning-utkast.md, med kriterier knyttet til K1, F1 eller G1, og UTKAST øverst."
+    },
+    {
+     "t": 20.2,
+     "tekst": "Leiv leser emnebeskrivelse.docx og eksamensoppgave.md, og spør: Opprette sensorveiledning-utkast.md?"
+    },
+    {
+     "t": 25.2,
+     "tekst": "Amir trykker Vis. Utkastet har tre kriterier, hvert med læringsutbytte og kjennetegn på sterk og svak besvarelse. Han leser og trykker Tillat."
+    },
+    {
+     "t": 33.2,
+     "tekst": "Leiv svarer at utkastet ligger i sensorveiledning-utkast.md, med UTKAST øverst."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 8.4,
+     "zoom": 1
+    },
+    {
+     "t": 9.6,
+     "mal": "app.prosjekt.ny",
+     "zoom": 1.3
+    },
+    {
+     "t": 19.2,
+     "mal": "app.prosjekt.ny",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 20.4,
+     "zoom": 1
+    },
+    {
+     "t": 23.6,
+     "zoom": 1
+    },
+    {
+     "t": 24.6,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 25.6,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 26.6,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 32.8,
+     "mal": "app.g1",
+     "zoom": 1.32,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 9.6,
+     "mal": "app.prosjekt.ny",
+     "handling": "klikk"
+    },
+    {
+     "t": 10.1,
+     "handling": "skjul"
+    },
+    {
+     "t": 18.4,
+     "mal": "app.prosjekt.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 19.2,
+     "mal": "app.prosjekt.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 19.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 24.55,
+     "mal": "app.g1.vis",
+     "handling": "vis",
+     "forskyvning": [
+      -120,
+      80
+     ]
+    },
+    {
+     "t": 25.2,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 25.7,
+     "handling": "skjul"
+    },
+    {
+     "t": 31.6,
+     "mal": "app.g1.tillat",
+     "handling": "vis",
+     "forskyvning": [
+      140,
+      90
+     ]
+    },
+    {
+     "t": 32.4,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 33.0,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "FORV-210 høst 2027"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag et utkast til sensorveiledning for hjemmeeksamen, og …",
+        "t": 19.5
+       },
+       {
+        "tittel": "Lag en seminarplan for tolv uker ut fra …"
+       },
+       {
+        "tittel": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort …"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:FORV-210 høst 2027",
+       "visning": {
+        "type": "prosjekt",
+        "navn": "FORV-210 høst 2027",
+        "mappe": "~/Undervisning/FORV-210",
+        "instrukser": "Førsteårsstudenter. Bokmål. Oppdiktede caser, ingen ekte personer. Vis til læringsutbyttet (K1, F1, G1) i alt du lager.",
+        "samtaler": [
+         "Lag en seminarplan for tolv uker ut fra …"
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "FORV-210",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 9.9,
+           "tekst": "Lag et utkast til sensorveiledning for hjemmeeksamen, og lagre det i sensorveiledning-utkast.md. Knytt hvert kriterium til K1, F1 eller G1, og beskriv kjennetegn på sterke og svake besvarelser. Skriv UTKAST øverst.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 19.2
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 19.5,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag et utkast til sensorveiledning for hjemmeeksamen, og …",
+        "mappe": "FORV-210",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 19.5,
+          "tekst": "Lag et utkast til sensorveiledning for hjemmeeksamen, og lagre det i sensorveiledning-utkast.md. Knytt hvert kriterium til K1, F1 eller G1, og beskriv kjennetegn på sterke og svake besvarelser. Skriv UTKAST øverst."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 20.2,
+          "tekst": "Jeg leser emnebeskrivelsen og eksamensoppgaven, og lager et utkast."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 21.0,
+          "ferdig": 33.0,
+          "steg": [
+           {
+            "t": 21.0,
+            "verktoy": "les_fil",
+            "fil": "emnebeskrivelse.docx"
+           },
+           {
+            "t": 22.0,
+            "verktoy": "les_fil",
+            "fil": "eksamensoppgave.md"
+           },
+           {
+            "t": 23.2,
+            "verktoy": "skriv_fil",
+            "fil": "sensorveiledning-utkast.md"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 23.4,
+          "verktoy": "skriv_fil",
+          "fil": "sensorveiledning-utkast.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "innhold": "UTKAST\n\n## Sensorveiledning – hjemmeeksamen\n\n| Kriterium | Læringsutbytte | Sterk besvarelse | Svak besvarelse |\n|---|---|---|---|\n| Bruker relevant regelverk | K1 | Viser til riktige regler og forklarer hvorfor de gjelder | Nevner regler uten å knytte dem til casen |\n| Drøfter alternativer | F1 | Veier minst to løsninger mot hverandre | Beskriver én løsning |\n| Drøfter forvaltningens rolle | G1 | Viser god forståelse | Viser lite forståelse |",
+           "apen": 25.2
+          },
+          "svar": {
+           "t": 32.4,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 33.2,
+          "tekst": "Ferdig. Utkastet ligger i **sensorveiledning-utkast.md**, med UTKAST øverst."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "FORV-210"
+        }
+       }
+      }
+     ],
+     "flytt": [
+      {
+       "t": 0,
+       "plass": [
+        400,
+        184,
+        1120,
+        605
+       ],
+       "varighet": 0.05
+      },
+      {
+       "t": 4.3,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Amir Rahimi",
+     "rolle": "Førsteamanuensis, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.3,
+     "tekst": "Hjemmeeksamen i FORV-210 skal vurderes av to sensorer."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.2,
+     "til": 8.6,
+     "tekst": "En god sensorveiledning bidrar til lik vurdering."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.2,
+     "til": 14.9,
+     "tekst": "Be om et utkast der hvert kriterium viser til et mål."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 15.3,
+     "til": 19.0,
+     "tekst": "Be om kjennetegn på sterke og svake besvarelser."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 20.6,
+     "til": 23.6,
+     "tekst": "Leiv leser emnebeskrivelsen og eksamensoppgaven."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 25.7,
+     "til": 29.4,
+     "tekst": "Trykk Vis og se utkastet før det lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 29.8,
+     "til": 32.8,
+     "tekst": "Les utkastet før du trykker Tillat."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 33.2,
+     "til": 36.9,
+     "tekst": "Utkastet lagres som en egen fil, merket UTKAST."
+    }
+   ]
+  },
+  {
+   "id": "bestemmer",
+   "varighet": 14,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "sensorveiledning-utkast.md er åpnet, med stempelet UTKAST. Tabellen har tre kriterier."
+    },
+    {
+     "t": 2.2,
+     "tekst": "Kjennetegnene for G1 markeres fordi de er vage: «Viser god forståelse» og «Viser lite forståelse»."
+    },
+    {
+     "t": 5.2,
+     "tekst": "Amir skriver om kriteriet for G1 selv: «Drøfter hensynet til innbyggerne i casen» og «Nevner ikke innbyggerne»."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "fokus": [
+      960,
+      500
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 14.0,
+     "fokus": [
+      960,
+      500
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "dok",
+     "variant": "notat",
+     "filnavn": "sensorveiledning-utkast.md",
+     "plass": [
+      360,
+      176,
+      1200,
+      560
+     ],
+     "tittel": "Sensorveiledning – hjemmeeksamen",
+     "blokker": [
+      {
+       "type": "tabell",
+       "kolonner": [
+        "Kriterium",
+        "Læringsutbytte",
+        "Sterk besvarelse",
+        "Svak besvarelse"
+       ],
+       "rader": [
+        [
+         "Bruker relevant regelverk",
+         "K1",
+         "Viser til riktige regler og forklarer hvorfor de gjelder",
+         "Nevner regler uten å knytte dem til casen"
+        ],
+        [
+         "Drøfter alternativer",
+         "F1",
+         "Veier minst to løsninger mot hverandre",
+         "Beskriver én løsning"
+        ],
+        [
+         "Drøfter forvaltningens rolle",
+         "G1",
+         "Viser god forståelse",
+         "Viser lite forståelse"
+        ]
+       ]
+      }
+     ],
+     "erstatt": [
+      {
+       "t": 5.4,
+       "fra": "Viser god forståelse",
+       "til": "Drøfter hensynet til innbyggerne i casen",
+       "fart": 26
+      },
+      {
+       "t": 7.8,
+       "fra": "Viser lite forståelse",
+       "til": "Nevner ikke innbyggerne",
+       "fart": 26
+      }
+     ],
+     "markeringer": [
+      {
+       "id": "vag1",
+       "t": 2.2,
+       "tekst": "Viser god forståelse",
+       "stil": "gul"
+      },
+      {
+       "id": "vag2",
+       "t": 2.5,
+       "tekst": "Viser lite forståelse",
+       "stil": "gul"
+      }
+     ]
+    },
+    {
+     "type": "stempel",
+     "tekst": "UTKAST",
+     "mal": "dok.tittel",
+     "fra": 0.8,
+     "farge": "dempet"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.0,
+     "til": 4.8,
+     "tekst": "Kan en sensor se dette i en besvarelse?"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.2,
+     "til": 9.2,
+     "tekst": "Er et kriterium for vagt, skriver du det om."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.6,
+     "til": 13.0,
+     "tekst": "Faglærer og sensor bestemmer kriteriene."
+    }
+   ]
+  },
+  {
+   "id": "lokal",
+   "varighet": 20,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Ny samtale i prosjektet med den lokale modellen Qwen3 8B. Pekeren over modellnavnet viser: Lokal – data forlater ikke maskinen."
+    },
+    {
+     "t": 6.8,
+     "tekst": "Amir legger ved kandidat-104-ovingsoppgave.md med @ og ber om to styrker og to forbedringer under overskriftene Styrker og Forbedringer, med avsnittsnummer og uten karakter."
+    },
+    {
+     "t": 13.9,
+     "tekst": "Leiv svarer ut fra den vedlagte studentteksten. Svaret har overskriftene Styrker og Forbedringer, med to punkter under hver og avsnittsnummer."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.8,
+     "zoom": 1
+    },
+    {
+     "t": 2.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 13.6,
+     "mal": "app.skrivefelt",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 14.8,
+     "zoom": 1
+    },
+    {
+     "t": 15.4,
+     "zoom": 1
+    },
+    {
+     "t": 16.6,
+     "mal": "app.tilbake",
+     "zoom": 1.25
+    },
+    {
+     "t": 20.0,
+     "mal": "app.tilbake",
+     "zoom": 1.27,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 2.4,
+     "mal": "app.modell",
+     "tips": "Qwen3 8B\nLokal – data forlater ikke maskinen"
+    },
+    {
+     "t": 6.8,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 8.5,
+     "mal": "app.filvelger.fil:0",
+     "handling": "klikk"
+    },
+    {
+     "t": 9.0,
+     "handling": "skjul"
+    },
+    {
+     "t": 12.8,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 13.6,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 14.1,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "FORV-210 høst 2027"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Gi formativ tilbakemelding: to styrker og to …",
+        "t": 13.9
+       },
+       {
+        "tittel": "Lag et utkast til sensorveiledning for hjemmeeksamen i …"
+       },
+       {
+        "tittel": "Lag en seminarplan for tolv uker ut fra …"
+       },
+       {
+        "tittel": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort …"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:FORV-210 høst 2027",
+       "visning": {
+        "type": "forside",
+        "prosjekt": "FORV-210 høst 2027",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Qwen3 8B",
+          "sted": "lokal",
+          "via": "ollama"
+         },
+         "mappe": "FORV-210",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 7.1,
+           "tekst": "@kand",
+           "fart": 16
+          },
+          {
+           "type": "filvelger",
+           "t": 7.5,
+           "til": 8.7,
+           "filer": [
+            "kandidat-104-ovingsoppgave.md",
+            "kandidat-117-ovingsoppgave.md"
+           ],
+           "valgt": 0
+          },
+          {
+           "type": "vedlegg",
+           "t": 8.7,
+           "fil": "kandidat-104-ovingsoppgave.md"
+          },
+          {
+           "type": "skriv",
+           "t": 9.0,
+           "tekst": "Gi formativ tilbakemelding: to styrker og to forbedringer under overskriftene Styrker og Forbedringer, med avsnittsnummer. Ingen karakter.",
+           "fart": 42
+          },
+          {
+           "type": "send",
+           "t": 13.6
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 13.9,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Gi formativ tilbakemelding: to styrker og to …",
+        "mappe": "FORV-210",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 13.9,
+          "tekst": "Gi formativ tilbakemelding: to styrker og to forbedringer under overskriftene Styrker og Forbedringer, med avsnittsnummer. Ingen karakter.",
+          "vedlegg": [
+           "kandidat-104-ovingsoppgave.md"
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "tilbake",
+          "t": 15.2,
+          "tekst": "### Styrker\n- ¶2: Du bruker forvaltningsloven presist på casen.\n- ¶4: Du veier to løsninger godt mot hverandre.\n\n### Forbedringer\n- ¶3: Forklar hvorfor fristen gjelder i denne saken.\n- ¶5: Avslutningen bør svare tydelig på oppgaven.",
+          "strom": 18
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Qwen3 8B",
+          "sted": "lokal",
+          "via": "ollama"
+         },
+         "mappe": "FORV-210"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.4,
+     "til": 6.4,
+     "tekst": "Bruk bare anonymiserte tekster, gjerne med en lokal modell."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.0,
+     "til": 12.4,
+     "tekst": "Be om styrker og forbedringer, aldri karakter."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.8,
+     "til": 19.8,
+     "tekst": "Les tilbakemeldingen før studenten får den."
+    }
+   ]
+  },
+  {
+   "id": "grenser",
+   "varighet": 22.5,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "To kort midt i bildet. Det første: Leiv setter ikke karakter."
+    },
+    {
+     "t": 5.0,
+     "tekst": "Det andre kortet: Leiv er ingen KI-detektor."
+    },
+    {
+     "t": 10.3,
+     "tekst": "Kortene går, og et lovkort glir inn: universitets- og høyskoleloven § 12-4 femte ledd. Vedtak fattes av styret eller nemnda for studentsaker."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "fokus": [
+      960,
+      468
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 22.5,
+     "fokus": [
+      960,
+      468
+     ],
+     "zoom": 1.32,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "kort",
+     "id": "karakter",
+     "stil": "merknad",
+     "tittel": "Leiv setter ikke karakter.",
+     "plass": [
+      550,
+      336,
+      820,
+      120
+     ],
+     "fra": 0.4,
+     "til": 10.2
+    },
+    {
+     "type": "kort",
+     "id": "detektor",
+     "stil": "merknad",
+     "tittel": "Leiv er ingen KI-detektor.",
+     "plass": [
+      550,
+      480,
+      820,
+      120
+     ],
+     "fra": 5.0,
+     "til": 10.2
+    },
+    {
+     "type": "lovkort",
+     "id": "lov",
+     "variant": "kort",
+     "plass": [
+      432,
+      136,
+      1056,
+      640
+     ],
+     "fra": 10.3,
+     "leddnr": 5,
+     "lov": "Universitets- og høyskoleloven",
+     "paragraf": "12-4",
+     "overskrift": "Uredelig opptreden og fusk",
+     "ledd": [
+      "Vedtak etter denne paragrafen fattes av styret selv eller institusjonens nemnd for studentsaker, jf. § 14-1. Vedtak om utestenging og tap av eksamensrett fattes med to tredels flertall."
+     ],
+     "fot": "Lov av 8. mars 2024",
+     "kilde": {
+      "lov": "universitets- og høyskoleloven",
+      "paragraf": "12-4",
+      "kontrollert": "2026-11-30"
+     },
+     "uthev": [
+      {
+       "t": 12.0,
+       "ledd": 0,
+       "tekst": "fattes av styret selv eller institusjonens nemnd for studentsaker"
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.0,
+     "til": 4.6,
+     "tekst": "Avgjørelser om studenter skal tas av mennesker."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.6,
+     "til": 10.4,
+     "tekst": "Leiv kan ikke avgjøre om en tekst er skrevet med KI."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 12.3,
+     "til": 16.3,
+     "tekst": "Vedtak om fusk fattes av styret eller en nemnd."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.7,
+     "til": 20.8,
+     "tekst": "Meld fra etter rutinen, og ikke avgjør saken selv."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.5,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Leiv lager utkast. Mennesker vurderer. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Leiv lager utkast. Mennesker vurderer."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "9aa4ccc",
+  "av": "D4b, kontrollert av uavhengig kontrollør"
+ }
+}

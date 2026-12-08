@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "11-koding-og-automatisering",
+  "mappe": "Case 11 Tre lister ett skript",
+  "tittel": "Tre påmeldingslister, ett skript",
+  "kort": "Tre påmeldingslister med dubletter og hull. Leiv skriver et skript, og du kontrollerer. Kommandoene virker bare på Mac.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "pameldinger-kommune.csv", "laget": "generator" },
+    { "navn": "pameldinger-universitet.csv", "laget": "generator" },
+    { "navn": "pameldinger-epost.csv", "laget": "generator" },
+    { "navn": "senere/pameldinger-etteranmeldt.csv", "laget": "generator" }
+  ],
+  "ferdighet": "programmering",
+  "krav": { "skrive": true, "kommandoer": true },
+  "oppdrag": "Vis kommandoen for å sjekke Python. Kan du ikke kjøre kommandoer her, eller finnes ikke Python, stopp og si fra. Vis planen før du skriver resultat/slaa_sammen.py. Skriptet skal bruke bare standardbiblioteket og lese de tre CSV-filene i kilde med semikolon og ulik kolonnerekkefølge. Fjern dubletter med samme e-post uansett store og små bokstaver. Skriv resultat/deltakere.csv og resultat/antall-per-verksted.csv. Vis antall leste rader og dubletter, og oppgi fil og radnummer for dubletter og rader uten verksted. La filene i kilde stå urørt.",
+  "godtResultat": [
+    "Leiv viser kommandoen før den kjøres, for eksempel python3 --version, og viser planen og venter på svaret ditt før den skriver koden.",
+    "Kortet «Kjøre en kommando?» kommer før skriptet kjøres, for eksempel med python3 resultat/slaa_sammen.py. Ingen kommando er pip install.",
+    "Skriptet viser 61 rader, hvor de 4 dublettene finnes, og de 2 radene uten verksted.",
+    "«Søvn & skjerm» og «søvn og skjerm» er talt som samme verksted, eller Leiv sier fra om dem.",
+    "Stikkprøve: Du har talt «Skolestart» i de tre filene selv og trukket fra dublettene, og tallet stemmer med resultat/antall-per-verksted.csv."
+  ],
+  "fasit": [
+    "De tre filene har 61 rader. 4 er dubletter, så det er 57 unike påmeldte.",
+    "2 rader mangler verksted.",
+    "Søvn og skjerm: 23 (også skrevet «søvn og skjerm» og «Søvn & skjerm»). Skolestart: 20. Data og personvern: 12.",
+    "«Skolestart» står på 22 rader i de tre filene, men 2 av dem er dubletter. Derfor er tallet 20.",
+    "Med filen i kilde/senere er det 61 unike påmeldte."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Bruk skriptet igjen",
+      "oppdrag": "Endre skriptet til å lese alle CSV-filer i kilde og undermappene, og kjør det på nytt. Vis meg endringen før du lagrer.",
+      "hvorfor": "Med den nye filen i kilde/senere blir det 61 unike påmeldte. Et skript kan du bruke igjen."
+    },
+    {
+      "knapp": "Lagre en versjon med git",
+      "oppdrag": "Sjekk om git finnes. Finnes det: Sett opp git bare i denne mappen, og lagre en versjon før du endrer skriptet mer. Vis meg kommandoene før du kjører dem, og ikke endre git-innstillinger utenfor mappen.",
+      "hvorfor": "Med git kan du se hva som er endret, og gå tilbake."
+    },
+    {
+      "knapp": "Skriv en LESMEG",
+      "oppdrag": "Lag resultat/LESMEG.md med UTKAST på første linje: hva skriptet gjør, hvordan jeg kjører det på nytt, og hvordan jeg kontrollerer resultatet, i fem korte punkter.",
+      "hvorfor": "Om et år vet du, eller en kollega, hvordan det gjøres."
+    },
+    {
+      "knapp": "Prøv med Full tilgang",
+      "oppdrag": "Legg til kolonnen kilde i resultat/deltakere.csv, som viser hvilken fil hver rad kom fra.",
+      "gjor": "Bare på Mac. Lagre en versjon med git først. Slå så på «Full tilgang» i [+]. Kommandoene kan endre og slette alt i casemappen, men ikke resten av maskinen.",
+      "hvorfor": "Leiv spør ikke, men verktøylinjen viser hva som ble endret og kjørt. Klikk det røde merket for å gå tilbake til «Spør først» når du er ferdig."
+    }
+  ],
+  "refleksjon": [
+    "Hvilken kommando ville fått deg til å trykke «Avslå»?",
+    "Hva kontrollerte du selv, og hva stolte du på?",
+    "Navn og e-post er personopplysninger. Hva ville du gjort annerledes med en ekte påmeldingsliste?"
+  ]
+}

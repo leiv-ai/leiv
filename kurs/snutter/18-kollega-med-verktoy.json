@@ -1,0 +1,488 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "18-kollega-med-verktoy",
+ "tittel": "En kollega med verktøy",
+ "beskrivelse": "Se en KI-agent jobbe i Leiv: oppgave, plan, verktøy, godkjenningskort og et utkast du sjekker selv.",
+ "varighet": 78.4,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Kollegaen",
+   "stillbilde": 16.8
+  },
+  {
+   "start": 18.8,
+   "tittel": "Oppgave og plan",
+   "stillbilde": 28.2
+  },
+  {
+   "start": 30.8,
+   "tittel": "Verktøy",
+   "stillbilde": 37.3
+  },
+  {
+   "start": 39.2,
+   "tittel": "Du godkjenner",
+   "stillbilde": 45.2
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.8,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: En kollega med verktøy.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "En kollega med verktøy",
+     "undertittel": "Slik jobber en KI-agent i Leiv."
+    }
+   ]
+  },
+  {
+   "id": "kollega",
+   "varighet": 13,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Hanne Larsen, saksbehandler i Fjordvik kommune. Tre kort: Oppgave: svar til en oppdiktet innbygger. Verktøy: lese filer, Lovdata, lage filer. Du: godkjenner og har ansvaret."
+    }
+   ],
+   "elementer": [
+    {
+     "type": "gruppe",
+     "id": "kasse",
+     "plass": [
+      200,
+      340,
+      1520,
+      300
+     ],
+     "retning": "rad",
+     "mellomrom": 32,
+     "justering": "midt",
+     "barn": [
+      {
+       "type": "kort",
+       "fra": 0.6,
+       "etikett": "OPPGAVE",
+       "ikon": "Liste",
+       "tittel": "Svar til en innbygger",
+       "tekst": "En oppdiktet innbygger trenger hjelp med et skjema."
+      },
+      {
+       "type": "kort",
+       "fra": 1.2,
+       "etikett": "VERKTØY",
+       "ikon": "Verktoy",
+       "tittel": "Lese filer, Lovdata, lage filer"
+      },
+      {
+       "type": "kort",
+       "fra": 1.8,
+       "etikett": "DU",
+       "ikon": "Hake",
+       "tittel": "Godkjenner og har ansvaret"
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Hanne Larsen",
+     "rolle": "Saksbehandler, Fjordvik kommune",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.8,
+     "tekst": "En ny kollega får en oppgave og en verktøykasse."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.2,
+     "til": 9.0,
+     "tekst": "Før noe lagres eller sendes, spør kollegaen deg."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.4,
+     "til": 12.7,
+     "tekst": "Språkmodell + verktøy = KI-agent."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "varighet": 53,
+   "overgang": {
+    "type": "via",
+    "varighet": 0.4
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Leiv-vinduet med fem steg øverst: Oppgave, Plan, Verktøy, Godkjenning, Utkast. Hanne skriver oppgaven og sender."
+    },
+    {
+     "t": 6.3,
+     "tekst": "Leiv svarer med en plan i tre punkter: lese henvendelsen, slå opp forvaltningsloven § 11 og skrive et utkast. Leiv spør før den lagrer."
+    },
+    {
+     "t": 12.0,
+     "tekst": "Verktøylinjen viser at Leiv leser henvendelse.txt og slår opp forvaltningsloven § 11."
+    },
+    {
+     "t": 20.4,
+     "tekst": "Godkjenningskortet «Opprette svar-UTKAST.md?» kommer. Hanne klikker Vis og leser utkastet. Så trykker hun Tillat."
+    },
+    {
+     "t": 32.0,
+     "tekst": "Leiv svarer at utkastet er lagret. Hanne klikker på verktøylinjen og ser stegene: Leste, Slo opp, Opprettet."
+    }
+   ],
+   "pekerStart": [
+    1300,
+    820
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "fokus": [
+      1000,
+      515
+     ],
+     "zoom": 1.2
+    }
+   ],
+   "peker": [
+    {
+     "t": 1.0,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 5.8,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 6.3,
+     "handling": "skjul"
+    },
+    {
+     "t": 23.0,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 23.6,
+     "handling": "skjul"
+    },
+    {
+     "t": 30.8,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 31.4,
+     "handling": "skjul"
+    },
+    {
+     "t": 37.0,
+     "mal": "app.v1.linje",
+     "handling": "klikk"
+    },
+    {
+     "t": 37.6,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "steg",
+     "id": "loop",
+     "plass": [
+      380,
+      60,
+      1160,
+      130
+     ],
+     "retning": "rad",
+     "storrelse": "liten",
+     "fra": 0.2,
+     "punkter": [
+      "Oppgave",
+      "Plan",
+      "Verktøy",
+      "Godkjenning",
+      "Utkast"
+     ],
+     "aktiv": [
+      {
+       "t": 0.6,
+       "indeks": 0
+      },
+      {
+       "t": 6.3,
+       "indeks": 1
+      },
+      {
+       "t": 12.0,
+       "indeks": 2
+      },
+      {
+       "t": 20.4,
+       "indeks": 3
+      },
+      {
+       "t": 31.0,
+       "indeks": 4
+      }
+     ],
+     "ferdig": [
+      {
+       "t": 6.3,
+       "indeks": 0
+      },
+      {
+       "t": 12.0,
+       "indeks": 1
+      },
+      {
+       "t": 20.4,
+       "indeks": 2
+      },
+      {
+       "t": 31.0,
+       "indeks": 3
+      },
+      {
+       "t": 34.0,
+       "indeks": 4
+      }
+     ]
+    },
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "plass": [
+      304,
+      192,
+      1312,
+      708.48
+     ],
+     "skala": 1.312,
+     "sidepanel": false,
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky"
+         },
+         "mappe": "Henvendelser",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 1.3,
+           "tekst": "Les henvendelse.txt. Slå opp forvaltningsloven § 11, og skriv et kort svarutkast i svar-UTKAST.md.",
+           "fart": 34
+          },
+          {
+           "type": "send",
+           "t": 5.8
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 6.0,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Les henvendelse.txt. Slå opp forvaltningsloven …",
+        "mappe": "Henvendelser",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 6.0,
+          "tekst": "Les henvendelse.txt. Slå opp forvaltningsloven § 11, og skriv et kort svarutkast i svar-UTKAST.md."
+         },
+         {
+          "type": "leiv",
+          "id": "plan",
+          "t": 6.6,
+          "tekst": "Plan:\n1. Lese henvendelsen.\n2. Slå opp forvaltningsloven § 11 i Lovdata.\n3. Skrive et kort utkast. Jeg spør før jeg lagrer."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 12.0,
+          "ferdig": 31.4,
+          "utfoldet": 37.0,
+          "steg": [
+           {
+            "t": 12.0,
+            "verktoy": "les_fil",
+            "fil": "henvendelse.txt",
+            "ferdig": 13.8
+           },
+           {
+            "t": 14.2,
+            "verktoy": "hent_paragraf",
+            "lov": "forvaltningsloven",
+            "paragraf": "11",
+            "ferdig": 16.2
+           },
+           {
+            "t": 20.0,
+            "verktoy": "skriv_fil",
+            "fil": "svar-UTKAST.md"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 20.4,
+          "verktoy": "skriv_fil",
+          "fil": "svar-UTKAST.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "apen": 23.2,
+           "innhold": "UTKAST\n\n**Svar om hjelp med søknaden**\n\nTakk for henvendelsen. Kommunen skal veilede deg, slik forvaltningsloven § 11 sier.\n\nRing oss på [telefon], så går vi gjennom skjemaet sammen.\n\nVennlig hilsen  \n[navn], Fjordvik kommune"
+          },
+          "svar": {
+           "t": 30.8,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "ferdig",
+          "t": 31.6,
+          "tekst": "Ferdig. Utkastet ligger i **svar-UTKAST.md**. Fyll inn telefon og navn, og les det før du sender."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky"
+         },
+         "mappe": "Henvendelser"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "app.g1",
+     "fra": 20.8,
+     "til": 22.6,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.8,
+     "tekst": "Hanne skriver oppgaven som til en kollega."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 7.4,
+     "til": 11.4,
+     "tekst": "Leiv legger først en plan med tre steg."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 12.2,
+     "til": 16.4,
+     "tekst": "Leiv leser henvendelsen og slår opp i Lovdata."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.8,
+     "til": 20.2,
+     "tekst": "Verktøylinjen viser hva Leiv gjør akkurat nå."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 20.6,
+     "til": 23.8,
+     "tekst": "Leiv spør før filen lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 24.2,
+     "til": 28.6,
+     "tekst": "Hanne klikker Vis og leser utkastet først."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 31.6,
+     "til": 35.6,
+     "tekst": "Hun trykker Tillat. Først nå lagres filen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 37.6,
+     "til": 42.0,
+     "tekst": "Klikk på linjen for å se hvert steg Leiv tok."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 42.4,
+     "til": 46.8,
+     "tekst": "Leiv slo opp paragrafen i stedet for å gjette."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 47.4,
+     "til": 51.6,
+     "tekst": "Du leser utkastet, fyller inn og sender selv."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.6,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": "Natthimmel med nordlys. Leiv gir språkmodellen verktøy: agentisk KI på norsk. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Leiv gir språkmodellen verktøy: agentisk KI på norsk."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-12-04",
+  "leiv": "c881f57",
+  "av": "G0, kontrollert av forfatteren mot appen og kontaktarket"
+ }
+}

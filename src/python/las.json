@@ -1,0 +1,505 @@
+{
+  "versjon": 1,
+  "revisjon": 1,
+  "python": {
+    "versjon": "3.13.18",
+    "utgivelse": "20261201",
+    "kilde": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/"
+  },
+  "pakker": [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "openpyxl",
+    "python-docx",
+    "python-pptx"
+  ],
+  "plattformer": {
+    "darwin-arm64": {
+      "arkiv": {
+        "fil": "cpython-3.13.18+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "268742d897c489ab565f7d6d00079ddf27cf5960abae4901dfb9abe51a774474",
+        "bytes": 25542879
+      },
+      "hjul": [
+        {
+          "navn": "contourpy",
+          "versjon": "1.4.0",
+          "fil": "contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/3f/2f/103cdc5b7077cd569989d3ddb99ee3d4e96ee31bde8df2a6e426b2dc6195/contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "196759a3e4db60e1546167e361090ebb6d199aa3aafc9e34ea17a5ac3b23e814",
+          "bytes": 285037
+        },
+        {
+          "navn": "cycler",
+          "versjon": "0.12.1",
+          "fil": "cycler-0.12.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "bytes": 8321
+        },
+        {
+          "navn": "et-xmlfile",
+          "versjon": "2.0.0",
+          "fil": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "bytes": 18059
+        },
+        {
+          "navn": "fonttools",
+          "versjon": "4.68.0",
+          "fil": "fonttools-4.68.0-cp313-cp313-macosx_10_13_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/05/ae/e2d75b7f582c1cc018ab94b8bbfbad7ab501b340debfa256f48125cae3eb/fonttools-4.68.0-cp313-cp313-macosx_10_13_universal2.whl",
+          "sha256": "f15de48b82a816c72f358e772792801bd3788a156caa76e1806cb0aa8148cd61",
+          "bytes": 3141370
+        },
+        {
+          "navn": "kiwisolver",
+          "versjon": "1.5.1",
+          "fil": "kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/47/8b/40d33ffd2f378094ed462e9a9a0907e59d4de9845e65a59561272da350d4/kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "77a4c8187a5948d7f8795adb765a3c7b553d07d86d88e43038fc32fc1fb9a3f3",
+          "bytes": 64673
+        },
+        {
+          "navn": "lxml",
+          "versjon": "6.1.3",
+          "fil": "lxml-6.1.3-cp313-cp313-macosx_10_13_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/52/05/3ef45db776baea068044c799bbba68f3ca00a440c0e930a17c572f3d9639/lxml-6.1.3-cp313-cp313-macosx_10_13_universal2.whl",
+          "sha256": "3a48093cdb058a93af842ede9703520e810b05dcd0fc6d7190a06376c3bfb6bd",
+          "bytes": 8590357
+        },
+        {
+          "navn": "matplotlib",
+          "versjon": "3.11.2",
+          "fil": "matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/a9/29/2a47b700545aca050e0ed73c89ba21e08407e11f5f42a567421b220de6c1/matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "2a8285cea8ef4d92aa041d1c33788bcae82248503300f93f1ca2136b9049452f",
+          "bytes": 9306050
+        },
+        {
+          "navn": "numpy",
+          "versjon": "2.5.5",
+          "fil": "numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/d4/9a/01a332ebb0899ddb14d782f86ed66d080463e5387a8778029462d1902019/numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "7e71ac4284c700afa654e2d15b1b174166710dca932f24045e5dc92001b5bda0",
+          "bytes": 10744599
+        },
+        {
+          "navn": "openpyxl",
+          "versjon": "3.1.5",
+          "fil": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "bytes": 250910
+        },
+        {
+          "navn": "packaging",
+          "versjon": "26.4",
+          "fil": "packaging-26.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "bytes": 140049
+        },
+        {
+          "navn": "pandas",
+          "versjon": "3.1.1",
+          "fil": "pandas-3.1.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/95/c0/6f818fd16987eba5ad77fcf8ba8a19e9cf19fad7df7f38ed61b933196d97/pandas-3.1.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "269716b079899a92953837d13ed215ef2d36dbf8dd3787faf617f1160a2f5062",
+          "bytes": 11189204
+        },
+        {
+          "navn": "pillow",
+          "versjon": "13.0.0",
+          "fil": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/98/c8/ccede3dcc4f274b80fb49199eed1ef34ba05566c8b71976b9d1f111da2e3/pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313",
+          "bytes": 4852187
+        },
+        {
+          "navn": "pyparsing",
+          "versjon": "3.3.3",
+          "fil": "pyparsing-3.3.3-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+          "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+          "bytes": 126420
+        },
+        {
+          "navn": "python-dateutil",
+          "versjon": "4.0.0",
+          "fil": "python_dateutil-4.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "bytes": 92853
+        },
+        {
+          "navn": "python-docx",
+          "versjon": "1.2.0",
+          "fil": "python_docx-1.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+          "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+          "bytes": 252987
+        },
+        {
+          "navn": "python-pptx",
+          "versjon": "1.0.2",
+          "fil": "python_pptx-1.0.2-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+          "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+          "bytes": 472788
+        },
+        {
+          "navn": "typing-extensions",
+          "versjon": "4.16.0",
+          "fil": "typing_extensions-4.16.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "bytes": 45571
+        },
+        {
+          "navn": "tzdata",
+          "versjon": "2026.6",
+          "fil": "tzdata-2026.6-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "bytes": 348210
+        },
+        {
+          "navn": "xlsxwriter",
+          "versjon": "3.3.4",
+          "fil": "xlsxwriter-3.3.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/f4/42d98147a0e3e2ae905a1c51bd6fcac1e551e4223b35fbf5d9769f59ffb6/xlsxwriter-3.3.4-py3-none-any.whl",
+          "sha256": "da62fecb24fdd0f003c874c86109b9e1245ae89533052745ab85a085eb2b04d7",
+          "bytes": 192178
+        }
+      ],
+      "nedlastingBytes": 75664702
+    },
+    "darwin-x64": {
+      "arkiv": {
+        "fil": "cpython-3.13.18+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz",
+        "sha256": "da5273ffab2c8ea9dcade58c3f9fbf9df8cc43c7838b7d1e65b0a00b8c2e4e06",
+        "bytes": 25287203
+      },
+      "hjul": [
+        {
+          "navn": "contourpy",
+          "versjon": "1.4.0",
+          "fil": "contourpy-1.4.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/8b/62a6eacea08ea0b6ab0159a7783df7ed421ff9c1ff58fef7c31f58fa5e52/contourpy-1.4.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "e21d1d4a9db5b3a793649c7ab0ddb4697f2818929eec871a7b9c45fce7b2a1ea",
+          "bytes": 297330
+        },
+        {
+          "navn": "cycler",
+          "versjon": "0.12.1",
+          "fil": "cycler-0.12.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "bytes": 8321
+        },
+        {
+          "navn": "et-xmlfile",
+          "versjon": "2.0.0",
+          "fil": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "bytes": 18059
+        },
+        {
+          "navn": "fonttools",
+          "versjon": "4.68.0",
+          "fil": "fonttools-4.68.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/fe/80/73d5297441b42d42b64d91cd4fffdff1541fac6171b0aca0a167c26d1c33/fonttools-4.68.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "86d319a1feedfc75c8ff582d947b21fa1854e2829cb8cf9428784d750a05f1d9",
+          "bytes": 2633412
+        },
+        {
+          "navn": "kiwisolver",
+          "versjon": "1.5.1",
+          "fil": "kiwisolver-1.5.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/4b/9f385087ca09ee5ab9c09c6832561a7d2f7c78d3e5661d511e669f70e439/kiwisolver-1.5.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "1ed0f5e49d0ceff8b72190824d9e59c062fbbc02c231b853112c78474b3f5ec2",
+          "bytes": 66487
+        },
+        {
+          "navn": "lxml",
+          "versjon": "6.1.3",
+          "fil": "lxml-6.1.3-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/a5/eee2fc77eee5ea68e4a4334b1def1781a3beaeefd3d98e81b4a38dc447b7/lxml-6.1.3-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "887c021d9a977cff89cb273047c1352997b772a8908a25c21836861f69b92be1",
+          "bytes": 4632616
+        },
+        {
+          "navn": "matplotlib",
+          "versjon": "3.11.2",
+          "fil": "matplotlib-3.11.2-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/ce/fc58855a3d17f6cb8a87b6f9ccd100f65432a3a7ffed57309cbf14c78987/matplotlib-3.11.2-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "7d43ff8cebb50840648cb6429b2228621dbd709010f3117b3740abb20abf21c0",
+          "bytes": 9476987
+        },
+        {
+          "navn": "numpy",
+          "versjon": "2.5.5",
+          "fil": "numpy-2.5.5-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/0f/fa/4ae71d860267f2f9eaf7640516f693acf61c9575d48157cdea459c0215aa/numpy-2.5.5-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "228e3d90e967495d61ddc79dd64e95267aae3bcf1b1c516a6186429106a0b444",
+          "bytes": 14747053
+        },
+        {
+          "navn": "openpyxl",
+          "versjon": "3.1.5",
+          "fil": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "bytes": 250910
+        },
+        {
+          "navn": "packaging",
+          "versjon": "26.4",
+          "fil": "packaging-26.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "bytes": 140049
+        },
+        {
+          "navn": "pandas",
+          "versjon": "3.1.1",
+          "fil": "pandas-3.1.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f6/ee/2f6c4419fa2bf476ba2776c0fbae91e8bf6ab15c6b3e038d66da4d7824da/pandas-3.1.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "01bd1d4c5fc999324382d55499cef0f9cc7c1b09d91ae6dabe82f0237e43b3a0",
+          "bytes": 11612513
+        },
+        {
+          "navn": "pillow",
+          "versjon": "13.0.0",
+          "fil": "pillow-13.0.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/08/bc/578ab2eaa04705a8978bd9be0fe15c3d43a8fc95097c4f7e39540e79e4fa/pillow-13.0.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "ef5fe6b7db3f501c56000ba8fe7c7e1a35ca1d45824fbeb95a67daa85cff4dbe",
+          "bytes": 5568469
+        },
+        {
+          "navn": "pyparsing",
+          "versjon": "3.3.3",
+          "fil": "pyparsing-3.3.3-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+          "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+          "bytes": 126420
+        },
+        {
+          "navn": "python-dateutil",
+          "versjon": "4.0.0",
+          "fil": "python_dateutil-4.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "bytes": 92853
+        },
+        {
+          "navn": "python-docx",
+          "versjon": "1.2.0",
+          "fil": "python_docx-1.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+          "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+          "bytes": 252987
+        },
+        {
+          "navn": "python-pptx",
+          "versjon": "1.0.2",
+          "fil": "python_pptx-1.0.2-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+          "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+          "bytes": 472788
+        },
+        {
+          "navn": "typing-extensions",
+          "versjon": "4.16.0",
+          "fil": "typing_extensions-4.16.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "bytes": 45571
+        },
+        {
+          "navn": "tzdata",
+          "versjon": "2026.6",
+          "fil": "tzdata-2026.6-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "bytes": 348210
+        },
+        {
+          "navn": "xlsxwriter",
+          "versjon": "3.3.4",
+          "fil": "xlsxwriter-3.3.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/f4/42d98147a0e3e2ae905a1c51bd6fcac1e551e4223b35fbf5d9769f59ffb6/xlsxwriter-3.3.4-py3-none-any.whl",
+          "sha256": "da62fecb24fdd0f003c874c86109b9e1245ae89533052745ab85a085eb2b04d7",
+          "bytes": 192178
+        }
+      ],
+      "nedlastingBytes": 76270416
+    },
+    "win32-x64": {
+      "arkiv": {
+        "fil": "cpython-3.13.18+20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "sha256": "cf57a88854708ab4db73fbc025cad94bc690edf199302e64c6dcad5723417382",
+        "bytes": 22395253
+      },
+      "hjul": [
+        {
+          "navn": "contourpy",
+          "versjon": "1.4.0",
+          "fil": "contourpy-1.4.0-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/68/c1/a59df0754bf83a6f3e153cc19d550a5b01f607e389b1c4d57f436f9139e0/contourpy-1.4.0-cp313-cp313-win_amd64.whl",
+          "sha256": "6507a016976a75a15aee47809a34605de6244ccc056e6164bf9fb14b27eecad4",
+          "bytes": 234084
+        },
+        {
+          "navn": "cycler",
+          "versjon": "0.12.1",
+          "fil": "cycler-0.12.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "bytes": 8321
+        },
+        {
+          "navn": "et-xmlfile",
+          "versjon": "2.0.0",
+          "fil": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "bytes": 18059
+        },
+        {
+          "navn": "fonttools",
+          "versjon": "4.68.0",
+          "fil": "fonttools-4.68.0-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/61/2b/6c6f578176edeec83c5e02b7e745c1c8029f8cec4e32b4898d2c573bb881/fonttools-4.68.0-cp313-cp313-win_amd64.whl",
+          "sha256": "6ed796b220654b4d37ad20af73419ec7969b669dd678cab88afb602c5683a331",
+          "bytes": 2531658
+        },
+        {
+          "navn": "kiwisolver",
+          "versjon": "1.5.1",
+          "fil": "kiwisolver-1.5.1-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/f5/22/deabbb3ad6d918d74b7831b2d8ae7151b09d21c87974e5ee8a456f58c94c/kiwisolver-1.5.1-cp313-cp313-win_amd64.whl",
+          "sha256": "dc23390afe9f4ef9ac3bcc72a03a56eebbde03f4c571a32cb38f859cff9a6524",
+          "bytes": 70758
+        },
+        {
+          "navn": "lxml",
+          "versjon": "6.1.3",
+          "fil": "lxml-6.1.3-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/c0/28/e46a7702bd95e9043291f7c3539b6184cba66f96cea9936f20939b284eeb/lxml-6.1.3-cp313-cp313-win_amd64.whl",
+          "sha256": "e477aca0bc0d19f3b4ae9e4f2a1cfd687c31bf772d78734910658186b40b2477",
+          "bytes": 4004091
+        },
+        {
+          "navn": "matplotlib",
+          "versjon": "3.11.2",
+          "fil": "matplotlib-3.11.2-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/94/2e/6d1d33f242c705b5c6c6fb3f0fc141add51cb1abb62912e59de0835d28c4/matplotlib-3.11.2-cp313-cp313-win_amd64.whl",
+          "sha256": "bc067c462a86f0e57bf52fc6e058d90171a5420007dac00c46e90153050c69a7",
+          "bytes": 9349539
+        },
+        {
+          "navn": "numpy",
+          "versjon": "2.5.5",
+          "fil": "numpy-2.5.5-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/45/74/bb9161943fb65caf24e4bb04c788f5c7815e6cb78ac595e7f46781033c82/numpy-2.5.5-cp313-cp313-win_amd64.whl",
+          "sha256": "e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68",
+          "bytes": 12573354
+        },
+        {
+          "navn": "openpyxl",
+          "versjon": "3.1.5",
+          "fil": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "bytes": 250910
+        },
+        {
+          "navn": "packaging",
+          "versjon": "26.4",
+          "fil": "packaging-26.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "bytes": 140049
+        },
+        {
+          "navn": "pandas",
+          "versjon": "3.1.1",
+          "fil": "pandas-3.1.1-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/38/ef/15b6a24451e75f2d48931062f73a5ebbd00d86394d750699dbd8d6b159b6/pandas-3.1.1-cp313-cp313-win_amd64.whl",
+          "sha256": "6d84760cc1bd799440a66b4df2ceb7a508870f3b8b4d8dda21befd62779cd3b4",
+          "bytes": 10732758
+        },
+        {
+          "navn": "pillow",
+          "versjon": "13.0.0",
+          "fil": "pillow-13.0.0-cp313-cp313-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+          "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+          "bytes": 7284777
+        },
+        {
+          "navn": "pyparsing",
+          "versjon": "3.3.3",
+          "fil": "pyparsing-3.3.3-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl",
+          "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+          "bytes": 126420
+        },
+        {
+          "navn": "python-dateutil",
+          "versjon": "4.0.0",
+          "fil": "python_dateutil-4.0.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "bytes": 92853
+        },
+        {
+          "navn": "python-docx",
+          "versjon": "1.2.0",
+          "fil": "python_docx-1.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+          "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+          "bytes": 252987
+        },
+        {
+          "navn": "python-pptx",
+          "versjon": "1.0.2",
+          "fil": "python_pptx-1.0.2-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+          "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+          "bytes": 472788
+        },
+        {
+          "navn": "typing-extensions",
+          "versjon": "4.16.0",
+          "fil": "typing_extensions-4.16.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "bytes": 45571
+        },
+        {
+          "navn": "tzdata",
+          "versjon": "2026.6",
+          "fil": "tzdata-2026.6-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "bytes": 348210
+        },
+        {
+          "navn": "xlsxwriter",
+          "versjon": "3.3.4",
+          "fil": "xlsxwriter-3.3.4-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/f4/42d98147a0e3e2ae905a1c51bd6fcac1e551e4223b35fbf5d9769f59ffb6/xlsxwriter-3.3.4-py3-none-any.whl",
+          "sha256": "da62fecb24fdd0f003c874c86109b9e1245ae89533052745ab85a085eb2b04d7",
+          "bytes": 192178
+        }
+      ],
+      "nedlastingBytes": 71124618
+    }
+  }
+}

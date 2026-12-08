@@ -1,0 +1,1178 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "11-tolv-filer-ett-skript",
+ "tittel": "Tolv filer, ett skript",
+ "beskrivelse": "La Leiv lage et skript som slår sammen tolv filer, les planen og kommandoen, og kontroller én sum selv.",
+ "varighet": 111.4,
+ "fiktiv": true,
+ "plakat": 4.5,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Oppgaven",
+   "stillbilde": 12.3
+  },
+  {
+   "start": 16.0,
+   "tittel": "Plan og sjekk",
+   "stillbilde": 32.0
+  },
+  {
+   "start": 41.6,
+   "tittel": "Skriptet",
+   "stillbilde": 50.0
+  },
+  {
+   "start": 72.3,
+   "tittel": "Kontroll",
+   "stillbilde": 87.8
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.0,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Tolv filer, ett skript. Plan, kode, kontroll.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Tolv filer, ett skript",
+     "undertittel": "Plan, kode, kontroll."
+    }
+   ]
+  },
+  {
+   "id": "mappe",
+   "varighet": 11.0,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": "Fatima Ali, økonomirådgiver i Fjordvik kommune, har mappen fakturaer-2026 med tolv CSV-filer, fra januar.csv til desember.csv. Hun trenger én oversikt.",
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 11.0,
+     "zoom": 1.03,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "mappe",
+     "id": "filer",
+     "plass": [
+      360,
+      176,
+      1200,
+      680
+     ],
+     "sti": "~/Leiv/fakturaer-2026",
+     "visning": "rutenett",
+     "tre": [
+      "Leiv",
+      "fakturaer-2026",
+      "vedlegg"
+     ],
+     "filer": [
+      {
+       "navn": "januar.csv",
+       "t": 0.9
+      },
+      {
+       "navn": "februar.csv",
+       "t": 1.02
+      },
+      {
+       "navn": "mars.csv",
+       "t": 1.14
+      },
+      {
+       "navn": "april.csv",
+       "t": 1.26
+      },
+      {
+       "navn": "mai.csv",
+       "t": 1.38
+      },
+      {
+       "navn": "juni.csv",
+       "t": 1.5
+      },
+      {
+       "navn": "juli.csv",
+       "t": 1.62
+      },
+      {
+       "navn": "august.csv",
+       "t": 1.74
+      },
+      {
+       "navn": "september.csv",
+       "t": 1.86
+      },
+      {
+       "navn": "oktober.csv",
+       "t": 1.98
+      },
+      {
+       "navn": "november.csv",
+       "t": 2.1
+      },
+      {
+       "navn": "desember.csv",
+       "t": 2.22
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Fatima Ali",
+     "rolle": "Økonomirådgiver, Fjordvik kommune",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.5,
+     "til": 4.6,
+     "tekst": "Fatima har tolv filer med fakturaer, én per måned."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.0,
+     "til": 9.6,
+     "tekst": "Hun trenger én oversikt. For hånd tar det en dag."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 47.9,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Leiv med Claude Sonnet 5.5. Fatima ber om et skript som summerer filene per leverandør og måned, og vil se planen først."
+    },
+    {
+     "t": 7.3,
+     "tekst": "Verktøylinjen viser «Så i mappen» og «Leste januar.csv». Fatima har allerede Python på maskinen."
+    },
+    {
+     "t": 11.4,
+     "tekst": "Leiv legger fram en plan i fire punkter og skriver at originalfilene ikke blir endret. Fatima svarer «Ja, sett i gang»."
+    },
+    {
+     "t": 25.7,
+     "tekst": "Kortet «Opprette slaa_sammen.py i fakturaer-2026?» kommer. Fatima trykker «Vis», leser koden og trykker «Tillat»."
+    },
+    {
+     "t": 36.1,
+     "tekst": "Kortet «Kjøre en kommando?» viser python3 fakturaer-2026/slaa_sammen.py. Fatima leser kommandoen og trykker «Tillat»."
+    },
+    {
+     "t": 42.1,
+     "tekst": "Leiv svarer: 12 filer, 1 846 rader og 37 leverandører i sammendrag.csv. Originalfilene er ikke endret."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 0.6,
+     "zoom": 1
+    },
+    {
+     "t": 1.8,
+     "fokus": [
+      1168,
+      408
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 20.9,
+     "fokus": [
+      1168,
+      408
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 22.0,
+     "fokus": [
+      1120,
+      600
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 31.1,
+     "fokus": [
+      1120,
+      600
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 32.3,
+     "fokus": [
+      1074,
+      330
+     ],
+     "zoom": 1.28
+    },
+    {
+     "t": 36.0,
+     "fokus": [
+      1074,
+      330
+     ],
+     "zoom": 1.29,
+     "kurve": "sine"
+    },
+    {
+     "t": 37.2,
+     "fokus": [
+      1120,
+      600
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 47.9,
+     "fokus": [
+      1120,
+      600
+     ],
+     "zoom": 1.32,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 1.0,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 7.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 7.4,
+     "handling": "skjul"
+    },
+    {
+     "t": 22.1,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 23.6,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 24.0,
+     "handling": "skjul"
+    },
+    {
+     "t": 30.7,
+     "mal": "app.godkjenning1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 35.1,
+     "mal": "app.godkjenning1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 35.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 37.4,
+     "mal": "app.godkjenning2.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 37.9,
+     "handling": "skjul"
+    },
+    {
+     "t": 40.7,
+     "mal": "app.godkjenning2.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 41.2,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "Budsjett 2027"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag et skript som slår sammen filene i fakturaer-2026 og …",
+        "t": 7.3
+       },
+       {
+        "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og kolonne."
+       },
+       {
+        "tittel": "Lag et svarutkast til e-posten fra revisjonen."
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Leiv",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 1.3,
+           "tekst": "Lag et skript som slår sammen filene i fakturaer-2026 og summerer per leverandør og måned. Vis planen først. Ikke endre originalfilene.",
+           "fart": 34
+          },
+          {
+           "type": "send",
+           "t": 7.0
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 7.3,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag et skript som slår sammen filene i fakturaer-2026 og …",
+        "mappe": "Leiv",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 7.3,
+          "tekst": "Lag et skript som slår sammen filene i fakturaer-2026 og summerer per leverandør og måned. Vis planen først. Ikke endre originalfilene."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 8.0,
+          "tekst": "Jeg ser på filene før jeg lager en plan."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 8.6,
+          "ferdig": 11.2,
+          "steg": [
+           {
+            "t": 8.6,
+            "verktoy": "list_mappe"
+           },
+           {
+            "t": 9.4,
+            "verktoy": "les_fil",
+            "fil": "fakturaer-2026/januar.csv"
+           }
+          ],
+          "utfoldet": true
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 11.4,
+          "tekst": "Planen for **slaa_sammen.py**:\n\n1. Lese de tolv filene i fakturaer-2026\n2. Summere beløpene per leverandør og måned\n3. Lagre summene i en ny fil, **sammendrag.csv**\n4. Skrive ut antall filer og rader\n\nSkriptet bruker bare det som følger med Python. Originalfilene blir ikke endret. Skal jeg sette i gang?",
+          "markeringer": [
+           {
+            "id": "original",
+            "t": 15.2,
+            "til": 20.8,
+            "tekst": "Originalfilene blir ikke endret.",
+            "stil": "gul"
+           }
+          ]
+         },
+         {
+          "type": "bruker",
+          "t": 23.9,
+          "tekst": "Ja, sett i gang."
+         },
+         {
+          "type": "leiv",
+          "id": "svar3",
+          "t": 24.6,
+          "tekst": "Jeg skriver skriptet og kjører det."
+         },
+         {
+          "type": "verktoy",
+          "id": "v2",
+          "t": 25.2,
+          "ferdig": 41.9,
+          "steg": [
+           {
+            "t": 25.2,
+            "verktoy": "skriv_fil",
+            "fil": "fakturaer-2026/slaa_sammen.py"
+           },
+           {
+            "t": 35.9,
+            "verktoy": "kjor_kommando",
+            "kommando": "python3 fakturaer-2026/slaa_sammen.py"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "godkjenning1",
+          "t": 25.7,
+          "verktoy": "skriv_fil",
+          "fil": "fakturaer-2026/slaa_sammen.py",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "kode",
+           "sprak": "python",
+           "apen": 30.9,
+           "innhold": "import csv\nfrom collections import defaultdict\nfrom pathlib import Path\n\nMAPPE = Path(__file__).parent\nMANEDER = [\"januar\", \"februar\", \"mars\", \"april\", \"mai\", \"juni\",\n           \"juli\", \"august\", \"september\", \"oktober\",\n           \"november\", \"desember\"]\n\nsummer = defaultdict(lambda: defaultdict(float))\nrader = 0\nfor maned in MANEDER:\n    with open(MAPPE / f\"{maned}.csv\", encoding=\"utf-8-sig\") as f:\n        for rad in csv.DictReader(f, delimiter=\";\"):\n            belop = float(rad[\"Beløp\"].replace(\",\", \".\"))\n            summer[rad[\"Leverandør\"]][maned] += belop\n            rader += 1\n\nut_fil = MAPPE / \"sammendrag.csv\"\nwith open(ut_fil, \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    ut = csv.writer(f, delimiter=\";\")\n    ut.writerow([\"Leverandør\", \"Måned\", \"Sum\"])\n    for lev in sorted(summer):\n        for maned, s in summer[lev].items():\n            tekst = f\"{s:.2f}\".replace(\".\", \",\")\n            ut.writerow([lev, maned, tekst])\n\nprint(f\"Leste {len(MANEDER)} filer, {rader} rader.\")\nprint(f\"Skrev sammendrag.csv ({len(summer)} leverandører).\")"
+          },
+          "svar": {
+           "t": 35.1,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "godkjenning",
+          "id": "godkjenning2",
+          "t": 36.1,
+          "verktoy": "kjor_kommando",
+          "kommando": "python3 fakturaer-2026/slaa_sammen.py",
+          "forhandsvisning": {
+           "type": "kommando",
+           "apen": 37.4,
+           "innhold": "python3 fakturaer-2026/slaa_sammen.py"
+          },
+          "svar": {
+           "t": 40.7,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar4",
+          "t": 42.1,
+          "tekst": "Ferdig. Skriptet leste 12 filer med til sammen 1 846 rader og lagret **sammendrag.csv** i fakturaer-2026.\n\nDet er 37 leverandører i oversikten. Originalfilene er ikke endret.",
+          "markeringer": [
+           {
+            "id": "antall",
+            "t": 43.1,
+            "til": 46.5,
+            "tekst": "12 filer med til sammen 1 846 rader",
+            "stil": "understrek"
+           }
+          ]
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Leiv",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 22.3,
+           "tekst": "Ja, sett i gang.",
+           "fart": 24
+          },
+          {
+           "type": "send",
+           "t": 23.6
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "app.godkjenning1",
+     "fra": 27.5,
+     "til": 30.1,
+     "stil": "ring",
+     "farge": "signal"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.godkjenning2.forhandsvisning",
+     "fra": 37.8,
+     "til": 40.3,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.5,
+     "til": 5.4,
+     "tekst": "Be om en plan før Leiv skriver kode."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.7,
+     "til": 9.3,
+     "tekst": "Og si at originalfilene ikke skal endres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.2,
+     "til": 13.9,
+     "tekst": "Leiv leser filene uten å spørre."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 14.2,
+     "til": 17.2,
+     "tekst": "Les planen før du sier ja."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 17.5,
+     "til": 20.9,
+     "tekst": "En plan avslører misforståelser før koden finnes."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.1,
+     "til": 25.5,
+     "tekst": "Ser planen riktig ut, sier du ja."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 26.3,
+     "til": 30.1,
+     "tekst": "Koden blir en vanlig fil i mappen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 32.3,
+     "til": 36.0,
+     "tekst": "Med «Vis» ser du koden før den lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 37.3,
+     "til": 40.6,
+     "tekst": "Les kommandoen før du tillater den."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 42.7,
+     "til": 46.5,
+     "tekst": "Antall rader hjelper deg å kontrollere resultatet."
+    }
+   ]
+  },
+  {
+   "id": "kode",
+   "varighet": 8.4,
+   "alt": "Utenfor Leiv: skriptet slaa_sammen.py og en terminal med de to kommandoene. Python 3.12.4 finnes, og skriptet melder 12 filer, 1846 rader og 37 leverandører.",
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 8.4,
+     "zoom": 1.03,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "kodeeditor",
+     "id": "skript",
+     "plass": [
+      96,
+      118,
+      1000,
+      708
+     ],
+     "filnavn": "slaa_sammen.py",
+     "sprak": "python",
+     "kode": "import csv\nfrom collections import defaultdict\nfrom pathlib import Path\n\nMAPPE = Path(__file__).parent\nMANEDER = [\"januar\", \"februar\", \"mars\", \"april\", \"mai\", \"juni\",\n           \"juli\", \"august\", \"september\", \"oktober\",\n           \"november\", \"desember\"]\n\nsummer = defaultdict(lambda: defaultdict(float))\nrader = 0\nfor maned in MANEDER:\n    with open(MAPPE / f\"{maned}.csv\", encoding=\"utf-8-sig\") as f:\n        for rad in csv.DictReader(f, delimiter=\";\"):\n            belop = float(rad[\"Beløp\"].replace(\",\", \".\"))\n            summer[rad[\"Leverandør\"]][maned] += belop\n            rader += 1\n\nut_fil = MAPPE / \"sammendrag.csv\"\nwith open(ut_fil, \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    ut = csv.writer(f, delimiter=\";\")\n    ut.writerow([\"Leverandør\", \"Måned\", \"Sum\"])\n    for lev in sorted(summer):\n        for maned, s in summer[lev].items():\n            tekst = f\"{s:.2f}\".replace(\".\", \",\")\n            ut.writerow([lev, maned, tekst])\n\nprint(f\"Leste {len(MANEDER)} filer, {rader} rader.\")\nprint(f\"Skrev sammendrag.csv ({len(summer)} leverandører).\")"
+    },
+    {
+     "type": "terminal",
+     "id": "terminal",
+     "plass": [
+      1144,
+      320,
+      680,
+      300
+     ],
+     "fra": 0.4,
+     "tittel": "Terminal – ~/Leiv",
+     "linjer": [
+      {
+       "t": 0.8,
+       "type": "kommando",
+       "tekst": "python3 --version"
+      },
+      {
+       "t": 1.6,
+       "type": "utdata",
+       "tekst": "Python 3.12.4"
+      },
+      {
+       "t": 2.1,
+       "type": "kommando",
+       "tekst": "python3 fakturaer-2026/slaa_sammen.py"
+      },
+      {
+       "t": 3.6,
+       "type": "utdata",
+       "tekst": "Leste 12 filer, 1846 rader."
+      },
+      {
+       "t": 3.7,
+       "type": "utdata",
+       "tekst": "Skrev sammendrag.csv (37 leverandører)."
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.4,
+     "til": 4.0,
+     "tekst": "Bak stegene: to kommandoer på maskinen din."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.4,
+     "til": 8.2,
+     "tekst": "Neste år kjører du det samme skriptet igjen."
+    }
+   ]
+  },
+  {
+   "id": "kontroll",
+   "varighet": 18.7,
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Til venstre sammendrag.csv med én rad per leverandør og måned. Til høyre originalfilen mars.csv med dato, leverandør og beløp."
+    },
+    {
+     "t": 4.8,
+     "tekst": "Raden Fjordvik Bygg AS, mars, 48 250,00 i sammendraget er uthevet."
+    },
+    {
+     "t": 9.3,
+     "tekst": "Fatima summerer Fjordvik Bygg AS i mars.csv med SUMMERHVIS og får 48 250,00. Stempelet «✓ Stemmer» kommer ved summen."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 4.0,
+     "zoom": 1
+    },
+    {
+     "t": 5.0,
+     "fokus": [
+      738,
+      512
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 8.2,
+     "fokus": [
+      738,
+      512
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 9.2,
+     "fokus": [
+      1182,
+      512
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 12.7,
+     "fokus": [
+      1182,
+      512
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 13.7,
+     "zoom": 1
+    },
+    {
+     "t": 18.7,
+     "zoom": 1.02,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 9.3,
+     "mal": "mars.celle:D2",
+     "handling": "klikk"
+    },
+    {
+     "t": 9.9,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "regneark",
+     "id": "sammendrag",
+     "plass": [
+      96,
+      150,
+      680,
+      620
+     ],
+     "filnavn": "sammendrag.csv",
+     "kolonner": [
+      "Leverandør",
+      "Måned",
+      "Sum"
+     ],
+     "format": [
+      "tekst",
+      "tekst",
+      "tall"
+     ],
+     "desimaler": [
+      0,
+      0,
+      2
+     ],
+     "rader": [
+      [
+       "Fjordvik Bygg AS",
+       "januar",
+       52100
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "februar",
+       38900
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "mars",
+       48250
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "april",
+       61400
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "mai",
+       44800
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "juni",
+       57320
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "juli",
+       12500
+      ],
+      [
+       "Fjordvik Bygg AS",
+       "august",
+       49975
+      ]
+     ],
+     "statuslinje": "312 rader",
+     "uthev": [
+      {
+       "t": 5.0,
+       "til": 17.9,
+       "omrade": "A4:C4",
+       "stil": "ring"
+      }
+     ]
+    },
+    {
+     "type": "regneark",
+     "id": "mars",
+     "plass": [
+      824,
+      150,
+      1000,
+      620
+     ],
+     "filnavn": "mars.csv",
+     "kolonner": [
+      "Dato",
+      "Leverandør",
+      "Beløp",
+      "Kontroll"
+     ],
+     "format": [
+      "tekst",
+      "tekst",
+      "tall",
+      "tall"
+     ],
+     "desimaler": [
+      0,
+      0,
+      2,
+      2
+     ],
+     "rader": [
+      [
+       "02.03.2026",
+       "Fjordvik Renhold AS",
+       12600,
+       null
+      ],
+      [
+       "02.03.2026",
+       "Fjordvik Bygg AS",
+       18400,
+       null
+      ],
+      [
+       "03.03.2026",
+       "Fjordvik Data AS",
+       4990,
+       null
+      ],
+      [
+       "04.03.2026",
+       "Fjordvik Kantine AS",
+       7340,
+       null
+      ],
+      [
+       "05.03.2026",
+       "Fjordvik Bygg AS",
+       8250,
+       null
+      ],
+      [
+       "06.03.2026",
+       "Fjordvik Transport AS",
+       9875,
+       null
+      ],
+      [
+       "09.03.2026",
+       "Fjordvik Bygg AS",
+       21600,
+       null
+      ],
+      [
+       "10.03.2026",
+       "Fjordvik Elektro AS",
+       15230,
+       null
+      ],
+      [
+       "11.03.2026",
+       "Fjordvik Renhold AS",
+       12600,
+       null
+      ],
+      [
+       "12.03.2026",
+       "Fjordvik Kantine AS",
+       6910,
+       null
+      ]
+     ],
+     "statuslinje": "157 rader",
+     "kolonnebredder": [
+      1.2,
+      2.0,
+      1,
+      2.3
+     ],
+     "formler": [
+      {
+       "t": 9.6,
+       "celle": "D2",
+       "tekst": "=SUMMERHVIS(B:B;B3;C:C)",
+       "resultat": "48 250,00",
+       "fart": 20
+      }
+     ],
+     "uthev": [
+      {
+       "t": 11.7,
+       "til": 17.9,
+       "omrade": "A3:C3",
+       "stil": "fyll"
+      },
+      {
+       "t": 11.85,
+       "til": 17.9,
+       "omrade": "A6:C6",
+       "stil": "fyll"
+      },
+      {
+       "t": 12.0,
+       "til": 17.9,
+       "omrade": "A8:C8",
+       "stil": "fyll"
+      }
+     ]
+    },
+    {
+     "type": "stempel",
+     "tekst": "✓ Stemmer",
+     "plass": [
+      1502,
+      410,
+      300,
+      100
+     ],
+     "farge": "ok",
+     "fra": 13.9
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.0,
+     "tekst": "Kontroller minst én sum mot originalfilen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.8,
+     "til": 8.2,
+     "tekst": "Sammendraget sier 48 250 kroner for mars."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.0,
+     "til": 12.7,
+     "tekst": "Fatima regner ut den samme summen i mars.csv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 13.7,
+     "til": 17.5,
+     "tekst": "Summene er like. Da kan hun bruke oversikten."
+    }
+   ]
+  },
+  {
+   "id": "forklaring",
+   "varighet": 13.9,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Tilbake i samtalen skriver Fatima: «Forklar koden kort på norsk.»"
+    },
+    {
+     "t": 3.7,
+     "tekst": "Leiv svarer med fem korte punkter om hva slaa_sammen.py gjør, og at originalfilene bare blir lest."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 2.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 4.0,
+     "fokus": [
+      1120,
+      570
+     ],
+     "zoom": 1.22
+    },
+    {
+     "t": 13.9,
+     "fokus": [
+      1120,
+      570
+     ],
+     "zoom": 1.23,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 0.8,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 2.7,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 3.2,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "inn": "ingen",
+     "sidepanel": {
+      "prosjekter": [
+       "Budsjett 2027"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag et skript som slår sammen filene i fakturaer-2026 og …"
+       },
+       {
+        "tittel": "Hvilke tre poster har størst avvik? Oppgi rad og kolonne."
+       },
+       {
+        "tittel": "Lag et svarutkast til e-posten fra revisjonen."
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag et skript som slår sammen filene i fakturaer-2026 og …",
+        "mappe": "Leiv",
+        "meldinger": [
+         {
+          "type": "leiv",
+          "id": "svar4",
+          "t": 0,
+          "strom": 0,
+          "tekst": "Ferdig. Skriptet leste 12 filer med til sammen 1 846 rader og lagret **sammendrag.csv** i fakturaer-2026.\n\nDet er 37 leverandører i oversikten. Originalfilene er ikke endret."
+         },
+         {
+          "type": "bruker",
+          "t": 3.0,
+          "tekst": "Forklar koden kort på norsk."
+         },
+         {
+          "type": "leiv",
+          "id": "svar5",
+          "t": 3.7,
+          "tekst": "**slaa_sammen.py** gjør dette:\n\n1. Leser de tolv månedsfilene, én etter én\n2. Legger sammen beløpene per leverandør og måned\n3. Teller radene underveis\n4. Lagrer summene i den nye filen sammendrag.csv\n5. Skriver ut antall filer, rader og leverandører\n\nOriginalfilene blir bare lest, aldri endret."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Leiv",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 1.1,
+           "tekst": "Forklar koden kort på norsk.",
+           "fart": 28
+          },
+          {
+           "type": "send",
+           "t": 2.7
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 3.8,
+     "til": 8.2,
+     "tekst": "Be om en forklaring, så kan du bruke skriptet igjen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 8.6,
+     "til": 12.2,
+     "tekst": "Be Leiv lagre forklaringen i en LESMEG."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.5,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Leiv skriver koden. Du godkjenner og kontrollerer. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Leiv skriver koden. Du godkjenner og kontrollerer."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "362a5cc",
+  "av": "D3b, kontrollert av uavhengig kontrollør"
+ }
+}

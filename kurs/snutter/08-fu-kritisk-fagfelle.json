@@ -1,0 +1,881 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "08-fu-kritisk-fagfelle",
+ "tittel": "Leiv som kritisk fagfelle",
+ "beskrivelse": "Be om kommentarer med avsnittsnummer i en egen fil, og rett teksten selv.",
+ "varighet": 100,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Utkastet",
+   "stillbilde": 8.2
+  },
+  {
+   "start": 16,
+   "tittel": "Oppdraget",
+   "stillbilde": 33.0
+  },
+  {
+   "start": 42,
+   "tittel": "Kommentarene",
+   "stillbilde": 52.0
+  },
+  {
+   "start": 66,
+   "tittel": "Du retter",
+   "stillbilde": 82.4
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Leiv som kritisk fagfelle. Kommentarer, ikke omskriving.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Leiv som kritisk fagfelle",
+     "undertittel": "Kommentarer, ikke omskriving."
+    }
+   ]
+  },
+  {
+   "id": "utkast",
+   "varighet": 11,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Ingrid Haugen, ph.d.-kandidat. Kapittel 2 i avhandlingen hennes, kapittel-2-utkast.docx, med avsnittsnummer ¶1 til ¶8 i margen."
+    },
+    {
+     "t": 4.8,
+     "tekst": "Ingrid blar gjennom kapitlet. Det skal til veilederen, men først vil hun ha motstand."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.5,
+     "zoom": 1
+    },
+    {
+     "t": 11.0,
+     "zoom": 1.02,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "kap",
+     "variant": "rapport",
+     "filnavn": "kapittel-2-utkast.docx",
+     "tittel": "2 Skjermbruk og søvn hos ungdom",
+     "blokker": [
+      {
+       "type": "strek",
+       "linjer": 3
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Skjermbruk etter kl. 22 henger sammen med dobbelt så stor risiko for kort søvn."
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Problemstillingen er: Henger mobilbruk i senga sammen med kortere søvn?"
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Dataene kommer fra en spørreundersøkelse på ett tidspunkt."
+      }
+     ],
+     "avsnittsnummer": true,
+     "plass": [
+      360,
+      176,
+      1200,
+      640
+     ],
+     "rull": [
+      {
+       "t": 4.6,
+       "til": 8.6,
+       "tilBlokk": 2
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Ingrid Haugen",
+     "rolle": "Ph.d.-kandidat, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.2,
+     "tekst": "Ingrid har skrevet kapittel 2 i avhandlingen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.8,
+     "til": 8.6,
+     "tekst": "Før veilederen leser det, vil hun ha motstand."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 26,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid ber Leiv lese kapitlet som en kritisk fagfelle og skrive kommentarene i en egen fil, uten å skrive om teksten."
+    },
+    {
+     "t": 8.5,
+     "tekst": "Leiv leser kapittel-2-utkast.docx og litteraturmatrise.csv, og spør: Opprette kommentarer-kapittel-2.md?"
+    },
+    {
+     "t": 14.6,
+     "tekst": "Ingrid trykker Vis og leser tre kommentarer: ¶3 mangler kilde, ¶5 har smalere problemstilling, ¶8 bør nevne begrensninger. Hun trykker Tillat."
+    },
+    {
+     "t": 20.4,
+     "tekst": "Leiv svarer at kommentarene er lagret i kommentarer-kapittel-2.md, og at kapitlet ikke er endret."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.6,
+     "zoom": 1
+    },
+    {
+     "t": 1.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.35
+    },
+    {
+     "t": 9.1,
+     "mal": "app.skrivefelt",
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 10.2,
+     "zoom": 1
+    },
+    {
+     "t": 13.2,
+     "zoom": 1
+    },
+    {
+     "t": 14.4,
+     "mal": "app.g1",
+     "zoom": 1.3
+    },
+    {
+     "t": 18.8,
+     "mal": "app.g1",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 20.0,
+     "zoom": 1
+    }
+   ],
+   "peker": [
+    {
+     "t": 1.6,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 8.2,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 8.7,
+     "handling": "skjul"
+    },
+    {
+     "t": 14.6,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 18.6,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 19.2,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "Skjermtid og søvn"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Les kapittel-2-utkast.docx som en kritisk fagfelle. …",
+        "t": 8.5
+       },
+       {
+        "tittel": "Finn nyere norske rapporter om skjermbruk og søvn hos …"
+       },
+       {
+        "tittel": "Lag en litteraturmatrise over PDF-ene i Litteratur: …"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:Skjermtid og søvn",
+       "visning": {
+        "type": "forside",
+        "prosjekt": "Skjermtid og søvn",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 1.9,
+           "tekst": "Les kapittel-2-utkast.docx som en kritisk fagfelle. Skriv kommentarene i kommentarer-kapittel-2.md med avsnittsnummer. Ikke skriv om teksten.",
+           "fart": 32
+          },
+          {
+           "type": "send",
+           "t": 8.2
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 8.5,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Les kapittel-2-utkast.docx som en kritisk fagfelle. …",
+        "mappe": "Skjermtid",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 8.5,
+          "tekst": "Les kapittel-2-utkast.docx som en kritisk fagfelle. Skriv kommentarene i kommentarer-kapittel-2.md med avsnittsnummer. Ikke skriv om teksten."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 9.2,
+          "tekst": "Jeg leser kapitlet og sjekker påstandene mot litteraturmatrisen."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 10.0,
+          "ferdig": 20.0,
+          "utfoldet": true,
+          "steg": [
+           {
+            "t": 10.0,
+            "verktoy": "les_fil",
+            "fil": "kapittel-2-utkast.docx"
+           },
+           {
+            "t": 11.2,
+            "verktoy": "les_fil",
+            "fil": "Litteratur/litteraturmatrise.csv"
+           },
+           {
+            "t": 12.8,
+            "verktoy": "skriv_fil",
+            "fil": "kommentarer-kapittel-2.md"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 13.0,
+          "verktoy": "skriv_fil",
+          "fil": "kommentarer-kapittel-2.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "innhold": "# Kommentarer til kapittel 2\n\n**¶3:** «dobbelt så stor risiko» – finner ikke tallet i matrisen. Kilde?\n\n**¶5:** Problemstillingen er smalere enn i innledningen.\n\n**¶8:** Nevn begrensningene ved tverrsnittsdesign.",
+           "apen": 14.6
+          },
+          "svar": {
+           "t": 18.6,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 20.4,
+          "tekst": "Ferdig. Jeg har skrevet tre kommentarer i **kommentarer-kapittel-2.md**. Kapitlet er ikke endret."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Skjermtid"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.4,
+     "til": 5.8,
+     "tekst": "Be om kommentarer, ikke omskriving."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 6.2,
+     "til": 9.4,
+     "tekst": "Med avsnittsnummer finner du stedet raskt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.9,
+     "til": 13.0,
+     "tekst": "Leiv sjekker påstandene mot litteraturmatrisen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 14.8,
+     "til": 19.1,
+     "tekst": "Trykk Vis og les kommentarene før du trykker Tillat."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 21.0,
+     "til": 25.4,
+     "tekst": "Kommentarene ligger i en egen fil. Kapitlet er urørt."
+    }
+   ]
+  },
+  {
+   "id": "kommentarer",
+   "varighet": 24,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Delt bilde: kapitlet til venstre med ¶-nummer i margen, kommentarfilen til høyre med tre kommentarer."
+    },
+    {
+     "t": 1.0,
+     "tekst": "En pil går fra kommentaren ¶3 til «dobbelt så stor risiko» i ¶3. Leiv finner ikke tallet i matrisen."
+    },
+    {
+     "t": 7.4,
+     "tekst": "En pil går fra kommentaren ¶5 til problemstillingen i ¶5. Den er smalere enn i innledningen."
+    },
+    {
+     "t": 13.8,
+     "tekst": "En pil går fra kommentaren ¶8 til «på ett tidspunkt» i ¶8. Begrensningene ved designet er ikke nevnt."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "zoom": 1
+    },
+    {
+     "t": 24,
+     "zoom": 1.02,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "kap",
+     "variant": "rapport",
+     "filnavn": "kapittel-2-utkast.docx",
+     "tittel": "2 Skjermbruk og søvn hos ungdom",
+     "blokker": [
+      {
+       "type": "strek",
+       "linjer": 3
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Skjermbruk etter kl. 22 henger sammen med dobbelt så stor risiko for kort søvn."
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Problemstillingen er: Henger mobilbruk i senga sammen med kortere søvn?"
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Dataene kommer fra en spørreundersøkelse på ett tidspunkt."
+      }
+     ],
+     "avsnittsnummer": true,
+     "markeringer": [
+      {
+       "id": "p3",
+       "t": 1.0,
+       "tekst": "dobbelt så stor risiko",
+       "stil": "gul"
+      },
+      {
+       "id": "p5",
+       "t": 7.4,
+       "tekst": "mobilbruk i senga",
+       "stil": "gul"
+      },
+      {
+       "id": "p8",
+       "t": 13.8,
+       "tekst": "på ett tidspunkt",
+       "stil": "gul"
+      }
+     ],
+     "plass": [
+      96,
+      56,
+      880,
+      840
+     ],
+     "rull": [
+      {
+       "t": 0,
+       "til": 0.4,
+       "tilBlokk": 1
+      }
+     ]
+    },
+    {
+     "type": "dokument",
+     "id": "kom",
+     "variant": "notat",
+     "filnavn": "kommentarer-kapittel-2.md",
+     "fra": 0.6,
+     "plass": [
+      1040,
+      180,
+      784,
+      500
+     ],
+     "tittel": "Kommentarer til kapittel 2",
+     "blokker": [
+      {
+       "type": "avsnitt",
+       "tekst": "**¶3:** «dobbelt så stor risiko» – finner ikke tallet i matrisen. Kilde?"
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "**¶5:** Problemstillingen er smalere enn i innledningen."
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "**¶8:** Nevn begrensningene ved tverrsnittsdesign."
+      }
+     ],
+     "markeringer": [
+      {
+       "id": "k3",
+       "t": 1.2,
+       "tekst": "¶3:",
+       "stil": "understrek"
+      },
+      {
+       "id": "k5",
+       "t": 7.6,
+       "tekst": "¶5:",
+       "stil": "understrek"
+      },
+      {
+       "id": "k8",
+       "t": 14.0,
+       "tekst": "¶8:",
+       "stil": "understrek"
+      }
+     ]
+    },
+    {
+     "type": "pil",
+     "start": "kom.merk:k3",
+     "mal": "kap.blokk:3",
+     "fra": 1.4,
+     "til": 7.0,
+     "bue": -0.2
+    },
+    {
+     "type": "pil",
+     "start": "kom.merk:k5",
+     "mal": "kap.blokk:5",
+     "fra": 7.8,
+     "til": 13.4,
+     "bue": -0.2
+    },
+    {
+     "type": "pil",
+     "start": "kom.merk:k8",
+     "mal": "kap.blokk:8",
+     "fra": 14.2,
+     "til": 19.6,
+     "bue": -0.2
+    },
+    {
+     "type": "bildetekst",
+     "fra": 1.6,
+     "til": 5.0,
+     "tekst": "Tallet i ¶3 mangler kilde."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 8.0,
+     "til": 12.0,
+     "tekst": "Problemstillingen i ¶5 er smalere enn i innledningen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 14.4,
+     "til": 17.8,
+     "tekst": "I ¶8 mangler begrensningene ved designet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 18.6,
+     "til": 22.6,
+     "tekst": "Leiv peker på svake punkter. Du vurderer dem."
+    }
+   ]
+  },
+  {
+   "id": "retter",
+   "varighet": 28,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Kapitlet med kommentarer fra kommentarer-kapittel-2.md i margen. Ingrid legger selv til kilden i ¶3: Lie mfl., 2023, side 7. Kommentaren får en grønn hake."
+    },
+    {
+     "t": 8.4,
+     "tekst": "I ¶5 bytter hun ut «mobilbruk i senga» med «skjermbruk etter kl. 22», som i innledningen. Kommentaren får en grønn hake."
+    },
+    {
+     "t": 15.0,
+     "tekst": "Kommentaren til ¶8 står åpen. Det er Ingrid som bestemmer hvilke kommentarer hun følger."
+    },
+    {
+     "t": 18.8,
+     "tekst": "Et lite kort: Oppgi KI-bruken. Følg tidsskriftets og institusjonens regler. Noter modell og hva du kontrollerte."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 1.6,
+     "zoom": 1
+    },
+    {
+     "t": 2.8,
+     "fokus": [
+      960,
+      340
+     ],
+     "zoom": 1.6
+    },
+    {
+     "t": 8.4,
+     "fokus": [
+      960,
+      340
+     ],
+     "zoom": 1.59,
+     "kurve": "sine"
+    },
+    {
+     "t": 9.6,
+     "fokus": [
+      960,
+      545
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 13.4,
+     "fokus": [
+      960,
+      545
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 14.6,
+     "zoom": 1
+    },
+    {
+     "t": 19.8,
+     "zoom": 1
+    },
+    {
+     "t": 28,
+     "zoom": 1.02,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "dokument",
+     "id": "kap",
+     "variant": "rapport",
+     "filnavn": "kapittel-2-utkast.docx",
+     "tittel": "2 Skjermbruk og søvn hos ungdom",
+     "blokker": [
+      {
+       "type": "strek",
+       "linjer": 3
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Skjermbruk etter kl. 22 henger sammen med dobbelt så stor risiko for kort søvn."
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Problemstillingen er: Henger mobilbruk i senga sammen med kortere søvn?"
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "strek",
+       "linjer": 2
+      },
+      {
+       "type": "avsnitt",
+       "tekst": "Dataene kommer fra en spørreundersøkelse på ett tidspunkt."
+      }
+     ],
+     "avsnittsnummer": true,
+     "markeringer": [
+      {
+       "id": "p3",
+       "t": 0.0,
+       "tekst": "dobbelt så stor risiko",
+       "stil": "gul"
+      },
+      {
+       "id": "p5",
+       "t": 0.0,
+       "tekst": "mobilbruk i senga",
+       "stil": "gul"
+      },
+      {
+       "id": "p8",
+       "t": 0.0,
+       "tekst": "på ett tidspunkt",
+       "stil": "gul"
+      }
+     ],
+     "plass": [
+      360,
+      64,
+      1200,
+      812
+     ],
+     "rull": [
+      {
+       "t": 0,
+       "til": 0.01,
+       "tilBlokk": 2
+      }
+     ],
+     "flytt": [
+      {
+       "t": 18.6,
+       "plass": [
+        96,
+        120,
+        1040,
+        704
+       ],
+       "varighet": 0.8
+      }
+     ],
+     "kommentarer": [
+      {
+       "t": 0.8,
+       "ved": "p3",
+       "tekst": "¶3: Kilde for tallet?",
+       "lost": 7.2,
+       "kilde": "kommentarer-kapittel-2.md"
+      },
+      {
+       "t": 0.95,
+       "ved": "p5",
+       "tekst": "¶5: Smalere enn i innledningen.",
+       "lost": 13.0,
+       "kilde": "kommentarer-kapittel-2.md"
+      },
+      {
+       "t": 1.1,
+       "ved": "p8",
+       "tekst": "¶8: Nevn begrensningene ved designet.",
+       "kilde": "kommentarer-kapittel-2.md"
+      }
+     ],
+     "erstatt": [
+      {
+       "t": 3.6,
+       "fra": "søvn.",
+       "til": "søvn (Lie mfl., 2023, s. 7).",
+       "fart": 22
+      },
+      {
+       "t": 10.6,
+       "fra": "mobilbruk i senga",
+       "til": "skjermbruk etter kl. 22",
+       "fart": 18
+      }
+     ]
+    },
+    {
+     "type": "kort",
+     "id": "ki",
+     "stil": "merknad",
+     "fra": 19.5,
+     "plass": [
+      1196,
+      400,
+      628,
+      200
+     ],
+     "tittel": "Oppgi KI-bruken",
+     "tekst": "Følg tidsskriftets og institusjonens regler. Noter modell og hva du kontrollerte."
+    },
+    {
+     "type": "utheving",
+     "mal": "kap.kommentar:2",
+     "fra": 15.3,
+     "til": 18.3,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.0,
+     "tekst": "Ingrid tar kommentarene én etter én."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 4.4,
+     "til": 8.2,
+     "tekst": "Hun finner kilden og legger den til."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.7,
+     "til": 13.1,
+     "tekst": "Du retter selv. Argumentet er ditt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 15.4,
+     "til": 18.5,
+     "tekst": "Du bestemmer hvilke kommentarer du følger."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 21.4,
+     "til": 25.2,
+     "tekst": "Vær åpen om hvordan du har brukt KI."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Leiv gir motstand. Du er forfatteren. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Leiv gir motstand. Du er forfatteren."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "362a5cc",
+  "av": "D4a, kontrollert av uavhengig kontrollør"
+ }
+}

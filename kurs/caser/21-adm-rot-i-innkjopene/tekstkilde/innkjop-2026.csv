@@ -1,0 +1,301 @@
+Bilagsnr;Dato;Avdeling;Leverandør;Kategori;Beløp
+B-26001;02.01.2026;Oppvekst;Lyngheia Kompetanse;Kurs;15200
+B-26002;03.01.2026;Oppvekst;Lyngheia Kompetanse;Kurs;13800
+B-26003;04.01.2026;Helse og omsorg;Fjellet IT;IT-utstyr;36300
+B-26004;05.01.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;2650
+B-26005;06.01.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;19200
+B-26006;07.01.2026;Kultur;Havbris Catering;Mat og servering;6450
+B-26007;08.01.2026;Administrasjon;Fjellet IT;IT-utstyr;10300
+B-26008;09.01.2026;Administrasjon;Havbris Catering;Mat og servering;10850
+B-26009;10.01.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;4550
+B-26010;11.01.2026;Oppvekst;Havbris Catering;Mat og servering;11350
+B-26011;12.01.2026;Teknisk drift;Bølgen Rengjøring;Renhold;3900
+B-26012;13.01.2026;Helse- og omsorg;Tindefjell Bygg;Vedlikehold;37950
+B-26013;14.01.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;1900
+B-26014;15.01.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;3950
+B-26015;16.01.2026;Administrasjon;Lyngheia Kompetanse;Kurs;21750
+B-26016;17.01.2026;Kultur;Havbris Catering;Mat og servering;12350
+B-26017;18.01.2026;Helse og omsorg;Fjellet IT;IT-utstyr;16000
+B-26018;19.01.2026;Oppvekst;Fjellet IT;IT-utstyr;28150
+B-26019;20.01.2026;Oppvekst;Lyngheia Kompetanse;Kurs;8600
+B-26020;21.01.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;2750
+B-26021;22.01.2026;Administrasjon;Fjellet IT;IT-utstyr;33000
+B-26022;23.01.2026;Kultur;Nordlys Kontorvarer;Rekvisita;3450
+B-26023;24.01.2026;Teknisk drift;Fjellet IT;IT-utstyr;31700
+B-26024;25.01.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;3950
+B-26025;26.01.2026;Helse- og omsorg;Havbris Catering;Mat og servering;4900
+B-26026;27.01.2026;Helse og omsorg;Tindefjell Bygg;;27500
+B-26027;28.01.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;4550
+B-26028;29.01.2026;Kultur;Tindefjell Bygg;Vedlikehold;10000
+B-26029;30.01.2026;Teknisk drift;Fjellet IT;IT-utstyr;5750
+B-26030;31.01.2026;Helse/omsorg;Bølgen Rengjøring;Renhold;6100
+B-26031;01.02.2026;Oppvekst;Havbris Catering;Mat og servering;3200
+B-26032;02.02.2026;Administrasjon;Fjellet IT;IT-utstyr;kr 9950
+B-26033;03.02.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;5850
+B-26034;04.02.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;8200
+B-26035;05.02.2026;Teknisk drift;Bølgen Rengjøring;Renhold;3650
+B-26036;06.02.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;24450
+B-26037;07.02.2026;Helse- og omsorg;Tindefjell Bygg;Vedlikehold;21450
+B-26038;08.02.2026;Teknisk drift;Fjellet IT;IT-utstyr;12550
+B-26039;09.02.2026;Oppvekst;Havbris Catering;Mat og servering;2400
+B-26040;10.02.2026;Administrasjon;Fjellet IT;IT-utstyr;22300
+B-26041;11.02.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;2350
+B-26042;12.02.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;5400
+B-26043;13.02.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;2750
+B-26044;14.02.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;44550
+B-26045;15.02.2026;Teknisk drift;Bølgen Rengjøring;Renhold;10100
+B-26046;16.02.2026;Administrasjon;Havbris Catering;Mat og servering;8600
+B-26047;17.02.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;2700
+B-26048;18.02.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;7100
+B-26049;19.02.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;45000
+B-26050;20.02.2026;Administrasjon;Fjellet IT;IT-utstyr;24000
+B-26051;21.02.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;550
+B-26052;22.02.2026;Administrasjon;Lyngheia Kompetanse;Kurs;18650
+B-26053;23.02.2026;Kultur;Lyngheia Kompetanse;Kurs;7000
+B-26054;24.02.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;16350
+B-26055;25.02.2026;Teknisk drift;Bølgen Rengjøring;Renhold;10400
+B-26056;26.02.2026;Teknisk drift;Fjellet IT;IT-utstyr;31000
+B-26057;27.02.2026;Oppvekst;Lyngheia Kompetanse;;2050
+B-26058;28.02.2026;Kultur;Nordlys Kontorvarer;Rekvisita;1250
+B-26059;01.03.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;5550
+B-26060;03.03.2026;Oppvekst;Lyngheia Kompetanse;Kurs;13750
+B-26061;04.03.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;3500
+B-26062;05.03.2026;Helse og omsorg;Havbris Catering;Mat og servering;3350
+B-26063;06.03.2026;Teknisk drift;Fjellet IT;IT-utstyr;8750
+B-26064;07.03.2026;Helse og omsorg;Havbris Catering;Mat og servering;1500
+B-26065;08.03.2026;Helse/omsorg;Fjellet IT;IT-utstyr;19400
+B-26066;09.03.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;500
+B-26067;10.03.2026;Oppvekst;Havbris Catering;Mat og servering;8250
+B-26068;11.03.2026;Administrasjon;Fjellet IT;IT-utstyr;14050
+B-26069;12.03.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;5100
+B-26070;13.03.2026;Administrasjon;Havbris Catering;Mat og servering;10900
+B-26071;14.03.2026;Kultur;Havbris Catering;Mat og servering;10800
+B-26072;15.03.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;550
+B-26073;16.03.2026;Helse- og omsorg;Lyngheia Kompetanse;Kurs;8200
+B-26074;17.03.2026;Helse og omsorg;Havbris Catering;Mat og servering;12650
+B-26075;18.03.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;4150
+B-26076;19.03.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;6700
+B-26077;20.03.2026;Oppvekst;Havbris Catering;Mat og servering;13500
+B-26078;21.03.2026;Teknisk drift;Bølgen Rengjøring;Renhold;15000
+B-26079;22.03.2026;Kultur;Nordlys Kontorvarer;Rekvisita;3050
+B-26080;23.03.2026;Teknisk drift;Bølgen Rengjøring;Renhold;7500
+B-26081;24.03.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;4900
+B-26082;25.03.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;36300
+B-26083;26.03.2026;Kultur;Lyngheia Kompetanse;Kurs;4900
+B-26084;27.03.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;10350
+B-26085;28.03.2026;Kultur;Lyngheia Kompetanse;Kurs;18900
+B-26086;29.03.2026;Kultur;Havbris Catering;Mat og servering;7700
+B-26087;30.03.2026;Helse/omsorg;Tindefjell Bygg;Vedlikehold;38950
+B-26088;31.03.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;2850
+B-26089;01.04.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;kr 5200
+B-26090;02.04.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;1650
+B-26091;03.04.2026;Oppvekst;Lyngheia Kompetanse;Kurs;12750
+B-26092;04.04.2026;Oppvekst;Fjellet IT;IT-utstyr;35150
+B-26093;05.04.2026;Oppvekst;Lyngheia Kompetanse;Kurs;12800
+B-26094;06.04.2026;Administrasjon;Havbris Catering;Mat og servering;5500
+B-26095;07.04.2026;Teknisk drift;Fjellet IT;IT-utstyr;8300
+B-26096;08.04.2026;Teknisk drift;Fjellet IT;IT-utstyr;34900
+B-26097;09.04.2026;Kultur;Havbris Catering;Mat og servering;4550
+B-26098;10.04.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;22050
+B-26099;11.04.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;2650
+B-26100;12.04.2026;Kultur;Tindefjell Bygg;Vedlikehold;24200
+B-26101;13.04.2026;Helse- og omsorg;Nordlys Kontorvarer;Rekvisita;1600
+B-26102;14.04.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;8700
+B-26103;15.04.2026;Helse og omsorg;Fjellet IT;IT-utstyr;24850
+B-26104;16.04.2026;Kultur;Lyngheia Kompetanse;Kurs;11600
+B-26105;17.04.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;2450
+B-26106;18.04.2026;Helse og omsorg;Fjellet IT;IT-utstyr;21100
+B-26107;19.04.2026;Helse og omsorg;Fjellet IT;IT-utstyr;11650
+B-26108;20.04.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;4000
+B-26109;21.04.2026;Teknisk drift;Bølgen Rengjøring;Renhold;4500
+B-26110;22.04.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;5600
+B-26111;23.04.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;3400
+B-26112;24.04.2026;Administrasjon;Havbris Catering;Mat og servering;9250
+B-26113;25.04.2026;Teknisk drift;Bølgen Rengjøring;Renhold;13000
+B-26114;26.04.2026;Kultur;Lyngheia Kompetanse;Kurs;21850
+B-26115;27.04.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;6200
+B-26116;28.04.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;34600
+B-26117;29.04.2026;Kultur;Nordlys Kontorvarer;Rekvisita;5400
+B-26118;30.04.2026;Oppvekst;Havbris Catering;Mat og servering;2000
+B-26119;02.05.2026;Kultur;Havbris Catering;Mat og servering;9250
+B-26120;03.05.2026;Kultur;Havbris Catering;Mat og servering;9100
+B-26121;04.05.2026;Administrasjon;Fjellet IT;IT-utstyr;19950
+B-26122;05.05.2026;Teknisk drift;Fjellet IT;IT-utstyr;6000
+B-26123;06.05.2026;Oppvekst;Havbris Catering;Mat og servering;4700
+B-26124;07.05.2026;Kultur;Havbris Catering;Mat og servering;8000
+B-26125;08.05.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;5850
+B-26126;09.05.2026;Administrasjon;Havbris Catering;Mat og servering;4350
+B-26127;10.05.2026;Administrasjon;Lyngheia Kompetanse;Kurs;17700
+B-26128;11.05.2026;Teknisk drift;Bølgen Rengjøring;Renhold;11450
+B-26129;12.05.2026;Teknisk drift;Bølgen Rengjøring;Renhold;10500
+B-26130;13.05.2026;Helse og omsorg;Havbris Catering;Mat og servering;2950
+B-26131;14.05.2026;Administrasjon;Lyngheia Kompetanse;Kurs;19000
+B-26132;15.05.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;34700
+B-26133;16.05.2026;Helse og omsorg;Fjellet IT;IT-utstyr;19500
+B-26134;17.05.2026;Oppvekst;Havbris Catering;Mat og servering;4950
+B-26135;18.05.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;2200
+B-26136;19.05.2026;Oppvekst;Havbris Catering;Mat og servering;1950
+B-26137;20.05.2026;Teknisk drift;Bølgen Rengjøring;Renhold;1800
+B-26138;21.05.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;1100
+B-26139;22.05.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;25300
+B-26140;23.05.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;5850
+B-26136;19.05.2026;Oppvekst;Havbris Catering;Mat og servering;1950
+B-26141;24.05.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;5800
+B-26139;22.05.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;25300
+B-26142;25.05.2026;Kultur;Nordlys Kontorvarer;Rekvisita;1900
+B-26143;26.05.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;kr 2750
+B-26144;27.05.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;31200
+B-26145;28.05.2026;Teknisk drift;Fjellet IT;IT-utstyr;8350
+B-26146;29.05.2026;Oppvekst;Havbris Catering;Mat og servering;11600
+B-26147;30.05.2026;Helse- og omsorg;Fjellet IT;IT-utstyr;17050
+B-26148;31.05.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;9300
+B-26149;01.06.2026;Teknisk drift;Bølgen Rengjøring;Renhold;8550
+B-26150;02.06.2026;Oppvekst;Lyngheia Kompetanse;Kurs;17400
+B-26151;03.06.2026;Teknisk drift;Bølgen Rengjøring;Renhold;5100
+B-26152;04.06.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;3500
+B-26153;05.06.2026;Helse og omsorg;Havbris Catering;Mat og servering;3300
+B-26154;06.06.2026;Helse og omsorg;Fjellet IT;IT-utstyr;4400
+B-26155;07.06.2026;Helse og omsorg;Fjellet IT;IT-utstyr;37900
+B-26156;08.06.2026;Teknisk drift;Bølgen Rengjøring;Renhold;11050
+B-26157;09.06.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;21400
+B-26158;10.06.2026;Kultur;Tindefjell Bygg;Vedlikehold;8200
+B-26159;11.06.2026;Kultur;Nordlys Kontorvarer;Rekvisita;1800
+B-26160;12.06.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;15200
+B-26161;13.06.2026;Kultur;Nordlys Kontorvarer;Rekvisita;1000
+B-26162;14.06.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;3950
+B-26163;15.06.2026;Kultur;Havbris Catering;Mat og servering;2100
+B-26164;16.06.2026;Teknisk drift;Fjellet IT;IT-utstyr;4550
+B-26165;17.06.2026;Teknisk drift;Bølgen Rengjøring;Renhold;5550
+B-26166;18.06.2026;Oppvekst;Fjellet IT;IT-utstyr;15050
+B-26167;19.06.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;10950
+B-26168;20.06.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;4100
+B-26169;21.06.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;7850
+B-26170;22.06.2026;Teknisk drift;Fjellet IT;IT-utstyr;9250
+B-26171;23.06.2026;Oppvekst;Lyngheia Kompetanse;Kurs;2200
+B-26172;24.06.2026;Oppvekst;Lyngheia Kompetanse;Kurs;3750
+B-26173;25.06.2026;Oppvekst;Fjellet IT;IT-utstyr;36800
+B-26174;26.06.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;27050
+B-26175;27.06.2026;Administrasjon;Fjellet IT;IT-utstyr;29850
+B-26172;24.06.2026;Oppvekst;Lyngheia Kompetanse;Kurs;3750
+B-26176;28.06.2026;Teknisk drift;Fjellet IT;IT-utstyr;7100
+B-26177;29.06.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;33850
+B-26178;01.07.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;2450
+B-26179;02.07.2026;Teknisk drift;Fjellet IT;IT-utstyr;16050
+B-26180;03.07.2026;Kultur;Lyngheia Kompetanse;Kurs;13150
+B-26181;04.07.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;650
+B-26182;05.07.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;1450
+B-26183;06.07.2026;Oppvekst;Fjellet IT;IT-utstyr;6150
+B-26184;07.07.2026;Teknisk drift;Bølgen Rengjøring;Renhold;11700
+B-26185;08.07.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;4800
+B-26186;09.07.2026;Administrasjon;Fjellet IT;IT-utstyr;33750
+B-26187;10.07.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;3850
+B-26188;11.07.2026;Oppvekst;Fjellet IT;IT-utstyr;7050
+B-26189;12.07.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;5850
+B-26190;13.07.2026;Administrasjon;Lyngheia Kompetanse;Kurs;15650
+B-26191;14.07.2026;Oppvekst;Fjellet IT;IT-utstyr;36100
+B-26192;15.07.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;5400
+B-26193;16.07.2026;Kultur;Tindefjell Bygg;Vedlikehold;12600
+B-26194;17.07.2026;Oppvekst;Havbris Catering;Mat og servering;5000
+B-26195;18.07.2026;Teknisk drift;Bølgen Rengjøring;Renhold;10750
+B-26196;19.07.2026;Helse og omsorg;Fjellet IT;;37100
+B-26197;20.07.2026;Administrasjon;Havbris Catering;Mat og servering;3700
+B-26198;21.07.2026;Administrasjon;Havbris Catering;Mat og servering;11200
+B-26199;22.07.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;3800
+B-26200;23.07.2026;Helse og omsorg;Fjellet IT;IT-utstyr;32150
+B-26201;24.07.2026;Helse og omsorg;Fjellet IT;IT-utstyr;kr 37150
+B-26202;25.07.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;2800
+B-26203;26.07.2026;Teknisk drift;Bølgen Rengjøring;Renhold;4350
+B-26204;27.07.2026;Kultur;Tindefjell Bygg;Vedlikehold;17000
+B-26205;28.07.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;7300
+B-26206;29.07.2026;Teknisk drift;Fjellet IT;IT-utstyr;12500
+B-26207;30.07.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;16200
+B-26208;31.07.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;2850
+B-26209;01.08.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;38200
+B-26210;02.08.2026;Kultur;Lyngheia Kompetanse;Kurs;19450
+B-26211;03.08.2026;Helse og omsorg;Havbris Catering;Mat og servering;12750
+B-26212;04.08.2026;Teknisk drift;Fjellet IT;IT-utstyr;kr 9200
+B-26208;31.07.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;2850
+B-26213;05.08.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;450
+B-26214;06.08.2026;Oppvekst;Havbris Catering;Mat og servering;2150
+B-26215;07.08.2026;Helse og omsorg;Fjellet IT;IT-utstyr;21400
+B-26216;08.08.2026;Teknisk drift;Tindefjell Bygg;Vedlikehold;27000
+B-26217;09.08.2026;Oppvekst;Fjellet IT;IT-utstyr;35000
+B-26218;10.08.2026;Oppvekst;Havbris Catering;Mat og servering;11450
+B-26219;11.08.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;29900
+B-26220;12.08.2026;Helse og omsorg;Havbris Catering;Mat og servering;9800
+B-26221;13.08.2026;Oppvekst;Havbris Catering;Mat og servering;3350
+B-26222;14.08.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;3350
+B-26223;15.08.2026;Administrasjon;Lyngheia Kompetanse;;17150
+B-26224;16.08.2026;Oppvekst;Havbris Catering;Mat og servering;5400
+B-26225;17.08.2026;Administrasjon;Lyngheia Kompetanse;Kurs;3450
+B-26226;18.08.2026;Administrasjon;Fjellet IT;IT-utstyr;31350
+B-26227;19.08.2026;Helse og omsorg;Fjellet IT;IT-utstyr;23750
+B-26228;20.08.2026;Administrasjon;Lyngheia Kompetanse;Kurs;12050
+B-26229;21.08.2026;Teknisk drift;Fjellet IT;IT-utstyr;23300
+B-26230;22.08.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;800
+B-26231;23.08.2026;Oppvekst;Havbris Catering;Mat og servering;6100
+B-26232;24.08.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;3350
+B-26233;25.08.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;3850
+B-26234;26.08.2026;Teknisk drift;Bølgen Rengjøring;Renhold;15100
+B-26235;27.08.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;3850
+B-26236;28.08.2026;Kultur;Tindefjell Bygg;Vedlikehold;21900
+B-26237;30.08.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;5500
+B-26238;31.08.2026;Teknisk drift;Fjellet IT;IT-utstyr;37350
+B-26239;01.09.2026;Administrasjon;Fjellet IT;IT-utstyr;19400
+B-26240;02.09.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;1200
+B-26241;03.09.2026;Oppvekst;Lyngheia Kompetanse;Kurs;4300
+B-26242;04.09.2026;Helse- og omsorg;Nordlys Kontorvarer;Rekvisita;4950
+B-26243;05.09.2026;Administrasjon;Fjellet IT;IT-utstyr;26650
+B-26244;06.09.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;42550
+B-26245;07.09.2026;Teknisk drift;Nordlys Kontorvarer;Rekvisita;1300
+B-26246;08.09.2026;Oppvekst;Fjellet IT;IT-utstyr;20850
+B-26247;09.09.2026;Oppvekst;Lyngheia Kompetanse;Kurs;4700
+B-26248;10.09.2026;Helse/omsorg;Bølgen Rengjøring;Renhold;6800
+B-26249;11.09.2026;Teknisk drift;Fjellet IT;IT-utstyr;13300
+B-26250;12.09.2026;Helse og omsorg;Fjellet IT;IT-utstyr;29100
+B-26251;13.09.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;5650
+B-26252;14.09.2026;Oppvekst;Havbris Catering;Mat og servering;4900
+B-26253;15.09.2026;Helse- og omsorg;Nordlys Kontorvarer;Rekvisita;850
+B-26254;16.09.2026;Helse/omsorg;Nordlys Kontorvarer;Rekvisita;1250
+B-26255;17.09.2026;Oppvekst;Lyngheia Kompetanse;Kurs;7900
+B-26256;18.09.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;700
+B-26257;19.09.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;5000
+B-26258;20.09.2026;Oppvekst;Fjellet IT;IT-utstyr;14100
+B-26259;21.09.2026;Teknisk drift;Fjellet IT;IT-utstyr;3300
+B-26260;22.09.2026;Administrasjon;Havbris Catering;Mat og servering;9850
+B-26261;23.09.2026;Oppvekst;Snøfnugg Leker;Leker og utstyr;8600
+B-26262;24.09.2026;Helse- og omsorg;Tindefjell Bygg;Vedlikehold;39000
+B-26263;25.09.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;46950
+B-26260;22.09.2026;Administrasjon;Havbris Catering;Mat og servering;9850
+B-26264;26.09.2026;Oppvekst;Lyngheia Kompetanse;Kurs;14350
+B-26265;27.09.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;13250
+B-26266;28.09.2026;Teknisk drift;Fjellet IT;IT-utstyr;24500
+B-26267;29.09.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;4600
+B-26268;30.09.2026;Oppvekst;Fjellet IT;IT-utstyr;16350
+B-26269;01.10.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;1700
+B-26270;02.10.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;15150
+B-26271;03.10.2026;Oppvekst;Lyngheia Kompetanse;Kurs;4200
+B-26272;04.10.2026;Administrasjon;Havbris Catering;Mat og servering;7950
+B-26273;05.10.2026;Helse og omsorg;Havbris Catering;Mat og servering;4950
+B-26274;06.10.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;2550
+B-26275;07.10.2026;Administrasjon;Lyngheia Kompetanse;Kurs;13450
+B-26276;08.10.2026;Kultur;Nordlys Kontorvarer;Rekvisita;3800
+B-26277;09.10.2026;Kultur;Havbris Catering;Mat og servering;5950
+B-26278;10.10.2026;Oppvekst;Havbris Catering;Mat og servering;11150
+B-26279;11.10.2026;Oppvekst;Lyngheia Kompetanse;Kurs;2000
+B-26280;12.10.2026;Helse og omsorg;Bølgen Rengjøring;Renhold;6200
+B-26281;13.10.2026;Helse og omsorg;Nordlys Kontorvarer;Rekvisita;kr 2200
+B-26282;14.10.2026;Teknisk drift;Bølgen Rengjøring;Renhold;2600
+B-26283;15.10.2026;Helse og omsorg;Fjellet IT;IT-utstyr;27300
+B-26284;16.10.2026;Oppvekst;Fjellet IT;IT-utstyr;13050
+B-26285;17.10.2026;Teknisk drift;Bølgen Rengjøring;Renhold;13600
+B-26286;18.10.2026;Helse/omsorg;Bølgen Rengjøring;Renhold;13650
+B-26287;19.10.2026;Oppvekst;Lyngheia Kompetanse;Kurs;4850
+B-26288;20.10.2026;Oppvekst;Havbris Catering;Mat og servering;2350
+B-26289;21.10.2026;Administrasjon;Nordlys Kontorvarer;Rekvisita;1950
+B-26290;22.10.2026;Oppvekst;Nordlys Kontorvarer;Rekvisita;600
+B-26291;23.10.2026;Helse og omsorg;Tindefjell Bygg;Vedlikehold;40050
+B-26292;24.10.2026;Oppvekst;Lyngheia Kompetanse;Kurs;15350
+B-26293;25.10.2026;Kultur;Havbris Catering;Mat og servering;3450
+B-26294;26.10.2026;Helse og omsorg;Lyngheia Kompetanse;Kurs;kr 11300
+B-26295;27.10.2026;Teknisk drift;Fjellet IT;IT-utstyr;21250

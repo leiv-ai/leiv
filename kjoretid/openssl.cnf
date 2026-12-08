@@ -1,0 +1,8 @@
+# Leiv bruker standardleverandøren i OpenSSL som følger med Node.
+nodejs_conf = leiv
+[leiv]
+providers = leverandorer
+[leverandorer]
+default = standard
+[standard]
+activate = 1

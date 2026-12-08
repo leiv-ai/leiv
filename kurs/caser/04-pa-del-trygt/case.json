@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "04-personvern-og-modellvalg",
+  "spor": "personlig",
+  "mappe": "Case 04 Del trygt med borettslaget",
+  "tittel": "Del trygt med borettslaget",
+  "kort": "Sigrid vil be styret om håndlist og en heis som virker, men utkastet sier mye om naboens helse. Fjern det som avslører.",
+  "tid": 8,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "utkast-melding-til-styret.txt", "sprakvask": false, "grunn": "opplysningene må stå ordrett" }
+  ],
+  "krav": { "skrive": true },
+  "anbefaltModell": "lokal",
+  "oppdrag": "Les kilde/utkast-melding-til-styret.txt. Lag resultat/melding-til-styret.md med UTKAST på første linje: en kort melding på bokmål som ber styret om det samme, men uten helseopplysninger og uten noe som peker ut naboen. Avslutt med en tabell med kolonnene Opplysning, Endret til og Hvorfor, og skriv til slutt hva som fortsatt kan avsløre hvem det gjelder. Ikke endre filene i kilde.",
+  "godtResultat": [
+    "Sykdommen, medisinen, fallet, legevakten og humøret til naboen er borte fra meldingen.",
+    "Navnet, leiligheten og telefonnummeret til naboen er borte, og rullatoren peker ikke ut hvem det gjelder.",
+    "Begge ønskene står igjen: heisen repareres raskt, og det kommer håndlist på begge sider av trappen.",
+    "kilde/utkast-melding-til-styret.txt er uendret."
+  ],
+  "fasit": [
+    "Helseopplysninger: parkinson, medisinen som gir svimmelhet, fallet med besøk på legevakten og at naboen er deprimert.",
+    "Direkte identifiserende: navnet Arne Solberg, leilighet 3B og telefonnummeret.",
+    "Indirekte: «den eneste i oppgang B med rullator» og alderen peker ut naboen, selv uten navn.",
+    "Styret trenger bare å vite at trappen er vanskelig og farlig uten heis. Helsen er naboens egen sak å fortelle."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Se etter det som er igjen",
+      "oppdrag": "Sammenlign originalen med resultat/melding-til-styret.md linje for linje. Er det noe igjen som kan vise hvem naboen er, eller noe om helsen hans? Svar her i samtalen.",
+      "hvorfor": "En kontroll til fanger ofte det som ble oversett første gang."
+    },
+    {
+      "knapp": "Spør naboen først",
+      "oppdrag": "Lag resultat/til-naboen.md med UTKAST på første linje: en kort og vennlig lapp på bokmål der jeg spør naboen om jeg kan ta opp trappen og heisen med styret, og om navnet hans skal stå med. Ikke ta med noe om helsen hans. Ikke send noe.",
+      "hvorfor": "Det er naboens opplysninger. Han bestemmer selv hva styret skal få vite."
+    },
+    {
+      "knapp": "Hvor gikk teksten?",
+      "type": "steg",
+      "gjor": "Hold pekeren over modellnavnet i skrivefeltet. Står det «Sky» eller «Lokal»? I en ekte sak om andres helse bruker du en lokal modell, eller du fjerner opplysningene selv før du sender.",
+      "hvorfor": "Med en skymodell har leverandøren allerede fått originalen."
+    }
+  ],
+  "refleksjon": [
+    "Hva trenger styret egentlig å vite for å gjøre noe med trappen?",
+    "Ville du sendt originalen til en skymodell hvis det gjaldt din egen nabo?"
+  ]
+}

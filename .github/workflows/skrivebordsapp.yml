@@ -1,0 +1,967 @@
+# Leiv som skrivebordsapp: dmg og zip for macOS (Apple-brikke og Intel) og NSIS-installasjon for Windows (x64).
+# Jobben «bygg» bygger alltid usignert (macOS ad hoc-signert). Bare jobben «signert», som kjører for utgivelser, får
+# hemmelighetene for signering og notarisering, fra miljøet «utgivelse». Mac-utgivelsen krever Developer ID.
+# Oppskriften for eieren står under «Signering» i docs/utvikling.md.
+#
+# Når den kjører (ikke ved vanlige push, for byggene for Mac og Windows tar lang tid):
+#   - for hånd (workflow_dispatch): bygg og røyktest, filene blir artefakter
+#   - for hånd med «utgivelse» på: i tillegg lager utgivelsesjobben taggen v<versjon> på commiten som ble bygget, og
+#     GitHub-utgivelsen. Versjonen er «versjon» hvis den er fylt ut, ellers versjonen i package.json. Den må stemme med
+#     package.json (et tillegg etter bindestrek er lov, for eksempel 0.2.0-test1, og gir en forhåndsutgivelse). En
+#     betaversjon (0.3.0-beta.7) blir en vanlig utgivelse med «beta» i navnet og en merknad øverst i notatene.
+#     Slik lages en utgivelse uten å pushe en tagg. Taggen lages av github.token,
+#     og hendelser fra github.token starter ikke nye kjøringer, så tagg-utløseren under bygger ikke en gang til.
+#   - tagg «v*» med bindestrek, for eksempel v0.2.0-test1: bygg og røyktest, uten utgivelse
+#   - tagg «v*» uten bindestrek, for eksempel v0.2.0: i tillegg en GitHub-utgivelse
+# Utgivelsen har alle filene og de faste navnene Leiv-mac-arm64.dmg, Leiv-mac-x64.dmg og Leiv-windows-x64.exe
+# (releases/latest og nettsiden peker bare på vanlige utgivelser, ikke forhåndsutgivelser).
+#
+# Funksjonene som er av i offentlige bygg (src/bygginnstillinger.ts), er AV i alle bygg herfra. De kan bare slås på for
+# et privat testbygg i et privat repo: velg «abonnement» når du starter for hånd, uten «utgivelse». Da får byggene
+# LEIV_ABONNEMENT=paa. En kjøring med «abonnement» stopper i et offentlig repo (der kan alle innloggede brukere laste ned
+# artefaktene) og sammen med «utgivelse», også i et privat repo, for repoet kan bli offentlig senere. Tagger og
+# utgivelser bygger alltid uten, og «signert» kontrollerer det i de pakkede appene.
+#
+# Actions er festet til commit (SHA), med versjonen i kommentaren. Kontrollert mot taggene i actions/* 29.11.2026.
+# Dependabot holder festene oppdatert (.github/dependabot.yml), og zizmor kontrollerer arbeidsflyten (.github/zizmor.yml).
+# Ingen steg beholder GitHub-nøkkelen etter utsjekkingen (persist-credentials: false), og utgivelsesbygget bruker ingen
+# npm-buffer, så en buffer fra en annen kjøring ikke kan havne i filene som lastes ned.
+name: Skrivebordsapp
+
+on:
+  workflow_dispatch:
+    inputs:
+      utgivelse:
+        description: "Lag taggen v<versjon> på denne commiten og en GitHub-utgivelse etter bygget"
+        type: boolean
+        default: false
+      versjon:
+        description: "Versjon uten v, for eksempel 0.2.0 eller 0.2.0-test1 (tom: versjonen i package.json)"
+        type: string
+        required: false
+        default: ""
+      plattform:
+        description: "Velg Mac for å bygge og eventuelt gi ut bare Mac-appen. Windows og Linux alene er røyktester."
+        type: choice
+        options: [Begge, Mac, Windows, Linux]
+        default: Begge
+      abonnement:
+        description: "Privat testbygg med funksjoner som er av i offentlige bygg. Bare i private repoer, aldri sammen med «utgivelse»."
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+# Bare lesetilgang som standard. Bare utgivelsesjobben får skrive (se den).
+permissions:
+  contents: read
+
+# En ny prøvekjøring avbryter en eldre prøvekjøring for den samme ref-en og plattformen. Utgivelser har en egen gruppe og
+# avbrytes aldri av en ny kjøring, heller ikke mens de venter på godkjenning, notariseres eller lastes opp. En ny utgivelse
+# venter til den forrige er ferdig.
+concurrency:
+  group: skrivebordsapp-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && (inputs.utgivelse && '-utgivelse' || inputs.plattform == 'Mac' && '-mac' || inputs.plattform == 'Windows' && '-windows' || inputs.plattform == 'Linux' && '-linux') || '' }}
+  cancel-in-progress: ${{ !((github.event_name == 'workflow_dispatch' && inputs.utgivelse) || (github.event_name == 'push' && !contains(github.ref_name, '-'))) }}
+
+jobs:
+  linux:
+    name: Linux-testpakke
+    if: github.event_name == 'workflow_dispatch' && !inputs.utgivelse && inputs.plattform == 'Linux'
+    uses: ./.github/workflows/linux-test.yml
+
+  bygg:
+    name: Bygg (${{ matrix.plattform == 'mac' && 'macOS' || 'Windows' }})
+    if: github.event_name != 'workflow_dispatch' || inputs.utgivelse || inputs.plattform != 'Linux'
+    strategy:
+      fail-fast: false
+      matrix:
+        plattform: ${{ fromJSON(inputs.plattform == 'Mac' && '["mac"]' || github.event_name == 'workflow_dispatch' && !inputs.utgivelse && inputs.plattform == 'Windows' && '["win"]' || '["mac","win"]') }}
+    runs-on: ${{ matrix.plattform == 'mac' && 'macos-latest' || 'windows-latest' }}
+    timeout-minutes: 45
+    env:
+      # Av med mindre «abonnement» er valgt for hånd i et privat repo, uten «utgivelse» (se steget under).
+      LEIV_ABONNEMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.abonnement && !inputs.utgivelse && github.event.repository.private && 'paa' || 'av' }}
+    steps:
+      - name: Private testbygg bare fra et privat repo
+        if: github.event_name == 'workflow_dispatch' && inputs.abonnement && (inputs.utgivelse || !github.event.repository.private)
+        shell: bash
+        run: |
+          echo "::error::Funksjonene som er av i offentlige bygg, kan bare være med i et privat testbygg fra et privat repo, aldri i en utgivelse. Start på nytt uten «abonnement»."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Taggen stemmer med versjonen i package.json
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.versjon != ''
+        shell: bash
+        env:
+          TAGG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', inputs.versjon) }}
+        run: |
+          versjon="$(node -p "require('./package.json').version")"
+          tagg="${TAGG#v}"
+          if ! [[ "$tagg" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::«$TAGG» er ikke en gyldig versjon (for eksempel v0.2.0 eller v0.2.0-test1)."
+            exit 1
+          fi
+          if [ "$tagg" != "$versjon" ] && [ "${tagg%%-*}" != "$versjon" ]; then
+            echo "::error::Taggen $TAGG stemmer ikke med versjonen $versjon i package.json."
+            exit 1
+          fi
+
+      # Uten installasjonsskript, som i «signert» (se der), så et bygg for en -test-tagg prøver det samme oppsettet.
+      - name: Installer avhengigheter
+        run: npm ci --ignore-scripts
+
+      - name: Typesjekk
+        run: npm run sjekk
+
+      # Testene må bestå på begge. Tester med falske programmer skrevet som POSIX-skall hoppes over på Windows (de kjører
+      # på Linux i ci.yml og her på macOS), og det samme gjør testene av systemd og launchd.
+      - name: Tester
+        run: npm test
+
+      - name: Bygg Leiv og appskallet
+        run: npm run bygg:app
+        env:
+          # Bare en bestilt utgivelse fra det private utviklingsrepoet. Appen sjekker også betaversjonen.
+          VITE_LEIV_PRIVAT_BETA: ${{ github.event_name == 'workflow_dispatch' && inputs.utgivelse && github.event.repository.private && github.repository_id == '1476396793' && (inputs.versjon == '' || contains(inputs.versjon, '-beta.')) && '1' || '0' }}
+
+      # @napi-rs/canvas (rastrering av PDF-sider) er ferdigbygd per plattform og prosessor. npm ci på macos-latest (Apple-
+      # brikke) henter bare arm64-utgaven, så Intel-utgaven pakkes ut her, med versjon og integrity fra package-lock.json.
+      # «npm install --os=darwin --cpu=x64» virker ikke til dette: npm 10.9 avviser pakken (EBADPLATFORM), og med --force
+      # legger den inn valgfrie pakker for alle plattformer (prøvd).
+      - name: Lerretet for Intel-appen (macOS)
+        if: matrix.plattform == 'mac'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for modul in @napi-rs/canvas @napi-rs/keyring; do
+            pakke="$modul-darwin-x64"
+            las() { node -p "require('./package-lock.json').packages['node_modules/$pakke'].$1"; }
+            versjon="$(las version)"
+            forventet="$(las integrity)"
+            [ "$versjon" = "$(node -p "require('./package.json').dependencies['$modul']")" ]
+            info="$(npm pack "$pakke@$versjon" --pack-destination "$RUNNER_TEMP" --json)"
+            fil="$(node -e 'console.log(JSON.parse(process.argv[1])[0].filename)' "$info")"
+            integrity="$(node -e 'console.log(JSON.parse(process.argv[1])[0].integrity)' "$info")"
+            if [ "$integrity" != "$forventet" ]; then
+              echo "::error::$pakke@$versjon har en annen integrity enn i package-lock.json."
+              exit 1
+            fi
+            rm -rf "node_modules/$pakke"
+            mkdir -p "node_modules/$pakke"
+            tar -xzf "$RUNNER_TEMP/$fil" -C "node_modules/$pakke" --strip-components=1
+            file "node_modules/$pakke"/*.node
+          done
+
+      # app/pakk.mjs kjører electron-builder. Jobben har ingen hemmeligheter, så macOS blir ad hoc-signert.
+      - name: Pakk (usignert)
+        shell: bash
+        run: node app/pakk.mjs "--$PLATTFORM"
+        env:
+          PLATTFORM: ${{ matrix.plattform }}
+          # Ikke let etter sertifikater i nøkkelringen.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      # De pakkede appene har den verdien bygget skulle ha: av, bortsett fra et privat testbygg med «abonnement».
+      - name: Kontroller byggeinnstillingene
+        shell: bash
+        env:
+          PLATTFORM: ${{ matrix.plattform }}
+        run: |
+          set -euo pipefail
+          if [ "$PLATTFORM" = mac ]; then apper=(ut/mac-arm64/Leiv.app ut/mac/Leiv.app); else apper=(ut/win-unpacked); fi
+          node scripts/bygginnstillinger.mjs --kontroller "--forventet=$LEIV_ABONNEMENT" "${apper[@]}"
+
+      # Installasjonsfilene over avviser --remote-debugging-port og --remote-debugging-pipe. Den grafiske røyktesten
+      # trenger valget, så den kjøres mot et eget, usignert røyktestbygg av samme commit i ut/royktest. Det lastes aldri opp.
+      - name: Pakk røyktestbygget
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$PLATTFORM" = mac ]; then node app/pakk.mjs --mac --arm64 --royktestbygg; else node app/pakk.mjs --win --royktestbygg; fi
+        env:
+          PLATTFORM: ${{ matrix.plattform }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Røyktest (macOS)
+        if: matrix.plattform == 'mac'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node app/testnokkelring-mac.mjs
+          for app in ut/mac-arm64/Leiv.app ut/mac/Leiv.app; do
+            echo "== $app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            codesign -dv "$app" 2>&1 | grep -E "Signature|Identifier|Format"
+            lipo -archs "$app/Contents/MacOS/Leiv"
+          done
+          # Lerretet ligger utenfor asar (asarUnpack), og hver app har sin egen prosessor sin utgave.
+          lerret() { echo "$1/Contents/Resources/app.asar.unpacked/node_modules/@napi-rs/canvas-darwin-$2/skia.darwin-$2.node"; }
+          file -b "$(lerret ut/mac-arm64/Leiv.app arm64)" | grep "arm64"
+          file -b "$(lerret ut/mac/Leiv.app x64)" | grep "x86_64"
+          ring() { echo "$1/Contents/Resources/app.asar.unpacked/node_modules/@napi-rs/keyring-darwin-$2/keyring.darwin-$2.node"; }
+          file -b "$(ring ut/mac-arm64/Leiv.app arm64)" | grep "arm64"
+          file -b "$(ring ut/mac/Leiv.app x64)" | grep "x86_64"
+          # Intel-appen får samme kontroll av Node og fusene som Apple-brikke-appen.
+          intel=ut/mac/Leiv.app/Contents/MacOS/Leiv
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            node app/roykkontroll.mjs "$intel" x64
+          else
+            node app/roykkontroll.mjs "$intel" x64 --bare-fuser
+            echo "::notice::Rosetta finnes ikke på maskinen. For x64-appen er bare signaturen, arkitekturen og fusene kontrollert."
+          fi
+          for dmg in ut/*.dmg; do hdiutil verify "$dmg"; done
+          node app/royktest.mjs --uten-fjernstyring ut/mac-arm64/Leiv.app/Contents/MacOS/Leiv ut/skjermbilder mac-arm64
+          node app/royktest.mjs ut/royktest/mac-arm64/Leiv.app/Contents/MacOS/Leiv ut/skjermbilder mac-arm64
+
+      - name: Røyktest (Windows)
+        if: matrix.plattform == 'win'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node app/royktest.mjs --uten-fjernstyring ut/win-unpacked/Leiv.exe ut/skjermbilder windows-x64
+          node app/royktest.mjs ut/royktest/win-unpacked/Leiv.exe ut/skjermbilder windows-x64
+
+      - name: Last opp skjermbildene fra røyktesten
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skjermbilde-${{ matrix.plattform }}
+          path: ut/skjermbilder/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Last opp installasjonsfilene
+        if: matrix.plattform != 'win' || github.event.repository.visibility == 'private'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leiv-${{ matrix.plattform }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ut/*.dmg
+            ut/*.zip
+            ut/*.exe
+
+  # Kontroller utgivelsen før signeringsjobben får tilgang til miljøet. Tillatte grener og tagger settes også
+  # i GitHub-miljøet «utgivelse», sammen med et regelsett for v*-taggene.
+  fra-main:
+    name: Kontroller utgivelsesref
+    outputs:
+      tagg: ${{ steps.tagg.outputs.tagg }}
+      prov_mac: ${{ steps.tagg.outputs.prov_mac }}
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')) || (github.event_name == 'workflow_dispatch' && inputs.utgivelse && (github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Kontroller utgivelsesref
+        shell: bash
+        env:
+          STANDARDGREN: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main 2>/dev/null ||
+             { [ -n "$STANDARDGREN" ] && git merge-base --is-ancestor "$GITHUB_SHA" "refs/remotes/origin/$STANDARDGREN" 2>/dev/null; }; then
+            echo "Commiten er på main eller standardgrenen."
+          else
+            echo "::error::Commiten er ikke på main eller standardgrenen."
+            exit 1
+          fi
+
+      - name: Taggen
+        id: tagg
+        shell: bash
+        env:
+          PRIVAT: ${{ github.event.repository.private == true }}
+          HENDELSE: ${{ github.event_name }}
+          REF_NAVN: ${{ github.ref_name }}
+          VERSJON_INN: ${{ inputs.versjon }}
+        run: |
+          set -euo pipefail
+          if [ "$HENDELSE" = "workflow_dispatch" ]; then
+            versjon="${VERSJON_INN:-$(node -p "require('./package.json').version")}"
+            tagg="v$versjon"
+          else
+            tagg="$REF_NAVN"
+          fi
+          if ! [[ "${tagg#v}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::«$tagg» er ikke en gyldig tagg."
+            exit 1
+          fi
+          if [[ "$tagg" == v0.3.0-beta.6 ]]; then
+            if [[ "${PRIVAT:-}" != true ]]; then
+              echo "::error::Denne Mac-betaen kan bare gis ut fra et bekreftet privat repo."
+              exit 1
+            fi
+            echo "prov_mac=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prov_mac=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tagg=$tagg" >> "$GITHUB_OUTPUT"
+          echo "Taggen er $tagg."
+
+  # Kjente feil i pakkene som følger med appen, i talepakken og i pakkene katalogkoblingene starter, kontrollert på
+  # utgivelsesdagen. Stegene er de samme som i jobben «pakker» i ci.yml (test/github-filer.test.ts krever det). «signert»
+  # venter på denne jobben, så miljøet «utgivelse» ber ikke om godkjenning før pakkene er kontrollert.
+  pakker:
+    name: Kjente feil i pakkene før utgivelsen
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')) || (github.event_name == 'workflow_dispatch' && inputs.utgivelse && (github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Pakkene som følger med appen
+        run: npm audit --package-lock-only --omit=dev --audit-level=high
+      # Electron og bibliotekene i grensesnittet (dist/ui) står under devDependencies, men følger med appen. Steget stopper
+      # ved kjente feil med høy eller kritisk alvorlighet i dem og i alt de bruker (scripts/pakker-i-appen.mjs).
+      - name: Electron og bibliotekene i grensesnittet
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/pakker-i-appen.json" || true
+          node scripts/pakker-i-appen.mjs < "$RUNNER_TEMP/pakker-i-appen.json"
+      - name: Talepakken
+        working-directory: src/tale/talepakke
+        run: npm audit --package-lock-only --audit-level=high
+      - name: npm-pakker for katalogkoblingene
+        shell: bash
+        run: |
+          set -euo pipefail
+          for las in src/koblinger/pakker/*/npm-las.json; do
+            mappe="$(mktemp -d "$RUNNER_TEMP/kobling.XXXXXX")"
+            cp "$las" "$mappe/package-lock.json"
+            node -e 'const fs = require("node:fs"); const las = JSON.parse(fs.readFileSync(process.argv[1])); fs.writeFileSync(process.argv[2], JSON.stringify(las.packages[""]))' "$las" "$mappe/package.json"
+            echo "Kontrollerer $las"
+            (cd "$mappe" && npm audit --package-lock-only --ignore-scripts --audit-level=high)
+          done
+      # Stopper ved kjente feil med høy eller kritisk alvorlighet i npm, utenom pakkene bygget bytter ut i kopien til appen.
+      - name: npm som følger med appen
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/revisjon.json" || true
+          node scripts/npm-som-folger-med.mjs < "$RUNNER_TEMP/revisjon.json"
+      # Python-pakkene katalogkoblingene starter med «uv run --frozen» (src/koblinger/pakker/*/uv.lock), kontrollert mot OSV.
+      - name: Python-pakker for katalogkoblingene
+        run: node scripts/pythonpakker-kjente-feil.mjs
+
+  # Bygget som blir utgivelsen. Bare denne jobben får hemmelighetene, og bare fra miljøet «utgivelse», som krever
+  # godkjenning før jobben starter (Settings › Environments). Den starter etter at «bygg» (med testene og røyktesten) har
+  # bestått, og bygger på nytt fra den samme commiten med de samme festede pakkene.
+  # Mac: CSC_LINK (.p12 i base64), CSC_KEY_PASSWORD, APPLE_API_KEY (innholdet i .p8), APPLE_API_KEY_ID, APPLE_API_ISSUER
+  # og APPLE_TEAM_ID. Utgivelsen stopper hvis Mac-appen bare ble ad hoc-signert, eller hvis en kontroll feiler.
+  signert:
+    name: Signert bygg (${{ matrix.plattform == 'mac' && 'macOS' || 'Windows' }})
+    needs: [bygg, fra-main, pakker]
+    # Den samme betingelsen som for utgivelsen.
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')) || (github.event_name == 'workflow_dispatch' && inputs.utgivelse && (github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v')))
+    environment: utgivelse
+    strategy:
+      fail-fast: false
+      matrix:
+        plattform: ${{ fromJSON(inputs.plattform == 'Mac' && '["mac"]' || '["mac","win"]') }}
+    runs-on: ${{ matrix.plattform == 'mac' && 'macos-latest' || 'windows-latest' }}
+    env:
+      # Alltid av: en utgivelse har aldri funksjonene som er av i offentlige bygg (se «Kontroller byggeinnstillingene» under).
+      LEIV_ABONNEMENT: av
+    # To Mac-bygg og to notariseringer etter hverandre. Den første innsendingen for et nytt team kan ta lang tid.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      # Uten installasjonsskript: ingen pakke kjører kode bare fordi den installeres, og kan endre node_modules før
+      # hemmelighetene kommer inn i steget for pakking. Ingen pakke Leiv bygger med, trenger dem: esbuild bruker den valgfrie
+      # plattformpakken, fsevents er ferdigbygd, og electron-winstaller brukes bare til Squirrel, som Leiv ikke bygger.
+      - name: Installer avhengigheter
+        run: npm ci --ignore-scripts
+
+      - name: Bygg Leiv og appskallet
+        run: npm run bygg:app
+        env:
+          # Bare en bestilt utgivelse fra det private utviklingsrepoet. Appen sjekker også betaversjonen.
+          VITE_LEIV_PRIVAT_BETA: ${{ github.event_name == 'workflow_dispatch' && inputs.utgivelse && github.event.repository.private && github.repository_id == '1476396793' && (inputs.versjon == '' || contains(inputs.versjon, '-beta.')) && '1' || '0' }}
+
+      # Det samme steget som i «bygg» (testen sjekker at de er like).
+      - name: Lerretet for Intel-appen (macOS)
+        if: matrix.plattform == 'mac'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for modul in @napi-rs/canvas @napi-rs/keyring; do
+            pakke="$modul-darwin-x64"
+            las() { node -p "require('./package-lock.json').packages['node_modules/$pakke'].$1"; }
+            versjon="$(las version)"
+            forventet="$(las integrity)"
+            [ "$versjon" = "$(node -p "require('./package.json').dependencies['$modul']")" ]
+            info="$(npm pack "$pakke@$versjon" --pack-destination "$RUNNER_TEMP" --json)"
+            fil="$(node -e 'console.log(JSON.parse(process.argv[1])[0].filename)' "$info")"
+            integrity="$(node -e 'console.log(JSON.parse(process.argv[1])[0].integrity)' "$info")"
+            if [ "$integrity" != "$forventet" ]; then
+              echo "::error::$pakke@$versjon har en annen integrity enn i package-lock.json."
+              exit 1
+            fi
+            rm -rf "node_modules/$pakke"
+            mkdir -p "node_modules/$pakke"
+            tar -xzf "$RUNNER_TEMP/$fil" -C "node_modules/$pakke" --strip-components=1
+            file "node_modules/$pakke"/*.node
+          done
+
+      # Hemmelighetene står bare her, i env for dette ene steget. app/pakk.mjs skriver .p8-filen til RUNNER_TEMP og
+      # fjerner den etter bygget, og electron-builder legger sertifikatet i en midlertidig nøkkelring. APPLE_TEAM_ID er
+      # med for at app/pakk.mjs skal stoppe før signeringen hvis den mangler (kontrollen under trenger den).
+      - name: Pakk, signer og notariser (macOS)
+        id: mac
+        if: matrix.plattform == 'mac'
+        run: node app/pakk.mjs --mac
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      - name: Pakk (Windows)
+        if: matrix.plattform == 'win'
+        run: node app/pakk.mjs --win
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+
+      # Utgivelsen har aldri funksjonene som er av i offentlige bygg. Leser filen i de pakkede appene, ikke i dist/.
+      - name: Kontroller byggeinnstillingene
+        shell: bash
+        env:
+          PLATTFORM: ${{ matrix.plattform }}
+        run: |
+          set -euo pipefail
+          if [ "$PLATTFORM" = mac ]; then apper=(ut/mac-arm64/Leiv.app ut/mac/Leiv.app); else apper=(ut/win-unpacked); fi
+          node scripts/bygginnstillinger.mjs --kontroller --forventet=av "${apper[@]}"
+
+      - name: Kontroller Windows-utgiveren
+        if: matrix.plattform == 'win'
+        shell: pwsh
+        env:
+          PRIVAT: ${{ github.event.repository.visibility == 'private' }}
+          WINDOWS_UTGIVER: ${{ vars.WINDOWS_UTGIVER }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $filer = @(Get-ChildItem -LiteralPath ut -File -Filter '*.exe')
+          if ($filer.Count -ne 1 -or $filer[0].Name -notlike 'Leiv-*-windows-x64.exe') {
+            throw 'Fant ikke én entydig installasjonsfil for Windows.'
+          }
+          $status = foreach ($fil in @($filer[0].FullName, 'ut/win-unpacked/Leiv.exe')) {
+            $signatur = Get-AuthenticodeSignature -LiteralPath $fil
+            if ($signatur.Status -eq 'NotSigned' -and $env:PRIVAT -eq 'true' -and !$env:WINDOWS_UTGIVER) {
+              'usignert'
+            } elseif ($signatur.Status -eq 'Valid' -and $signatur.SignatureType -eq 'Authenticode' -and
+                      $env:WINDOWS_UTGIVER -and $signatur.SignerCertificate.Subject -ceq $env:WINDOWS_UTGIVER -and
+                      $null -ne $signatur.TimeStamperCertificate) {
+              'signert'
+            } else {
+              throw 'Windows krever en gyldig, tidsstemplet signatur fra den valgte utgiveren.'
+            }
+          }
+          if ($status[0] -ne $status[1]) { throw 'Signeringen av installasjonsfilen og appen er forskjellig.' }
+          $sum = (Get-FileHash -Algorithm SHA256 -LiteralPath $filer[0].FullName).Hash.ToLowerInvariant()
+          "$($status[0]) $sum" | Set-Content -LiteralPath ut/windows-kontroll.txt -Encoding ascii
+
+      # Når Mac-appen er signert: signaturen er gyldig og streng, Gatekeeper godtar appen som notarisert, billetten er
+      # stiftet, hardened runtime er på, Team ID er riktig og rettighetene er de i build/entitlements.mac.plist.
+      - name: Kontroller signaturen og notariseringen (macOS)
+        if: matrix.plattform == 'mac'
+        shell: bash
+        env:
+          SIGNERING: ${{ steps.mac.outputs.signering }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          if [ "$SIGNERING" != "developer-id" ]; then
+            echo "::error::Mac-utgivelsen krever Developer ID. Sjekk signeringen i miljøet «utgivelse»."
+            exit 1
+          fi
+          if [ -z "$APPLE_TEAM_ID" ]; then
+            echo "::error::APPLE_TEAM_ID mangler i miljøet «utgivelse»."
+            exit 1
+          fi
+          nokler() {
+            node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (Object.values(r).some(v => v !== true)) process.exit(1); console.log(Object.keys(r).sort().join(" "));'
+          }
+          forventet="$(plutil -convert json -o - build/entitlements.mac.plist | nokler)"
+          sjekk_hjelper() {
+            program="$app/Contents/Resources/$1"
+            rolle="$2"
+            id="$3"
+            codesign -dv --verbose=4 "$program" 2>&1 | tee "$RUNNER_TEMP/codesign-$rolle.txt"
+            grep -qx "Identifier=$id" "$RUNNER_TEMP/codesign-$rolle.txt"
+            grep -qx "TeamIdentifier=$APPLE_TEAM_ID" "$RUNNER_TEMP/codesign-$rolle.txt"
+            grep -q "(runtime)" "$RUNNER_TEMP/codesign-$rolle.txt"
+            codesign -d --entitlements - --xml "$program" > "$RUNNER_TEMP/rettigheter-$rolle.plist"
+            forventede="$(plutil -convert json -o - "build/entitlements.mac.$rolle.plist" | nokler)"
+            if [ -s "$RUNNER_TEMP/rettigheter-$rolle.plist" ]; then
+              faktiske="$(plutil -convert json -o - "$RUNNER_TEMP/rettigheter-$rolle.plist" | nokler)"
+            else
+              faktiske=""
+            fi
+            test "$faktiske" = "$forventede"
+          }
+          for app in ut/mac-arm64/Leiv.app ut/mac/Leiv.app; do
+            echo "== $app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            # Er Gatekeeper slått av på maskinen, godtar spctl alt («override=security disabled»). Da vurderer
+            # syspolicy_check (macOS 14 og nyere) appen slik Gatekeeper gjør det for en nedlastet app, uavhengig av
+            # innstillingen på maskinen. stapler validate kontrollerer billetten i begge tilfellene.
+            if spctl --status 2>&1 | grep -q "assessments enabled"; then
+              spctl -a -vv "$app" 2>&1 | tee "$RUNNER_TEMP/spctl.txt"
+              grep -q "source=Notarized Developer ID" "$RUNNER_TEMP/spctl.txt"
+            elif command -v syspolicy_check > /dev/null; then
+              syspolicy_check distribution "$app"
+            else
+              echo "::warning::Gatekeeper er slått av på maskinen, og syspolicy_check finnes ikke. stapler validate kontrollerer notariseringen."
+              spctl -a -vv "$app" 2>&1 || true
+            fi
+            xcrun stapler validate "$app"
+            codesign -dv --verbose=4 "$app" 2>&1 | tee "$RUNNER_TEMP/codesign.txt"
+            grep -qx "TeamIdentifier=$APPLE_TEAM_ID" "$RUNNER_TEMP/codesign.txt"
+            grep -q "(runtime)" "$RUNNER_TEMP/codesign.txt"
+            codesign -d --entitlements - --xml "$app" > "$RUNNER_TEMP/rettigheter.plist"
+            faktisk="$(plutil -convert json -o - "$RUNNER_TEMP/rettigheter.plist" | nokler)"
+            if [ "$faktisk" != "$forventet" ]; then
+              echo "::error::Rettighetene i $app er «$faktisk», ikke «$forventet»."
+              exit 1
+            fi
+            sjekk_hjelper node/node node no.leiv.app.runtime
+            sjekk_hjelper tale/leiv-tale tale no.leiv.app.tale
+            sjekk_hjelper hvelv/leiv-migrering migrering no.leiv.app.node
+          done
+          # Utgivelsesjobben skriver teksten for en signert Mac-app bare når denne filen finnes.
+          echo "Developer ID, notarisert og stiftet" > ut/mac-signert.txt
+
+      # Den signerte appen starter: serveren, rastreringen (en native modul) og npm med hardened runtime, og vinduet. Den
+      # avviser fjernstyringsvalgene, så røyktesten går uten Playwright (app/royk-uten-fjernstyring.mjs).
+      - name: Røyktest av utgivelsen (macOS)
+        if: matrix.plattform == 'mac'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node app/testnokkelring-mac.mjs
+          app=ut/mac-arm64/Leiv.app
+          intel=ut/mac/Leiv.app/Contents/MacOS/Leiv
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            node app/roykkontroll.mjs "$intel" x64
+          else
+            node app/roykkontroll.mjs "$intel" x64 --bare-fuser
+            echo "::notice::Rosetta finnes ikke på maskinen. For x64-appen er bare signaturen og fusene kontrollert."
+          fi
+          for dmg in ut/*.dmg; do hdiutil verify "$dmg"; done
+          node app/royktest.mjs --uten-fjernstyring "$app/Contents/MacOS/Leiv" ut/skjermbilder mac-arm64-utgivelse
+
+      - name: Røyktest av utgivelsen (Windows)
+        if: matrix.plattform == 'win'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node app/royktest.mjs --uten-fjernstyring ut/win-unpacked/Leiv.exe ut/skjermbilder windows-x64-utgivelse
+
+      - name: Last opp filene til utgivelsen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: utgivelse-${{ matrix.plattform }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ut/*.dmg
+            ut/*.zip
+            ut/*.exe
+            ut/mac-signert.txt
+            ut/windows-kontroll.txt
+
+  betaoppgradering:
+    name: Oppgradering fra beta 3, 4 og 5 på Mac (${{ matrix.ark }})
+    needs: [fra-main, signert]
+    if: needs.fra-main.outputs.prov_mac == 'true'
+    outputs:
+      arm64: ${{ steps.prove.outputs.arm64 }}
+      x64: ${{ steps.prove.outputs.x64 }}
+    runs-on: ${{ matrix.ark == 'x64' && 'macos-15-intel' || 'macos-15' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        ark: [arm64, x64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Installer testverktøy
+        run: npm ci --ignore-scripts
+      - name: Hent de signerte Mac-filene fra denne kjøringen
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: utgivelse-mac
+          path: ${{ runner.temp }}/signert-mac
+          digest-mismatch: error
+      - name: Hent og kontroller de tidligere diskbildene
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARK: ${{ matrix.ark }}
+        run: |
+          set -euo pipefail
+          fil="Leiv-mac-$ARK.dmg"
+          for versjon in 0.3.0-beta.3 0.3.0-beta.4 0.3.0-beta.5; do
+            mappe="$RUNNER_TEMP/$versjon"
+            mkdir "$mappe"
+            gh release download "v$versjon" --repo "$GITHUB_REPOSITORY" -D "$mappe" -p "$fil" -p SHA256SUMS.txt
+            cd "$mappe"
+            sum="$(shasum -a 256 "$fil" | cut -d' ' -f1)"
+            test "$(awk -v fil="$fil" '$2 == fil {print $1}' SHA256SUMS.txt)" = "$sum"
+            if [[ "$versjon" == 0.3.0-beta.3 ]]; then
+              # De to filene som allerede er delt i det private testrepoet.
+              case "$ARK" in
+                arm64) test "$sum" = 3a11a07f6a52d48d57b853c0257ecc8a739e23e027206a71486f48ec8b561646 ;;
+                x64) test "$sum" = 5166db7584c3fc675106b6b821d2f7bb4306b6e1f0b325b184a3cb448a996f4f ;;
+              esac
+            elif [[ "$versjon" == 0.3.0-beta.4 ]]; then
+              case "$ARK" in
+                arm64) test "$sum" = 9ff74a7193c9c886db85522934b90ac09851d9de82d6d28674f9faa04b9d437b ;;
+                x64) test "$sum" = 4f92e15d3a3d18571e7f52f664acc3e4ff2c7205779c06336019d1dfa322bae2 ;;
+              esac
+            elif [[ "$versjon" == 0.3.0-beta.5 ]]; then
+              case "$ARK" in
+                arm64) test "$sum" = 97735384ca500659800cd7b6850d49bc3be0740fdba70e6f4a9f0934b3ee6693 ;;
+                x64) test "$sum" = 77fd0793def4e100b289fb431c80e51daa203b99721cd1e9bab85b44f416f977 ;;
+              esac
+            fi
+            echo "Kontrollsum for $versjon $ARK: $sum"
+          done
+      - name: Oppgrader og åpne testnøklene på nytt
+        id: prove
+        env:
+          LEIV_TESTARK: ${{ matrix.ark }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          kandidat="$RUNNER_TEMP/0.3.0-beta.6/Leiv-mac-$LEIV_TESTARK.dmg"
+          mkdir "$RUNNER_TEMP/0.3.0-beta.6"
+          cp "$RUNNER_TEMP/signert-mac/Leiv-0.3.0-beta.6-mac-$LEIV_TESTARK.dmg" "$kandidat"
+          chmod 400 "$kandidat"
+          for fra in 0.3.0-beta.5 0.3.0-beta.4 0.3.0-beta.3; do
+            LEIV_TEST_FRA="$fra" node app/betaoppgradering-mac.mjs
+          done
+          sum="$(shasum -a 256 "$kandidat" | cut -d' ' -f1)"
+          echo "$LEIV_TESTARK=$sum" >> "$GITHUB_OUTPUT"
+
+  utgivelse:
+    name: GitHub-utgivelse
+    outputs:
+      tagg: ${{ needs.fra-main.outputs.tagg }}
+    # Filene kommer fra «signert». «bygg» er med for at utgivelsen aldri skal lages når testene feiler, og «fra-main» for at
+    # den bare lages fra main.
+    needs: [bygg, fra-main, signert, betaoppgradering]
+    # Pushede tagger uten bindestrek (v0.2.0 gir en utgivelse, v0.2.0-test1 gjør det ikke), eller for hånd med «utgivelse».
+    if: >-
+      needs.bygg.result == 'success' && needs.fra-main.result == 'success' && needs.signert.result == 'success' && !cancelled() &&
+      ((needs.fra-main.outputs.prov_mac == 'true' && needs.betaoppgradering.result == 'success') ||
+       (needs.fra-main.outputs.prov_mac == 'false' && needs.betaoppgradering.result == 'skipped')) &&
+      ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')) || (github.event_name == 'workflow_dispatch' && inputs.utgivelse && (github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KUN_MAC: ${{ inputs.plattform == 'Mac' }}
+    permissions:
+      contents: write # lage taggen og GitHub-utgivelsen og laste opp filene
+      id-token: write # attesteringen under (Sigstore)
+      attestations: write # attesteringen under
+    steps:
+      # Versjon og originale lisensvedlegg fra den samme commiten som ble bygget.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /package.json
+            /LICENSE
+            /THIRD_PARTY_NOTICES.md
+            /ui/src/assets/leverandorer/KILDER.md
+            /vendor/lisenser/
+            /docs/utgivelse-*.md
+          sparse-checkout-cone-mode: false
+
+      # Filene fra «signert» (utgivelse-mac og utgivelse-win), ikke de usignerte fra «bygg».
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: utgivelse-*
+          path: ut
+          merge-multiple: true
+
+      - name: Faste navn
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          cd ut
+          fast() {
+            local filer=( $1 )
+            if [ "${#filer[@]}" -ne 1 ]; then echo "::error::Fant ${#filer[@]} filer for $1."; exit 1; fi
+            cp "${filer[0]}" "$2"
+          }
+          fast 'Leiv-*-mac-arm64.dmg' Leiv-mac-arm64.dmg
+          fast 'Leiv-*-mac-x64.dmg' Leiv-mac-x64.dmg
+          if [[ "$KUN_MAC" == true ]]; then
+            andre=( *.exe *windows* )
+            if (( ${#andre[@]} )); then echo '::error::Uventet Windows-fil i Mac-utgivelsen.'; exit 1; fi
+          else
+            fast 'Leiv-*-windows-x64.exe' Leiv-windows-x64.exe
+          fi
+          ls -la
+
+      - name: Kontroller at diskbildene er de som bestod oppgraderingen
+        if: needs.fra-main.outputs.prov_mac == 'true'
+        shell: bash
+        env:
+          ARM64: ${{ needs.betaoppgradering.outputs.arm64 }}
+          X64: ${{ needs.betaoppgradering.outputs.x64 }}
+        run: |
+          set -euo pipefail
+          [[ "$ARM64" =~ ^[0-9a-f]{64}$ && "$X64" =~ ^[0-9a-f]{64}$ ]]
+          cd ut
+          test "$(sha256sum Leiv-mac-arm64.dmg | cut -d' ' -f1)" = "$ARM64"
+          test "$(sha256sum Leiv-mac-x64.dmg | cut -d' ' -f1)" = "$X64"
+
+      - name: Pakk Windows-filen for testere
+        id: windows
+        if: inputs.plattform != 'Mac'
+        shell: bash
+        env:
+          PRIVAT: ${{ github.event.repository.visibility == 'private' }}
+          TAGG: ${{ needs.fra-main.outputs.tagg }}
+        run: |
+          set -euo pipefail
+          cd ut
+          read -r status sum < <(tr -d '\r' < windows-kontroll.txt)
+          if [[ "$status" != signert && ! ( "$status" == usignert && "$PRIVAT" == true && "$TAGG" == *-* ) ]]; then
+            echo "::error::Bare private forhåndsutgivelser kan inneholde en usignert Windows-pakke."
+            exit 1
+          fi
+          [[ "$sum" =~ ^[0-9a-f]{64}$ ]]
+          echo "$sum  Leiv-windows-x64.exe" | sha256sum -c -
+          test ! -e Leiv-windows-x64.zip
+          zip -q -0 -X Leiv-windows-x64.zip Leiv-windows-x64.exe
+          unzip -tq Leiv-windows-x64.zip
+          unzip -p Leiv-windows-x64.zip Leiv-windows-x64.exe | cmp - Leiv-windows-x64.exe
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      # En SHA-256-sum for hver fil i utgivelsen, i SHA256SUMS.txt og i notatene. Summene viser at en fil er hel og lik den
+      # som ble bygget her, men ikke hvem som laget den. Det gjør først signeringen.
+      - name: Lag lisensvedlegg fra byggets commit
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          from subprocess import check_output
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          stier = ["LICENSE", "THIRD_PARTY_NOTICES.md", "ui/src/assets/leverandorer/KILDER.md", "vendor/lisenser"]
+          indeks = check_output(["git", "ls-files", "--stage", "-z", "--error-unmatch", "--", *stier])
+          filer = {}
+          for rad in os.fsdecode(indeks).split("\0")[:-1]:
+              info, navn = rad.split("\t", 1)
+              modus, objekt, trinn = info.split()
+              if modus not in ("100644", "100755") or trinn != "0" or Path(navn).is_symlink():
+                  raise SystemExit(f"Uventet fil i lisensvedlegget: {navn}")
+              filer[navn] = objekt
+
+          arkiv = Path("ut/Leiv-lisenser.zip")
+          with ZipFile(arkiv, "x", compression=ZIP_DEFLATED) as vedlegg:
+              for navn in filer:
+                  vedlegg.write(navn)
+          with ZipFile(arkiv) as vedlegg:
+              if vedlegg.namelist() != list(filer):
+                  raise SystemExit("Lisensarkivet har feil filliste.")
+              for navn, objekt in filer.items():
+                  if check_output(["git", "hash-object", "--stdin"], input=vedlegg.read(navn)).decode().strip() != objekt:
+                      raise SystemExit(f"Innholdet i lisensarkivet avviker fra byggets commit: {navn}")
+
+      - name: Kontrollsummer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd ut
+          shopt -s nullglob
+          sha256sum *.dmg *.zip *.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      # I offentlige repoer knytter attesteringen hver fil til arbeidsflyten og commiten.
+      - name: Attester filene
+        # Private repoer uten GitHub Enterprise Cloud kan fortsatt bygge betaen og publisere kontrollsummene.
+        if: github.event.repository.visibility == 'public'
+        id: attestering
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: ut/SHA256SUMS.txt
+
+      - name: Lag utgivelsen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAGG: ${{ needs.fra-main.outputs.tagg }}
+          COMMIT: ${{ github.sha }}
+          HENDELSE: ${{ github.event_name }}
+          ATTESTERT: ${{ steps.attestering.outcome == 'success' }}
+          WINDOWS_STATUS: ${{ steps.windows.outputs.status }}
+        run: |
+          set -euo pipefail
+          if [ ! -f ut/mac-signert.txt ]; then
+            echo "::error::Bekreftelsen på Mac-signering og notarisering mangler."
+            exit 1
+          fi
+          {
+          # En betaversjon får merknaden fra appen (ui/src/beta.ts) øverst.
+          if [[ "$TAGG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]; then
+            echo '> **Dette er en betaversjon.** Leiv testes fortsatt og kan ha feil. Les forslagene før du godkjenner dem, og ta sikkerhetskopi av viktige filer.'
+            echo
+          fi
+          # Notatene for versjonen lenkes til når de finnes i commiten som ble bygget.
+          versjon="${TAGG#v}"
+          repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          if [ -f "docs/utgivelse-$versjon.md" ]; then
+            printf 'Les [hva som er nytt i Leiv %s](%s/blob/%s/docs/utgivelse-%s.md).\n\n' "$versjon" "$repo_url" "$TAGG" "$versjon"
+          fi
+          cat <<'SLUTT'
+          ## Last ned
+
+          - **Mac med Apple-brikke:** Leiv-mac-arm64.dmg
+          - **Mac med Intel:** Leiv-mac-x64.dmg
+          SLUTT
+          if [[ "$KUN_MAC" != true ]]; then
+            echo '- **Windows 10 og 11:** Leiv-windows-x64.zip inneholder installasjonsfilen Leiv-windows-x64.exe.'
+          fi
+          cat <<'SLUTT'
+          - **Lisenser og kildevedlegg:** Leiv-lisenser.zip
+
+          Leiv krever macOS 13 Ventura eller nyere. Du trenger ikke Node.js.
+
+          ## Mac-appen er signert
+
+          **Mac:** Åpne dmg-filen og dra Leiv til Programmer. Åpne Leiv. Appen er signert og kontrollert av Apple. Første gang spør macOS om du vil åpne den. Trykk «Åpne».
+
+          SLUTT
+          if [[ "$KUN_MAC" != true ]]; then
+          case "$WINDOWS_STATUS" in
+            signert) echo 'Windows har bekreftet at installasjonsfilen og Leiv-appen er signert av utgiveren.' ;;
+            usignert) echo 'Windows-pakken er usignert. Denne forhåndsutgivelsen er for privat testing.' ;;
+            *) echo 'Windows-pakken mangler bekreftet signeringsstatus.' >&2; exit 1 ;;
+          esac
+          fi
+          cat <<'SLUTT'
+
+          ## Kontrollsummer
+
+          SHA256SUMS.txt har en SHA-256-sum for hver fil. Med den ser du at filen du lastet ned, er hel og lik den som ble bygget. Summen viser ikke hvem som har laget filen. Det gjør først signeringen.
+
+          - **Mac:** Åpne Terminal i mappen med filene og skriv `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Det skal stå «OK» etter filen.
+          SLUTT
+          if [[ "$KUN_MAC" != true ]]; then
+            echo '- **Windows:** Åpne PowerShell i mappen og skriv `Get-FileHash Leiv-windows-x64.zip`. Sammenlign med linjen for zip-filen i SHA256SUMS.txt. Pakk deretter ut filen. Skriv `Get-FileHash Leiv-windows-x64.exe` for å kontrollere installasjonsfilen på samme måte.'
+          fi
+          echo
+          printf 'Se [bygget i GitHub Actions](%s/actions/runs/%s/attempts/%s) og [koden det ble bygget fra](%s/commit/%s).\n\n' \
+            "$repo_url" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$repo_url" "$COMMIT"
+          if [ "$ATTESTERT" = true ]; then
+            printf 'Hver fil har også en attestering fra GitHub. Kontroller Mac-pakken med `gh attestation verify Leiv-mac-arm64.dmg --repo %s`.\n\n' "$GITHUB_REPOSITORY"
+          fi
+          echo '```'
+          } > notater.md
+          cat ut/SHA256SUMS.txt >> notater.md
+          echo '```' >> notater.md
+          # Finnes taggen allerede, må den peke på commiten som ble bygget.
+          if finnes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAGG" --jq .sha 2>/dev/null)"; then
+            if [ "$finnes" != "$COMMIT" ]; then
+              echo "::error::Taggen $TAGG finnes allerede og peker på $finnes, ikke på $COMMIT som ble bygget. Velg en annen versjon."
+              exit 1
+            fi
+          elif [ "$HENDELSE" != "workflow_dispatch" ]; then
+            echo "::error::Fant ikke taggen $TAGG."
+            exit 1
+          fi
+          # Et tillegg etter bindestrek (v0.2.0-test1) og en usignert Windows-pakke gir en forhåndsutgivelse, som
+          # releases/latest og nettsiden ikke peker på. En betaversjon (v0.3.0-beta.7) er en vanlig utgivelse med «beta» i
+          # navnet og merknaden øverst i notatene.
+          forhand=()
+          if [[ "$TAGG" == *-* && ! "$TAGG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]; then forhand=(--prerelease); fi
+          if [[ "$KUN_MAC" != true && "$WINDOWS_STATUS" == usignert ]]; then forhand=(--prerelease); fi
+          shopt -s nullglob
+          filer=(ut/*.dmg ut/*.zip ut/*.exe ut/SHA256SUMS.txt)
+          if gh release view "$TAGG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            if [[ "$KUN_MAC" == true ]]; then
+              windows=$(gh release view "$TAGG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name | ascii_downcase | select(contains("windows") or endswith(".exe"))] | length')
+              if [[ "$windows" != 0 ]]; then echo '::error::Taggen har allerede Windows-filer. Velg en ny versjon.'; exit 1; fi
+            fi
+            # Utgivelsen kan være et utkast fra en kjøring som stoppet underveis. Den får filene, tittelen, commiten og
+            # statusen fra denne kjøringen, og blir publisert.
+            gh release upload "$TAGG" "${filer[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            forhandsutgivelse=false
+            if (( ${#forhand[@]} )); then forhandsutgivelse=true; fi
+            gh release edit "$TAGG" --repo "$GITHUB_REPOSITORY" --target "$COMMIT" --title "Leiv ${TAGG#v}" \
+              --notes-file notater.md --draft=false --prerelease="$forhandsutgivelse"
+          else
+            # --target lager taggen på den bygde commiten når den ikke finnes (for hånd), og er uten virkning ellers.
+            gh release create "$TAGG" "${filer[@]}" --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
+              --title "Leiv ${TAGG#v}" --notes-file notater.md ${forhand[@]+"${forhand[@]}"}
+          fi
+          # Utgivelsen skal være publisert, ha nøyaktig filene fra denne kjøringen (navn og størrelse) og en tagg som peker
+          # på commiten som ble bygget. Ellers stopper jobben med en tydelig feil.
+          gh release view "$TAGG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets > utgivelse.json
+          if [ "$(jq -r .isDraft utgivelse.json)" != false ]; then
+            echo "::error::Utgivelsen $TAGG er fortsatt et utkast. Kjør utgivelsen på nytt, eller publiser den for hånd etter at du har kontrollert filene."
+            exit 1
+          fi
+          forventet="$(for fil in "${filer[@]}"; do printf '%s %s\n' "${fil#ut/}" "$(wc -c < "$fil" | tr -d ' ')"; done | sort)"
+          lastet="$(jq -r '.assets[] | "\(.name) \(.size)"' utgivelse.json | sort)"
+          if [ "$forventet" != "$lastet" ]; then
+            echo "::error::Filene i utgivelsen $TAGG stemmer ikke med filene fra denne kjøringen. Kontroller utgivelsen før du deler den."
+            diff <(echo "$forventet") <(echo "$lastet") || true
+            exit 1
+          fi
+          tagg_commit=""
+          for forsok in 1 2 3; do
+            tagg_commit="$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAGG" --jq .sha 2>/dev/null)" && break
+            sleep 5
+          done
+          if [ "$tagg_commit" != "$COMMIT" ]; then
+            echo "::error::Taggen $TAGG peker på $tagg_commit, ikke på $COMMIT som ble bygget."
+            exit 1
+          fi
+          echo "Utgivelsen $TAGG er publisert med ${#filer[@]} filer."

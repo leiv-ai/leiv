@@ -1,0 +1,9 @@
+# Krav for scripts/snutt-musikk.py, som lager bakgrunnsmusikken til filmene i Lær (ui/src/snutt/lyd/).
+# Bare for utviklere som endrer en film. Appen og testene trenger ikke Python.
+#
+#   python3 -m venv ~/.leiv-musikk && ~/.leiv-musikk/bin/pip install -r scripts/snutt-musikk-krav.txt
+#   ~/.leiv-musikk/bin/python scripts/snutt-musikk.py
+#
+# I tillegg trengs ffmpeg med libopus (brew install ffmpeg / apt install ffmpeg).
+numpy>=1.26
+scipy>=1.11

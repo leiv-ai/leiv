@@ -1,0 +1,7324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leiv.local/kurs/snutter/snutt.schema.json",
+  "title": "Snutt (opplæringsfilm i Leiv), format 1",
+  "description": "Hjelp for redigeringsprogrammer. Fasiten er valider() i ui/src/snutt/format.ts (tider, lesetid, ankere og lovkilder sjekkes der).",
+  "type": "object",
+  "properties": {
+    "//": {},
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,79}$"
+    },
+    "tittel": {
+      "type": "string",
+      "maxLength": 48
+    },
+    "beskrivelse": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "varighet": {
+      "type": "number",
+      "minimum": 60,
+      "maximum": 120
+    },
+    "fiktiv": {
+      "type": "boolean"
+    },
+    "plakat": {
+      "type": "number",
+      "minimum": 0
+    },
+    "kapitler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "//": {},
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tittel": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "stillbilde": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "start",
+          "tittel"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 5
+    },
+    "scener": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "minItems": 1
+    },
+    "kontrollert": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "dato": {
+          "type": "string"
+        },
+        "leiv": {
+          "type": "string"
+        },
+        "av": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dato",
+        "leiv",
+        "av"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "tittel",
+    "beskrivelse",
+    "varighet",
+    "kapitler",
+    "scener"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Kurve": {
+      "enum": [
+        "lin",
+        "sine",
+        "cubic",
+        "ut",
+        "utmyk",
+        "mjuk",
+        "inn",
+        "pop"
+      ]
+    },
+    "Plass": {
+      "anyOf": [
+        {
+          "enum": [
+            "hel",
+            "vindu",
+            "midt",
+            "venstre",
+            "hoyre",
+            "topp",
+            "under-topp"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      ]
+    },
+    "Sted": {
+      "enum": [
+        "lokal",
+        "sky"
+      ]
+    },
+    "Fargerolle": {
+      "enum": [
+        "primar",
+        "dempet",
+        "ok",
+        "varsel",
+        "signal"
+      ]
+    },
+    "Bevegelse": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "type": {
+          "enum": [
+            "ton",
+            "glid",
+            "loft",
+            "skaler",
+            "tegn"
+          ]
+        },
+        "varighet": {
+          "type": "number",
+          "minimum": 0
+        },
+        "side": {
+          "enum": [
+            "under",
+            "over",
+            "venstre",
+            "hoyre"
+          ]
+        },
+        "avstand": {
+          "type": "number"
+        },
+        "kurve": {
+          "$ref": "#/$defs/Kurve"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "Modellvalg": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "navn": {
+          "type": "string"
+        },
+        "sted": {
+          "$ref": "#/$defs/Sted"
+        },
+        "via": {
+          "enum": [
+            "claude-code",
+            "codex",
+            "api",
+            "ollama",
+            "lmstudio"
+          ]
+        },
+        "mottaker": {
+          "type": "string"
+        },
+        "tillegg": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "navn",
+        "sted"
+      ],
+      "additionalProperties": false
+    },
+    "Markering": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "id": {
+          "type": "string"
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0
+        },
+        "til": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tekst": {
+          "type": "string"
+        },
+        "stil": {
+          "enum": [
+            "gul",
+            "understrek",
+            "stryk",
+            "ring"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "t",
+        "tekst"
+      ],
+      "additionalProperties": false
+    },
+    "Dokblokk": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "overskrift"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "avsnitt"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "punkter"
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nummerert": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "punkter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "tabell"
+            },
+            "kolonner": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rader": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "kolonner",
+            "rader"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "strek"
+            },
+            "linjer": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "linjer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "signatur"
+            },
+            "navn": {
+              "type": "string"
+            },
+            "tittel": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "navn"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Skrivehendelse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "skriv"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "fart": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "slett"
+            },
+            "antall": {
+              "type": "integer"
+            },
+            "fart": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "antall"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "erstatt"
+            },
+            "fra": {
+              "type": "string"
+            },
+            "til": {
+              "type": "string"
+            },
+            "fart": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "fra",
+            "til"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "filvelger"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "filer": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "valgt": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til",
+            "filer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "ferdighetsvelger"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ferdigheter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "valgt": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til",
+            "ferdigheter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "vedlegg"
+            },
+            "fil": {
+              "type": "string"
+            },
+            "storrelse": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "fil"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "ferdighet"
+            },
+            "navn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "navn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "snarvei"
+            },
+            "navn": {
+              "enum": [
+                "Skriv",
+                "Oppsummer",
+                "Referat",
+                "Lovverk",
+                "Nynorsk"
+              ]
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "navn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "slippsone"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "modell"
+            },
+            "modell": {
+              "$ref": "#/$defs/Modellvalg"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "modell"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "tilgang"
+            },
+            "full": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "full"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "tale"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "motor": {
+              "enum": [
+                "lokal",
+                "openai",
+                "nettleser"
+              ]
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "mappe"
+            },
+            "mappe": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "mappe"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "send"
+            }
+          },
+          "required": [
+            "t",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Skrivefelt": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "plassholder": {
+          "type": "string"
+        },
+        "modell": {
+          "$ref": "#/$defs/Modellvalg"
+        },
+        "mappe": {
+          "type": "string"
+        },
+        "fullTilgang": {
+          "type": "boolean"
+        },
+        "hendelser": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Skrivehendelse"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Melding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "bruker"
+            },
+            "id": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "vedlegg": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ferdighet": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "leiv"
+            },
+            "id": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "strom": {
+              "type": "number"
+            },
+            "stoppet": {
+              "type": "number",
+              "minimum": 0
+            },
+            "merke": {
+              "type": "boolean"
+            },
+            "vasket": {
+              "type": "boolean"
+            },
+            "knapper": {
+              "type": "boolean"
+            },
+            "kopiert": {
+              "type": "number",
+              "minimum": 0
+            },
+            "markeringer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Markering"
+              }
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "verktoy"
+            },
+            "id": {
+              "type": "string"
+            },
+            "steg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "verktoy": {
+                    "type": "string"
+                  },
+                  "ferdig": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "fil": {
+                    "type": "string"
+                  },
+                  "kommando": {
+                    "type": "string"
+                  },
+                  "ferdighet": {
+                    "type": "string"
+                  },
+                  "lov": {
+                    "type": "string"
+                  },
+                  "paragraf": {
+                    "type": "string"
+                  },
+                  "mottaker": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "verktoy"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ferdig": {
+              "type": "number",
+              "minimum": 0
+            },
+            "utfoldet": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ]
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "steg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "godkjenning"
+            },
+            "id": {
+              "type": "string"
+            },
+            "verktoy": {
+              "type": "string"
+            },
+            "fil": {
+              "type": "string"
+            },
+            "kommando": {
+              "type": "string"
+            },
+            "mottaker": {
+              "type": "string"
+            },
+            "beskrivelse": {
+              "type": "string"
+            },
+            "forhandsvisning": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "type": {
+                  "enum": [
+                    "dokument",
+                    "diff",
+                    "kode",
+                    "kommando",
+                    "epost",
+                    "nett"
+                  ]
+                },
+                "innhold": {
+                  "type": "string"
+                },
+                "sprak": {
+                  "type": "string"
+                },
+                "apen": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "innhold"
+              ],
+              "additionalProperties": false
+            },
+            "svar": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "valg": {
+                  "enum": [
+                    "tillat",
+                    "avsla",
+                    "tillatAlltid"
+                  ]
+                }
+              },
+              "required": [
+                "t",
+                "valg"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "verktoy"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "system"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Visning": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "forside"
+            },
+            "sporsmal": {
+              "type": "string"
+            },
+            "prosjekt": {
+              "type": "string"
+            },
+            "skrivefelt": {
+              "$ref": "#/$defs/Skrivefelt"
+            },
+            "snarveier": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "samtale"
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "mappe": {
+              "type": "string"
+            },
+            "meldinger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Melding"
+              }
+            },
+            "skrivefelt": {
+              "$ref": "#/$defs/Skrivefelt"
+            }
+          },
+          "required": [
+            "type",
+            "tittel",
+            "meldinger"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "lovsok"
+            },
+            "sok": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                },
+                "fart": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "treff": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "lov": {
+                    "type": "string"
+                  },
+                  "kort": {
+                    "type": "string"
+                  },
+                  "aar": {
+                    "type": "string"
+                  },
+                  "paragraf": {
+                    "type": "string"
+                  },
+                  "overskrift": {
+                    "type": "string"
+                  },
+                  "utdrag": {
+                    "type": "string"
+                  },
+                  "merknad": {
+                    "enum": [
+                      "Ikke i kraft",
+                      "Delvis i kraft"
+                    ]
+                  }
+                },
+                "required": [
+                  "t",
+                  "lov",
+                  "paragraf",
+                  "utdrag"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "paragraf": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "til": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "lov": {
+                  "type": "string"
+                },
+                "kort": {
+                  "type": "string"
+                },
+                "paragraf": {
+                  "type": "string"
+                },
+                "overskrift": {
+                  "type": "string"
+                },
+                "ledd": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "//": {},
+                          "punkter": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "nummerering": {
+                            "enum": [
+                              "a",
+                              "1"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "punkter"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "fot": {
+                  "type": "string"
+                },
+                "kilde": {
+                  "type": "object",
+                  "properties": {
+                    "//": {},
+                    "lov": {
+                      "type": "string"
+                    },
+                    "paragraf": {
+                      "type": "string"
+                    },
+                    "kontrollert": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "lov",
+                    "paragraf",
+                    "kontrollert"
+                  ],
+                  "additionalProperties": false
+                },
+                "uthev": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "t": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "til": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "ledd": {
+                        "type": "integer"
+                      },
+                      "tekst": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "t",
+                      "ledd"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "t",
+                "lov",
+                "paragraf",
+                "ledd",
+                "kilde"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "sprakvask"
+            },
+            "for": {
+              "type": "string"
+            },
+            "lim": {
+              "type": "number",
+              "minimum": 0
+            },
+            "kjoringer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "valgT": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "malform": {
+                    "enum": [
+                      "bokmal",
+                      "nynorsk"
+                    ]
+                  },
+                  "stil": {
+                    "enum": [
+                      "klarsprak",
+                      "formell",
+                      "uformell"
+                    ]
+                  },
+                  "etter": {
+                    "type": "string"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kontroll": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "malform",
+                  "etter"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "kopiert": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "for",
+            "kjoringer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "planlagt"
+            },
+            "oppgaver": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "navn": {
+                    "type": "string"
+                  },
+                  "nar": {
+                    "type": "string"
+                  },
+                  "neste": {
+                    "type": "string"
+                  },
+                  "modell": {
+                    "$ref": "#/$defs/Modellvalg"
+                  },
+                  "tilgang": {
+                    "enum": [
+                      "les",
+                      "filer",
+                      "full"
+                    ]
+                  },
+                  "varsle": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "navn",
+                  "nar"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "eksempler": {
+              "type": "boolean"
+            },
+            "skjema": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "fra": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "til": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "navn": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "//": {},
+                        "t": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "tekst": {
+                          "type": "string"
+                        },
+                        "fart": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "t",
+                        "tekst"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "oppdrag": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "//": {},
+                        "t": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "tekst": {
+                          "type": "string"
+                        },
+                        "fart": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "t",
+                        "tekst"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "tidsplan": {
+                  "type": "object",
+                  "properties": {
+                    "//": {},
+                    "type": {
+                      "enum": [
+                        "en-gang",
+                        "ukentlig",
+                        "manedlig",
+                        "avansert"
+                      ]
+                    },
+                    "dager": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "dag": {
+                      "type": "integer"
+                    },
+                    "klokkeslett": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "klokkeslett"
+                  ],
+                  "additionalProperties": false
+                },
+                "forhandsvisning": {
+                  "type": "string"
+                },
+                "modell": {
+                  "$ref": "#/$defs/Modellvalg"
+                },
+                "mappe": {
+                  "type": "string"
+                },
+                "tilgang": {
+                  "enum": [
+                    "les",
+                    "filer",
+                    "full"
+                  ]
+                },
+                "anbefalt": {
+                  "enum": [
+                    "les",
+                    "filer",
+                    "full"
+                  ]
+                },
+                "varsle": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "kjorHvisAv": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "lagre": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "kjorNaa": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "fra",
+                "navn",
+                "oppdrag",
+                "tidsplan",
+                "forhandsvisning",
+                "tilgang"
+              ],
+              "additionalProperties": false
+            },
+            "kjoringer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "status": {
+                    "enum": [
+                      "ok",
+                      "feil",
+                      "kjorer"
+                    ]
+                  },
+                  "nar": {
+                    "type": "string"
+                  },
+                  "varighet": {
+                    "type": "string"
+                  },
+                  "oppgave": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "utlost": {
+                    "const": "Manuelt"
+                  }
+                },
+                "required": [
+                  "status",
+                  "nar"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "kjor": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "oppgave": {
+                  "type": "integer"
+                },
+                "varighet": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "resultat": {
+                  "enum": [
+                    "ok",
+                    "feil"
+                  ]
+                }
+              },
+              "required": [
+                "t",
+                "oppgave"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "koblinger"
+            },
+            "tilkoblet": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "navn": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "Tilkoblet",
+                      "Virker",
+                      "Virker ikke",
+                      "Ikke testet",
+                      "Ikke logget inn",
+                      "Av"
+                    ]
+                  },
+                  "verktoy": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "regel": {
+                    "enum": [
+                      "Spør ved endringer",
+                      "Spør alltid",
+                      "Spør aldri"
+                    ]
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "navn",
+                  "status",
+                  "verktoy",
+                  "regel"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "kategorier": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "tittel": {
+                    "enum": [
+                      "E-post og kalender",
+                      "Nettleser",
+                      "Norske data",
+                      "Andre verktøy",
+                      "Verktøy"
+                    ]
+                  },
+                  "koblinger": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "//": {},
+                        "navn": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "tilkoblet",
+                                "ikkeTestet"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "//": {},
+                                "t": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "status": {
+                                  "const": "tilkoblet"
+                                }
+                              },
+                              "required": [
+                                "t",
+                                "status"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "navn"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "tittel",
+                  "koblinger"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "kategorier"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "ferdigheter"
+            },
+            "ferdigheter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "tittel": {
+                    "type": "string"
+                  },
+                  "kategori": {
+                    "enum": [
+                      "jus",
+                      "forvaltning",
+                      "skriving",
+                      "arbeid",
+                      "annet"
+                    ]
+                  },
+                  "egen": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "tittel",
+                  "kategori"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "sok": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "rull": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kategori": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "til",
+                  "kategori"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "ferdigheter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "prosjekt"
+            },
+            "navn": {
+              "type": "string"
+            },
+            "mappe": {
+              "type": "string"
+            },
+            "instrukser": {
+              "type": "string"
+            },
+            "instrukserApen": {
+              "type": "boolean"
+            },
+            "samtaler": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tider": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "skrivefelt": {
+              "$ref": "#/$defs/Skrivefelt"
+            },
+            "ny": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "felt": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Dialogfelt"
+                  }
+                },
+                "knapper": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "//": {},
+                          "tekst": {
+                            "type": "string"
+                          },
+                          "t": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "til": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "primar": {
+                            "type": "boolean"
+                          },
+                          "fare": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "tekst"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "felt",
+                "knapper"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "navn",
+            "mappe"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Popover": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "modellvelger"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "deler": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "tittel": {
+                    "enum": [
+                      "Favoritter",
+                      "Abonnement",
+                      "API",
+                      "Lokalt"
+                    ]
+                  },
+                  "grupper": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "//": {},
+                        "tittel": {
+                          "type": "string"
+                        },
+                        "under": {
+                          "type": "string"
+                        },
+                        "rader": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "//": {},
+                              "navn": {
+                                "type": "string"
+                              },
+                              "sted": {
+                                "$ref": "#/$defs/Sted"
+                              },
+                              "verktoy": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "navn",
+                              "sted"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "tittel",
+                        "rader"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "tittel",
+                  "grupper"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "valgt": {
+              "type": "string"
+            },
+            "sok": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "markert": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "rad": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "rad"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "velg": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "rad": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "rad"
+              ],
+              "additionalProperties": false
+            },
+            "styrke": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "nivaer": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Av",
+                      "På",
+                      "Lav",
+                      "Middels",
+                      "Høy",
+                      "Ekstra høy",
+                      "Maks"
+                    ]
+                  },
+                  "minItems": 1
+                },
+                "valgt": {
+                  "enum": [
+                    "Av",
+                    "På",
+                    "Lav",
+                    "Middels",
+                    "Høy",
+                    "Ekstra høy",
+                    "Maks"
+                  ]
+                },
+                "ultra": {
+                  "type": "object",
+                  "properties": {
+                    "//": {},
+                    "navn": {
+                      "enum": [
+                        "Ultracode",
+                        "Ultra"
+                      ]
+                    },
+                    "pa": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "navn"
+                  ],
+                  "additionalProperties": false
+                },
+                "hendelser": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "//": {},
+                          "t": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "niva": {
+                            "enum": [
+                              "Av",
+                              "På",
+                              "Lav",
+                              "Middels",
+                              "Høy",
+                              "Ekstra høy",
+                              "Maks"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "niva"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "//": {},
+                          "t": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "ultra": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "ultra"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "nivaer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til",
+            "deler",
+            "valgt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "plussmeny"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "markert": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "valg": {
+                    "enum": [
+                      "opplasting",
+                      "arbeidsmappe",
+                      "ferdighet",
+                      "mappe",
+                      "fullTilgang"
+                    ]
+                  }
+                },
+                "required": [
+                  "t",
+                  "valg"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "type": {
+              "const": "dialog"
+            },
+            "id": {
+              "type": "string"
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "innhold": {
+              "type": "string"
+            },
+            "felt": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dialogfelt"
+              }
+            },
+            "knapper": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "tekst": {
+                        "type": "string"
+                      },
+                      "t": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "til": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "primar": {
+                        "type": "boolean"
+                      },
+                      "fare": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "tekst"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "fare": {
+              "type": "boolean"
+            },
+            "trykk": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "knapp": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "knapp"
+              ],
+              "additionalProperties": false
+            },
+            "fot": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "t",
+            "type",
+            "til",
+            "tittel",
+            "knapper"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Dialogfelt": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "enum": [
+                "tekst",
+                "tekstomrade"
+              ]
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "verdi": {
+              "type": "string"
+            },
+            "plassholder": {
+              "type": "string"
+            },
+            "skriv": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                },
+                "fart": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "tips": {
+              "type": "string"
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "etikett"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "mappe"
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "sti": {
+              "type": "string"
+            },
+            "knapp": {
+              "type": "string"
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "etikett",
+            "sti"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "valg"
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "valg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "navn": {
+                    "type": "string"
+                  },
+                  "forklaring": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "navn"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "valgt": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "t": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "indeks": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "t",
+                      "indeks"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              ]
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "etikett",
+            "valg",
+            "valgt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "kode"
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "kode": {
+              "type": "string"
+            },
+            "knapp": {
+              "type": "string"
+            },
+            "kopiert": {
+              "type": "number",
+              "minimum": 0
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "etikett",
+            "kode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "status"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "ok": {
+              "type": "boolean"
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Scene": {
+      "type": "object",
+      "properties": {
+        "//": {},
+        "id": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "varighet": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bakgrunn": {
+          "enum": [
+            "flate",
+            "natt"
+          ]
+        },
+        "overgang": {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "enum": [
+                "kutt",
+                "ton",
+                "via",
+                "skyv",
+                "gardin"
+              ]
+            },
+            "varighet": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tekst": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "t",
+                  "tekst"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "kamera": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "//": {},
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "mal": {
+                "type": "string"
+              },
+              "fokus": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1.6
+              },
+              "kurve": {
+                "$ref": "#/$defs/Kurve"
+              },
+              "midt": {
+                "enum": [
+                  "scene",
+                  "flate"
+                ]
+              }
+            },
+            "required": [
+              "t"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "peker": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "//": {},
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "mal": {
+                "type": "string"
+              },
+              "punkt": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "forskyvning": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "handling": {
+                "enum": [
+                  "klikk",
+                  "dobbeltklikk",
+                  "grip",
+                  "slipp",
+                  "vis",
+                  "skjul"
+                ]
+              },
+              "tips": {
+                "type": "string"
+              },
+              "objekt": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "fil": {
+                    "type": "string"
+                  },
+                  "antall": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "fil"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "t"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pekerStart": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "elementer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Element"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "varighet",
+        "alt",
+        "elementer"
+      ],
+      "additionalProperties": false
+    },
+    "Element": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "tittelkort"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "overtittel": {
+              "type": "string"
+            },
+            "teller": {
+              "type": "string"
+            },
+            "tittel": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "undertittel": {
+              "type": "string",
+              "maxLength": 70
+            }
+          },
+          "required": [
+            "type",
+            "tittel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "sluttkort"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "oppfordring": {
+              "type": "string"
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "personkort"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "navn": {
+              "type": "string"
+            },
+            "rolle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "navn",
+            "rolle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "tidshopp"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "klokke": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "fra": {
+                  "type": "string"
+                },
+                "til": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fra",
+                "til"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "bildetekst"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tekst": {
+              "type": "string",
+              "maxLength": 90
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "utsagn"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "under": {
+              "type": "string"
+            },
+            "bakgrunn": {
+              "enum": [
+                "flate",
+                "slor"
+              ]
+            },
+            "ordForOrd": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "tekst"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "stil": {
+              "enum": [
+                "etikett",
+                "tittel",
+                "under",
+                "brodtekst",
+                "mono",
+                "tall"
+              ]
+            },
+            "justering": {
+              "enum": [
+                "venstre",
+                "midt",
+                "hoyre"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "ikon"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "navn": {
+              "type": "string"
+            },
+            "storrelse": {
+              "type": "number"
+            },
+            "farge": {
+              "$ref": "#/$defs/Fargerolle"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "navn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "kort"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "stil": {
+              "enum": [
+                "standard",
+                "lapp",
+                "merknad"
+              ]
+            },
+            "etikett": {
+              "type": "string"
+            },
+            "ikon": {
+              "type": "string"
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "tittel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "steg"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 5
+            },
+            "aktiv": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "indeks": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "indeks"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ferdig": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "indeks": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "indeks"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "retning": {
+              "enum": [
+                "kolonne",
+                "rad"
+              ]
+            },
+            "storrelse": {
+              "enum": [
+                "normal",
+                "liten"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "punkter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "sjekkliste"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tekst": {
+                    "type": "string"
+                  },
+                  "merke": {
+                    "enum": [
+                      "hake",
+                      "kryss",
+                      "tom",
+                      "punkt"
+                    ]
+                  }
+                },
+                "required": [
+                  "t",
+                  "tekst",
+                  "merke"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "punkter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "stempel"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "mal": {
+              "type": "string"
+            },
+            "side": {
+              "enum": [
+                "hjorne",
+                "inni",
+                "over",
+                "under",
+                "hoyre",
+                "venstre"
+              ]
+            },
+            "farge": {
+              "enum": [
+                "dempet",
+                "ok"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "gruppe"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "retning": {
+              "enum": [
+                "rad",
+                "kolonne"
+              ]
+            },
+            "mellomrom": {
+              "type": "number"
+            },
+            "justering": {
+              "enum": [
+                "start",
+                "midt",
+                "slutt"
+              ]
+            },
+            "barn": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Element"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "barn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "leivVindu"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "skala": {
+              "type": "number"
+            },
+            "sidepanel": {
+              "anyOf": [
+                {
+                  "const": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "//": {},
+                    "prosjekter": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "//": {},
+                              "navn": {
+                                "type": "string"
+                              },
+                              "t": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "status": {
+                                "anyOf": [
+                                  {
+                                    "enum": [
+                                      "arbeider",
+                                      "venter"
+                                    ]
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "//": {},
+                                        "t": {
+                                          "type": "number",
+                                          "minimum": 0
+                                        },
+                                        "til": {
+                                          "type": "number",
+                                          "minimum": 0
+                                        },
+                                        "verdi": {
+                                          "enum": [
+                                            "arbeider",
+                                            "venter"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "t",
+                                        "verdi"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "navn"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "samtaler": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "//": {},
+                          "tittel": {
+                            "type": "string"
+                          },
+                          "t": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "status": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "arbeider",
+                                  "venter"
+                                ]
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "//": {},
+                                    "t": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "til": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "verdi": {
+                                      "enum": [
+                                        "arbeider",
+                                        "venter"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "t",
+                                    "verdi"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "tittel"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "planlagte": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "//": {},
+                              "tittel": {
+                                "type": "string"
+                              },
+                              "t": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "tittel"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      ]
+                    },
+                    "borealis": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "visninger": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "fra": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "overgang": {
+                    "enum": [
+                      "kutt",
+                      "via",
+                      "skyv"
+                    ]
+                  },
+                  "aktiv": {
+                    "type": "string"
+                  },
+                  "visning": {
+                    "$ref": "#/$defs/Visning"
+                  }
+                },
+                "required": [
+                  "fra",
+                  "visning"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "popovere": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Popover"
+              }
+            },
+            "panel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "type": {
+                    "const": "kontekst"
+                  },
+                  "fra": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "modell": {
+                    "$ref": "#/$defs/Modellvalg"
+                  },
+                  "mappe": {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "navn": {
+                        "type": "string"
+                      },
+                      "filer": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "//": {},
+                            "navn": {
+                              "type": "string"
+                            },
+                            "ny": {
+                              "type": "boolean"
+                            },
+                            "t": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "navn"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "navn",
+                      "filer"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "vedlegg": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "verktoy": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "//": {},
+                        "navn": {
+                          "type": "string"
+                        },
+                        "pa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "navn",
+                        "pa"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "tillatelser": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "fra"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "visninger"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "appvindu"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "variant": {
+              "enum": [
+                "app",
+                "nettleser",
+                "dialog"
+              ]
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "adresse": {
+              "type": "string"
+            },
+            "sok": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "felt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "etikett": {
+                    "type": "string"
+                  },
+                  "verdi": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "etikett",
+                  "verdi"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rader": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "celler": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "celler"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "innhold": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dokblokk"
+              }
+            },
+            "knapper": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "trykk": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "knapp": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "knapp"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "tittel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "dokument"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "variant": {
+              "enum": [
+                "brev",
+                "notat",
+                "vedtak",
+                "referat",
+                "rapport"
+              ]
+            },
+            "filnavn": {
+              "type": "string"
+            },
+            "ikon": {
+              "type": "string"
+            },
+            "avsender": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "navn": {
+                  "type": "string"
+                },
+                "enhet": {
+                  "type": "string"
+                },
+                "logo": {
+                  "enum": [
+                    "kommune",
+                    "universitet",
+                    "ingen"
+                  ]
+                }
+              },
+              "required": [
+                "navn"
+              ],
+              "additionalProperties": false
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "meta": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "blokker": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dokblokk"
+              }
+            },
+            "avsnittsnummer": {
+              "type": "boolean"
+            },
+            "skriv": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fart": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "markeringer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Markering"
+              }
+            },
+            "erstatt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "fra": {
+                    "type": "string"
+                  },
+                  "til": {
+                    "type": "string"
+                  },
+                  "fart": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "t",
+                  "fra",
+                  "til"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "kommentarer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "ved": {
+                    "type": "string"
+                  },
+                  "tekst": {
+                    "type": "string"
+                  },
+                  "fra": {
+                    "type": "string"
+                  },
+                  "lost": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kilde": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "ved",
+                  "tekst"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rull": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tilBlokk": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "til",
+                  "tilBlokk"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "sidetall": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "tittel",
+            "blokker"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "artikkel"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filnavn": {
+              "type": "string"
+            },
+            "tidsskrift": {
+              "type": "string"
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "forfattere": {
+              "type": "string"
+            },
+            "sammendrag": {
+              "type": "string"
+            },
+            "blokker": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dokblokk"
+              }
+            },
+            "spalter": {
+              "enum": [
+                1,
+                2
+              ]
+            },
+            "sidetall": {
+              "type": "string"
+            },
+            "bunke": {
+              "type": "integer"
+            },
+            "markeringer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Markering"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "tittel",
+            "forfattere",
+            "blokker"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "tabell"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "kolonner": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rader": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "radvis": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "mellom": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "rad": {
+                    "type": "integer"
+                  },
+                  "kolonne": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "kolonner",
+            "rader"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "regneark"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filnavn": {
+              "type": "string"
+            },
+            "ark": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "kolonner": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "forsteRad": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "antallRader": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "kolonnebredder": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "valgt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "celle": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z]{1,2}[0-9]{1,5}$"
+                  },
+                  "formel": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "celle"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "format": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "tekst",
+                  "tall",
+                  "kr",
+                  "prosent",
+                  "dato"
+                ]
+              }
+            },
+            "desimaler": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "rader": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "statuslinje": {
+              "type": "string"
+            },
+            "sumrad": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "etikett": {
+                  "type": "string"
+                },
+                "kolonner": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "etikett",
+                "kolonner"
+              ],
+              "additionalProperties": false
+            },
+            "fyll": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fart": {
+                  "type": "number"
+                },
+                "rekkefolge": {
+                  "enum": [
+                    "rad",
+                    "kolonne"
+                  ]
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "formler": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "celle": {
+                    "type": "string"
+                  },
+                  "tekst": {
+                    "type": "string"
+                  },
+                  "resultat": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "fart": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "t",
+                  "celle",
+                  "tekst",
+                  "resultat"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "omrade": {
+                    "type": "string"
+                  },
+                  "stil": {
+                    "enum": [
+                      "ring",
+                      "fyll",
+                      "varsel"
+                    ]
+                  }
+                },
+                "required": [
+                  "t",
+                  "omrade"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rull": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tilRad": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "til",
+                  "tilRad"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "kolonner",
+            "rader"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "innboks"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "konto": {
+              "type": "string"
+            },
+            "rader": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "fra": {
+                    "type": "string"
+                  },
+                  "emne": {
+                    "type": "string"
+                  },
+                  "utdrag": {
+                    "type": "string"
+                  },
+                  "tid": {
+                    "type": "string"
+                  },
+                  "ulest": {
+                    "type": "boolean"
+                  },
+                  "vedlegg": {
+                    "type": "boolean"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "borte": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "fra",
+                  "emne",
+                  "tid"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "valgt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "rad": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "rad"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filter": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "rader"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "epost"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "modus": {
+              "enum": [
+                "les",
+                "utkast"
+              ]
+            },
+            "avsender": {
+              "type": "string"
+            },
+            "mottaker": {
+              "type": "string"
+            },
+            "kopi": {
+              "type": "string"
+            },
+            "emne": {
+              "type": "string"
+            },
+            "dato": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "vedlegg": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "skriv": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fart": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "erstatt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "fra": {
+                    "type": "string"
+                  },
+                  "til": {
+                    "type": "string"
+                  },
+                  "fart": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "t",
+                  "fra",
+                  "til"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "status": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "tekst": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "tekst"
+              ],
+              "additionalProperties": false
+            },
+            "send": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "mottaker",
+            "emne",
+            "tekst"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "kalender"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "visning": {
+              "enum": [
+                "uke",
+                "dag"
+              ]
+            },
+            "dager": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fraKl": {
+              "type": "number"
+            },
+            "tilKl": {
+              "type": "number"
+            },
+            "avtaler": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "dag": {
+                    "type": "integer"
+                  },
+                  "start": {
+                    "type": "string"
+                  },
+                  "slutt": {
+                    "type": "string"
+                  },
+                  "tittel": {
+                    "type": "string"
+                  },
+                  "sted": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "dag",
+                  "start",
+                  "slutt",
+                  "tittel"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "naa": {
+              "type": "string"
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "avtale": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "avtale"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ledig": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "dag": {
+                    "type": "integer"
+                  },
+                  "start": {
+                    "type": "string"
+                  },
+                  "slutt": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "dag",
+                  "start",
+                  "slutt"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "periode": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fraDag": {
+                  "type": "integer"
+                },
+                "tilDag": {
+                  "type": "integer"
+                },
+                "tekst": {
+                  "type": "string"
+                },
+                "varighet": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "t",
+                "fraDag",
+                "tilDag",
+                "tekst"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "dager",
+            "avtaler"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "mappe"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "sti": {
+              "type": "string"
+            },
+            "visning": {
+              "enum": [
+                "liste",
+                "rutenett"
+              ]
+            },
+            "filer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "navn": {
+                    "type": "string"
+                  },
+                  "storrelse": {
+                    "type": "string"
+                  },
+                  "endret": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "ny": {
+                    "type": "boolean"
+                  },
+                  "endres": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "borte": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "navn"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "fil": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "fil"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tre": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "papirkurv": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "sti",
+            "filer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "kodeeditor"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "filnavn": {
+              "type": "string"
+            },
+            "sprak": {
+              "enum": [
+                "python",
+                "r",
+                "typescript",
+                "javascript",
+                "json",
+                "bash",
+                "sql",
+                "markdown",
+                "csv"
+              ]
+            },
+            "kode": {
+              "type": "string"
+            },
+            "skriv": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fart": {
+                  "type": "number"
+                },
+                "fraLinje": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "diff": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "linjer": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "nr": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "enum": [
+                          "ny",
+                          "fjernet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "nr",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "t",
+                "linjer"
+              ],
+              "additionalProperties": false
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "linjer": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "t",
+                  "linjer"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rull": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tilLinje": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "til",
+                  "tilLinje"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "maksLinjer": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "filnavn",
+            "sprak",
+            "kode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "terminal"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "linjer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "type": {
+                    "enum": [
+                      "kommando",
+                      "utdata",
+                      "ok",
+                      "feil"
+                    ]
+                  },
+                  "tekst": {
+                    "type": "string"
+                  },
+                  "fart": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "t",
+                  "type",
+                  "tekst"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "linjer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "diagram"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "variant": {
+              "enum": [
+                "soyle",
+                "liggendeSoyle",
+                "linje",
+                "spredning"
+              ]
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "kategorier": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "serier": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "navn": {
+                    "type": "string"
+                  },
+                  "verdier": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "farge": {
+                    "$ref": "#/$defs/Fargerolle"
+                  }
+                },
+                "required": [
+                  "navn",
+                  "verdier"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 2
+            },
+            "punkter": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "verdiakse": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "tittel": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "steg": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "kategoriakse": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "tittel": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "steg": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "verdietiketter": {
+              "type": "boolean"
+            },
+            "desimaler": {
+              "type": "integer"
+            },
+            "enhet": {
+              "type": "string"
+            },
+            "tegn": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "t": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "varighet": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "t"
+              ],
+              "additionalProperties": false
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "indeks": {
+                    "type": "integer"
+                  },
+                  "serie": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "t",
+                  "indeks"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "variant"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "varsel"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "tittel": {
+              "type": "string"
+            },
+            "tekst": {
+              "type": "string"
+            },
+            "app": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "tittel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "lovkort"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "variant": {
+              "enum": [
+                "dialog",
+                "kort"
+              ]
+            },
+            "leddnr": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lov": {
+              "type": "string"
+            },
+            "kort": {
+              "type": "string"
+            },
+            "paragraf": {
+              "type": "string"
+            },
+            "overskrift": {
+              "type": "string"
+            },
+            "ledd": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "//": {},
+                      "punkter": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "nummerering": {
+                        "enum": [
+                          "a",
+                          "1"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "punkter"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "fot": {
+              "type": "string"
+            },
+            "kilde": {
+              "type": "object",
+              "properties": {
+                "//": {},
+                "lov": {
+                  "type": "string"
+                },
+                "paragraf": {
+                  "type": "string"
+                },
+                "kontrollert": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "lov",
+                "paragraf",
+                "kontrollert"
+              ],
+              "additionalProperties": false
+            },
+            "uthev": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "til": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "ledd": {
+                    "type": "integer"
+                  },
+                  "tekst": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "t",
+                  "ledd"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "lov",
+            "paragraf",
+            "ledd",
+            "kilde"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "utheving"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "mal": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "stil": {
+              "enum": [
+                "ring",
+                "spotlight",
+                "markor",
+                "understrek"
+              ]
+            },
+            "farge": {
+              "enum": [
+                "fokus",
+                "varsel",
+                "signal"
+              ]
+            },
+            "demp": {
+              "type": "boolean"
+            },
+            "pad": {
+              "type": "number"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "mal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "//": {},
+            "type": {
+              "const": "pil"
+            },
+            "id": {
+              "type": "string"
+            },
+            "fra": {
+              "type": "number",
+              "minimum": 0
+            },
+            "til": {
+              "type": "number",
+              "minimum": 0
+            },
+            "inn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "ut": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bevegelse"
+                },
+                {
+                  "const": "ingen"
+                }
+              ]
+            },
+            "plass": {
+              "$ref": "#/$defs/Plass"
+            },
+            "lag": {
+              "type": "number"
+            },
+            "flytt": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "//": {},
+                  "t": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "plass": {
+                    "$ref": "#/$defs/Plass"
+                  },
+                  "varighet": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kurve": {
+                    "$ref": "#/$defs/Kurve"
+                  }
+                },
+                "required": [
+                  "t",
+                  "plass"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "mal": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "bue": {
+              "type": "number"
+            },
+            "tekst": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "start",
+            "mal"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

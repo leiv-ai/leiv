@@ -1,0 +1,30 @@
+/* =====================================================================
+   Om Leiv (DESIGN.md 5.12). Prefiks: om-.
+   Natthimmelen er mørk i begge temaer, som i oppstarten og i Lær.
+   Teksten under følger temaet.
+   ===================================================================== */
+
+.om-innhold { max-width: 640px; }
+.om-tilbake.knapp { margin: -8px 0 18px -10px; color: var(--dempet); }
+.om-tilbake.knapp:hover { color: var(--tekst); }
+
+.om-himmel { overflow: hidden; height: 176px; margin-bottom: 28px; border-radius: var(--r-l); background: #03060f; }
+.om-himmel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+
+/* Merknaden om betaen under tittelen (komponenter/Betamerknad.tsx). Følger temaet. */
+.om-beta { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--linje); border-radius: var(--r-m); background: var(--flate-2); font-size: 14.5px; line-height: 1.55; color: var(--tekst); }
+.om-beta > svg { flex: none; margin-top: 3px; color: var(--lenke); }
+
+.om-tekst { margin-top: 18px; }
+.om-tekst p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--tekst); }
+.om-tekst h2 { margin: 24px 0 8px; font-size: 19px; }
+.om-tekst a { color: var(--lenke); }
+
+.om-tilbakemelding { margin: 4px 0 0; }
+
+.om-kilde { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--linje); font-size: 12.5px; line-height: 1.55; color: var(--dempet); overflow-wrap: anywhere; }
+.om-kilde a { color: var(--lenke); }
+
+@media (max-width: 860px) {
+  .om-himmel { height: 120px; margin-bottom: 22px; }
+}

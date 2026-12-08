@@ -1,0 +1,157 @@
+# Leiv som skrivebordsapp. electron-builder 26.18.1, Electron 45.6.1 (krever macOS 13 eller nyere).
+# Bygges i GitHub Actions (.github/workflows/skrivebordsapp.yml): macOS på macos-latest, Windows på windows-latest.
+# Lokalt: «npm run pakk:mac», «npm run pakk:win» eller «npm run pakk:katalog» (bare katalog, virker også på Linux).
+# Pakkes med «node app/pakk.mjs» (npm run pakk:*), som velger signering ut fra miljøvariablene:
+#   - Med CSC_LINK, CSC_KEY_PASSWORD, APPLE_API_KEY, APPLE_API_KEY_ID og APPLE_API_ISSUER: Mac-appen signeres med Developer
+#     ID, med hardened runtime og rettighetene i build/entitlements.mac*.plist, og notariseres (oppsettet under «mac»).
+#   - Uten dem: ad hoc-signert som før (identity "-", uten hardened runtime og notarisering), uten feil.
+#   - Bare noen av dem: stopper med en feil, så en utgivelse aldri blir halvveis signert.
+# Windows er usignert til det er valgt sertifikat (se «win»).
+appId: no.leiv.app
+productName: Leiv
+copyright: "© 2026 Leiv-bidragsyterne (MIT-lisens)"
+
+directories:
+  output: ut
+  # Ikonene og dmg-bakgrunnen. Lages på nytt med «node build/lag-ikoner.mjs».
+  buildResources: build
+
+# Skrivebordsskallet ligger i app.asar. Node.js kjører serveren fra den utpakkede delen.
+# Produksjonsavhengighetene i package.json tas med automatisk. Claude Code og Codex er IKKE med: de lastes ned først
+# når brukeren ber om det, til ~/.leiv/agenter.
+files:
+  - kjoretid/**
+  - dist/**
+  # Serveren importerer denne låsefilen ved oppstart. Standardfilteret utelater package-lock.json.
+  - from: dist/tale/talepakke
+    to: dist/tale/talepakke
+    filter: [package-lock.json]
+  - dist-app/**
+  - app/oppstart.html
+  - app/oppstart/**
+  - ferdigheter/**
+  - kurs/**
+  - SYSTEM_PROMPT.md
+  - BRUKERVILKAR.md
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - ui/src/assets/leverandorer/KILDER.md
+  - vendor/lisenser/**
+  - package.json
+  - "!**/*.map"
+  # pdf.js brukes bare av rastreringen i serveren (src/filvisning/rastrer-barn.ts): legacy/build, standard_fonts og
+  # cmaps. Resten (ca. 20 MB) trengs ikke.
+  - "!node_modules/pdfjs-dist/{build,web,image_decoders,types}/**"
+  - "!node_modules/pdfjs-dist/legacy/{web,image_decoders}/**"
+
+# Etter pakking legges den kontrollerte Node-kjøretiden og npm i hver sin ressursmappe utenfor asar.
+afterPack: app/etter-pakking.cjs
+
+asar: true
+asarUnpack:
+  - kjoretid/**
+  # Serveren, avhengighetene og innholdet må være vanlige filer. Node.js kan ikke lese Electrons asar-arkiv.
+  - dist/**
+  - "**/node_modules/**"
+  - ferdigheter/**
+  - kurs/**
+  - SYSTEM_PROMPT.md
+  - BRUKERVILKAR.md
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - ui/src/assets/leverandorer/KILDER.md
+  - vendor/lisenser/**
+  - package.json
+  # Oppstartsvinduet lastes fra file://, og med fusen grantFileProtocolExtraPrivileges av kan ikke file:// lese inni
+  # app.asar. Siden og bildene ligger derfor i app.asar.unpacked (oppstartsside i app/regler.ts).
+  - app/oppstart.html
+  - app/oppstart/**
+npmRebuild: false
+electronLanguages: [nb, en-US]
+
+electronFuses:
+  # Serveren, MCP og npm bruker den egne Node-kjøretiden. Skrivebordsskallet kan bare starte som Electron-app.
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  # Sider fra file:// (bare oppstartsvinduet, uten skript) får ikke mer enn i en vanlig nettleser. Da kan de heller ikke
+  # lese inni app.asar, se asarUnpack.
+  grantFileProtocolExtraPrivileges: false
+  enableCookieEncryption: false
+  # Fusene ugyldiggjør signaturen. Uten Developer ID gir dette en ny ad hoc-signatur. Med Developer ID signeres appen etterpå.
+  resetAdHocDarwinSignature: true
+
+mac:
+  category: public.app-category.productivity
+  icon: ikon.icns
+  # To bygg (ikke universal): Apple-brikke og Intel, hver med dmg (for brukeren) og zip (for oppdatering senere).
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  artifactName: "Leiv-${version}-mac-${arch}.${ext}"
+  # Oppsettet for Developer ID. Uten sertifikatet setter app/pakk.mjs identity "-", hardenedRuntime false og notarize false.
+  # Identiteten finnes i sertifikatet fra CSC_LINK (ingen identity her). Notariseringen bruker en API-nøkkel fra App Store
+  # Connect (APPLE_API_KEY er stien til .p8-filen, app/pakk.mjs skriver den), og stifter billetten til appen.
+  hardenedRuntime: true
+  notarize: true
+  # Hva hver rettighet er til, står i filene. test/skrivebord-signering.test.ts sjekker listene. Private testbygg med
+  # funksjonene som er av i offentlige bygg (LEIV_ABONNEMENT=paa), får build/entitlements.mac.abonnement.plist i stedet,
+  # og teksten for Apple Events i Info.plist (app/pakk.mjs).
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.inherit.plist
+  sign: app/signer-mac.cjs
+  minimumSystemVersion: "13.0"
+  extendInfo:
+    NSMicrophoneUsageDescription: "Leiv bruker mikrofonen bare når du dikterer."
+    NSDocumentsFolderUsageDescription: "Agentene i Leiv jobber i mappene du velger."
+    NSDesktopFolderUsageDescription: "Agentene i Leiv jobber i mappene du velger."
+    NSDownloadsFolderUsageDescription: "Agentene i Leiv jobber i mappene du velger."
+
+dmg:
+  title: "Leiv ${version}"
+  # 540 × 380 med nordlyset og ordmerket. dmg-bakgrunn@2x.png ved siden av brukes på Retina-skjermer.
+  background: dmg-bakgrunn.png
+  iconSize: 96
+  window:
+    width: 540
+    height: 380
+  contents:
+    - { x: 150, y: 200 }
+    - { x: 390, y: 200, type: link, path: /Applications }
+
+win:
+  icon: ikon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: "Leiv-${version}-windows-${arch}.${ext}"
+  # Signering for Windows er ikke valgt ennå. Plassen er klar for ett av to:
+  #   - Trusted Signing (Azure Artifact Signing): legg inn azureSignOptions med publisherName, endpoint,
+  #     codeSigningAccountName og certificateProfileName, og gi jobben AZURE_TENANT_ID, AZURE_CLIENT_ID og
+  #     AZURE_CLIENT_SECRET.
+  #   - Et OV-sertifikat (.pfx): gi jobben WIN_CSC_LINK og WIN_CSC_KEY_PASSWORD. app/pakk.mjs sender aldri Mac-sertifikatet
+  #     (CSC_LINK) videre til Windows-bygget.
+  # Plassene i arbeidsflyten står i jobben «signert» (.github/workflows/skrivebordsapp.yml).
+
+nsis:
+  # Installeres for brukeren (%LOCALAPPDATA%\Programs\Leiv), uten administrator og uten spørsmål.
+  oneClick: true
+  perMachine: false
+  shortcutName: Leiv
+  language: "1044"
+  installerLanguages: [nb_NO]
+  # ~/.leiv er brukerens data og blir liggende.
+  deleteAppDataOnUninstall: false
+
+# Bare for prøver på Linux («electron-builder --linux dir»). Linux er ikke et mål for utgivelsene.
+linux:
+  icon: ikon.png
+  category: Office
+  target: [dir]
+
+# Ingen automatisk oppdatering ennå (krever signering på Mac).
+publish: null

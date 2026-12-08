@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Rettighetene for selve Leiv-programmet i private testbygg med funksjonene som er av i offentlige bygg
+  (LEIV_ABONNEMENT=paa). app/pakk.mjs velger filen bare da. Den er lik entitlements.mac.plist, pluss Apple Events.
+  Offentlige bygg og utgivelser bruker alltid entitlements.mac.plist. test/skrivebord-signering.test.ts sjekker begge listene.
+-->
+<plist version="1.0">
+  <dict>
+    <!-- V8 (JavaScript og WebAssembly) lager maskinkode mens programmet kjører. Med allow-jit gjør V8 det i minne merket
+         MAP_JIT. allow-unsigned-executable-memory trengs derfor ikke. -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!-- Diktering i skrivefeltet (NSMicrophoneUsageDescription i Info.plist). -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
+    <!-- Reserven i src/agenter/innlogging.ts (apneTerminalForClaude) åpner Terminal med AppleScript
+         (NSAppleEventsUsageDescription i Info.plist). Den er av i offentlige bygg. -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+  </dict>
+</plist>

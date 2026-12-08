@@ -1,0 +1,234 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "20-adm-finn-rad-som-bommer",
+  "tittel": "FINN.RAD som bommer",
+  "beskrivelse": "En kode som ikke finnes, får likevel et svar. Se hvorfor FINN.RAD trenger USANN, og hvordan HVISFEIL viser feilen.",
+  "varighet": 81,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Feil svar", "stillbilde": 15 },
+    { "start": 21.6, "tittel": "Spør Leiv", "stillbilde": 39 },
+    { "start": 51.2, "tittel": "Rett formelen", "stillbilde": 64 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: FINN.RAD som bommer.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "FINN.RAD som bommer", "undertittel": "Et svar uten feilmelding kan være feil." }
+      ]
+    },
+    {
+      "id": "ark",
+      "varighet": 16,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Arket utbetalinger-2026.xlsx. Kolonne D henter stønadstypen fra kodetabellen i F2:G6 med formelen =FINN.RAD(C2;$F$2:$G$6;2)." },
+        { "t": 5, "tekst": "Rad 6 har kode 340 og får stønadstypen Strøm. Kodetabellen har 310, 320, 330, 350 og 360, men ikke 340." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 4.6, "zoom": 1 },
+        { "t": 5.6, "fokus": [960, 470], "zoom": 1.25 },
+        { "t": 15, "fokus": [960, 470], "zoom": 1.26, "kurve": "sine" },
+        { "t": 16, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 1, "mal": "ark.celle:D2", "handling": "klikk" },
+        { "t": 1.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [300, 120, 1320, 760],
+          "lag": 0,
+          "fra": 0.2,
+          "filnavn": "utbetalinger-2026.xlsx",
+          "ark": ["Utbetalinger"],
+          "statuslinje": "Delt mappe i skyen",
+          "kolonner": ["Saksnr", "Sone", "Stønadskode", "Stønadstype", "", "Kode", "Type"],
+          "format": ["tekst", "tekst", "tall", "tekst", "tekst", "tall", "tekst"],
+          "desimaler": [0, 0, 0, 0, 0, 0, 0],
+          "rader": [
+            ["S-2001", "Nord", 310, "Livsopphold", null, 310, "Livsopphold"],
+            ["S-2002", "Vest", 320, "Husleie", null, 320, "Husleie"],
+            ["S-2003", "Sør", 350, "Tannbehandling", null, 330, "Strøm"],
+            ["S-2004", "Sentrum", 330, "Strøm", null, 350, "Tannbehandling"],
+            ["S-2005", "Nord", 340, "Strøm", null, 360, "Etablering"],
+            ["S-2006", "Vest", 360, "Etablering", null, null, null],
+            ["S-2007", "Sør", 320, "Husleie", null, null, null],
+            ["S-2008", "Nord", 310, "Livsopphold", null, null, null]
+          ],
+          "valgt": [{ "t": 1.2, "celle": "D2", "formel": "=FINN.RAD(C2;$F$2:$G$6;2)" }],
+          "uthev": [
+            { "t": 5.4, "til": 10.2, "omrade": "A6:D6", "stil": "varsel" },
+            { "t": 10.6, "til": 15, "omrade": "F2:G6", "stil": "ring" }
+          ]
+        },
+        { "type": "personkort", "navn": "Fatima Ali", "rolle": "Økonomirådgiver, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "bildetekst", "fra": 1, "til": 4.5, "tekst": "Kolonne D slår opp koden i tabellen." },
+        { "type": "bildetekst", "fra": 5.8, "til": 10.2, "tekst": "Kode 340 får «Strøm». Ingen feilmelding." },
+        { "type": "bildetekst", "fra": 10.6, "til": 15, "tekst": "Men 340 finnes ikke i tabellen." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 29,
+      "alt": [
+        { "t": 0, "tekst": "I Leiv skriver Fatima: =FINN.RAD(C2;$F$2:$G$6;2) gir Strøm for kode 340, som ikke finnes i tabellen. Hvorfor? Norsk Excel." },
+        { "t": 7.2, "tekst": "Leiv svarer: Formelen mangler USANN, på engelsk FALSE. Uten USANN leter FINN.RAD, på engelsk VLOOKUP, etter nærmeste treff og tar koden like under, 330, som er Strøm." },
+        { "t": 16, "tekst": "Med USANN blir det bare eksakt treff, og HVISFEIL, på engelsk IFERROR, viser Ukjent kode i stedet for #I/T: =HVISFEIL(FINN.RAD(C2;$F$2:$G$6;2;USANN);\"Ukjent kode\")." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.6, "zoom": 1 },
+        { "t": 1.6, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 6.4, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 7.4, "zoom": 1 },
+        { "t": 8.6, "zoom": 1 },
+        { "t": 9.8, "fokus": [1100, 330], "zoom": 1.58 },
+        { "t": 15.2, "fokus": [1100, 330], "zoom": 1.59, "kurve": "sine" },
+        { "t": 16.4, "fokus": [1100, 330], "zoom": 1.58 },
+        { "t": 28, "fokus": [1100, 330], "zoom": 1.59, "kurve": "sine" },
+        { "t": 29, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.4, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 1, "handling": "skjul" },
+        { "t": 6.4, "mal": "app.send", "handling": "klikk" },
+        { "t": 7, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Budsjett 2027"],
+            "samtaler": [
+              { "tittel": "=FINN.RAD(C2;$F$2:$G$6;2) gir Strøm for …", "t": 6.7 },
+              { "tittel": "Gi meg en formel som summerer Beløp når …" },
+              { "tittel": "Månedsrapport november" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Økonomi",
+                  "hendelser": [
+                    { "type": "skriv", "t": 0.8, "tekst": "=FINN.RAD(C2;$F$2:$G$6;2) ", "fart": 120 },
+                    { "type": "skriv", "t": 2.4, "tekst": "gir Strøm for kode 340, som ikke finnes i tabellen. Hvorfor? Norsk Excel.", "fart": 30 },
+                    { "type": "send", "t": 6.4 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 6.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "=FINN.RAD(C2;$F$2:$G$6;2) gir Strøm for …",
+                "mappe": "Økonomi",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 6.7,
+                    "tekst": "=FINN.RAD(C2;$F$2:$G$6;2) gir Strøm for kode 340, som ikke finnes i tabellen. Hvorfor? Norsk Excel."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 7.4,
+                    "tekst": "Formelen mangler USANN (FALSE) til slutt. Uten USANN leter FINN.RAD (VLOOKUP) etter nærmeste treff og tar koden like under 340. Det er 330, Strøm.\n\nMed USANN blir det bare eksakt treff. Finnes ikke koden, gir FINN.RAD #I/T, og HVISFEIL (IFERROR) viser en tekst i stedet:\n\n`=HVISFEIL(FINN.RAD(C2;$F$2:$G$6;2;USANN);\"Ukjent kode\")`\n\nKopier formelen ned i kolonne D."
+                  }
+                ],
+                "skrivefelt": { "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" }, "mappe": "Økonomi" }
+              }
+            }
+          ]
+        },
+        { "type": "utheving", "mal": "app.s2.avsnitt:2", "fra": 17, "til": 27.6, "stil": "ring", "farge": "fokus" },
+        { "type": "bildetekst", "fra": 1.8, "til": 6.4, "tekst": "Lim inn formelen og si hva som er galt." },
+        { "type": "bildetekst", "fra": 10, "til": 15, "tekst": "Uten USANN tar FINN.RAD nærmeste kode under." },
+        { "type": "bildetekst", "fra": 16.8, "til": 21.6, "tekst": "Med USANN blir det bare eksakt treff." },
+        { "type": "bildetekst", "fra": 22.2, "til": 27.6, "tekst": "HVISFEIL viser «Ukjent kode» i stedet for #I/T." }
+      ]
+    },
+    {
+      "id": "rett",
+      "varighet": 22.5,
+      "alt": [
+        { "t": 0, "tekst": "Tilbake i arket skriver Fatima den nye formelen i D2. Rad 2 viser fortsatt Livsopphold." },
+        { "t": 9.6, "tekst": "Hun kopierer formelen ned. Rad 6 med kode 340 viser nå Ukjent kode. Saken må sjekkes i fagsystemet." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 9, "zoom": 1 },
+        { "t": 10, "fokus": [960, 470], "zoom": 1.25 },
+        { "t": 21.5, "fokus": [960, 470], "zoom": 1.26, "kurve": "sine" },
+        { "t": 22.5, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.6, "mal": "ark.celle:D2", "handling": "klikk" },
+        { "t": 1.2, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [300, 120, 1320, 760],
+          "lag": 0,
+          "filnavn": "utbetalinger-2026.xlsx",
+          "ark": ["Utbetalinger"],
+          "statuslinje": "Delt mappe i skyen",
+          "kolonner": ["Saksnr", "Sone", "Stønadskode", "Stønadstype", "", "Kode", "Type"],
+          "format": ["tekst", "tekst", "tall", "tekst", "tekst", "tall", "tekst"],
+          "desimaler": [0, 0, 0, 0, 0, 0, 0],
+          "rader": [
+            ["S-2001", "Nord", 310, "Livsopphold", null, 310, "Livsopphold"],
+            ["S-2002", "Vest", 320, "Husleie", null, 320, "Husleie"],
+            ["S-2003", "Sør", 350, "Tannbehandling", null, 330, "Strøm"],
+            ["S-2004", "Sentrum", 330, "Strøm", null, 350, "Tannbehandling"],
+            ["S-2005", "Nord", 340, "Strøm", null, 360, "Etablering"],
+            ["S-2006", "Vest", 360, "Etablering", null, null, null],
+            ["S-2007", "Sør", 320, "Husleie", null, null, null],
+            ["S-2008", "Nord", 310, "Livsopphold", null, null, null]
+          ],
+          "valgt": [{ "t": 0.8, "celle": "D2" }],
+          "formler": [
+            { "t": 1.4, "celle": "D2", "tekst": "=HVISFEIL(FINN.RAD(C2;$F$2:$G$6;2;USANN);\"Ukjent kode\")", "resultat": "Livsopphold", "fart": 40 },
+            { "t": 10, "celle": "D6", "tekst": "=HVISFEIL(FINN.RAD(C6;$F$2:$G$6;2;USANN);\"Ukjent kode\")", "resultat": "Ukjent kode", "fart": 400 }
+          ],
+          "uthev": [
+            { "t": 10.4, "til": 21, "omrade": "A6:D6", "stil": "varsel" }
+          ]
+        },
+        { "type": "bildetekst", "fra": 1.6, "til": 6.4, "tekst": "Skriv USANN til slutt, og legg HVISFEIL rundt." },
+        { "type": "bildetekst", "fra": 10.8, "til": 15.6, "tekst": "Kode 340 gir nå «Ukjent kode»." },
+        { "type": "bildetekst", "fra": 16.2, "til": 21, "tekst": "Finn riktig kode i fagsystemet." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. Skriv USANN til slutt i FINN.RAD. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "Skriv USANN til slutt i FINN.RAD." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "K2, kontrollert av forfatteren mot appen og kontaktarket" }
+}

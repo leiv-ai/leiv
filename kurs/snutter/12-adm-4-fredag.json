@@ -1,0 +1,474 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-adm-4-fredag",
+  "tittel": "Fredag: arkiv, rydding og personvern",
+  "beskrivelse": "Leiv lager en ryddeliste uten å slette noe. Du journalfører, sletter kopier selv og lar listen komme hver fredag.",
+  "varighet": 114,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Ryddelisten", "stillbilde": 30.4},
+    {"start": 34, "tittel": "Journalføring", "stillbilde": 45},
+    {"start": 52, "tittel": "Slett selv", "stillbilde": 59},
+    {"start": 66, "tittel": "Hver fredag", "stillbilde": 103}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.4,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Fredag: arkiv, rydding og personvern.",
+      "elementer": [{"type": "tittelkort", "tittel": "Fredag: arkiv, rydding og personvern", "undertittel": "Ryddeliste, arkiv og sletting."}]
+    },
+    {
+      "id": "rydding",
+      "varighet": 28.6,
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fredag kl. 14.00. Arbeidsmappen til Hanne Larsen, saksbehandler, er full av ukas filer: vedtak, saksframlegg, tall og kopier."
+        },
+        {
+          "t": 7.6,
+          "tekst": "Leiv-vinduet kommer inn til høyre. Hanne ber om en ryddeliste: hva som bør journalføres, hva som kan slettes, og hva som har personopplysninger. Ikke slett eller flytt noe."
+        },
+        {"t": 15.7, "tekst": "Leiv svarer med en tabell: fil, forslag og hvorfor. Leiv skriver at ingenting er slettet eller flyttet."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 8, "zoom": 1},
+        {"t": 9, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 14.2, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 14.9, "zoom": 1},
+        {"t": 22.3, "zoom": 1},
+        {"t": 23.3, "mal": "app.rl.tabell", "zoom": 1.3},
+        {"t": 28.6, "mal": "app.rl.tabell", "zoom": 1.32, "kurve": "sine"}
+      ],
+      "peker": [{"t": 8.6, "mal": "app.skrivefelt", "handling": "klikk"}, {"t": 15.4, "mal": "app.send", "handling": "klikk"}, {"t": 16, "handling": "skjul"}],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.3, "til": 3.0, "tekst": "Fredag 14.00", "klokke": {"fra": "13.40", "til": "14.00"}},
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [96, 160, 760, 600],
+          "fra": 3.0,
+          "sti": "~/Leiv",
+          "filer": [
+            {"navn": "Innsyn/"},
+            {"navn": "dagsoversikt.md", "endret": "i dag 07.30"},
+            {"navn": "henvendelse-innbygger-B.txt", "endret": "mandag"},
+            {"navn": "notat-barnehagesjef.md", "endret": "mandag"},
+            {"navn": "opptak-2027.csv", "endret": "onsdag"},
+            {"navn": "saksframlegg-apningstid.md", "endret": "onsdag"},
+            {"navn": "vedtak-skolekorps.md", "endret": "torsdag"}
+          ]
+        },
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 7.6,
+          "plass": [904, 56, 920, 840],
+          "skala": 1.05,
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [
+              {"tittel": "Gå gjennom mappen og lag en ryddeliste: hva bør …", "t": 15.7},
+              {"tittel": "Svar til Fjordvik idrettslag"},
+              {"tittel": "Oppsummer høringssvarene"}
+            ],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 9,
+                      "tekst": "Gå gjennom mappen og lag en ryddeliste: hva bør journalføres, hva kan slettes, og hva har personopplysninger? Ikke slett eller flytt noe.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 15.4}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 15.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Gå gjennom mappen og lag en ryddeliste: hva bør …",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 15.7,
+                    "tekst": "Gå gjennom mappen og lag en ryddeliste: hva bør journalføres, hva kan slettes, og hva har personopplysninger? Ikke slett eller flytt noe."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 16.2,
+                    "ferdig": 18.2,
+                    "steg": [
+                      {"t": 16.2, "verktoy": "list_mappe", "ferdig": 16.8},
+                      {"t": 16.8, "verktoy": "les_fil", "fil": "vedtak-skolekorps.md", "ferdig": 17.4},
+                      {"t": 17.4, "verktoy": "sok_i_filer", "ferdig": 18.0}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "rl",
+                    "t": 18.4,
+                    "strom": 22,
+                    "tekst": "Her er ryddelisten. Jeg har ikke slettet eller flyttet noe.\n\n| Fil | Forslag | Hvorfor |\n|---|---|---|\n| vedtak-skolekorps.md | Journalfør | Endelig vedtak |\n| henvendelse-innbygger-B.txt | Slett når saken er journalført | Kopi med personopplysninger |\n| dagsoversikt.md | Slett | Arbeidsnotat uten verdi etter i dag |\n| saksframlegg-apningstid.md | Behold | Saken pågår |"
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}}
+              }
+            }
+          ]
+        },
+        {"type": "personkort", "navn": "Hanne Larsen", "rolle": "Saksbehandler, Fjordvik kommune", "fra": 3.4, "til": 7},
+        {"type": "bildetekst", "fra": 3.8, "til": 7.6, "tekst": "Fredag: ukas filer ligger igjen i mappen."},
+        {"type": "bildetekst", "fra": 9.4, "til": 13.4, "tekst": "Hanne ber om en ryddeliste, ikke om sletting."},
+        {"type": "bildetekst", "fra": 18.6, "til": 22.6, "tekst": "Leiv foreslår hva som skal journalføres og slettes."},
+        {"type": "bildetekst", "fra": 23, "til": 27.4, "tekst": "Ingenting er slettet. Det gjør du selv."}
+      ]
+    },
+    {
+      "id": "arkiv",
+      "varighet": 18,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Et nøytralt vindu, Sak- og arkivsystem. Erik Dahl, arkivleder, fyller ut vedtaket om tilskudd til Fjordvik skolekorps og klikker Journalfør. Vedtaket får stempelet Journalført."
+        },
+        {"t": 8, "tekst": "Et kort med offentleglova § 10 glir inn til høyre: Organet skal føre journal etter reglane i arkivlova med forskrifter."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 0.8, "zoom": 1},
+        {"t": 2.0, "mal": "ark", "zoom": 1.25},
+        {"t": 7.6, "mal": "ark", "zoom": 1.26, "kurve": "sine"},
+        {"t": 8.8, "mal": "lov", "zoom": 1.3},
+        {"t": 18, "mal": "lov", "zoom": 1.31, "kurve": "sine"}
+      ],
+      "peker": [{"t": 6.8, "mal": "ark.knapp:Journalfør", "handling": "klikk"}, {"t": 7.4, "handling": "skjul"}],
+      "elementer": [
+        {
+          "type": "appvindu",
+          "id": "ark",
+          "variant": "app",
+          "plass": [96, 200, 1000, 560],
+          "tittel": "Sak- og arkivsystem",
+          "felt": [
+            {"etikett": "Sak", "verdi": "2027/88", "t": 1.4},
+            {"etikett": "Tittel", "verdi": "Vedtak om tilskudd til Fjordvik skolekorps", "t": 1.9},
+            {"etikett": "Dokumenttype", "verdi": "U – utgående brev", "t": 3},
+            {"etikett": "Mottaker", "verdi": "Fjordvik skolekorps", "t": 3.8}
+          ],
+          "knapper": ["Avbryt", "Journalfør"],
+          "trykk": {"t": 6.8, "knapp": "Journalfør"}
+        },
+        {"type": "stempel", "tekst": "✓ Journalført", "plass": [760, 560, 320, 120], "farge": "ok", "fra": 7.1},
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [1176, 230, 648, 440],
+          "fra": 8,
+          "lov": "Offentleglova",
+          "kort": "offl",
+          "paragraf": "10",
+          "overskrift": "Plikt til å føre journal. Tilgjengeleggjering av journalar og dokument på Internett",
+          "ledd": ["Organet skal føre journal etter reglane i arkivlova med forskrifter."],
+          "kilde": {"lov": "offentleglova", "paragraf": "10", "kontrollert": "2026-11-30"},
+          "uthev": [{"t": 9.2, "ledd": 0, "tekst": "Organet skal føre journal etter reglane i arkivlova med forskrifter."}],
+          "leddnr": 1
+        },
+        {"type": "personkort", "navn": "Erik Dahl", "rolle": "Arkivleder, Fjordvik kommune", "fra": 0.6, "til": 4.2},
+        {"type": "bildetekst", "fra": 1.7, "til": 4.6, "tekst": "Erik journalfører vedtaket om skolekorpset."},
+        {"type": "bildetekst", "fra": 8.5, "til": 12.8, "tekst": "Leiv er ikke arkivet. Journalfør i sak- og arkivsystemet."},
+        {"type": "bildetekst", "fra": 13.2, "til": 17.6, "tekst": "Følg arkivlova og rutinene i virksomheten din."}
+      ]
+    },
+    {
+      "id": "slett",
+      "varighet": 14,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Arbeidsmappen med papirkurven nederst. Henvendelsen fra innbygger B er journalført i arkivet. Hanne drar kopien, henvendelse-innbygger-B.txt, til papirkurven, og filen forsvinner."
+        },
+        {"t": 9.6, "tekst": "Filen saksframlegg-apningstid.md blir uthevet. Saken pågår og er ikke journalført, så filen blir liggende."}
+      ],
+      "peker": [
+        {"t": 3, "mal": "map.fil:henvendelse-innbygger-B.txt", "handling": "grip", "objekt": {"fil": "henvendelse-innbygger-B.txt"}},
+        {"t": 4.6, "mal": "map.papirkurv", "handling": "slipp"},
+        {"t": 5.2, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [360, 96, 1200, 720],
+          "sti": "~/Leiv",
+          "papirkurv": true,
+          "filer": [
+            {"navn": "Innsyn/"},
+            {"navn": "dagsoversikt.md", "endret": "i dag 07.30"},
+            {"navn": "henvendelse-innbygger-B.txt", "endret": "mandag", "borte": 4.8},
+            {"navn": "notat-barnehagesjef.md", "endret": "mandag"},
+            {"navn": "opptak-2027.csv", "endret": "onsdag"},
+            {"navn": "saksframlegg-apningstid.md", "endret": "onsdag"},
+            {"navn": "vedtak-skolekorps.md", "endret": "torsdag"}
+          ],
+          "uthev": [{"t": 1, "til": 2.8, "fil": "henvendelse-innbygger-B.txt"}, {"t": 9.6, "til": 13.8, "fil": "saksframlegg-apningstid.md"}]
+        },
+        {"type": "bildetekst", "fra": 0.6, "til": 4.6, "tekst": "Henvendelsen er journalført. Hanne sletter kopien."},
+        {"type": "bildetekst", "fra": 5, "til": 9.2, "tekst": "Personopplysninger skal ikke lagres lenger enn nødvendig."},
+        {"type": "bildetekst", "fra": 9.8, "til": 13.8, "tekst": "Slett aldri noe før det er journalført."}
+      ]
+    },
+    {
+      "id": "plan",
+      "varighet": 27,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Planlagt i Leiv. Hanne klikker Ny og skriver navnet Fredagsrydding og oppdraget Lag en ryddeliste for arbeidsmappen. Ikke slett noe."
+        },
+        {
+          "t": 9.8,
+          "tekst": "Under Ukentlig er mandag til fredag valgt fra før. Hanne klikker bort mandag til torsdag og skriver 14:00. Neste kjøring er fredag 19. februar kl. 14.00."
+        },
+        {"t": 15.8, "tekst": "Tilgangen er Bare lese og lage utkast, som er valgt fra før."},
+        {"t": 21.6, "tekst": "Hanne klikker Lagre. Fredagsrydding står nå i listen over planlagte oppgaver."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 1.0, "zoom": 1},
+        {"t": 2.0, "mal": "app.skjema.oppdrag", "zoom": 1.25},
+        {"t": 8.6, "mal": "app.skjema.oppdrag", "zoom": 1.26, "kurve": "sine"},
+        {"t": 9.6, "mal": "app.skjema.tidsplan", "zoom": 1.3},
+        {"t": 14.6, "mal": "app.skjema.tidsplan", "zoom": 1.31, "kurve": "sine"},
+        {"t": 15.6, "mal": "app.skjema.tilgang:les", "zoom": 1.3},
+        {"t": 20.4, "mal": "app.skjema.tilgang:les", "zoom": 1.31, "kurve": "sine"},
+        {"t": 21.2, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.ny", "handling": "klikk"},
+        {"t": 2.4, "mal": "app.skjema.navn", "handling": "klikk"},
+        {"t": 4.2, "mal": "app.skjema.oppdrag", "handling": "klikk"},
+        {"t": 7.4, "handling": "skjul"},
+        {"t": 10.6, "mal": "app.skjema.tidsplan", "handling": "klikk"},
+        {"t": 11.4, "mal": "app.skjema.tidsplan", "handling": "klikk"},
+        {"t": 12.2, "handling": "skjul"},
+        {"t": 15.8, "mal": "app.skjema.tilgang:les", "handling": "klikk"},
+        {"t": 16.6, "handling": "skjul"},
+        {"t": 21.6, "mal": "app.skjema.lagre", "handling": "klikk"},
+        {"t": 22.2, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Morgenoversikt",
+                    "nar": "Hverdager kl. 07.30",
+                    "neste": "mandag 15. februar kl. 07.30",
+                    "tilgang": "filer",
+                    "varsle": true
+                  },
+                  {
+                    "navn": "Nye innsynskrav",
+                    "nar": "Hver mandag kl. 08.00",
+                    "neste": "mandag 15. februar kl. 08.00",
+                    "tilgang": "filer",
+                    "varsle": true
+                  }
+                ],
+                "skjema": {
+                  "tidsplan": {"type": "ukentlig", "dager": [1, 2, 3, 4, 5], "klokkeslett": "07:30"},
+                  "forhandsvisning": "Hverdager kl. 07.30 · neste mandag 15. februar kl. 07.30",
+                  "tilgang": "les",
+                  "varsle": true,
+                  "fra": 1.1,
+                  "navn": {"t": 2.6, "tekst": "Fredagsrydding", "fart": 16},
+                  "oppdrag": {"t": 4.4, "tekst": "Lag en ryddeliste for arbeidsmappen. Ikke slett noe.", "fart": 20},
+                  "kjorHvisAv": true
+                }
+              }
+            },
+            {
+              "fra": 11.8,
+              "overgang": "via",
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Morgenoversikt",
+                    "nar": "Hverdager kl. 07.30",
+                    "neste": "mandag 15. februar kl. 07.30",
+                    "tilgang": "filer",
+                    "varsle": true
+                  },
+                  {
+                    "navn": "Nye innsynskrav",
+                    "nar": "Hver mandag kl. 08.00",
+                    "neste": "mandag 15. februar kl. 08.00",
+                    "tilgang": "filer",
+                    "varsle": true
+                  }
+                ],
+                "skjema": {
+                  "tidsplan": {"type": "ukentlig", "dager": [5], "klokkeslett": "14:00"},
+                  "forhandsvisning": "Hver fredag kl. 14.00 · neste fredag 19. februar kl. 14.00",
+                  "tilgang": "les",
+                  "varsle": true,
+                  "fra": 0,
+                  "navn": {"t": 0, "tekst": "Fredagsrydding"},
+                  "oppdrag": {"t": 0, "tekst": "Lag en ryddeliste for arbeidsmappen. Ikke slett noe."},
+                  "kjorHvisAv": true,
+                  "lagre": 21.6
+                }
+              }
+            },
+            {
+              "fra": 22.0,
+              "overgang": "via",
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {
+                    "navn": "Morgenoversikt",
+                    "nar": "Hverdager kl. 07.30",
+                    "neste": "mandag 15. februar kl. 07.30",
+                    "tilgang": "filer",
+                    "varsle": true
+                  },
+                  {
+                    "navn": "Nye innsynskrav",
+                    "nar": "Hver mandag kl. 08.00",
+                    "neste": "mandag 15. februar kl. 08.00",
+                    "tilgang": "filer",
+                    "varsle": true
+                  },
+                  {
+                    "navn": "Fredagsrydding",
+                    "nar": "Hver fredag kl. 14.00",
+                    "neste": "fredag 19. februar kl. 14.00",
+                    "tilgang": "les",
+                    "varsle": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 1.7, "til": 5.4, "tekst": "Hanne lager en planlagt oppgave for hver fredag."},
+        {"type": "bildetekst", "fra": 5.6, "til": 8.6, "tekst": "Oppdraget sier tydelig: ikke slett noe."},
+        {"type": "bildetekst", "fra": 9.8, "til": 14.6, "tekst": "Mandag til fredag er valgt fra før. Bare «Fre» skal stå."},
+        {"type": "bildetekst", "fra": 15.8, "til": 20.4, "tekst": "«Bare lese og lage utkast» er nok for en liste."},
+        {"type": "bildetekst", "fra": 22.0, "til": 26.6, "tekst": "Ryddelisten kommer av seg selv. Slettingen gjør du."}
+      ]
+    },
+    {
+      "id": "uke",
+      "varighet": 14,
+      "alt": "Fem kort legger seg i to rader: Mandag oversikt og svarutkast, tirsdag innkalling og møtebok, onsdag saksframlegg, torsdag innsyn og personalsak, fredag ryddeliste og arkiv.",
+      "kamera": [{"t": 0, "zoom": 1}, {"t": 14, "zoom": 1.02, "kurve": "sine"}],
+      "elementer": [
+        {
+          "type": "gruppe",
+          "id": "uka",
+          "plass": [176, 230, 1568, 520],
+          "retning": "kolonne",
+          "mellomrom": 32,
+          "justering": "start",
+          "barn": [
+            {
+              "type": "gruppe",
+              "id": "rad1",
+              "retning": "rad",
+              "mellomrom": 32,
+              "justering": "midt",
+              "barn": [
+                {"type": "kort", "fra": 0.4, "etikett": "MANDAG", "ikon": "Epost", "tittel": "Oversikt og svarutkast", "tekst": "Du sender selv."},
+                {
+                  "type": "kort",
+                  "fra": 0.75,
+                  "etikett": "TIRSDAG",
+                  "ikon": "Liste",
+                  "tittel": "Innkalling og møtebok",
+                  "tekst": "Med saksliste og vedtak."
+                },
+                {"type": "kort", "fra": 1.1, "etikett": "ONSDAG", "ikon": "Fil", "tittel": "Saksframlegg", "tekst": "Hvert tall med kilde."}
+              ]
+            },
+            {
+              "type": "gruppe",
+              "id": "rad2",
+              "retning": "rad",
+              "mellomrom": 32,
+              "justering": "midt",
+              "barn": [
+                {
+                  "type": "kort",
+                  "fra": 1.45,
+                  "etikett": "TORSDAG",
+                  "ikon": "Lov",
+                  "tittel": "Innsyn og personalsak",
+                  "tekst": "Hjemmel og lokal modell."
+                },
+                {
+                  "type": "kort",
+                  "fra": 1.8,
+                  "etikett": "FREDAG",
+                  "ikon": "Mappe",
+                  "tittel": "Ryddeliste og arkiv",
+                  "tekst": "Du sletter og journalfører."
+                }
+              ]
+            }
+          ]
+        },
+        {"type": "bildetekst", "fra": 2.6, "til": 6.6, "tekst": "Hver dag lager Leiv utkast og slår opp."},
+        {"type": "bildetekst", "fra": 7.2, "til": 11.6, "tekst": "Du sender, signerer, vedtar, journalfører og sletter selv."}
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": "Natthimmel med nordlys. Leiv lager utkast. Du bestemmer og har ansvaret. Prøv selv i øvelsen.",
+      "elementer": [{"type": "sluttkort", "tekst": "Leiv lager utkast. Du bestemmer og har ansvaret."}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-12-04", "leiv": "c881f57", "av": "A3, kontrollert mot appen (Planlagt, ModellVelger) og kontaktarket"}
+}

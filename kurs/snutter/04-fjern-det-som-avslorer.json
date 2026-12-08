@@ -1,0 +1,656 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "04-fjern-det-som-avslorer",
+  "tittel": "Fjern det som avslører",
+  "beskrivelse": "Be Leiv lage en anonymisert kopi med en tabell over endringene, og fjern selv detaljene som fortsatt avslører.",
+  "varighet": 90,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Henvendelsen",
+      "stillbilde": 16.5
+    },
+    {
+      "start": 20,
+      "tittel": "Pseudonymiser",
+      "stillbilde": 40
+    },
+    {
+      "start": 44,
+      "tittel": "Tabellen",
+      "stillbilde": 59.5
+    },
+    {
+      "start": 64,
+      "tittel": "Det som fortsatt avslører",
+      "stillbilde": 80.4
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Fjern det som avslører. Navnet er bare begynnelsen.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fjern det som avslører",
+          "undertittel": "Navnet er bare begynnelsen."
+        }
+      ]
+    },
+    {
+      "id": "henvendelse",
+      "varighet": 15,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler, leser en oppdiktet henvendelse om hjemmetjenester i filen henvendelse.md."
+        },
+        {
+          "t": 5.0,
+          "tekst": "Navnet Astrid Berg, adressen, telefonnummeret og diagnosen MS markeres gult, ett om gangen."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 3.7,
+          "zoom": 1
+        },
+        {
+          "t": 4.9,
+          "fokus": [
+            960,
+            500
+          ],
+          "zoom": 1.38
+        },
+        {
+          "t": 15,
+          "fokus": [
+            960,
+            500
+          ],
+          "zoom": 1.4,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "brev",
+          "plass": [
+            360,
+            176,
+            1200,
+            700
+          ],
+          "variant": "brev",
+          "filnavn": "henvendelse.md",
+          "tittel": "Henvendelse (OPPDIKTET)",
+          "meta": [
+            [
+              "Mottatt",
+              "27. november 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Hei. Jeg heter Astrid Berg og bor i Fjellveien 12 i Kvitbygda. Telefon: 12 34 56 78."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Jeg har MS og klarer ikke lenger å handle selv. Kan jeg få hjemmehjelp to dager i uken?"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Mange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år."
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "navn",
+              "t": 5.0,
+              "tekst": "Astrid Berg",
+              "stil": "gul"
+            },
+            {
+              "id": "adresse",
+              "t": 5.6,
+              "tekst": "Fjellveien 12",
+              "stil": "gul"
+            },
+            {
+              "id": "telefon",
+              "t": 6.2,
+              "tekst": "12 34 56 78",
+              "stil": "gul"
+            },
+            {
+              "id": "diagnose",
+              "t": 6.8,
+              "tekst": "MS",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 4.0,
+          "tekst": "Hanne har fått en henvendelse om hjemmetjenester."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.0,
+          "til": 9.0,
+          "tekst": "Navn, adresse, telefon og diagnose peker ut personen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.4,
+          "til": 14.4,
+          "tekst": "Hanne vil ha hjelp, men ikke dele mer enn nødvendig."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 52,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv bruker den lokale modellen Qwen3 8B. Tipset ved modellnavnet sier: Lokal – data forlater ikke maskinen."
+        },
+        {
+          "t": 5.6,
+          "tekst": "Hanne skriver: Lag en anonymisert versjon av henvendelse.md i en ny fil. Bytt ut navnet med innbygger A, fjern det som kan avsløre personen, og vis hva du endret."
+        },
+        {
+          "t": 10.9,
+          "tekst": "Leiv leser henvendelsen og spør: Opprette anonymisert-henvendelse.md? Hanne åpner utkastet med Vis og klikker Tillat."
+        },
+        {
+          "t": 23.6,
+          "tekst": "Leiv svarer med en tabell: navn, adresse, telefon og diagnose, hva de er endret til, og hvorfor."
+        },
+        {
+          "t": 44.3,
+          "tekst": "Nederst i svaret står en merknad. «Eneste fastlege i Kvitbygda» blir markert gult."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.4,
+          "zoom": 1
+        },
+        {
+          "t": 1.6,
+          "mal": "app.skrivefelt",
+          "zoom": 1.3
+        },
+        {
+          "t": 10.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 11.6,
+          "fokus": [
+            1152,
+            532
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 52,
+          "fokus": [
+            1152,
+            532
+          ],
+          "zoom": 1.27,
+          "kurve": "sine"
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.8,
+          "mal": "app.modell",
+          "tips": "Qwen3 8B\nLokal – data forlater ikke maskinen"
+        },
+        {
+          "t": 5.6,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.6,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 11.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 15.8,
+          "mal": "app.godkjenning.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 22.4,
+          "mal": "app.godkjenning.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 23.0,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Lag en anonymisert versjon av henvendelse.md i en ny fil. Bytt ut navnet med innbygger A, fjern det som kan avsløre personen, og vis hva du endret.",
+                "t": 10.9
+              },
+              {
+                "tittel": "Svarbrev om SFO-plass"
+              },
+              {
+                "tittel": "Referat fra foreldremøtet"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal",
+                    "via": "ollama"
+                  },
+                  "mappe": "Henvendelser",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 5.9,
+                      "tekst": "Lag en anonymisert versjon av henvendelse.md i en ny fil. Bytt ut navnet med innbygger A, fjern det som kan avsløre personen, og vis hva du endret.",
+                      "fart": 50
+                    },
+                    {
+                      "type": "send",
+                      "t": 10.6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10.9,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en anonymisert versjon av henvendelse.md i en ny fil. Bytt ut navnet med innbygger A, fjern det som kan avsløre personen, og vis hva du endret.",
+                "mappe": "Henvendelser",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 10.9,
+                    "tekst": "Lag en anonymisert versjon av henvendelse.md i en ny fil. Bytt ut navnet med innbygger A, fjern det som kan avsløre personen, og vis hva du endret."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 11.6,
+                    "tekst": "Jeg leser henvendelsen og lager en anonymisert kopi."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 12.4,
+                    "ferdig": 23,
+                    "steg": [
+                      {
+                        "t": 12.4,
+                        "verktoy": "les_fil",
+                        "fil": "henvendelse.md"
+                      },
+                      {
+                        "t": 13.8,
+                        "verktoy": "skriv_fil",
+                        "fil": "anonymisert-henvendelse.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 14,
+                    "verktoy": "skriv_fil",
+                    "fil": "anonymisert-henvendelse.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 16,
+                      "innhold": "# Henvendelse (OPPDIKTET, anonymisert)\n\nMottatt 27. november 2026\n\nHei. Jeg er innbygger A og bor i Kvitbygda.\n\nJeg har en kronisk sykdom og klarer ikke lenger å handle selv. Kan jeg få hjemmehjelp to dager i uken?\n\nMange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år."
+                    },
+                    "svar": {
+                      "t": 22.4,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 23.6,
+                    "tekst": "Ferdig. Jeg har laget **anonymisert-henvendelse.md**. Originalen er ikke endret.\n\n| Opplysning | Endret til | Hvorfor |\n|---|---|---|\n| Astrid Berg | innbygger A | Navnet peker ut personen |\n| Fjellveien 12 | fjernet | Adressen peker ut personen |\n| 12 34 56 78 | fjernet | Nummeret peker ut personen |\n| MS | en kronisk sykdom | Helseopplysning |\n\nMerk: «eneste fastlege i Kvitbygda» kan fortsatt avsløre hvem det gjelder.",
+                    "markeringer": [
+                      {
+                        "id": "fastlege",
+                        "t": 44.3,
+                        "tekst": "eneste fastlege i Kvitbygda",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal",
+                    "via": "ollama"
+                  },
+                  "mappe": "Henvendelser"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.godkjenning",
+          "fra": 16.4,
+          "til": 22.2,
+          "stil": "ring",
+          "farge": "signal"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar2.tabell",
+          "fra": 29.4,
+          "til": 33.2,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar2.tabell.rad:3",
+          "fra": 33.8,
+          "til": 37.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.8,
+          "til": 5.2,
+          "tekst": "Hanne bruker en lokal modell til saken."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.6,
+          "til": 9.8,
+          "tekst": "Be om en ny fil. Da står originalen urørt."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.6,
+          "til": 17.8,
+          "tekst": "Leiv spør før den lager filen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.4,
+          "til": 22,
+          "tekst": "Se over utkastet før du trykker Tillat."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 25,
+          "til": 28.6,
+          "tekst": "Leiv viser hva den endret, og hvorfor."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 29.2,
+          "til": 33.2,
+          "tekst": "Navn, adresse og telefon er lette å finne."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 33.8,
+          "til": 37.2,
+          "tekst": "Diagnosen er gjort mer generell."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 37.8,
+          "til": 41.4,
+          "tekst": "Les tabellen, og sjekk hver endring."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 44.6,
+          "til": 48.8,
+          "tekst": "Leiv sier fra om en detalj som fortsatt avslører."
+        }
+      ]
+    },
+    {
+      "id": "rett",
+      "varighet": 11,
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1,
+          "fokus": [
+            960,
+            500
+          ]
+        },
+        {
+          "t": 11,
+          "zoom": 1.02,
+          "kurve": "sine",
+          "fokus": [
+            960,
+            500
+          ]
+        }
+      ],
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Originalen henvendelse.md står til venstre, urørt. Til høyre står den nye filen anonymisert-henvendelse.md."
+        },
+        {
+          "t": 1.6,
+          "tekst": "Hanne markerer setningen om eneste fastlege i Kvitbygda og sletter den selv."
+        },
+        {
+          "t": 5.4,
+          "tekst": "Hun sletter også «og bor i Kvitbygda». Den nye filen får stempelet Kontrollert."
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "original",
+          "plass": "venstre",
+          "fra": 0,
+          "variant": "brev",
+          "filnavn": "henvendelse.md",
+          "tittel": "Henvendelse (OPPDIKTET)",
+          "meta": [
+            [
+              "Mottatt",
+              "27. november 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Hei. Jeg heter Astrid Berg og bor i Fjellveien 12 i Kvitbygda. Telefon: 12 34 56 78."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Jeg har MS og klarer ikke lenger å handle selv. Kan jeg få hjemmehjelp to dager i uken?"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Mange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år."
+            }
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "anon",
+          "plass": "hoyre",
+          "fra": 0.5,
+          "variant": "brev",
+          "filnavn": "anonymisert-henvendelse.md",
+          "tittel": "Henvendelse (OPPDIKTET, anonymisert)",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Hei. Jeg er innbygger A og bor i Kvitbygda."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Jeg har en kronisk sykdom og klarer ikke lenger å handle selv. Kan jeg få hjemmehjelp to dager i uken?"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Mange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år."
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "setning",
+              "t": 1.6,
+              "til": 3.4,
+              "tekst": "Mange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år.",
+              "stil": "gul"
+            },
+            {
+              "id": "sted",
+              "t": 5.4,
+              "til": 6.6,
+              "tekst": " og bor i Kvitbygda",
+              "stil": "gul"
+            }
+          ],
+          "erstatt": [
+            {
+              "t": 3.4,
+              "fra": "Mange kjenner meg her, for jeg var eneste fastlege i Kvitbygda i 30 år.",
+              "til": ""
+            },
+            {
+              "t": 6.6,
+              "fra": " og bor i Kvitbygda",
+              "til": ""
+            }
+          ],
+          "meta": [
+            [
+              "Mottatt",
+              "27. november 2026"
+            ]
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Kontrollert",
+          "farge": "ok",
+          "fra": 8.0,
+          "til": 11,
+          "plass": [
+            1204,
+            600,
+            400,
+            120
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 4.6,
+          "tekst": "Hanne fjerner detaljen selv i den nye filen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5,
+          "til": 8.6,
+          "tekst": "Små steder og sjeldne detaljer avslører også."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Del bare det Leiv trenger. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Del bare det Leiv trenger."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "9aa4ccc",
+    "av": "D2a, kontrollert av uavhengig kontrollør"
+  }
+}

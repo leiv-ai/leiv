@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../kurs/snutt.schema.json",
+  "format": 1,
+  "id": "prove-sprakvask",
+  "tittel": "Prøvefilm for språkvask",
+  "beskrivelse": "En liten film med de fleste feltene.",
+  "varighet": 60,
+  "kapitler": [{ "start": 0, "tittel": "Begynnelsen" }],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys og tittelen på filmen.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Prøvefilm for språkvask", "undertittel": "Alle feltene på ett sted." }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 50,
+      "alt": [{ "t": 0, "tekst": "Hanne skriver et oppdrag i Leiv." }],
+      "peker": [{ "t": 1, "mal": "app.skrivefelt", "handling": "klikk", "tips": "Sky – sendes til Anthropic" }],
+      "elementer": [
+        { "type": "personkort", "navn": "Hanne Larsen", "rolle": "Saksbehandler, Fjordvik kommune" },
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": { "prosjekter": ["Budsjett 2027"], "samtaler": [{ "tittel": "Skriv et svar til innbyggeren." }] },
+          "visninger": [
+            {
+              "fra": 0,
+              "visning": {
+                "type": "forside",
+                "sporsmal": "Hva skal vi jobbe med i dag?",
+                "skrivefelt": {
+                  "mappe": "Saker",
+                  "hendelser": [
+                    { "type": "skriv", "t": 1, "tekst": "Skriv et svar til innbyggeren." },
+                    { "type": "skriv", "t": 3, "tekst": " @inn" },
+                    { "type": "tale", "t": 4, "til": 8, "tekst": "Bruk et vennlig språk." },
+                    { "type": "send", "t": 9 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10,
+              "visning": {
+                "type": "samtale",
+                "tittel": "Skriv et svar til innbyggeren.",
+                "meldinger": [
+                  { "type": "bruker", "t": 10, "tekst": "Skriv et svar til innbyggeren.", "vedlegg": ["henvendelse.docx"] },
+                  { "type": "verktoy", "t": 11, "steg": [{ "t": 11, "verktoy": "les_fil", "fil": "henvendelse.docx" }] },
+                  {
+                    "type": "godkjenning",
+                    "t": 12,
+                    "verktoy": "skriv_fil",
+                    "fil": "svar.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": { "type": "dokument", "innhold": "## Svar på henvendelsen\n\nTakk for brevet ditt." }
+                  },
+                  { "type": "godkjenning", "t": 20, "verktoy": "rediger_fil", "fil": "svar.md", "forhandsvisning": { "type": "diff", "innhold": "- Hilsen\n+ Med vennlig hilsen" } },
+                  {
+                    "type": "leiv",
+                    "t": 22,
+                    "tekst": "Jeg har skrevet **svar.md**. Fristen er 14. desember.\n\n| Sak | Frist |\n|---|---|\n| Svar på klagen | 14. desember |",
+                    "markeringer": [{ "id": "frist", "t": 25, "tekst": "Fristen er 14. desember" }]
+                  },
+                  { "type": "system", "t": 30, "tekst": "Stoppet" }
+                ]
+              }
+            },
+            {
+              "fra": 31,
+              "visning": { "type": "sprakvask", "for": "Det vises til Deres henvendelse.", "kjoringer": [{ "t": 32, "malform": "bokmal", "etter": "Takk for at du skrev til oss." }] }
+            },
+            {
+              "fra": 34,
+              "visning": { "type": "lovsok", "sok": { "t": 34, "tekst": "taushetsplikt" }, "treff": [{ "t": 35, "lov": "Forvaltningsloven", "paragraf": "13", "utdrag": "Enhver som utfører tjeneste" }] }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "dialog",
+              "t": 40,
+              "til": 44,
+              "tittel": "Nytt prosjekt",
+              "felt": [{ "type": "tekstomrade", "etikett": "Instrukser", "skriv": { "t": 41, "tekst": "Svar alltid i klarspråk." } }],
+              "knapper": ["Avbryt", "Lagre"]
+            }
+          ]
+        },
+        { "type": "bildetekst", "fra": 1, "til": 5, "tekst": "Skriv oppdraget med dine egne ord." },
+        { "type": "utheving", "mal": "app.skrivefelt", "tekst": "Her skriver du." }
+      ]
+    },
+    {
+      "id": "dokumenter",
+      "varighet": 5,
+      "alt": "Et brev og en paragraf.",
+      "elementer": [
+        {
+          "type": "dokument",
+          "filnavn": "svar.md",
+          "avsender": { "navn": "Fjordvik kommune" },
+          "tittel": "Svar på henvendelse",
+          "meta": [["Saksnummer", "2026/418"]],
+          "blokker": [
+            { "type": "avsnitt", "tekst": "Vi har mottatt henvendelsen din og svarer innen fristen." },
+            { "type": "punkter", "punkter": ["Les vedtaket", "Klag innen tre uker"] },
+            { "type": "signatur", "navn": "Hanne Larsen", "tittel": "Saksbehandler" }
+          ],
+          "markeringer": [{ "id": "m1", "t": 1, "tekst": "svarer innen fristen" }],
+          "kommentarer": [{ "t": 2, "ved": "Vi har mottatt", "tekst": "Skriv heller «Takk for»." }]
+        },
+        {
+          "type": "lovkort",
+          "lov": "Forvaltningsloven",
+          "paragraf": "13",
+          "ledd": ["Enhver som utfører tjeneste eller arbeid for et forvaltningsorgan, plikter å hindre at andre får adgang eller kjennskap til det han i forbindelse med tjenesten eller arbeidet får vite om noens personlige forhold."],
+          "kilde": { "lov": "forvaltningsloven", "paragraf": "13", "kontrollert": "2026-11-30" }
+        },
+        { "type": "tekst", "stil": "mono", "tekst": "python3 figur.py --hjelp" },
+        { "type": "kort", "//": "sprakvask: nynorsk", "etikett": "Døme", "tittel": "Eit kort på nynorsk", "tekst": "Her står det noko på nynorsk." },
+        { "type": "epost", "mottaker": "post@fjordvik.example", "emne": "Svar på spørsmålet ditt", "tekst": "Hei!\n\nTakk for spørsmålet ditt." },
+        { "type": "kodeeditor", "filnavn": "figur.py", "sprak": "python", "kode": "print('hei')" },
+        { "type": "mappe", "sti": "Saker", "filer": [{ "navn": "svar.md" }] }
+      ]
+    }
+  ]
+}

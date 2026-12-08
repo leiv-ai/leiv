@@ -1,0 +1,985 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "11-trygg-koding",
+ "tittel": "Git og Full tilgang",
+ "beskrivelse": "Lagre en versjon med git først, gi Leiv Full tilgang bare i en kopi, og gå tilbake når noe blir feil.",
+ "varighet": 109.1,
+ "fiktiv": true,
+ "plakat": 5.1,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Kopi og git",
+   "stillbilde": 23.4
+  },
+  {
+   "start": 28.8,
+   "tittel": "Full tilgang i kopien",
+   "stillbilde": 45.6
+  },
+  {
+   "start": 62.0,
+   "tittel": "Sjekk tallene",
+   "stillbilde": 65.4
+  },
+  {
+   "start": 78.7,
+   "tittel": "Tilbake",
+   "stillbilde": 86.5
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.6,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Git og Full tilgang. Trygg koding i en kopi.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Git og Full tilgang",
+     "undertittel": "Trygg koding i en kopi."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "varighet": 97.2,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0.0,
+     "tekst": "Ingrid Haugen, ph.d.-kandidat, vil rette en feil i analyseskriptet sitt. Hun bytter arbeidsmappe fra analyse til kopien analyse-kopi."
+    },
+    {
+     "t": 10.6,
+     "tekst": "Med Claude Sonnet 5.5 via en API-nøkkel ber hun Leiv sette opp git og lagre en versjon av analyse.py. Kortet «Kjøre en kommando?» viser git-kommandoen. Hun trykker «Tillat»."
+    },
+    {
+     "t": 20.6,
+     "tekst": "Leiv svarer at versjonen «Før endring» av analyse.py er lagret."
+    },
+    {
+     "t": 23.6,
+     "tekst": "Hun holder pekeren over modellnavnet. Tipset sier: Claude Sonnet 5.5, Sky – sendes til Anthropic. I «Spør først» spør Leiv før hver fil som endres og hver kommando."
+    },
+    {
+     "t": 34.6,
+     "tekst": "Hun velger «Full tilgang» i plussmenyen. Dialogen sier at Leiv da kan lage, endre og slette filer i analyse-kopi og kjøre kommandoer."
+    },
+    {
+     "t": 42.0,
+     "tekst": "Hun trykker «Gi full tilgang». Et rødt merke i feltet viser at full tilgang er på. Så ber hun Leiv rette feilen i aldersgruppene og kjøre analysen."
+    },
+    {
+     "t": 51.8,
+     "tekst": "Verktøylinjen viser «Leste analyse.py», «Endret analyse.py» og «Kjørte en kommando». Leiv spør ikke om noe."
+    },
+    {
+     "t": 55.4,
+     "tekst": "Svaret har en tabell med 104 og 204 elever, til sammen 308. Datasettet har 400 elever. Koden kjørte uten feil, men tallene er feil."
+    },
+    {
+     "t": 67.0,
+     "tekst": "Leiv-vinduet glir til høyre, og analyse.py vises utenfor Leiv. Leiv har endret to linjer: grensene for aldersgruppene og navnet på den siste gruppen."
+    },
+    {
+     "t": 74.5,
+     "tekst": "Ingrid ber Leiv gå tilbake til versjonen før endringen. Leiv kjører en kommando, og de to linjene i analyse.py blir som før."
+    },
+    {
+     "t": 79.0,
+     "tekst": "Leiv svarer at analyse.py er tilbake, og spør om den bare skal rette navnet på den siste gruppen."
+    },
+    {
+     "t": 87.4,
+     "tekst": "Ingrid holder pekeren over det røde merket: «Full tilgang – klikk for å gå tilbake til Spør først». Hun klikker, og samtalen viser «Full tilgang av»."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 4.2,
+     "zoom": 1
+    },
+    {
+     "t": 5.4,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 13.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 16.0,
+     "zoom": 1.35,
+     "fokus": [
+      1120,
+      570
+     ]
+    },
+    {
+     "t": 20.4,
+     "zoom": 1.36,
+     "kurve": "sine",
+     "fokus": [
+      1120,
+      570
+     ]
+    },
+    {
+     "t": 21.6,
+     "mal": "app.svar1",
+     "zoom": 1.3
+    },
+    {
+     "t": 24.0,
+     "mal": "app.svar1",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 25.2,
+     "mal": "app.modell",
+     "zoom": 1.25
+    },
+    {
+     "t": 28.4,
+     "mal": "app.modell",
+     "zoom": 1.26,
+     "kurve": "sine"
+    },
+    {
+     "t": 29.6,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 37.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 38.2,
+     "mal": "app.fulltilgang",
+     "zoom": 1.22
+    },
+    {
+     "t": 42.3,
+     "mal": "app.fulltilgang",
+     "zoom": 1.23,
+     "kurve": "sine"
+    },
+    {
+     "t": 43.5,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 51.4,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 52.6,
+     "zoom": 1.3,
+     "fokus": [
+      1120,
+      652
+     ]
+    },
+    {
+     "t": 56.4,
+     "zoom": 1.31,
+     "kurve": "sine",
+     "fokus": [
+      1120,
+      652
+     ]
+    },
+    {
+     "t": 57.6,
+     "zoom": 1.35,
+     "fokus": [
+      1167,
+      602
+     ]
+    },
+    {
+     "t": 65.8,
+     "zoom": 1.36,
+     "kurve": "sine",
+     "fokus": [
+      1167,
+      602
+     ]
+    },
+    {
+     "t": 66.8,
+     "zoom": 1
+    },
+    {
+     "t": 68.3,
+     "zoom": 1
+    },
+    {
+     "t": 69.5,
+     "fokus": [
+      738,
+      524
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 73.1,
+     "fokus": [
+      738,
+      524
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 74.3,
+     "fokus": [
+      1300,
+      508
+     ],
+     "zoom": 1.4
+    },
+    {
+     "t": 77.5,
+     "fokus": [
+      1300,
+      508
+     ],
+     "zoom": 1.4
+    },
+    {
+     "t": 78.5,
+     "zoom": 1
+    },
+    {
+     "t": 87.4,
+     "zoom": 1
+    },
+    {
+     "t": 88.6,
+     "zoom": 1.35,
+     "fokus": [
+      1100,
+      640
+     ]
+    },
+    {
+     "t": 93.0,
+     "zoom": 1.36,
+     "kurve": "sine",
+     "fokus": [
+      1100,
+      640
+     ]
+    }
+   ],
+   "peker": [
+    {
+     "t": 5.8,
+     "mal": "app.mappe",
+     "handling": "klikk"
+    },
+    {
+     "t": 10.6,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 13.7,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 14.1,
+     "handling": "skjul"
+    },
+    {
+     "t": 16.2,
+     "mal": "app.godkjenning1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 16.7,
+     "handling": "skjul"
+    },
+    {
+     "t": 20.1,
+     "mal": "app.godkjenning1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 20.6,
+     "handling": "skjul"
+    },
+    {
+     "t": 23.6,
+     "mal": "app.modell",
+     "tips": "Claude Sonnet 5.5\nSky – sendes til Anthropic"
+    },
+    {
+     "t": 28.6,
+     "handling": "skjul"
+    },
+    {
+     "t": 34.6,
+     "mal": "app.pluss"
+    },
+    {
+     "t": 35.4,
+     "mal": "app.pluss",
+     "handling": "klikk"
+    },
+    {
+     "t": 36.6,
+     "mal": "app.plussmeny.fullTilgang",
+     "handling": "klikk"
+    },
+    {
+     "t": 42.0,
+     "mal": "app.fulltilgang.knapp:Gi full tilgang",
+     "handling": "klikk"
+    },
+    {
+     "t": 42.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 47.6,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 50.9,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 51.3,
+     "handling": "skjul"
+    },
+    {
+     "t": 74.5,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 76.8,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 77.2,
+     "handling": "skjul"
+    },
+    {
+     "t": 88.6,
+     "mal": "app.fullTilgang",
+     "tips": "Full tilgang – klikk for å gå tilbake til Spør først"
+    },
+    {
+     "t": 93.0,
+     "mal": "app.fullTilgang",
+     "handling": "klikk"
+    },
+    {
+     "t": 93.2,
+     "handling": "skjul"
+    }
+   ],
+   "pekerStart": [
+    1240,
+    760
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "Skjermtid og søvn"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Sett opp git og lagre en versjon av analyse.py før du …",
+        "t": 14.0
+       },
+       {
+        "tittel": "Oppsummer artikkelen om skjermtid og søvn"
+       },
+       {
+        "tittel": "Lag en tabell over kildene i Litteratur"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "analyse",
+         "hendelser": [
+          {
+           "type": "mappe",
+           "t": 6.5,
+           "mappe": "analyse-kopi"
+          },
+          {
+           "type": "skriv",
+           "t": 10.9,
+           "tekst": "Sett opp git og lagre en versjon av analyse.py før du endrer noe.",
+           "fart": 34
+          },
+          {
+           "type": "send",
+           "t": 13.7
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 14.0,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Sett opp git og lagre en versjon av analyse.py før du …",
+        "mappe": "analyse-kopi",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 14.0,
+          "tekst": "Sett opp git og lagre en versjon av analyse.py før du endrer noe."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 14.7,
+          "steg": [
+           {
+            "t": 14.7,
+            "verktoy": "kjor_kommando",
+            "kommando": "git init && git add analyse.py && git commit -m \"Før endring\""
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "godkjenning1",
+          "t": 14.9,
+          "verktoy": "kjor_kommando",
+          "kommando": "git init && git add analyse.py && git commit -m \"Før endring\"",
+          "forhandsvisning": {
+           "type": "kommando",
+           "apen": 16.2,
+           "innhold": "git init && git add analyse.py && git commit -m \"Før endring\""
+          },
+          "svar": {
+           "t": 20.1,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 20.6,
+          "tekst": "Ferdig. Git er satt opp, og versjonen «Før endring» av analyse.py er lagret."
+         },
+         {
+          "type": "system",
+          "t": 42.4,
+          "tekst": "Full tilgang på"
+         },
+         {
+          "type": "bruker",
+          "t": 51.2,
+          "tekst": "Rett feilen i aldersgruppene i analyse.py og kjør analysen."
+         },
+         {
+          "type": "verktoy",
+          "id": "v2",
+          "t": 51.8,
+          "ferdig": 55.2,
+          "utfoldet": true,
+          "steg": [
+           {
+            "t": 51.8,
+            "verktoy": "les_fil",
+            "fil": "analyse.py",
+            "ferdig": 52.3
+           },
+           {
+            "t": 52.4,
+            "verktoy": "rediger_fil",
+            "fil": "analyse.py",
+            "ferdig": 52.9
+           },
+           {
+            "t": 53.0,
+            "verktoy": "kjor_kommando",
+            "kommando": "python3 analyse.py",
+            "ferdig": 55.2
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 55.4,
+          "tekst": "Jeg har rettet aldersgruppene i **analyse.py** og kjørt analysen:\n\n| Aldersgruppe | Elever | Søvn (timer) |\n|---|---|---|\n| 16–17 år | 104 | 7,2 |\n| 18–19 år | 204 | 7,0 |"
+         },
+         {
+          "type": "bruker",
+          "t": 77.1,
+          "tekst": "Gå tilbake til versjonen før endringen."
+         },
+         {
+          "type": "verktoy",
+          "id": "v3",
+          "t": 77.7,
+          "ferdig": 78.7,
+          "steg": [
+           {
+            "t": 77.7,
+            "verktoy": "kjor_kommando",
+            "kommando": "git show HEAD:analyse.py > analyse.py",
+            "ferdig": 78.7
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar3",
+          "t": 79.0,
+          "tekst": "Ferdig. **analyse.py** er tilbake slik den var i versjonen «Før endring».\n\nVil du at jeg bare retter navnet på den siste gruppen?"
+         },
+         {
+          "type": "system",
+          "t": 93.2,
+          "tekst": "Full tilgang av"
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "analyse-kopi",
+         "hendelser": [
+          {
+           "type": "tilgang",
+           "t": 42.4,
+           "full": true
+          },
+          {
+           "type": "skriv",
+           "t": 47.9,
+           "tekst": "Rett feilen i aldersgruppene i analyse.py og kjør analysen.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 50.9
+          },
+          {
+           "type": "skriv",
+           "t": 74.8,
+           "tekst": "Gå tilbake til versjonen før endringen.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 76.8
+          },
+          {
+           "type": "tilgang",
+           "t": 93.2,
+           "full": false
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "popovere": [
+      {
+       "type": "plussmeny",
+       "t": 35.6,
+       "til": 36.85,
+       "markert": [
+        {
+         "t": 36.4,
+         "valg": "fullTilgang"
+        }
+       ]
+      },
+      {
+       "type": "dialog",
+       "id": "fulltilgang",
+       "t": 36.85,
+       "til": 42.25,
+       "tittel": "Gi Leiv full tilgang?",
+       "tekst": "Uten å spørre kan Leiv da:",
+       "punkter": [
+        "Lage, endre og slette filer i Skjermtid › analyse-kopi",
+        "Kjøre kommandoer"
+       ],
+       "knapper": [
+        "Avbryt",
+        "Gi full tilgang"
+       ],
+       "fare": true,
+       "trykk": {
+        "t": 42.0,
+        "knapp": "Gi full tilgang"
+       }
+      }
+     ],
+     "flytt": [
+      {
+       "t": 0,
+       "plass": [
+        304,
+        184,
+        1312,
+        708
+       ],
+       "varighet": 0.01
+      },
+      {
+       "t": 3.9,
+       "plass": "vindu",
+       "varighet": 0.8
+      },
+      {
+       "t": 67.0,
+       "plass": [
+        864,
+        213,
+        960,
+        518
+       ],
+       "varighet": 0.8
+      },
+      {
+       "t": 82.9,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Ingrid Haugen",
+     "rolle": "Ph.d.-kandidat, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "kodeeditor",
+     "id": "kode1",
+     "plass": [
+      96,
+      237,
+      720,
+      470
+     ],
+     "fra": 67.9,
+     "til": 79.1,
+     "inn": {
+      "type": "loft",
+      "varighet": 0.5
+     },
+     "ut": "ingen",
+     "filnavn": "analyse.py",
+     "sprak": "python",
+     "kode": "import pandas as pd\n\nd = pd.read_csv(\"svar-pseudo.csv\")\ngrenser = [15, 17, 19]\ngrenser = [16, 17, 19]\nnavn = [\"16–17 år\", \"16–19 år\"]\nnavn = [\"16–17 år\", \"18–19 år\"]\nd[\"gruppe\"] = pd.cut(d[\"alder\"], grenser,\n                     labels=navn)\n\nsovn = d.groupby(\"gruppe\")[\"sovn_timer\"]\nprint(sovn.agg([\"count\", \"mean\"]).round(1))",
+     "diff": {
+      "t": 69.7,
+      "linjer": [
+       {
+        "nr": 4,
+        "type": "fjernet"
+       },
+       {
+        "nr": 5,
+        "type": "ny"
+       },
+       {
+        "nr": 6,
+        "type": "fjernet"
+       },
+       {
+        "nr": 7,
+        "type": "ny"
+       }
+      ]
+     }
+    },
+    {
+     "type": "kodeeditor",
+     "id": "kode2",
+     "plass": [
+      96,
+      237,
+      720,
+      470
+     ],
+     "fra": 79.1,
+     "til": 82.9,
+     "inn": "ingen",
+     "ut": {
+      "type": "ton",
+      "varighet": 0.3
+     },
+     "filnavn": "analyse.py",
+     "sprak": "python",
+     "kode": "import pandas as pd\n\nd = pd.read_csv(\"svar-pseudo.csv\")\ngrenser = [16, 17, 19]\ngrenser = [15, 17, 19]\nnavn = [\"16–17 år\", \"18–19 år\"]\nnavn = [\"16–17 år\", \"16–19 år\"]\nd[\"gruppe\"] = pd.cut(d[\"alder\"], grenser,\n                     labels=navn)\n\nsovn = d.groupby(\"gruppe\")[\"sovn_timer\"]\nprint(sovn.agg([\"count\", \"mean\"]).round(1))",
+     "diff": {
+      "t": 79.1,
+      "linjer": [
+       {
+        "nr": 4,
+        "type": "fjernet"
+       },
+       {
+        "nr": 5,
+        "type": "ny"
+       },
+       {
+        "nr": 6,
+        "type": "fjernet"
+       },
+       {
+        "nr": 7,
+        "type": "ny"
+       }
+      ]
+     }
+    },
+    {
+     "type": "utheving",
+     "mal": "app.mappe",
+     "fra": 6.7,
+     "til": 10.1,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.godkjenning1.forhandsvisning",
+     "fra": 16.6,
+     "til": 19.5,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.modell",
+     "fra": 24.6,
+     "til": 28.0,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.fulltilgang",
+     "fra": 38.2,
+     "til": 41.9,
+     "stil": "ring",
+     "farge": "signal"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.fullTilgang",
+     "fra": 43.6,
+     "til": 47.0,
+     "stil": "ring",
+     "farge": "signal"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.v2.steg:1",
+     "fra": 53.2,
+     "til": 56.2,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.svar2.tabell",
+     "fra": 58.0,
+     "til": 61.3,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.svar3.avsnitt:1",
+     "fra": 84.0,
+     "til": 87.2,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.fullTilgang",
+     "fra": 89.0,
+     "til": 92.6,
+     "stil": "ring",
+     "farge": "signal"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.7,
+     "til": 4.4,
+     "tekst": "Ingrid vil rette en feil i analyseskriptet sitt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 6.6,
+     "til": 10.3,
+     "tekst": "Hun velger en kopi av mappen som arbeidsmappe."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.6,
+     "til": 14.6,
+     "tekst": "Først ber hun Leiv lagre en versjon med git."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 16.0,
+     "til": 19.7,
+     "tekst": "Leiv spør før hver kommando."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 24.9,
+     "til": 28.3,
+     "tekst": "Hun bruker Claude Sonnet 5.5 med API-nøkkel."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 29.3,
+     "til": 32.7,
+     "tekst": "Leiv spør før hver fil og kommando."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 33.0,
+     "til": 36.7,
+     "tekst": "Uten å spørre? Da trenger Leiv Full tilgang."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 37.9,
+     "til": 42.25,
+     "tekst": "Da kan Leiv endre filer i kopien uten å spørre."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 43.3,
+     "til": 47.3,
+     "tekst": "Det røde merket viser at Full tilgang er på."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 47.6,
+     "til": 50.7,
+     "tekst": "Så ber hun Leiv rette feilen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 53.0,
+     "til": 56.4,
+     "tekst": "Leiv spør ikke, men verktøylinjen viser alt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 57.8,
+     "til": 61.5,
+     "tekst": "Datasettet har 400 elever. Tabellen har bare 308."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 61.9,
+     "til": 65.6,
+     "tekst": "Koden kjørte uten feil, men tallene er feil."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 69.5,
+     "til": 72.9,
+     "tekst": "Leiv har endret to linjer i analyse.py."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 74.5,
+     "til": 77.5,
+     "tekst": "Gikk det galt? Gå tilbake."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 78.9,
+     "til": 82.7,
+     "tekst": "Git henter fram versjonen fra før endringen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 83.8,
+     "til": 87.4,
+     "tekst": "Be om én liten endring om gangen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 93.0,
+     "til": 96.8,
+     "tekst": "Slå av Full tilgang når du er ferdig."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6.3,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Jobb i en kopi, og lagre en versjon først. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Jobb i en kopi, og lagre en versjon først."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "362a5cc",
+  "av": "D3b, kontrollert av uavhengig kontrollør"
+ }
+}

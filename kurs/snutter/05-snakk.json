@@ -1,0 +1,436 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "05-snakk",
+ "tittel": "Snakk inn oppdraget",
+ "beskrivelse": "Snakk inn oppdraget med mikrofonen, les teksten, rett det som er feil, og send selv.",
+ "varighet": 75,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Mikrofonen",
+   "stillbilde": 12.0
+  },
+  {
+   "start": 18,
+   "tittel": "Snakk",
+   "stillbilde": 25.0
+  },
+  {
+   "start": 40,
+   "tittel": "Les før du sender",
+   "stillbilde": 44.7
+  },
+  {
+   "start": 56,
+   "tittel": "Svaret",
+   "stillbilde": 66.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Snakk inn oppdraget.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Snakk inn oppdraget",
+     "undertittel": "Diktering rett i skrivefeltet."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "varighet": 64,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Amir Rahimi, førsteamanuensis, har fem minutter mellom to forelesninger. Han holder pekeren over mikrofonen: «Snakk. Lokalt – lyden forlater ikke maskinen.»"
+    },
+    {
+     "t": 13.8,
+     "tekst": "Amir klikker på mikrofonen og snakker. Feltet viser opptaket med en tidtaker. Han klikker igjen, knappen viser tre prikker, og så vises teksten i feltet."
+    },
+    {
+     "t": 35.0,
+     "tekst": "Ett ord er feil: «tillitt». Amir retter det til «tillit» og trykker Send."
+    },
+    {
+     "t": 49.25,
+     "tekst": "Leiv svarer med tre nummererte diskusjonsspørsmål. Amir kopierer svaret med Kopier."
+    }
+   ],
+   "pekerStart": [
+    1240,
+    760
+   ],
+   "kamera": [
+    {
+     "t": 13.8,
+     "zoom": 1
+    },
+    {
+     "t": 15.0,
+     "fokus": [
+      960,
+      430
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 31.8,
+     "fokus": [
+      960,
+      430
+     ],
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 33.0,
+     "fokus": [
+      960,
+      410
+     ],
+     "zoom": 1.4
+    },
+    {
+     "t": 49.6,
+     "fokus": [
+      960,
+      410
+     ],
+     "zoom": 1.4
+    },
+    {
+     "t": 50.8,
+     "fokus": [
+      960,
+      660
+     ],
+     "zoom": 1.3
+    },
+    {
+     "t": 63.0,
+     "fokus": [
+      960,
+      660
+     ],
+     "zoom": 1.32,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 6.2,
+     "mal": "app.mikrofon",
+     "tips": "Snakk\nLokalt – lyden forlater ikke maskinen"
+    },
+    {
+     "t": 13.6,
+     "mal": "app.mikrofon",
+     "forskyvning": [
+      40,
+      70
+     ]
+    },
+    {
+     "t": 15.9,
+     "mal": "app.mikrofon",
+     "handling": "klikk"
+    },
+    {
+     "t": 16.3,
+     "handling": "skjul"
+    },
+    {
+     "t": 25.3,
+     "mal": "app.mikrofon",
+     "forskyvning": [
+      40,
+      70
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 26.2,
+     "mal": "app.mikrofon",
+     "handling": "klikk"
+    },
+    {
+     "t": 26.8,
+     "handling": "skjul"
+    },
+    {
+     "t": 47.9,
+     "mal": "app.send",
+     "forskyvning": [
+      60,
+      80
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 48.8,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 49.4,
+     "handling": "skjul"
+    },
+    {
+     "t": 55.4,
+     "mal": "app.svar.kopier",
+     "forskyvning": [
+      70,
+      50
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 56.2,
+     "mal": "app.svar.kopier",
+     "handling": "klikk"
+    },
+    {
+     "t": 56.9,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": false,
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Undervisning",
+         "hendelser": [
+          {
+           "type": "tale",
+           "t": 16.05,
+           "til": 27.35,
+           "tekst": "Lag tre diskusjonsspørsmål til fredagens seminar om tillitt til forvaltningen, for førsteårsstudenter."
+          },
+          {
+           "type": "erstatt",
+           "t": 41.0,
+           "fra": "tillitt",
+           "til": "tillit",
+           "fart": 10
+          },
+          {
+           "type": "send",
+           "t": 48.95
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 49.25,
+       "overgang": "via",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag tre diskusjonsspørsmål til fredagens seminar om …",
+        "mappe": "Undervisning",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 49.25,
+          "tekst": "Lag tre diskusjonsspørsmål til fredagens seminar om tillit til forvaltningen, for førsteårsstudenter."
+         },
+         {
+          "type": "leiv",
+          "id": "svar",
+          "t": 51.0,
+          "tekst": "Her er tre diskusjonsspørsmål til seminaret:\n\n1. Når stoler du på et offentlig kontor? Gi et eksempel fra din egen hverdag.\n2. Hva kan svekke tilliten til forvaltningen, og hva kan bygge den opp igjen?\n3. Bør forvaltningen bruke KI i saksbehandlingen? Hva betyr det for tilliten?",
+          "strom": 16,
+          "kopiert": 56.2
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Undervisning"
+        }
+       }
+      }
+     ],
+     "plass": [
+      304,
+      192,
+      1312,
+      708.48
+     ],
+     "skala": 1.312,
+     "flytt": [
+      {
+       "t": 4.2,
+       "plass": "vindu",
+       "varighet": 0.8
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Amir Rahimi",
+     "rolle": "Førsteamanuensis, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "utheving",
+     "mal": "app.mikrofon",
+     "fra": 5.1,
+     "til": 9.35,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": [
+      1063,
+      337,
+      48,
+      27
+     ],
+     "plass": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "fra": 38.3,
+     "til": 40.95,
+     "stil": "understrek",
+     "pad": 2
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.9,
+     "til": 4.3,
+     "tekst": "Amir har fem minutter mellom to forelesninger."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.0,
+     "til": 9.35,
+     "tekst": "Hold pekeren over mikrofonen for å se hvor lyden går."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 9.6,
+     "til": 13.3,
+     "tekst": "Lokalt betyr at lyden blir på maskinen din."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 15.1,
+     "til": 18.1,
+     "tekst": "Klikk på mikrofonen og snakk norsk."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 18.3,
+     "til": 21.7,
+     "tekst": "Snakk rolig. Du har opptil tre minutter."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.3,
+     "til": 25.5,
+     "tekst": "Klikk igjen når du er ferdig."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 27.8,
+     "til": 31.5,
+     "tekst": "Teksten står i feltet. Den er ikke sendt."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 35.2,
+     "til": 38.0,
+     "tekst": "Les teksten før du sender."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 38.4,
+     "til": 42.1,
+     "tekst": "Ett ord ble feil. Amir retter det selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 42.5,
+     "til": 45.7,
+     "tekst": "Sjekk særlig navn, tall og fagord."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 46.2,
+     "til": 49.9,
+     "tekst": "Leiv sender ikke av seg selv. Du sender."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 51.6,
+     "til": 55.3,
+     "tekst": "Teksten går til modellen, som når du skriver."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 55.7,
+     "til": 58.9,
+     "tekst": "Amir kopierer spørsmålene med ett klikk."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 59.4,
+     "til": 62.8,
+     "tekst": "Spørsmålene er klare før neste forelesning."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Snakk inn. Les over. Send. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Snakk inn. Les over. Send."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-12-04",
+  "leiv": "c881f57",
+  "av": "G3, modulen «Godt norsk»"
+ }
+}

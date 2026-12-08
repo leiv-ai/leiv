@@ -1,0 +1,746 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "08-fu-fra-artikkel-til-avis",
+ "tittel": "Fra artikkel til avis",
+ "beskrivelse": "Skriv om et funn i klarspråk og på nynorsk, og kontroller med en tabell at hvert tall er med.",
+ "varighet": 90,
+ "fiktiv": true,
+ "plakat": 4.5,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Sammendraget",
+   "stillbilde": 12.9
+  },
+  {
+   "start": 14,
+   "tittel": "Klarspråk",
+   "stillbilde": 31.0
+  },
+  {
+   "start": 32,
+   "tittel": "Nynorsk",
+   "stillbilde": 43.8
+  },
+  {
+   "start": 46,
+   "tittel": "Kontrolltabellen",
+   "stillbilde": 59.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Fra artikkel til avis. Samme funn, nye lesere.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Fra artikkel til avis",
+     "undertittel": "Samme funn, nye lesere."
+    }
+   ]
+  },
+  {
+   "id": "artikkel",
+   "varighet": 9,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Amir Rahimi, førsteamanuensis. Artikkelen hans om tillit til kommunen i Fjordvik er publisert, med sammendraget øverst."
+    },
+    {
+     "t": 5.3,
+     "tekst": "Tre tall i sammendraget blir markert: 1 240 respondenter, perioden 2019–2025 og 62 prosent."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0.0,
+     "zoom": 1
+    },
+    {
+     "t": 4.0,
+     "zoom": 1.02,
+     "kurve": "sine"
+    },
+    {
+     "t": 5.2,
+     "fokus": [
+      960,
+      600
+     ],
+     "zoom": 1.35
+    },
+    {
+     "t": 9.0,
+     "fokus": [
+      960,
+      600
+     ],
+     "zoom": 1.37,
+     "kurve": "sine"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "artikkel",
+     "id": "art",
+     "plass": [
+      384,
+      216,
+      1152,
+      680
+     ],
+     "filnavn": "tillit-artikkel.pdf",
+     "tidsskrift": "Nordlys forvaltningsstudier · 2026 · 3(2)",
+     "tittel": "Tillit til kommunen blant innbyggerne i Fjordvik",
+     "forfattere": "Amir Rahimi, Nordlys universitet",
+     "sammendrag": "Artikkelen undersøker tillit til kommunen blant innbyggerne i Fjordvik. Vi analyserer svar fra 1 240 respondenter i perioden 2019–2025. 62 prosent oppgir høy tillit til de kommunale tjenestene, men tilliten til lokalpolitiske beslutninger er lavere.",
+     "blokker": [
+      {
+       "type": "overskrift",
+       "tekst": "1 Innledning"
+      },
+      {
+       "type": "strek",
+       "linjer": 6
+      },
+      {
+       "type": "strek",
+       "linjer": 5
+      }
+     ],
+     "spalter": 2,
+     "sidetall": "s. 1 av 18",
+     "bunke": 2,
+     "markeringer": [
+      {
+       "id": "t1",
+       "t": 5.9,
+       "tekst": "1 240 respondenter",
+       "stil": "gul"
+      },
+      {
+       "id": "t2",
+       "t": 6.5,
+       "tekst": "2019–2025",
+       "stil": "gul"
+      },
+      {
+       "id": "t3",
+       "t": 7.1,
+       "tekst": "62 prosent",
+       "stil": "gul"
+      }
+     ]
+    },
+    {
+     "type": "personkort",
+     "navn": "Amir Rahimi",
+     "rolle": "Førsteamanuensis, Nordlys universitet",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.6,
+     "til": 4.3,
+     "tekst": "Amirs artikkel om tillit til kommunen er publisert."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 5.3,
+     "til": 9.0,
+     "tekst": "Folk flest skal forstå funnet, med samme tall."
+    }
+   ]
+  },
+  {
+   "id": "leiv",
+   "varighet": 70,
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Leiv i prosjektet Tillitsstudien. Amir ber Leiv lese sammendraget i PDF-en og skrive en kort sak til lokalavisen i klarspråk, bare med tall fra sammendraget."
+    },
+    {
+     "t": 9.4,
+     "tekst": "Leiv leser tillit-artikkel.pdf, følger ferdigheten Klarspråk og språkvasker med NB Borealis. Saken kommer på bokmål."
+    },
+    {
+     "t": 18.0,
+     "tekst": "Amir skriver: Skriv om til nynorsk. Leiv følger ferdigheten Nynorsk, vasker igjen, og nynorskversjonen kommer."
+    },
+    {
+     "t": 32.0,
+     "tekst": "Amir ber om en kontrolltabell med kolonnene Tall, Sammendrag, Bokmål og Nynorsk."
+    },
+    {
+     "t": 41.0,
+     "tekst": "Tabellen viser haker for alle tall, unntatt perioden 2019–2025 i nynorskversjonen. Den har kryss."
+    },
+    {
+     "t": 52.0,
+     "tekst": "Amir skriver: Rett nynorskversjonen. Leiv legger inn perioden og språkvasker på nytt."
+    },
+    {
+     "t": 62.0,
+     "tekst": "Amir finner selv 2019–2025 i den nye nynorskversjonen og kopierer teksten for å sende den til avisen."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 1.0,
+     "zoom": 1
+    },
+    {
+     "t": 2.2,
+     "mal": "app.skrivefelt",
+     "zoom": 1.35
+    },
+    {
+     "t": 8.5,
+     "mal": "app.skrivefelt",
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 9.7,
+     "zoom": 1
+    },
+    {
+     "t": 15.0,
+     "zoom": 1
+    },
+    {
+     "t": 16.2,
+     "mal": "app.svar2",
+     "zoom": 1.3
+    },
+    {
+     "t": 22.1,
+     "mal": "app.svar2",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 23.0,
+     "zoom": 1
+    },
+    {
+     "t": 26.6,
+     "zoom": 1
+    },
+    {
+     "t": 27.8,
+     "mal": "app.svar3",
+     "zoom": 1.3
+    },
+    {
+     "t": 31.8,
+     "mal": "app.svar3",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 33.0,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 40.2,
+     "mal": "app.skrivefelt",
+     "zoom": 1.32,
+     "kurve": "sine"
+    },
+    {
+     "t": 41.4,
+     "zoom": 1
+    },
+    {
+     "t": 41.8,
+     "zoom": 1
+    },
+    {
+     "t": 43.0,
+     "mal": "app.svar4.tabell",
+     "zoom": 1.35
+    },
+    {
+     "t": 51.6,
+     "mal": "app.svar4.tabell",
+     "zoom": 1.37,
+     "kurve": "sine"
+    },
+    {
+     "t": 52.8,
+     "mal": "app.skrivefelt",
+     "zoom": 1.3
+    },
+    {
+     "t": 55.2,
+     "mal": "app.skrivefelt",
+     "zoom": 1.31,
+     "kurve": "sine"
+    },
+    {
+     "t": 56.4,
+     "zoom": 1
+    },
+    {
+     "t": 59.2,
+     "zoom": 1
+    },
+    {
+     "t": 60.4,
+     "mal": "app.svar6",
+     "zoom": 1.3
+    },
+    {
+     "t": 70.0,
+     "mal": "app.svar6",
+     "zoom": 1.33,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 2.0,
+     "mal": "app.skrivefelt",
+     "handling": "klikk"
+    },
+    {
+     "t": 2.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 7.6,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 8.4,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 8.9,
+     "handling": "skjul"
+    },
+    {
+     "t": 20.2,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 21.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 21.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 39.2,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 40.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 40.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 54.2,
+     "mal": "app.send",
+     "handling": "vis",
+     "forskyvning": [
+      -150,
+      80
+     ]
+    },
+    {
+     "t": 55.0,
+     "mal": "app.send",
+     "handling": "klikk"
+    },
+    {
+     "t": 55.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 65.6,
+     "mal": "app.svar6.kopier",
+     "handling": "vis",
+     "forskyvning": [
+      90,
+      60
+     ]
+    },
+    {
+     "t": 66.4,
+     "mal": "app.svar6.kopier",
+     "handling": "klikk"
+    },
+    {
+     "t": 67.6,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "sidepanel": {
+      "prosjekter": [
+       "Tillitsstudien"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort …",
+        "t": 8.7
+       },
+       {
+        "tittel": "Lag et søylediagram over snittskår per tema"
+       },
+       {
+        "tittel": "Kronikk om forvaltningen"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "prosjekt:Tillitsstudien",
+       "visning": {
+        "type": "forside",
+        "prosjekt": "Tillitsstudien",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Tillitsstudien",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 2.3,
+           "tekst": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort sak til lokalavisen i klarspråk. Bruk bare tall fra sammendraget.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 8.4
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 8.7,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort …",
+        "mappe": "Tillitsstudien",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 8.7,
+          "tekst": "Les sammendraget i tillit-artikkel.pdf. Skriv en kort sak til lokalavisen i klarspråk. Bruk bare tall fra sammendraget."
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 9.4,
+          "tekst": "Jeg leser sammendraget og skriver saken i klarspråk."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 10.2,
+          "ferdig": 14.4,
+          "steg": [
+           {
+            "t": 10.2,
+            "verktoy": "Read",
+            "fil": "tillit-artikkel.pdf"
+           },
+           {
+            "t": 11.2,
+            "verktoy": "last_ferdighet",
+            "ferdighet": "Klarspråk"
+           },
+           {
+            "t": 12.2,
+            "verktoy": "sprakvask"
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 14.6,
+          "tekst": "**Fjordvikinger stoler på tjenestene**\n\nEn studie fra Nordlys universitet bygger på svar fra 1 240 fjordvikinger i perioden 2019–2025. Av dem har 62 prosent høy tillit til tjenestene i kommunen. Tilliten til det lokalpolitikerne bestemmer, er lavere.",
+          "strom": 20
+         },
+         {
+          "type": "bruker",
+          "t": 21.3,
+          "tekst": "Skriv om til nynorsk."
+         },
+         {
+          "type": "verktoy",
+          "id": "v2",
+          "t": 22.6,
+          "ferdig": 25.2,
+          "steg": [
+           {
+            "t": 22.6,
+            "verktoy": "last_ferdighet",
+            "ferdighet": "Nynorsk"
+           },
+           {
+            "t": 23.8,
+            "verktoy": "sprakvask"
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar3",
+          "t": 25.4,
+          "//": "sprakvask: nynorsk",
+          "tekst": "**Fjordvikingar stolar på tenestene**\n\nEin studie frå Nordlys universitet byggjer på svar frå 1 240 fjordvikingar. Av dei har 62 prosent høg tillit til tenestene i kommunen. Tilliten til det lokalpolitikarane avgjer, er lågare.",
+          "strom": 18
+         },
+         {
+          "type": "bruker",
+          "t": 40.3,
+          "tekst": "Lag en kontrolltabell med kolonnene Tall, Sammendrag, Bokmål og Nynorsk. Vis om hvert tall fra sammendraget finnes i hver versjon."
+         },
+         {
+          "type": "leiv",
+          "id": "svar4",
+          "t": 41.0,
+          "tekst": "| Tall | Sammendrag | Bokmål | Nynorsk |\n|---|---|---|---|\n| 1 240 respondenter | ✓ | ✓ | ✓ |\n| 2019–2025 | ✓ | ✓ | ✗ |\n| 62 prosent | ✓ | ✓ | ✓ |\n\nPerioden 2019–2025 mangler i nynorskversjonen."
+         },
+         {
+          "type": "bruker",
+          "t": 55.3,
+          "tekst": "Rett nynorskversjonen."
+         },
+         {
+          "type": "leiv",
+          "id": "svar5",
+          "t": 56.0,
+          "tekst": "Jeg legger inn perioden og vasker teksten på nytt."
+         },
+         {
+          "type": "verktoy",
+          "id": "v3",
+          "t": 56.8,
+          "ferdig": 58.2,
+          "steg": [
+           {
+            "t": 56.8,
+            "verktoy": "sprakvask"
+           }
+          ]
+         },
+         {
+          "type": "leiv",
+          "id": "svar6",
+          "t": 58.4,
+          "//": "sprakvask: nynorsk",
+          "tekst": "**Fjordvikingar stolar på tenestene**\n\nEin studie frå Nordlys universitet byggjer på svar frå 1 240 fjordvikingar i perioden 2019–2025. Av dei har 62 prosent høg tillit til tenestene i kommunen. Tilliten til det lokalpolitikarane avgjer, er lågare.",
+          "kopiert": 66.4,
+          "markeringer": [
+           {
+            "id": "periode",
+            "t": 62.2,
+            "tekst": "2019–2025",
+            "stil": "gul"
+           }
+          ]
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Tillitsstudien",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 19.1,
+           "tekst": "Skriv om til nynorsk.",
+           "fart": 22
+          },
+          {
+           "type": "send",
+           "t": 21.0
+          },
+          {
+           "type": "skriv",
+           "t": 33.1,
+           "tekst": "Lag en kontrolltabell med kolonnene Tall, Sammendrag, Bokmål og Nynorsk. Vis om hvert tall fra sammendraget finnes i hver versjon.",
+           "fart": 30
+          },
+          {
+           "type": "send",
+           "t": 40.0
+          },
+          {
+           "type": "skriv",
+           "t": 53.1,
+           "tekst": "Rett nynorskversjonen.",
+           "fart": 22
+          },
+          {
+           "type": "send",
+           "t": 55.0
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "utheving",
+     "mal": "app.svar4.tabell.celle:1:3",
+     "fra": 43.6,
+     "til": 51.4,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 2.6,
+     "til": 6.6,
+     "tekst": "Be om en kort versjon i klarspråk til lokalavisen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 7.0,
+     "til": 10.4,
+     "tekst": "Be Leiv bruke bare tall fra sammendraget."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 11.4,
+     "til": 15.1,
+     "tekst": "NB Borealis vasker språket før du får teksten."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 18.7,
+     "til": 22.4,
+     "tekst": "Vil du ha nynorsk, skriv det i samtalen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 22.7,
+     "til": 26.4,
+     "tekst": "Leiv følger ferdigheten Nynorsk og vasker teksten igjen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 28.0,
+     "til": 32.0,
+     "tekst": "Teksten ser ferdig ut. Men er alle tallene med?"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 33.4,
+     "til": 36.8,
+     "tekst": "Be om en kontrolltabell for tallene."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 37.2,
+     "til": 40.4,
+     "tekst": "Den sammenligner hver versjon med sammendraget."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 43.0,
+     "til": 46.8,
+     "tekst": "Kontrolltabellen viser at et tall har falt bort."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 47.2,
+     "til": 51.6,
+     "tekst": "Et tall kan falle bort når Leiv skriver om."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 53.2,
+     "til": 56.6,
+     "tekst": "Be Leiv rette det som mangler."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 62.0,
+     "til": 65.4,
+     "tekst": "Sjekk selv at tallet står der nå."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 65.8,
+     "til": 69.8,
+     "tekst": "Kopier teksten, og send den selv til avisen."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Nye lesere, samme tall. Kontroller før du sender. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Nye lesere, samme tall. Kontroller før du sender."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-11-30",
+  "leiv": "9aa4ccc",
+  "av": "D4b, kontrollert av uavhengig kontrollør"
+ }
+}

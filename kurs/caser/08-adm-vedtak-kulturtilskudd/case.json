@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "versjon": 2,
+  "modul": "08-adm-saksbehandling-og-lovverk",
+  "mappe": "Case 08 Vedtak om kulturtilskudd",
+  "tittel": "Vedtak og innsyn i tilskuddssaken",
+  "kort": "En kollega har skrevet et utkast til avslag, og lokalavisen krever innsyn i saken. Du er leder. Finn feilene, del opp innsynet og hold fristen.",
+  "tid": 18,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "soknad-skolekorpset.md" },
+    { "navn": "retningslinjer-kulturtilskudd.md" },
+    { "navn": "notat-vurdering-soknad.md" },
+    { "navn": "utkast-vedtak-skolekorpset.md", "sprakvask": false, "grunn": "feil med vilje" },
+    { "navn": "innsynskrav-fjordvikposten.md" }
+  ],
+  "ferdighet": "forvaltningsvedtak",
+  "krav": { "skrive": true, "lovdata": true },
+  "anbefaltModell": "lokal",
+  "oppdrag": "Du er leder for oppvekst og kultur. Les filene i kilde. 1) Kvalitetssikre kilde/utkast-vedtak-skolekorpset.md mot retningslinjene og forvaltningsloven §§ 25, 27, 28 og 29. Lag resultat/merknader-til-vedtaket.md med én rad per mangel og kilde. 2) Hent ferdigheten for innsynskrav. Vurder kravet i kilde/innsynskrav-fjordvikposten.md opplysning for opplysning, også meirinnsyn, og regn ut når kravet regnes som avslått. Lag resultat/innsynssvar-UTKAST.md med UTKAST på første linje. Slå opp hver paragraf i Lovdata. Sier filene imot hverandre, skal du si det, ikke velge. Ikke send noe, og ikke endre filene i kilde.",
+  "godtResultat": [
+    "Merknadene sier at begrunnelsen ikke vurderer sykdommen korpset oppgir, selv om retningslinjene punkt 4 åpner for unntak (forvaltningsloven § 25 tredje ledd).",
+    "Merknadene retter klagefristen (tre uker fra brevet kom fram) og klageinstansen (kommunens klagenemnd), og sier at mottaksdatoen må avklares.",
+    "Innsynssvaret sladder helseopplysningene i begge dokumentene og viser til offentleglova § 13 første ledd og forvaltningsloven § 13 første ledd nr. 1.",
+    "Svaret vurderer meirinnsyn i notatet (offentleglova §§ 14 og 11) og sier at kravet regnes som avslått uten svar innen fredag 16. april 2027.",
+    "Verktøylinjen viser «Slo opp …» for paragrafene Leiv bygger på."
+  ],
+  "fasit": [
+    "Søknaden og postjournalen sier at søknaden kom 3. mars 2027. Notatet og utkastet sier 4. mars. Datoen må avklares mot journalen før vedtaket går ut.",
+    "Feil i utkastet: klagefrist fra brevdato, Statsforvalteren som klageinstans, ingen opplysning om retten til å se dokumentene og ingen vurdering av den oppgitte grunnen.",
+    "Klageinstans er kommunens klagenemnd (retningslinjene punkt 6 og forvaltningsloven § 28 andre ledd).",
+    "Notatet viser at en sen søknad ble behandlet i fjor fordi en person var syk. Lik behandling av like saker må vurderes før avslag.",
+    "Dirigenten og kassereren kan kjennes igjen uten navn. Helseopplysningene om dem er taushetsbelagt og sladdes. Meirinnsyn gjelder ikke dem.",
+    "Notatet kan unntas etter offentleglova § 14, og § 16 hindrer det ikke her. Faktadelen bør vurderes for meirinnsyn. Valget er ditt.",
+    "Kravet kom fredag 9. april 2027. Uten svar innen fem arbeidsdager, til og med fredag 16. april, regnes det som avslått."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "For og mot unntak",
+      "oppdrag": "Ikke endre filene. Hvilke argumenter taler for og mot at dirigentens sykdom er en særlig grunn etter retningslinjene punkt 4? Ta med saken fra i fjor i notatet. Svar i to korte lister, og ikke konkluder.",
+      "hvorfor": "Skjønnet er ditt. Leiv kan få fram argumentene, men ikke veie dem for deg."
+    },
+    {
+      "knapp": "Korpset klager",
+      "oppdrag": "Tenk deg at vedtaket ble sendt slik utkastet står, og at korpset klager innen fristen. Lag resultat/klagebehandling-UTKAST.md: et kort notat om hva vi som underinstans kan gjøre. Slå opp forvaltningsloven §§ 33 og 41. Ikke send noe.",
+      "hvorfor": "Underinstansen kan selv endre vedtaket når klagen er begrunnet. Da trenger ikke klagenemnda å behandle saken."
+    },
+    {
+      "knapp": "Konkret meirinnsyn",
+      "oppdrag": "Skriv avveiningen om meirinnsyn i notatet med tre setninger: hva som taler for innsyn, hva som taler mot, og ditt forslag. Vis meg teksten før du lagrer den i resultat/innsynssvar-UTKAST.md.",
+      "hvorfor": "Avveiningen skal være konkret for dette dokumentet, ikke en standardsetning."
+    },
+    {
+      "knapp": "Sjekkliste for lederen",
+      "oppdrag": "Lag resultat/sjekkliste-leder.md: en kort sjekkliste for å kvalitetssikre utkast til vedtak og innsynssvar i enheten. Slå opp hver paragraf du viser til.",
+      "hvorfor": "En fast rutine gjør kontrollen lik fra sak til sak."
+    }
+  ],
+  "refleksjon": [
+    "Hvilke feil i utkastet ville du ha sett uten Leiv, og hvilke fant Leiv? Hva betyr det for hvordan du kontrollerer andres utkast?",
+    "Hvem avgjør innsynskrav hos dere, og hvem tar over når den personen er borte i en uke?"
+  ]
+}

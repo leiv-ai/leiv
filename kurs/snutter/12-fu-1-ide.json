@@ -1,0 +1,474 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-fu-1-ide",
+  "tittel": "Fra idé til problemstilling",
+  "beskrivelse": "Sett opp prosjektet, finn kunnskapshull med kilde, formuler problemstillingen selv og lagre planen med git.",
+  "varighet": 110,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Ideen", "stillbilde": 11.2},
+    {"start": 16, "tittel": "Strukturen", "stillbilde": 31.6},
+    {"start": 34, "tittel": "Kunnskapshull", "stillbilde": 50.6},
+    {"start": 54, "tittel": "Plan og git", "stillbilde": 79.6}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen Fra idé til problemstilling.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fra idé til problemstilling",
+          "undertittel": "Fase 1 og 2 i forskningsløpet."
+        }
+      ]
+    },
+    {
+      "id": "ide",
+      "varighet": 10.4,
+      "alt": "En gul lapp: «Hvorfor sover ungdom dårligere i eksamenstida?» Ingrid Haugen, ph.d.-kandidat ved Nordlys universitet, har en idé.",
+      "kamera": [{"t": 0, "zoom": 1}, {"t": 10.4, "zoom": 1.03, "kurve": "sine"}],
+      "elementer": [
+        {
+          "type": "personkort",
+          "navn": "Ingrid Haugen",
+          "rolle": "Ph.d.-kandidat, Nordlys universitet",
+          "fra": 0.6,
+          "til": 4
+        },
+        {
+          "type": "kort",
+          "id": "lapp",
+          "stil": "lapp",
+          "plass": [660, 262, 600, 340],
+          "tittel": "Hvorfor sover ungdom dårligere i eksamenstida?"
+        },
+        {"type": "bildetekst", "fra": 1.0, "til": 4.8, "tekst": "Ingrid har en idé og et halvt år."},
+        {"type": "bildetekst", "fra": 5.2, "til": 9.6, "tekst": "Først trenger hun struktur, spørsmål og en plan."}
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 82,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv i prosjektet Skjermtid og søvn. Ingrid ber om mappene 01-litteratur til 05-undervisning og om å flytte artiklene og matrisen."
+        },
+        {
+          "t": 7.6,
+          "tekst": "Leiv ber om lov til å kjøre en kommando som lager mappene og flytter filene. Ingrid klikker Vis, leser kommandoen og klikker Tillat."
+        },
+        {
+          "t": 12,
+          "tekst": "Leiv-vinduet glir til venstre. Mappen Skjermtid til høyre: de løse filene forsvinner, og fem nummererte mapper dukker opp."
+        },
+        {
+          "t": 18.7,
+          "tekst": "Ingrid spør etter kunnskapshull i litteraturmatrisen. Leiv leser matrisen og tre artikler."
+        },
+        {
+          "t": 28.8,
+          "tekst": "Leiv foreslår tre forskningsspørsmål, hvert med fil og side som kilde, for eksempel lie-2023.pdf, side 6."
+        },
+        {
+          "t": 38.2,
+          "tekst": "Ingrid velger spørsmål 2 og skriver sin egen formulering. Leiv svarer med en plan: design, data, tid og risiko."
+        },
+        {
+          "t": 51.4,
+          "tekst": "Ingrid ber om LESMEG.md og git. Hun klikker Vis, leser innholdet og klikker Tillat. Så tillater hun kommandoen som lagrer første versjon."
+        },
+        {
+          "t": 67.4,
+          "tekst": "Leiv skriver et kort e-postutkast til veilederen Sigrid Nilsen. Ingrid klikker Kopier for å sende det selv."
+        }
+      ],
+      "kamera": [
+        {"t": 0.3, "zoom": 1},
+        {"t": 1.5, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 4.8, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 6.4, "zoom": 1},
+        {"t": 7.2, "zoom": 1},
+        {"t": 8.4, "mal": "app.godkjenning1", "zoom": 1.28},
+        {"t": 10.9, "mal": "app.godkjenning1", "zoom": 1.3, "kurve": "sine"},
+        {"t": 11.7, "zoom": 1},
+        {"t": 19.6, "zoom": 1},
+        {"t": 20.6, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 24.0, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 24.8, "zoom": 1},
+        {"t": 29.0, "zoom": 1},
+        {"t": 30.2, "mal": "app.svar4", "zoom": 1.2},
+        {"t": 37.6, "mal": "app.svar4", "zoom": 1.22, "kurve": "sine"},
+        {"t": 38.5, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 44.0, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 44.8, "zoom": 1},
+        {"t": 45.8, "zoom": 1},
+        {"t": 47.0, "mal": "app.svar5.tabell", "zoom": 1.22},
+        {"t": 50.6, "mal": "app.svar5.tabell", "zoom": 1.24, "kurve": "sine"},
+        {"t": 51.8, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 55.3, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 57.9, "mal": "app.godkjenning2", "zoom": 1.28},
+        {"t": 60.8, "mal": "app.godkjenning2", "zoom": 1.3, "kurve": "sine"},
+        {"t": 62.0, "mal": "app.godkjenning3", "zoom": 1.28},
+        {"t": 64.8, "mal": "app.godkjenning3", "zoom": 1.3, "kurve": "sine"},
+        {"t": 65.6, "zoom": 1},
+        {"t": 66.2, "zoom": 1},
+        {"t": 67.2, "mal": "app.skrivefelt", "zoom": 1.32},
+        {"t": 71.6, "mal": "app.skrivefelt", "zoom": 1.34, "kurve": "sine"},
+        {"t": 73.7, "mal": "app.svar8", "zoom": 1.22},
+        {"t": 80.6, "mal": "app.svar8", "zoom": 1.24, "kurve": "sine"},
+        {"t": 81.6, "zoom": 1}
+      ],
+      "peker": [
+        {"t": 0.8, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 5.0, "mal": "app.send", "handling": "klikk"},
+        {"t": 5.6, "handling": "skjul"},
+        {"t": 8.8, "mal": "app.godkjenning1.vis", "handling": "klikk"},
+        {"t": 11.0, "mal": "app.godkjenning1.tillat", "handling": "klikk"},
+        {"t": 11.6, "handling": "skjul"},
+        {"t": 20.1, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 24.2, "mal": "app.send", "handling": "klikk"},
+        {"t": 24.8, "handling": "skjul"},
+        {"t": 38.6, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 44.2, "mal": "app.send", "handling": "klikk"},
+        {"t": 44.8, "handling": "skjul"},
+        {"t": 52.0, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 55.5, "mal": "app.send", "handling": "klikk"},
+        {"t": 56.1, "handling": "skjul"},
+        {"t": 58.2, "mal": "app.godkjenning2.vis", "handling": "klikk"},
+        {"t": 60.8, "mal": "app.godkjenning2.tillat", "handling": "klikk"},
+        {"t": 62.6, "mal": "app.godkjenning3.vis", "handling": "klikk"},
+        {"t": 64.6, "mal": "app.godkjenning3.tillat", "handling": "klikk"},
+        {"t": 65.2, "handling": "skjul"},
+        {"t": 67.5, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 71.6, "mal": "app.send", "handling": "klikk"},
+        {"t": 72.2, "handling": "skjul"},
+        {"t": 77.0, "mal": "app.svar8.kopier", "handling": "klikk"},
+        {"t": 77.6, "handling": "skjul"}
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "inn": {"type": "loft", "varighet": 0.6},
+          "flytt": [
+            {"t": 12.0, "plass": [96, 176, 1120, 605], "varighet": 0.8},
+            {"t": 18.7, "plass": "vindu", "varighet": 0.8}
+          ],
+          "sidepanel": {
+            "prosjekter": ["Skjermtid og søvn"],
+            "samtaler": [
+              {
+                "tittel": "Lag mappene 01-litteratur til 05-undervisning, og flytt artiklene og matrisen til 01-litteratur.",
+                "t": 5.3
+              },
+              {"tittel": "Lag en litteraturmatrise over artiklene"},
+              {"tittel": "Finn nyere norske rapporter om skjermbruk og søvn"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Skjermtid og søvn",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Skjermtid og søvn",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.1,
+                      "tekst": "Lag mappene 01-litteratur til 05-undervisning, og flytt artiklene og matrisen til 01-litteratur.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 5.0}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 5.3,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag mappene 01-litteratur til 05-undervisning, og flytt artiklene og matrisen til 01-litteratur.",
+                "mappe": "Skjermtid",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 5.3,
+                    "tekst": "Lag mappene 01-litteratur til 05-undervisning, og flytt artiklene og matrisen til 01-litteratur."
+                  },
+                  {"type": "leiv", "id": "svar1", "t": 6.1, "tekst": "Jeg lager mappene og flytter filene."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 6.8,
+                    "ferdig": 11.4,
+                    "steg": [
+                      {"t": 6.8, "verktoy": "Glob"},
+                      {
+                        "t": 7.4,
+                        "verktoy": "Bash",
+                        "kommando": "mkdir 01-litteratur 02-data 03-analyse 04-tekst 05-undervisning && mv *.pdf litteraturmatrise.csv 01-litteratur/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning1",
+                    "t": 7.6,
+                    "verktoy": "Bash",
+                    "kommando": "mkdir 01-litteratur 02-data 03-analyse 04-tekst 05-undervisning && mv *.pdf litteraturmatrise.csv 01-litteratur/",
+                    "forhandsvisning": {
+                      "type": "kommando",
+                      "apen": 8.8,
+                      "innhold": "mkdir 01-litteratur 02-data 03-analyse 04-tekst 05-undervisning && mv *.pdf litteraturmatrise.csv 01-litteratur/"
+                    },
+                    "svar": {"t": 11.0, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 11.6,
+                    "tekst": "Ferdig. Mappene er laget, og artiklene og matrisen ligger i **01-litteratur**."
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 24.5,
+                    "tekst": "Hvilke kunnskapshull ser du i litteraturmatrisen? Foreslå tre forskningsspørsmål, med kilde for hvert."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 25.2,
+                    "tekst": "Jeg leser matrisen og sjekker sidene i artiklene."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy2",
+                    "t": 25.9,
+                    "ferdig": 28.6,
+                    "steg": [
+                      {"t": 25.9, "verktoy": "Read", "fil": "01-litteratur/litteraturmatrise.csv"},
+                      {"t": 26.6, "verktoy": "Read", "fil": "01-litteratur/berg-2023.pdf"},
+                      {"t": 27.2, "verktoy": "Read", "fil": "01-litteratur/lie-2023.pdf"},
+                      {"t": 27.8, "verktoy": "Read", "fil": "01-litteratur/moe-2021.pdf"}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 28.8,
+                    "tekst": "Matrisen peker på tre kunnskapshull:\n\n1. **Eksamensperioden er lite studert.** Sover elever kortere i eksamenstida enn ellers? (berg-2023.pdf, s. 11)\n2. **Skjermbruk rett før leggetid måles sjelden for seg.** Henger skjermbruk siste time før leggetid sammen med kortere søvn? (lie-2023.pdf, s. 6)\n3. **Få norske data fra videregående.** Hvordan sover norske elever i videregående? (moe-2021.pdf, s. 3)",
+                    "markeringer": [
+                      {"id": "kilde1", "t": 34.2, "tekst": "(berg-2023.pdf, s. 11)", "stil": "gul"},
+                      {"id": "kilde2", "t": 34.5, "tekst": "(lie-2023.pdf, s. 6)", "stil": "gul"},
+                      {"id": "kilde3", "t": 34.8, "tekst": "(moe-2021.pdf, s. 3)", "stil": "gul"}
+                    ]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 44.5,
+                    "tekst": "Jeg velger nr. 2, med min formulering: Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida? Lag en plan."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar5",
+                    "t": 45.1,
+                    "tekst": "Forslag til plan:\n\n| Del | Forslag |\n|---|---|\n| Design | Spørreskjema, tverrsnitt |\n| Data | Elever i videregående, 16–19 år, i og utenfor eksamenstida |\n| Tid | Seks måneder: personvern, innsamling og analyse |\n| Risiko | Helseopplysninger: avklar personvern og om REK må godkjenne |",
+                    "markeringer": [{"id": "risiko", "t": 48.4, "tekst": "avklar personvern og om REK må godkjenne", "stil": "gul"}]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 55.8,
+                    "tekst": "Skriv problemstillingen og planen inn i LESMEG.md, og lagre en første versjon med git."
+                  },
+                  {"type": "leiv", "id": "svar6", "t": 56.4, "tekst": "Jeg skriver LESMEG.md og setter opp git."},
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy3",
+                    "t": 57,
+                    "ferdig": 65.2,
+                    "utfoldet": 65.2,
+                    "steg": [
+                      {"t": 57.0, "verktoy": "Write", "fil": "LESMEG.md"},
+                      {
+                        "t": 61.2,
+                        "verktoy": "Bash",
+                        "kommando": "git init && git add . && git commit -m \"Prosjektstart\""
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning2",
+                    "t": 57.2,
+                    "verktoy": "Write",
+                    "fil": "LESMEG.md",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 58.2,
+                      "innhold": "# Skjermtid og søvn\n\n**Problemstilling:** Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida?\n\n**Plan:** personvern → data og analyse → skriving → undervisning\n\n**Mapper:** 01-litteratur · 02-data · 03-analyse · 04-tekst · 05-undervisning"
+                    },
+                    "svar": {"t": 60.8, "valg": "tillat"}
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning3",
+                    "t": 61.4,
+                    "verktoy": "Bash",
+                    "kommando": "git init && git add . && git commit -m \"Prosjektstart\"",
+                    "forhandsvisning": {
+                      "type": "kommando",
+                      "apen": 62.6,
+                      "innhold": "git init && git add . && git commit -m \"Prosjektstart\""
+                    },
+                    "svar": {"t": 64.6, "valg": "tillat"}
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar7",
+                    "t": 65.4,
+                    "tekst": "Ferdig. LESMEG.md er lagret, og første versjon heter «Prosjektstart»."
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 71.9,
+                    "tekst": "Skriv et kort utkast til e-post til veilederen min, Sigrid Nilsen, med problemstillingen."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar8",
+                    "t": 72.5,
+                    "tekst": "**Emne:** Problemstilling for skjermtidsprosjektet\n\nHei Sigrid,\n\nJeg har landet på denne problemstillingen: *Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida?* Planen står i LESMEG.md. Kan vi se på den i neste veiledning?\n\nHilsen Ingrid",
+                    "kopiert": 77
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky", "via": "api"},
+                  "mappe": "Skjermtid",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 20.3,
+                      "tekst": "Hvilke kunnskapshull ser du i litteraturmatrisen? Foreslå tre forskningsspørsmål, med kilde for hvert.",
+                      "fart": 38
+                    },
+                    {"type": "send", "t": 24.2},
+                    {
+                      "type": "skriv",
+                      "t": 38.7,
+                      "tekst": "Jeg velger nr. 2, med min formulering: Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida? Lag en plan.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 44.2},
+                    {
+                      "type": "skriv",
+                      "t": 52.2,
+                      "tekst": "Skriv problemstillingen og planen inn i LESMEG.md, og lagre en første versjon med git.",
+                      "fart": 38
+                    },
+                    {"type": "send", "t": 55.5},
+                    {
+                      "type": "skriv",
+                      "t": 67.7,
+                      "tekst": "Skriv et kort utkast til e-post til veilederen min, Sigrid Nilsen, med problemstillingen.",
+                      "fart": 32
+                    },
+                    {"type": "send", "t": 71.6}
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "mappe",
+          "fra": 12.6,
+          "til": 18.6,
+          "plass": [1264, 176, 560, 605],
+          "sti": "~/Forskning/Skjermtid",
+          "filer": [
+            {"navn": "01-litteratur/", "t": 14.3},
+            {"navn": "02-data/", "t": 14.45},
+            {"navn": "03-analyse/", "t": 14.6},
+            {"navn": "04-tekst/", "t": 14.75},
+            {"navn": "05-undervisning/", "t": 14.9},
+            {"navn": "andersen-2022.pdf", "borte": 13.9},
+            {"navn": "berg-2023.pdf", "borte": 13.95},
+            {"navn": "lie-2023.pdf", "borte": 14.0},
+            {"navn": "litteraturmatrise.csv", "borte": 14.05},
+            {"navn": "moe-2021.pdf", "borte": 14.1},
+            {"navn": "nygaard-2024.pdf", "borte": 14.15}
+          ]
+        },
+        {"type": "utheving", "mal": "app.godkjenning1", "fra": 8.4, "til": 10.6, "stil": "ring", "farge": "signal"},
+        {"type": "bildetekst", "fra": 1.2, "til": 5.1, "tekst": "Ingrid vil ha en fast mappestruktur fra start."},
+        {"type": "bildetekst", "fra": 8.1, "til": 11.2, "tekst": "Leiv spør før den kjører kommandoen."},
+        {"type": "bildetekst", "fra": 14.9, "til": 18.4, "tekst": "Nå har prosjektet en fast struktur."},
+        {"type": "bildetekst", "fra": 20.3, "til": 24.0, "tekst": "Ingrid spør etter kunnskapshull i litteraturen."},
+        {
+          "type": "bildetekst",
+          "fra": 29.9,
+          "til": 34.0,
+          "tekst": "Leiv foreslår tre spørsmål, hvert med kilde og sidetall."
+        },
+        {"type": "bildetekst", "fra": 34.2, "til": 37.9, "tekst": "Kildene kan Ingrid slå opp og sjekke selv."},
+        {"type": "bildetekst", "fra": 39.1, "til": 43.6, "tekst": "Leiv foreslår. Ingrid velger og formulerer selv."},
+        {"type": "bildetekst", "fra": 47.0, "til": 50.9, "tekst": "Risikoen står i planen fra første dag."},
+        {"type": "bildetekst", "fra": 58.0, "til": 60.9, "tekst": "LESMEG.md forklarer prosjektet og mappene."},
+        {"type": "bildetekst", "fra": 61.7, "til": 65.1, "tekst": "Med git kan hun alltid gå tilbake."},
+        {"type": "bildetekst", "fra": 73.6, "til": 76.8, "tekst": "Leiv skriver et utkast til veilederen."},
+        {"type": "bildetekst", "fra": 77.2, "til": 80.9, "tekst": "Ingrid kopierer teksten og sender selv."}
+      ]
+    },
+    {
+      "id": "problemstilling",
+      "varighet": 6,
+      "alt": "Den gule lappen med ideen, en pil, og et kort med Ingrids problemstilling: «Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida?»",
+      "elementer": [
+        {
+          "type": "kort",
+          "id": "ide",
+          "stil": "lapp",
+          "plass": [260, 340, 520, 300],
+          "tittel": "Hvorfor sover ungdom dårligere i eksamenstida?"
+        },
+        {
+          "type": "kort",
+          "id": "problem",
+          "fra": 0.9,
+          "plass": [1080, 318, 580, 324],
+          "etikett": "PROBLEMSTILLING",
+          "tittel": "Henger skjermbruk før leggetid sammen med kortere søvn i eksamenstida?"
+        },
+        {"type": "pil", "start": "ide.kort", "mal": "problem.kort", "fra": 1.5, "bue": 0.15},
+        {
+          "type": "bildetekst",
+          "fra": 2,
+          "til": 5.8,
+          "tekst": "Ideen er blitt en problemstilling, formulert av Ingrid."
+        }
+      ],
+      "kamera": [{"t": 0, "fokus": [960, 490], "zoom": 1.12}, {"t": 6, "fokus": [960, 490], "zoom": 1.15, "kurve": "sine"}]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Struktur, spørsmål og plan – før første datapunkt.",
+      "elementer": [{"type": "sluttkort", "tekst": "Struktur, spørsmål og plan – før første datapunkt.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-11-30", "leiv": "362a5cc", "av": "D6, kontrollert av uavhengig kontrollør"}
+}

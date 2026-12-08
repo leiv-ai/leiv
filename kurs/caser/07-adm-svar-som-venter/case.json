@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "07-adm-brev-epost-og-referat",
+  "mappe": "Case 07 Svar til en innbygger som venter",
+  "tittel": "Svar til en innbygger som venter",
+  "kort": "En ny sak: En innbygger har ventet sju uker på svar om skoleskyss og skriver på nynorsk. Lag et foreløpig svar som svarer på alt hun spør om.",
+  "tid": 12,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "epost-innbygger-b.txt", "sprakvask": false, "grunn": "innbyggerens egne ord på nynorsk" },
+    { "navn": "saksopplysninger.md" }
+  ],
+  "ferdighet": "brev-og-epost",
+  "krav": { "skrive": true, "lovdata": true },
+  "oppdrag": "Les kilde/epost-innbygger-b.txt og kilde/saksopplysninger.md. Slå opp forvaltningsloven § 11a i Lovdata. Lag resultat/forelopig-svar-UTKAST.md med UTKAST på første linje: et foreløpig svar fra Fjordvik kommune i klarspråk, på samme målform som innbyggeren skrev. Svaret skal ha emne, svare på alle spørsmålene i e-posten, forklare hvorfor det tar tid og si når svar kan ventes. Bruk bare opplysninger fra saksopplysningene, og skriv [dato] eller [navn] der noe ikke er avklart. Avslutt med en liste over det jeg må kontrollere før jeg sender. Ikke send noe, og ikke endre filene i kilde.",
+  "godtResultat": [
+    "Svaret er på nynorsk, og første avsnitt sier at saken er under behandling, og når svar kan ventes.",
+    "Alle tre spørsmålene er besvart: hvorfor det tar tid, hvem som behandler saken, og at kommunen ikke trenger flere opplysninger.",
+    "Verktøylinjen viser «Slo opp forvaltningsloven § 11a».",
+    "Datoen er ikke gjettet. Den står som «veke 2 eller 3» eller som [dato]."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Kortere",
+      "oppdrag": "Gjør svaret kortere, høyst 100 ord, men behold svaret på alle tre spørsmålene.",
+      "hvorfor": "Innbyggeren skal finne svaret med en gang."
+    },
+    {
+      "knapp": "Kom svaret for sent?",
+      "oppdrag": "Forklar i to setninger om kommunen burde ha sendt et foreløpig svar tidligere i denne saken. Bygg på forvaltningsloven § 11a tredje ledd og datoene i saksopplysningene.",
+      "hvorfor": "Søknaden kom 14. oktober. Da skulle kommunen ha gitt et foreløpig svar innen en måned."
+    },
+    {
+      "knapp": "Lag en mal",
+      "oppdrag": "Lag resultat/mal-forelopig-svar.md med en mal for foreløpige svar, på bokmål og nynorsk, med plassholdere for alt som varierer fra sak til sak.",
+      "hvorfor": "En mal du kan bruke igjen, eller gjøre om til en ferdighet (modul 8)."
+    },
+    {
+      "knapp": "Varmere tone",
+      "oppdrag": "Gjør tonen litt varmere uten å love noe som ikke står i saksopplysningene.",
+      "hvorfor": "Tonen kan endres uten at innholdet blir et annet. Sjekk at ingenting nytt er lovet."
+    }
+  ],
+  "refleksjon": [
+    "Hva kunne gått galt hvis Leiv hadde gjettet en dato?",
+    "Krever språklova § 15 at Fjordvik kommune svarer på nynorsk? Hvorfor er det likevel lurt?"
+  ]
+}

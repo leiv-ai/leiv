@@ -1,0 +1,791 @@
+{
+ "$schema": "../snutt.schema.json",
+ "format": 1,
+ "id": "06-ferdigheter",
+ "tittel": "Ferdigheter – Leivs oppskrifter",
+ "beskrivelse": "Velg en ferdighet med /, se at Leiv følger oppskriften, les den på siden Ferdigheter og finn din egen.",
+ "varighet": 100,
+ "fiktiv": true,
+ "kapitler": [
+  {
+   "start": 0,
+   "tittel": "Velg med /",
+   "stillbilde": 14.3
+  },
+  {
+   "start": 30,
+   "tittel": "Referatet",
+   "stillbilde": 36.0
+  },
+  {
+   "start": 58,
+   "tittel": "Siden Ferdigheter",
+   "stillbilde": 70.3
+  },
+  {
+   "start": 76,
+   "tittel": "Din egen",
+   "stillbilde": 91.0
+  }
+ ],
+ "scener": [
+  {
+   "id": "tittel",
+   "varighet": 5.5,
+   "bakgrunn": "natt",
+   "overgang": {
+    "type": "kutt"
+   },
+   "alt": "Natthimmel med nordlys og tittelen: Ferdigheter – Leivs oppskrifter.",
+   "elementer": [
+    {
+     "type": "tittelkort",
+     "tittel": "Ferdigheter – Leivs oppskrifter",
+     "undertittel": "Faste oppskrifter for vanlige oppgaver."
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "varighet": 88.5,
+   "overgang": {
+    "type": "gardin",
+    "varighet": 0.8
+   },
+   "alt": [
+    {
+     "t": 0,
+     "tekst": "Tor Eide, utvalgssekretær, skriver / og velger ferdigheten Møtereferat og protokoll. Den blir en brikke over feltet."
+    },
+    {
+     "t": 13.9,
+     "tekst": "Han legger ved stikkord-oppvekstutvalget.docx med @, skriver «Lag referat fra» og sender."
+    },
+    {
+     "t": 17.8,
+     "tekst": "Leiv språkvasker referatet og spør: «Opprette referat-oppvekstutvalget.md?» Forhåndsvisningen viser møte, sak, vedtak og oppfølgingspunkter."
+    },
+    {
+     "t": 36.9,
+     "tekst": "Tor trykker Tillat. Stegene viser at Leiv fulgte oppskriften: Språkvasket med NB Borealis og Opprettet referat-oppvekstutvalget.md."
+    },
+    {
+     "t": 54.3,
+     "tekst": "Tor åpner siden Ferdigheter og klikker på Saksframlegg og notat. Oppskriften vises med knappen Bruk. Han lukker den med X."
+    },
+    {
+     "t": 71.9,
+     "tekst": "Under Arbeid står Møteinnkalling med merket Egen. Ved siden av: mappen ~/.leiv/ferdigheter/moteinnkalling med filen SKILL.md."
+    }
+   ],
+   "kamera": [
+    {
+     "t": 5.1,
+     "zoom": 1
+    },
+    {
+     "t": 6.3,
+     "fokus": [
+      1142,
+      425
+     ],
+     "zoom": 1.35
+    },
+    {
+     "t": 17.9,
+     "fokus": [
+      1142,
+      425
+     ],
+     "zoom": 1.36,
+     "kurve": "sine"
+    },
+    {
+     "t": 19.1,
+     "fokus": [
+      960,
+      548
+     ],
+     "zoom": 1.21
+    },
+    {
+     "t": 52.5,
+     "fokus": [
+      960,
+      548
+     ],
+     "zoom": 1.22,
+     "kurve": "sine"
+    },
+    {
+     "t": 53.7,
+     "zoom": 1
+    },
+    {
+     "t": 61.8,
+     "zoom": 1
+    },
+    {
+     "t": 63.0,
+     "fokus": [
+      960,
+      505
+     ],
+     "zoom": 1.21
+    },
+    {
+     "t": 71.0,
+     "fokus": [
+      960,
+      505
+     ],
+     "zoom": 1.22,
+     "kurve": "sine"
+    },
+    {
+     "t": 72.2,
+     "zoom": 1
+    },
+    {
+     "t": 79.3,
+     "zoom": 1
+    },
+    {
+     "t": 80.5,
+     "fokus": [
+      1110,
+      450
+     ],
+     "zoom": 1.2
+    },
+    {
+     "t": 88.5,
+     "fokus": [
+      1110,
+      450
+     ],
+     "zoom": 1.21,
+     "kurve": "sine"
+    }
+   ],
+   "peker": [
+    {
+     "t": 24.9,
+     "mal": "app.g1.vis",
+     "forskyvning": [
+      -110,
+      60
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 25.7,
+     "mal": "app.g1.vis",
+     "handling": "klikk"
+    },
+    {
+     "t": 26.3,
+     "handling": "skjul"
+    },
+    {
+     "t": 35.9,
+     "mal": "app.g1.tillat",
+     "forskyvning": [
+      -120,
+      60
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 36.9,
+     "mal": "app.g1.tillat",
+     "handling": "klikk"
+    },
+    {
+     "t": 37.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 43.3,
+     "mal": "app.v1.linje",
+     "forskyvning": [
+      120,
+      50
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 44.1,
+     "mal": "app.v1.linje",
+     "handling": "klikk"
+    },
+    {
+     "t": 44.7,
+     "handling": "skjul"
+    },
+    {
+     "t": 53.5,
+     "mal": "app.sidepanel.ferdigheter",
+     "forskyvning": [
+      150,
+      40
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 54.3,
+     "mal": "app.sidepanel.ferdigheter",
+     "handling": "klikk"
+    },
+    {
+     "t": 54.9,
+     "handling": "skjul"
+    },
+    {
+     "t": 58.1,
+     "mal": "app.ferdighet:Saksframlegg og notat",
+     "forskyvning": [
+      160,
+      50
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 58.9,
+     "mal": "app.ferdighet:Saksframlegg og notat",
+     "handling": "klikk"
+    },
+    {
+     "t": 59.5,
+     "handling": "skjul"
+    },
+    {
+     "t": 66.3,
+     "mal": "app.oppskrift.knapp:Bruk",
+     "forskyvning": [
+      -130,
+      50
+     ],
+     "handling": "vis"
+    },
+    {
+     "t": 67.1,
+     "mal": "app.oppskrift.knapp:Bruk",
+     "tips": "Start en ny samtale med denne ferdigheten"
+    },
+    {
+     "t": 70.7,
+     "mal": "app.oppskrift.lukk",
+     "handling": "klikk"
+    },
+    {
+     "t": 71.2,
+     "handling": "skjul"
+    }
+   ],
+   "elementer": [
+    {
+     "type": "leivVindu",
+     "id": "app",
+     "plass": [
+      304,
+      192,
+      1312,
+      708.48
+     ],
+     "skala": 1.148,
+     "flytt": [
+      {
+       "t": 4.2,
+       "plass": "vindu",
+       "varighet": 0.8
+      },
+      {
+       "t": 77.5,
+       "plass": [
+        72,
+        140,
+        1100,
+        594
+       ],
+       "varighet": 0.8
+      }
+     ],
+     "sidepanel": {
+      "prosjekter": [
+       "Oppvekstutvalget",
+       "Kulturutvalget"
+      ],
+      "samtaler": [
+       {
+        "tittel": "Lag referat fra stikkord-oppvekstutvalget.docx",
+        "t": 17.8
+       },
+       {
+        "tittel": "Saksliste til oppvekstutvalget"
+       },
+       {
+        "tittel": "Innkalling til kulturutvalget"
+       }
+      ]
+     },
+     "visninger": [
+      {
+       "fra": 0,
+       "aktiv": "ny",
+       "visning": {
+        "type": "forside",
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Leiv",
+         "hendelser": [
+          {
+           "type": "skriv",
+           "t": 6.9,
+           "tekst": "/ref",
+           "fart": 6
+          },
+          {
+           "type": "ferdighetsvelger",
+           "t": 7.6,
+           "til": 9.6,
+           "ferdigheter": [
+            "Møtereferat og protokoll"
+           ],
+           "valgt": 0
+          },
+          {
+           "type": "ferdighet",
+           "t": 9.6,
+           "navn": "Møtereferat og protokoll"
+          },
+          {
+           "type": "skriv",
+           "t": 13.9,
+           "tekst": "Lag referat fra @stikk",
+           "fart": 20
+          },
+          {
+           "type": "filvelger",
+           "t": 15.2,
+           "til": 16.6,
+           "filer": [
+            "stikkord-oppvekstutvalget.docx",
+            "stikkord-kulturutvalget.docx"
+           ],
+           "valgt": 0
+          },
+          {
+           "type": "vedlegg",
+           "t": 16.6,
+           "fil": "stikkord-oppvekstutvalget.docx",
+           "storrelse": "18 kB"
+          },
+          {
+           "type": "send",
+           "t": 17.5
+          }
+         ]
+        }
+       }
+      },
+      {
+       "fra": 17.8,
+       "overgang": "via",
+       "aktiv": "samtale:0",
+       "visning": {
+        "type": "samtale",
+        "tittel": "Lag referat fra stikkord-oppvekstutvalget.docx",
+        "mappe": "Leiv",
+        "meldinger": [
+         {
+          "type": "bruker",
+          "t": 17.8,
+          "tekst": "Lag referat fra",
+          "vedlegg": [
+           "stikkord-oppvekstutvalget.docx"
+          ],
+          "ferdighet": "Møtereferat og protokoll"
+         },
+         {
+          "type": "leiv",
+          "id": "svar1",
+          "t": 19.3,
+          "tekst": "Jeg lager referatet etter oppskriften."
+         },
+         {
+          "type": "verktoy",
+          "id": "v1",
+          "t": 19.9,
+          "ferdig": 37.5,
+          "utfoldet": 44.3,
+          "steg": [
+           {
+            "t": 19.9,
+            "verktoy": "sprakvask",
+            "ferdig": 22.5
+           },
+           {
+            "t": 22.7,
+            "verktoy": "Write",
+            "fil": "referat-oppvekstutvalget.md"
+           }
+          ]
+         },
+         {
+          "type": "godkjenning",
+          "id": "g1",
+          "t": 23.1,
+          "verktoy": "Write",
+          "fil": "referat-oppvekstutvalget.md",
+          "beskrivelse": "Opprett",
+          "forhandsvisning": {
+           "type": "dokument",
+           "innhold": "**Møte:** Oppvekstutvalget  \n**Dato og tid:** 26. november 2026, kl. 18.00–20.00\n\n**Sak 14/26 Skolebruksplan 2027–2030**  \nVedtak: Planen sendes på høring.\n\n**Oppfølgingspunkter**\n\n| Hva | Ansvarlig | Frist |\n|---|---|---|\n| Sende planen på høring | Tor E. | 4. des. 2026 |\n| Invitere elevrådene | Utvalgsleder | 11. des. 2026 |",
+           "apen": 25.9
+          },
+          "svar": {
+           "t": 36.9,
+           "valg": "tillat"
+          }
+         },
+         {
+          "type": "leiv",
+          "id": "svar2",
+          "t": 37.9,
+          "tekst": "Ferdig. Referatet ligger i **referat-oppvekstutvalget.md**. Det har ett vedtak og to oppfølgingspunkter."
+         }
+        ],
+        "skrivefelt": {
+         "modell": {
+          "navn": "Claude Sonnet 5.5",
+          "sted": "sky",
+          "via": "api"
+         },
+         "mappe": "Leiv"
+        }
+       }
+      },
+      {
+       "fra": 54.5,
+       "overgang": "skyv",
+       "aktiv": "ferdigheter",
+       "visning": {
+        "type": "ferdigheter",
+        "ferdigheter": [
+         {
+          "tittel": "Arbeidsrett etter arbeidsmiljøloven",
+          "kategori": "jus"
+         },
+         {
+          "tittel": "Enkeltvedtak etter forvaltningsloven",
+          "kategori": "jus"
+         },
+         {
+          "tittel": "Offentlige anskaffelser etter anskaffelsesloven og anskaffelsesforskriften",
+          "kategori": "jus"
+         },
+         {
+          "tittel": "Oppslag og sitering av norsk lov",
+          "kategori": "jus"
+         },
+         {
+          "tittel": "Personvernvurderinger etter personvernforordningen og personopplysningsloven",
+          "kategori": "jus"
+         },
+         {
+          "tittel": "Behandling av innsynskrav etter offentleglova",
+          "kategori": "forvaltning"
+         },
+         {
+          "tittel": "Budsjett, regnskap og prognose",
+          "kategori": "forvaltning"
+         },
+         {
+          "tittel": "Høringssvar og høringsnotat",
+          "kategori": "forvaltning"
+         },
+         {
+          "tittel": "Saksframlegg og notat",
+          "kategori": "forvaltning"
+         },
+         {
+          "tittel": "Utredning av statlige tiltak og kommunal saksutredning",
+          "kategori": "forvaltning"
+         },
+         {
+          "tittel": "Brev og e-post",
+          "kategori": "skriving"
+         },
+         {
+          "tittel": "Klarspråk",
+          "kategori": "skriving"
+         },
+         {
+          "tittel": "Nynorsk",
+          "kategori": "skriving"
+         },
+         {
+          "tittel": "Språkvask med NB Borealis",
+          "kategori": "skriving"
+         },
+         {
+          "tittel": "Dokumentgjennomgang",
+          "kategori": "arbeid"
+         },
+         {
+          "tittel": "Excel: formler, rydding og analyse",
+          "kategori": "arbeid"
+         },
+         {
+          "tittel": "Figurer og tabeller",
+          "kategori": "arbeid"
+         },
+         {
+          "tittel": "Fyll ut mal fra kildene",
+          "kategori": "arbeid"
+         },
+         {
+          "tittel": "Møteinnkalling",
+          "kategori": "arbeid",
+          "egen": true
+         },
+         {
+          "tittel": "Møtereferat og protokoll",
+          "kategori": "arbeid"
+         },
+         {
+          "tittel": "Programmering og automatisering",
+          "kategori": "arbeid"
+         }
+        ],
+        "rull": [
+         {
+          "t": 55.3,
+          "til": 56.7,
+          "kategori": "forvaltning"
+         },
+         {
+          "t": 72.4,
+          "til": 73.6,
+          "kategori": "arbeid"
+         }
+        ]
+       }
+      }
+     ],
+     "popovere": [
+      {
+       "type": "dialog",
+       "id": "oppskrift",
+       "t": 59.1,
+       "til": 71.2,
+       "tittel": "Saksframlegg og notat",
+       "innhold": "Et saksframlegg skal gi beslutningstakerne det de trenger for å fatte et godt og lovlig vedtak.\n\n## Fremgangsmåte\n\n1. **Avklar oppdraget.** Hvem skal beslutte, og hva skal avgjøres?\n2. **Finn malen.** Bruk organisasjonens mal hvis den finnes.\n3. **Samle grunnlaget.** Noter kilde for alle faktaopplysninger.\n4. **Skriv forslag til vedtak først.**",
+       "knapper": [
+        "Bruk"
+       ],
+       "fot": "Kilder: Kommuneloven, offentleglova, utredningsinstruksen, DFØ (utredning og klarspråk)"
+      }
+     ]
+    },
+    {
+     "type": "mappe",
+     "id": "innfelt",
+     "fra": 78.6,
+     "plass": [
+      1220,
+      300,
+      560,
+      300
+     ],
+     "sti": "~/.leiv/ferdigheter/moteinnkalling",
+     "filer": [
+      {
+       "navn": "SKILL.md",
+       "storrelse": "2 kB",
+       "endret": "i går"
+      }
+     ],
+     "uthev": [
+      {
+       "t": 80.7,
+       "fil": "SKILL.md"
+      }
+     ]
+    },
+    {
+     "type": "pil",
+     "fra": 84.6,
+     "start": "innfelt.fil:SKILL.md",
+     "mal": "app.ferdighet:Møteinnkalling.egen",
+     "bue": 0.2
+    },
+    {
+     "type": "personkort",
+     "navn": "Tor Eide",
+     "rolle": "Utvalgssekretær, Fjordvik kommune",
+     "fra": 0.4,
+     "til": 3.8
+    },
+    {
+     "type": "utheving",
+     "mal": "app.brikke:0",
+     "fra": 10.3,
+     "til": 13.5,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.g1.forhandsvisning",
+     "fra": 28.5,
+     "til": 32.1,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.v1.steg:0",
+     "fra": 44.9,
+     "til": 48.7,
+     "stil": "ring"
+    },
+    {
+     "type": "utheving",
+     "mal": "app.ferdighet:Møteinnkalling",
+     "fra": 73.9,
+     "til": 77.3,
+     "stil": "ring"
+    },
+    {
+     "type": "bildetekst",
+     "fra": 0.9,
+     "til": 4.1,
+     "tekst": "Tor skriver referat etter hvert utvalgsmøte."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 6.5,
+     "til": 9.9,
+     "tekst": "Skriv / for å velge en ferdighet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 10.3,
+     "til": 13.5,
+     "tekst": "Ferdigheten følger neste melding."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 13.9,
+     "til": 17.1,
+     "tekst": "Legg ved stikkordene med @."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 19.4,
+     "til": 22.6,
+     "tekst": "Ferdigheten gir Leiv en fast oppskrift."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 24.7,
+     "til": 27.9,
+     "tekst": "Leiv spør før referatet lagres."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 28.3,
+     "til": 32.4,
+     "tekst": "Referatet får samme oppsett hver gang, også hos kollegene."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 32.8,
+     "til": 36.1,
+     "tekst": "Les referatet før du trykker Tillat."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 38.9,
+     "til": 42.1,
+     "tekst": "Referatet er lagret i arbeidsmappen."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 44.7,
+     "til": 48.5,
+     "tekst": "Oppskriften sier at referatet skal språkvaskes."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 48.9,
+     "til": 52.1,
+     "tekst": "Hele oppskriften kan du lese selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 54.8,
+     "til": 57.8,
+     "tekst": "Det følger 20 ferdigheter med Leiv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 58.1,
+     "til": 61.8,
+     "tekst": "Klikk på en ferdighet for å lese oppskriften."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 63.2,
+     "til": 66.9,
+     "tekst": "Les den før du bruker ferdigheten første gang."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 67.2,
+     "til": 70.6,
+     "tekst": "«Bruk» starter en ny samtale med ferdigheten."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 73.8,
+     "til": 77.3,
+     "tekst": "Møteinnkalling er Tors egen ferdighet."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 80.7,
+     "til": 84.4,
+     "tekst": "Leiv skrev utkastet. Tor flyttet filen hit selv."
+    },
+    {
+     "type": "bildetekst",
+     "fra": 84.9,
+     "til": 88.3,
+     "tekst": "Lag dine egne. Leiv finner dem."
+    }
+   ]
+  },
+  {
+   "id": "slutt",
+   "varighet": 6,
+   "bakgrunn": "natt",
+   "alt": "Natthimmel med nordlys. Gjør gode oppdrag om til oppskrifter. Prøv selv i øvelsen.",
+   "elementer": [
+    {
+     "type": "sluttkort",
+     "tekst": "Gjør gode oppdrag om til oppskrifter."
+    }
+   ]
+  }
+ ],
+ "kontrollert": {
+  "dato": "2026-12-04",
+  "leiv": "c881f57",
+  "av": "F4, listen kontrollert mot ferdigheter/ og sorteringen i src/innhold.ts (20 ferdigheter etter flettingen)"
+ }
+}

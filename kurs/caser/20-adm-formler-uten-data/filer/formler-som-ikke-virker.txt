@@ -1,0 +1,17 @@
+OPPDIKTET – øvingsmateriale i kurset Lær i Leiv.
+
+Formler fra arket «Utbetalinger» (norsk Excel). En kollega har skrevet dem, og vi er usikre på om de er riktige.
+
+Formel 1, i J2 og kopiert ned til J41. Skal hente stønadstypen fra kodetabellen:
+=FINN.RAD(D2;$H$2:$I$6;2)
+Ser ut til å virke. Alle radene får en stønadstype.
+
+Formel 2. Skal gi summen av husleie (kode 320) i sone Nord:
+=SUMMER.HVIS.SETT(F2:F41;C2:C40;"Nord";D2:D41;320)
+Gir #VERDI!
+
+Formel 3. Skal gi alt som er utbetalt i sone Sør:
+=SUMMER.HVIS.SETT($F$2:$F$41;$C$2:$C$41;"Sør")
+Gir 56 800. Rapporten fra fagsystemet sier 72 900 for samme periode.
+
+Ønske: Vi vil også telle hvor mange utbetalinger det er i hver sone.

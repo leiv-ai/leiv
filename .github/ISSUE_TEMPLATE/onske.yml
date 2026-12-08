@@ -1,0 +1,46 @@
+name: Ønske
+description: Foreslå noe nytt i Leiv, eller en forbedring av noe som finnes.
+labels: ["ønske"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for forslaget! Saken blir offentlig, så **ikke lim inn personopplysninger, API-nøkler eller dokumenter fra arbeidsmappen.** Bruk oppdiktede eksempler.
+  - type: textarea
+    id: behov
+    attributes:
+      label: Hva trenger du?
+      description: Beskriv oppgaven du vil løse, og hvem du er (for eksempel saksbehandler, forsker eller lærer). Det hjelper oss mer enn en ferdig løsning.
+    validations:
+      required: true
+  - type: textarea
+    id: forslag
+    attributes:
+      label: Hvordan kan Leiv hjelpe?
+      description: Hvordan ser du for deg at det virker?
+  - type: textarea
+    id: i-dag
+    attributes:
+      label: Hvordan gjør du det i dag?
+      description: Andre måter du har prøvd, i Leiv eller andre steder.
+  - type: dropdown
+    id: del
+    attributes:
+      label: Hvilken del av Leiv gjelder det?
+      options:
+        - Samtalen og agentene
+        - Modeller og kontoer
+        - Filer og arbeidsmappen
+        - Lovsøk og språkvask
+        - Koblinger og planlagte oppgaver
+        - Lær (kurs og caser)
+        - Ferdigheter
+        - Installasjon og appen
+        - Annet
+  - type: checkboxes
+    id: personvern
+    attributes:
+      label: Før du sender
+      options:
+        - label: Saken inneholder ingen personopplysninger, nøkler eller dokumenter fra arbeidsmappen.
+          required: true

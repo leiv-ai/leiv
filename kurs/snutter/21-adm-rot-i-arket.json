@@ -1,0 +1,698 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "21-adm-rot-i-arket",
+  "tittel": "Rot i arket",
+  "beskrivelse": "Pivottabellen stemmer ikke med regnskapet. Leiv leser en kopi av arket og finner dubletter, tre stavemåter og beløp lagret som tekst.",
+  "varighet": 84,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Pivottabellen",
+      "stillbilde": 14
+    },
+    {
+      "start": 19.5,
+      "tittel": "Spør Leiv",
+      "stillbilde": 44
+    },
+    {
+      "start": 52.5,
+      "tittel": "I arket",
+      "stillbilde": 66
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Rot i arket.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Rot i arket",
+          "undertittel": "Summen stemmer ikke med regnskapet."
+        }
+      ]
+    },
+    {
+      "id": "pivot",
+      "varighet": 14,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatima Ali, økonomirådgiver i Fjordvik kommune, har laget en pivottabell av innkjøpene: sju avdelinger og 3 505 450 kr til sammen."
+        },
+        {
+          "t": 5,
+          "tekst": "Regnskapet viser 3 539 500 kr. Tre rader i pivottabellen er samme avdeling: Helse og omsorg, Helse- og omsorg og Helse/omsorg."
+        }
+      ],
+      "elementer": [
+        {
+          "type": "tabell",
+          "id": "pivot",
+          "plass": [
+            460,
+            150,
+            1000,
+            640
+          ],
+          "fra": 0.3,
+          "kolonner": [
+            "Radetiketter",
+            "Summer av Beløp"
+          ],
+          "rader": [
+            [
+              "Administrasjon",
+              "526 900"
+            ],
+            [
+              "Helse og omsorg",
+              "943 100"
+            ],
+            [
+              "Helse- og omsorg",
+              "135 950"
+            ],
+            [
+              "Helse/omsorg",
+              "86 150"
+            ],
+            [
+              "Kultur",
+              "292 100"
+            ],
+            [
+              "Oppvekst",
+              "631 800"
+            ],
+            [
+              "Teknisk drift",
+              "889 450"
+            ],
+            [
+              "Totalsum",
+              "3 505 450"
+            ]
+          ],
+          "radvis": {
+            "t": 0.6,
+            "mellom": 0.12
+          },
+          "uthev": [
+            {
+              "t": 4.4,
+              "til": 9,
+              "rad": 7
+            },
+            {
+              "t": 9.2,
+              "til": 14,
+              "rad": 1
+            },
+            {
+              "t": 9.2,
+              "til": 14,
+              "rad": 2
+            },
+            {
+              "t": 9.2,
+              "til": 14,
+              "rad": 3
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "bildetekst",
+          "fra": 4.4,
+          "til": 9,
+          "tekst": "Pivottabellen: 3 505 450 kr. Regnskapet: 3 539 500 kr."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.2,
+          "til": 13.6,
+          "tekst": "Tre rader for samme avdeling."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 33,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "I Leiv skriver Fatima: Se på innkjop-2026.xlsx. Finn dubletter, ulike stavemåter, tomme celler og beløp lagret som tekst. Oppgi bilag og rad. Ikke endre filen."
+        },
+        {
+          "t": 6.8,
+          "tekst": "Verktøylinjen viser at Leiv leste tabellen og filen. Leiv svarer med fire funn: fem dubletter, tre stavemåter for Helse og omsorg, sju beløp med kr foran og fire tomme kategorier."
+        },
+        {
+          "t": 22,
+          "tekst": "Leiv forklarer forskjellen: 3 505 450 pluss 77 750 minus 43 700 er 3 539 500, det samme som regnskapet."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.6,
+          "zoom": 1
+        },
+        {
+          "t": 1.6,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 5.8,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 6.6,
+          "zoom": 1
+        },
+        {
+          "t": 9.5,
+          "zoom": 1
+        },
+        {
+          "t": 10.6,
+          "mal": "app.s1",
+          "zoom": 1.22
+        },
+        {
+          "t": 21.4,
+          "mal": "app.s1",
+          "zoom": 1.23,
+          "kurve": "sine"
+        },
+        {
+          "t": 22.4,
+          "mal": "app.s1.avsnitt:2",
+          "zoom": 1.3
+        },
+        {
+          "t": 32,
+          "mal": "app.s1.avsnitt:2",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 33,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 0.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 1,
+          "handling": "skjul"
+        },
+        {
+          "t": 5.8,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 6.4,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Se på innkjop-2026.xlsx. Finn dubletter …",
+                "t": 6.1
+              },
+              {
+                "tittel": "Gi meg en formel som summerer Beløp når …"
+              },
+              {
+                "tittel": "Månedsrapport november"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Innkjøp",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 0.8,
+                      "tekst": "Se på innkjop-2026.xlsx. Finn dubletter, ulike stavemåter, tomme celler og beløp lagret som tekst. Oppgi bilag og rad. Ikke endre filen.",
+                      "fart": 46
+                    },
+                    {
+                      "type": "send",
+                      "t": 5.8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 6.1,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Se på innkjop-2026.xlsx. Finn dubletter …",
+                "mappe": "Innkjøp",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 6.1,
+                    "tekst": "Se på innkjop-2026.xlsx. Finn dubletter, ulike stavemåter, tomme celler og beløp lagret som tekst. Oppgi bilag og rad. Ikke endre filen."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 6.5,
+                    "ferdig": 8.4,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 6.5,
+                        "verktoy": "les_tabell",
+                        "fil": "innkjop-2026.xlsx"
+                      },
+                      {
+                        "t": 7.4,
+                        "verktoy": "les_fil",
+                        "fil": "innkjop-2026.xlsx"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s1",
+                    "t": 8.8,
+                    "tekst": "Jeg fant fire typer rot i **innkjop-2026.xlsx**:\n\n- **Dubletter:** 300 rader, men 295 ulike bilag. Fem bilag står to ganger, for eksempel B-26139 i rad 140 og 144.\n- **Stavemåter:** Helse og omsorg står også som «Helse- og omsorg» (9 rader) og «Helse/omsorg» (6 rader).\n- **Tekst i stedet for tall:** Sju beløp har «kr» foran, for eksempel «kr 2750» i rad 146. Excel hopper over dem.\n- **Tomme celler:** Fire kjøp mangler kategori.\n\nDet forklarer forskjellen: 3 505 450 + 77 750 (tekst) − 43 700 (dubletter) = 3 539 500, som i regnskapet.",
+                    "markeringer": [
+                      {
+                        "id": "forklaring",
+                        "t": 23,
+                        "tekst": "3 505 450 + 77 750 (tekst) − 43 700 (dubletter) = 3 539 500",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Innkjøp"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.6,
+          "til": 5.6,
+          "tekst": "Kopien er oppdiktet, så alle modeller kan brukes."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6.7,
+          "til": 9.4,
+          "tekst": "Leiv leser tabellen og radene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.8,
+          "til": 15.4,
+          "tekst": "300 rader, men bare 295 ulike bilag."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 15.8,
+          "til": 21.2,
+          "tekst": "Med «kr» foran er beløpet tekst."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 23.2,
+          "til": 28,
+          "tekst": "Tekstbeløpene manglet, og dublettene telte to ganger."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 28.4,
+          "til": 31.8,
+          "tekst": "Nå stemmer forskjellen med regnskapet."
+        }
+      ]
+    },
+    {
+      "id": "ark",
+      "varighet": 25,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Kopien innkjop-2026.xlsx i Excel, rad 139 til 150. Rad 140 og 144 er samme bilag, B-26139, med samme dato og beløp."
+        },
+        {
+          "t": 8.6,
+          "tekst": "I rad 146 står beløpet som kr 2750. Det er tekst, og Excel tar det ikke med i summen."
+        },
+        {
+          "t": 16,
+          "tekst": "I rad 150 står avdelingen som Helse- og omsorg. For Excel er det en egen avdeling."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1.2,
+          "zoom": 1
+        },
+        {
+          "t": 2.2,
+          "mal": "ark.celle:C142",
+          "zoom": 1.55
+        },
+        {
+          "t": 8.4,
+          "mal": "ark.celle:C142",
+          "zoom": 1.56,
+          "kurve": "sine"
+        },
+        {
+          "t": 9.1,
+          "mal": "ark.celle:E146",
+          "zoom": 1.55
+        },
+        {
+          "t": 15.6,
+          "mal": "ark.celle:E146",
+          "zoom": 1.56,
+          "kurve": "sine"
+        },
+        {
+          "t": 16.3,
+          "mal": "ark.celle:C147",
+          "zoom": 1.55
+        },
+        {
+          "t": 20.5,
+          "mal": "ark.celle:C147",
+          "zoom": 1.56,
+          "kurve": "sine"
+        },
+        {
+          "t": 21.0,
+          "zoom": 1
+        },
+        {
+          "t": 25,
+          "zoom": 1.02,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": "hel",
+          "filnavn": "innkjop-2026.xlsx",
+          "ark": [
+            "Innkjop"
+          ],
+          "statuslinje": "Kopi i arbeidsmappen · 300 rader",
+          "forsteRad": 139,
+          "kolonner": [
+            "Bilagsnr",
+            "Dato",
+            "Avdeling",
+            "Leverandør",
+            "Kategori",
+            "Beløp"
+          ],
+          "format": [
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tekst",
+            "tall"
+          ],
+          "desimaler": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kolonnebredder": [
+            1.2,
+            1.3,
+            2,
+            2.4,
+            2,
+            1.2
+          ],
+          "rader": [
+            [
+              "B-26138",
+              "21.05.2026",
+              "Teknisk drift",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              1100
+            ],
+            [
+              "B-26139",
+              "22.05.2026",
+              "Teknisk drift",
+              "Tindefjell Bygg",
+              "Vedlikehold",
+              25300
+            ],
+            [
+              "B-26140",
+              "23.05.2026",
+              "Helse og omsorg",
+              "Bølgen Rengjøring",
+              "Renhold",
+              5850
+            ],
+            [
+              "B-26136",
+              "19.05.2026",
+              "Oppvekst",
+              "Havbris Catering",
+              "Mat og servering",
+              1950
+            ],
+            [
+              "B-26141",
+              "24.05.2026",
+              "Oppvekst",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              5800
+            ],
+            [
+              "B-26139",
+              "22.05.2026",
+              "Teknisk drift",
+              "Tindefjell Bygg",
+              "Vedlikehold",
+              25300
+            ],
+            [
+              "B-26142",
+              "25.05.2026",
+              "Kultur",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              1900
+            ],
+            [
+              "B-26143",
+              "26.05.2026",
+              "Oppvekst",
+              "Nordlys Kontorvarer",
+              "Rekvisita",
+              "kr 2750"
+            ],
+            [
+              "B-26144",
+              "27.05.2026",
+              "Helse og omsorg",
+              "Tindefjell Bygg",
+              "Vedlikehold",
+              31200
+            ],
+            [
+              "B-26145",
+              "28.05.2026",
+              "Teknisk drift",
+              "Fjellet IT",
+              "IT-utstyr",
+              8350
+            ],
+            [
+              "B-26146",
+              "29.05.2026",
+              "Oppvekst",
+              "Havbris Catering",
+              "Mat og servering",
+              11600
+            ],
+            [
+              "B-26147",
+              "30.05.2026",
+              "Helse- og omsorg",
+              "Fjellet IT",
+              "IT-utstyr",
+              17050
+            ]
+          ],
+          "fyll": {
+            "t": 0.3,
+            "fart": 60,
+            "rekkefolge": "rad"
+          },
+          "uthev": [
+            {
+              "t": 2.4,
+              "til": 8.2,
+              "omrade": "A140:F140",
+              "stil": "varsel"
+            },
+            {
+              "t": 2.4,
+              "til": 8.2,
+              "omrade": "A144:F144",
+              "stil": "varsel"
+            },
+            {
+              "t": 8.6,
+              "til": 15.6,
+              "omrade": "F146",
+              "stil": "varsel"
+            },
+            {
+              "t": 16,
+              "til": 24,
+              "omrade": "C150",
+              "stil": "varsel"
+            }
+          ],
+          "valgt": [
+            {
+              "t": 9,
+              "celle": "F146"
+            },
+            {
+              "t": 16.4,
+              "celle": "C150"
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.4,
+          "til": 8.2,
+          "tekst": "Rad 140 og 144 er samme kjøp: bilag B-26139."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.2,
+          "til": 15.4,
+          "tekst": "«kr 2750» er tekst. Excel hopper over den i summen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 16.4,
+          "til": 20.4,
+          "tekst": "«Helse- og omsorg» blir en egen avdeling."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 21.1,
+          "til": 24.9,
+          "tekst": "Neste steg: en ryddeplan du følger i Excel."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Leiv finner rotet. Du rydder i Excel. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Leiv finner rotet. Du rydder i Excel."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K3, kontrollert av forfatteren mot appen, les_tabell og kontaktarket"
+  }
+}

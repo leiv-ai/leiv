@@ -1,0 +1,24 @@
+/* =====================================================================
+   Visningsrammen: figurer og agentens HTML-sider
+   Rammen står alltid inni Leivs eget kort eller panel, så Leivs ramme rundt er synlig. Stillbildet står til rammen har
+   sagt «klar». Tilstandene er én dempet linje, aldri rød. Ingen inntoning med redusert bevegelse.
+   ===================================================================== */
+.vr { position: relative; min-width: 0; }
+.vr-ramme { display: block; width: 100%; border: 0; background: transparent; color-scheme: normal; transition: opacity 0.12s ease-out; }
+/* Til rammen er klar, ligger den usynlig under stillbildet (den tegnes, men tar ikke pekeren). */
+.vr-ramme.laster { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.vr-ramme:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.vr-ramme[inert] { opacity: 0.55; }
+
+.vr-stillbilde { position: relative; }
+/* «Start» midt nede på stillbildet: en rolig knapp på flaten, ikke primær. */
+.knapp.vr-start { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); gap: 6px; border: 1px solid var(--linje-sterk); background: var(--flate); color: var(--tekst); box-shadow: var(--skygge-2); }
+.knapp.vr-start:hover:not(:disabled) { background: var(--flate-hover); }
+.vr-start .ikon { color: var(--primar); }
+
+.vr-tilstand { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 8px 14px; font-size: 13px; line-height: 1.45; color: var(--dempet); }
+.vr-tilstand .knapp { height: 26px; padding: 0 6px; color: var(--lenke); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-ramme { transition: none; }
+}

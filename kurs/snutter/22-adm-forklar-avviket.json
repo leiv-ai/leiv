@@ -1,0 +1,242 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "22-adm-forklar-avviket",
+  "tittel": "Forklar avviket",
+  "beskrivelse": "Leiv forklarer avvikene bare fra notatet, med «Mangler forklaring» der grunnlaget mangler. Så kontrollerer du én sum selv.",
+  "varighet": 82.5,
+  "fiktiv": true,
+  "kapitler": [
+    { "start": 0, "tittel": "Grunnlaget", "stillbilde": 12 },
+    { "start": 18.5, "tittel": "Spør Leiv", "stillbilde": 44 },
+    { "start": 54.5, "tittel": "Kontroller én sum", "stillbilde": 66 }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "kutt" },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Forklar avviket. Bare med det som står i grunnlaget.",
+      "elementer": [
+        { "type": "tittelkort", "tittel": "Forklar avviket", "undertittel": "Bare med det som står i grunnlaget." }
+      ]
+    },
+    {
+      "id": "notat",
+      "varighet": 13,
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": [
+        { "t": 0, "tekst": "Notat fra Mari Lie, enhetsleder i Fjordvik bibliotek, med overskriftene Lisenser, Vikarer og ekstrahjelp og Arrangementer." },
+        { "t": 4.6, "tekst": "To setninger blir markert: utvidet åpningstid i sommer, og forfatterbesøket som er flyttet til oktober. Om strøm står det ingenting." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 4, "zoom": 1 },
+        { "t": 5, "fokus": [960, 520], "zoom": 1.2 },
+        { "t": 12.4, "fokus": [960, 520], "zoom": 1.21, "kurve": "sine" },
+        { "t": 13, "zoom": 1 }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [400, 90, 1120, 900],
+          "fra": 0.2,
+          "variant": "notat",
+          "filnavn": "notater-fra-enhetsleder.md",
+          "tittel": "Notater til tertialrapporten",
+          "blokker": [
+            { "type": "overskrift", "tekst": "Lisenser" },
+            { "type": "avsnitt", "tekst": "Årslisensen for bibliotekssystemet koster 149 000 kroner. Den betales i mars hvert år, for hele året." },
+            { "type": "overskrift", "tekst": "Vikarer og ekstrahjelp" },
+            { "type": "avsnitt", "tekst": "Kulturutvalget vedtok utvidet åpningstid i sommer. Det kostet om lag 55 000 kroner mer enn planlagt." },
+            { "type": "overskrift", "tekst": "Arrangementer" },
+            { "type": "avsnitt", "tekst": "Forfatterbesøket som skulle vært i april, er flyttet til oktober. Det koster om lag 25 000 kroner." }
+          ],
+          "markeringer": [
+            { "id": "sommer", "t": 5, "tekst": "utvidet åpningstid i sommer", "stil": "gul" },
+            { "id": "oktober", "t": 6.2, "tekst": "er flyttet til oktober", "stil": "gul" }
+          ]
+        },
+        { "type": "personkort", "navn": "Fatima Ali", "rolle": "Økonomirådgiver, Fjordvik kommune", "fra": 0.4, "til": 3.8 },
+        { "type": "bildetekst", "fra": 0.6, "til": 3.8, "tekst": "Grunnlaget: notatet fra enhetslederen." },
+        { "type": "bildetekst", "fra": 5.2, "til": 8.6, "tekst": "Notatet forklarer vikarene og arrangementene." },
+        { "type": "bildetekst", "fra": 9, "til": 12.6, "tekst": "Om strøm står det ingenting." }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 36,
+      "alt": [
+        { "t": 0, "tekst": "I Leiv skriver Fatima: Forklar avvikene over 10 000 kr og 5 prosent i avvik-jan-aug.xlsx. Bruk bare notater-fra-enhetsleder.md, og oppgi avsnitt." },
+        { "t": 5.6, "tekst": "Hun skriver videre: Skriv Mangler forklaring der notatet ikke forklarer avviket." },
+        { "t": 10.4, "tekst": "Leiv leser tabellen avvik-jan-aug.xlsx og notatet, og svarer med en tabell: post, avvik, forklaring og kilde." },
+        { "t": 14, "tekst": "Vikarer: utvidet åpningstid i sommer. Lisenser: årslisensen er betalt i mars, ikke et avvik for året." },
+        { "t": 19.8, "tekst": "Arrangementer: forfatterbesøket er flyttet til oktober. Strøm og oppvarming: Mangler forklaring." },
+        { "t": 26, "tekst": "Under tabellen: Notatet sier ingenting om strøm. Spør enhetslederen før rapporten sendes." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 0.6, "zoom": 1 },
+        { "t": 1.6, "mal": "app.skrivefelt", "zoom": 1.32 },
+        { "t": 9.4, "mal": "app.skrivefelt", "zoom": 1.33, "kurve": "sine" },
+        { "t": 10.4, "zoom": 1 },
+        { "t": 12.6, "zoom": 1 },
+        { "t": 13.8, "mal": "app.s2.tabell", "zoom": 1.12 },
+        { "t": 25, "mal": "app.s2.tabell", "zoom": 1.13, "kurve": "sine" },
+        { "t": 26.2, "mal": "app.s2.merk:strom", "zoom": 1.18 },
+        { "t": 35, "mal": "app.s2.merk:strom", "zoom": 1.19, "kurve": "sine" },
+        { "t": 36, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 0.4, "mal": "app.skrivefelt", "handling": "klikk" },
+        { "t": 1, "handling": "skjul" },
+        { "t": 9.4, "mal": "app.send", "handling": "klikk" },
+        { "t": 10, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": ["Tertialrapport 2"],
+            "samtaler": [
+              { "tittel": "Forklar avvikene over 10 000 kr og 5 …", "t": 9.8 },
+              { "tittel": "Lisenser og programvare er 49 000 kr …" },
+              { "tittel": "Månedsrapport juli" }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" },
+                  "mappe": "Tertialrapport 2",
+                  "hendelser": [
+                    { "type": "skriv", "t": 0.8, "tekst": "Forklar avvikene over 10 000 kr og 5 prosent i avvik-jan-aug.xlsx. Bruk bare notater-fra-enhetsleder.md, og oppgi avsnitt. Skriv Mangler forklaring der notatet ikke forklarer avviket.", "fart": 30 },
+                    { "type": "send", "t": 9.4 }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 9.8,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Forklar avvikene over 10 000 kr og 5 …",
+                "mappe": "Tertialrapport 2",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 9.8,
+                    "tekst": "Forklar avvikene over 10 000 kr og 5 prosent i avvik-jan-aug.xlsx. Bruk bare notater-fra-enhetsleder.md, og oppgi avsnitt. Skriv Mangler forklaring der notatet ikke forklarer avviket."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 10.4,
+                    "ferdig": 12.4,
+                    "utfoldet": true,
+                    "steg": [
+                      { "t": 10.4, "verktoy": "les_tabell", "fil": "avvik-jan-aug.xlsx" },
+                      { "t": 11.4, "verktoy": "les_fil", "fil": "notater-fra-enhetsleder.md" }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 12.8,
+                    "tekst": "Fire avvik er over 10 000 kr og 5 prosent:\n\n| Post | Avvik | Forklaring | Kilde |\n|---|---|---|---|\n| Vikarer | +59 400 | Utvidet åpningstid i sommer | «Vikarer og ekstrahjelp» |\n| Lisenser | +49 000 | Årslisens betalt i mars, ikke avvik for året | «Lisenser» |\n| Arrangementer | −28 700 | Forfatterbesøk flyttet til oktober | «Arrangementer» |\n| Strøm | +36 200 | Mangler forklaring | – |\n\nNotatet sier ingenting om strøm. Spør enhetslederen før rapporten sendes.",
+                    "markeringer": [
+                      { "id": "strom", "t": 26.6, "tekst": "Notatet sier ingenting om strøm.", "stil": "gul" }
+                    ]
+                  }
+                ],
+                "skrivefelt": { "modell": { "navn": "Claude Sonnet 5.5", "sted": "sky" }, "mappe": "Tertialrapport 2" }
+              }
+            }
+          ]
+        },
+        { "type": "bildetekst", "fra": 1.8, "til": 5.6, "tekst": "Si hvilken fil forklaringene skal komme fra." },
+        { "type": "bildetekst", "fra": 5.8, "til": 9.4, "tekst": "Be om «Mangler forklaring» der grunnlaget mangler." },
+        { "type": "bildetekst", "fra": 14.2, "til": 19.4, "tekst": "Hver forklaring har en kilde i notatet." },
+        { "type": "bildetekst", "fra": 19.8, "til": 25, "tekst": "Strøm: Mangler forklaring. Ingen gjetning." },
+        { "type": "bildetekst", "fra": 27, "til": 34.6, "tekst": "Spør den som vet, før rapporten sendes." }
+      ]
+    },
+    {
+      "id": "sum",
+      "varighet": 20.5,
+      "alt": [
+        { "t": 0, "tekst": "Fatima kontrollerer én sum i budsjett-2026.xlsx. Cellen D9, summen for mars, viser 459 000 med formelen =SUMMER(D2:D7)." },
+        { "t": 6.2, "tekst": "Rad 8, Inventar og utstyr med 40 000 i mars, er ikke med. Postene i mars er til sammen 499 000." },
+        { "t": 12.4, "tekst": "Fatima retter formelen til =SUMMER(D2:D8). Summen for mars blir 499 000." }
+      ],
+      "kamera": [
+        { "t": 0, "zoom": 1 },
+        { "t": 1.4, "zoom": 1 },
+        { "t": 2.4, "fokus": [960, 560], "zoom": 1.22 },
+        { "t": 19.6, "fokus": [960, 560], "zoom": 1.23, "kurve": "sine" },
+        { "t": 20.5, "zoom": 1 }
+      ],
+      "peker": [
+        { "t": 1, "mal": "ark.celle:D9", "handling": "klikk" },
+        { "t": 1.6, "handling": "skjul" }
+      ],
+      "elementer": [
+        {
+          "type": "regneark",
+          "id": "ark",
+          "plass": [300, 100, 1320, 800],
+          "lag": 0,
+          "filnavn": "budsjett-2026.xlsx",
+          "ark": ["Budsjett"],
+          "statuslinje": "Fjordvik bibliotek · budsjett 2026",
+          "kolonner": ["Post", "Januar", "Februar", "Mars", "April"],
+          "format": ["tekst", "tall", "tall", "tall", "tall"],
+          "desimaler": [0, 0, 0, 0, 0],
+          "kolonnebredder": [3.2, 1.5, 1.5, 1.5, 1.5],
+          "rader": [
+            ["Lønn faste stillinger", 350000, 350000, 350000, 350000],
+            ["Vikarer og ekstrahjelp", 20000, 20000, 20000, 20000],
+            ["Bøker og andre medier", 40000, 40000, 40000, 40000],
+            ["Lisenser og programvare", 15000, 15000, 15000, 15000],
+            ["Arrangementer", 10000, 10000, 10000, 10000],
+            ["Strøm og oppvarming", 30000, 28000, 24000, 18000],
+            ["Inventar og utstyr", 0, 0, 40000, 0],
+            ["Sum", 465000, 463000, 459000, 453000]
+          ],
+          "valgt": [{ "t": 1.2, "celle": "D9", "formel": "=SUMMER(D2:D7)" }],
+          "formler": [
+            { "t": 12.6, "celle": "D9", "tekst": "=SUMMER(D2:D8)", "resultat": 499000, "fart": 30 }
+          ],
+          "uthev": [
+            { "t": 1.6, "til": 6, "omrade": "D9", "stil": "varsel" },
+            { "t": 6.4, "til": 12, "omrade": "A8:E8", "stil": "ring" },
+            { "t": 13.6, "til": 19.6, "omrade": "D9", "stil": "fyll" }
+          ]
+        },
+        { "type": "bildetekst", "fra": 2.6, "til": 5.8, "tekst": "Summen for mars: 459 000." },
+        { "type": "bildetekst", "fra": 6.6, "til": 11.8, "tekst": "Rad 8 er ikke med. Postene er 499 000." },
+        { "type": "bildetekst", "fra": 13.8, "til": 19.4, "tekst": "Leiv ser bare verdiene. Formelen retter du i Excel." }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7.5,
+      "bakgrunn": "natt",
+      "overgang": { "type": "gardin", "varighet": 0.8 },
+      "alt": "Natthimmel med nordlys. «Mangler forklaring» er bedre enn en gjetning. Prøv selv i øvelsen.",
+      "elementer": [
+        { "type": "sluttkort", "tekst": "«Mangler forklaring» er bedre enn en gjetning." }
+      ]
+    }
+  ],
+  "kontrollert": { "dato": "2026-12-04", "leiv": "c881f57", "av": "K4, kontrollert av forfatteren mot appen og kontaktarket" }
+}

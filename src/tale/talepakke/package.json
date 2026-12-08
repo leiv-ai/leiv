@@ -1,0 +1,7 @@
+{
+  "name": "leiv-talepakke",
+  "private": true,
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

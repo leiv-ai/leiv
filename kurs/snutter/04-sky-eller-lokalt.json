@@ -1,0 +1,693 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "04-sky-eller-lokalt",
+  "tittel": "Sky eller lokalt?",
+  "beskrivelse": "Se hvor teksten går i modellvelgeren, velg lokal modell til en sensitiv sak, og se at en ny samtale starter med standardmodellen.",
+  "varighet": 95,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "To oppgaver",
+      "stillbilde": 11
+    },
+    {
+      "start": 18,
+      "tittel": "Modellvelgeren",
+      "stillbilde": 29
+    },
+    {
+      "start": 48,
+      "tittel": "Sensitiv sak lokalt",
+      "stillbilde": 61
+    },
+    {
+      "start": 72,
+      "tittel": "Generell tekst i skyen",
+      "stillbilde": 84
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Sky eller lokalt? Hvor går teksten din?",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Sky eller lokalt?",
+          "undertittel": "Hvor går teksten din?"
+        }
+      ]
+    },
+    {
+      "id": "oppgaver",
+      "varighet": 13,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Ole Strand, HR-rådgiver, har to dokumenter: en oppfølgingsplan for arbeidstaker A med låsikon, og en infoside om permisjon."
+        },
+        {
+          "t": 5.2,
+          "tekst": "Oppfølgingsplanen viser sykmelding og ryggplager, og ryggplagene markeres gult. Infosiden er skrevet til alle ansatte."
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "plan",
+          "plass": [
+            96,
+            176,
+            840,
+            700
+          ],
+          "fra": 0,
+          "variant": "notat",
+          "filnavn": "oppfolgingsplan-arbeidstaker-a.docx",
+          "ikon": "Las",
+          "tittel": "Oppfølgingsplan – arbeidstaker A",
+          "meta": [
+            [
+              "Gjelder",
+              "Arbeidstaker A"
+            ],
+            [
+              "Sykmelding",
+              "50 % fra 2. november 2026"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Ryggplager etter lange dager ved skrivebordet. Ønsker lettere oppgaver en periode."
+            },
+            {
+              "type": "strek",
+              "linjer": 4
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "helse",
+              "t": 5.6,
+              "tekst": "Ryggplager etter lange dager ved skrivebordet.",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "info",
+          "plass": [
+            984,
+            176,
+            840,
+            700
+          ],
+          "fra": 0.7,
+          "variant": "notat",
+          "filnavn": "infoside-permisjon.docx",
+          "tittel": "Infoside: slik søker du permisjon",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "For alle ansatte i Fjordvik kommune."
+            },
+            {
+              "type": "strek",
+              "linjer": 5
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Ole Strand",
+          "rolle": "HR-rådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 4.8,
+          "tekst": "Ole har én sensitiv og én helt vanlig oppgave."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.2,
+          "til": 8.8,
+          "tekst": "Planen har helseopplysninger. Infosiden er for alle."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.2,
+          "til": 12.4,
+          "tekst": "Hvilken modell bør han bruke?"
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 70,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv er åpen. Ole klikker modellnavnet i skrivefeltet, og modellvelgeren åpnes. Under API står Anthropic API med Claude Sonnet 5.5."
+        },
+        {
+          "t": 4.8,
+          "tekst": "Ole holder pekeren over Claude Sonnet 5.5. Tipset sier: Sky – sendes til Anthropic."
+        },
+        {
+          "t": 9.3,
+          "tekst": "Ole skriver «qwen» i søkefeltet og holder pekeren over Qwen3 8B under Ollama. Tipset sier: Lokal – data forlater ikke maskinen."
+        },
+        {
+          "t": 22,
+          "tekst": "Ole velger Qwen3 8B. Ved modellnavnet i feltet står nå et brikkeikon. Han holder pekeren over navnet, og tipset sier: Lokal – data forlater ikke maskinen."
+        },
+        {
+          "t": 30,
+          "tekst": "Ole ber om en struktur for oppfølgingsplanen til arbeidstaker A, som er delvis sykmeldt."
+        },
+        {
+          "t": 36.2,
+          "tekst": "Den lokale modellen svarer med fem punkter. Punkt 1 sier «helt sykmeldt», og det markeres gult."
+        },
+        {
+          "t": 54,
+          "tekst": "Ole starter en ny samtale. Den starter med standardmodellen, Claude Sonnet 5.5 med skyikon, ikke med den lokale modellen. Han ber om en kort infoside om permisjon."
+        },
+        {
+          "t": 63.2,
+          "tekst": "Leiv svarer med tre steg og spør etter virksomhetens egne frister og skjemaer."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 3.55,
+          "zoom": 1
+        },
+        {
+          "t": 4.55,
+          "mal": "app.modellvelger",
+          "zoom": 1.3
+        },
+        {
+          "t": 22.2,
+          "mal": "app.modellvelger",
+          "zoom": 1.32,
+          "kurve": "sine"
+        },
+        {
+          "t": 23.4,
+          "mal": "app.modell",
+          "zoom": 1.3
+        },
+        {
+          "t": 29.2,
+          "mal": "app.modell",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 30.4,
+          "mal": "app.skrivefelt",
+          "zoom": 1.3
+        },
+        {
+          "t": 35.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 36.8,
+          "zoom": 1.3,
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 50.4,
+          "zoom": 1.31,
+          "kurve": "sine",
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 51.6,
+          "zoom": 1
+        },
+        {
+          "t": 57.75,
+          "zoom": 1
+        },
+        {
+          "t": 58.8,
+          "mal": "app.skrivefelt",
+          "zoom": 1.3
+        },
+        {
+          "t": 62.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 63.6,
+          "zoom": 1.3,
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 70,
+          "zoom": 1.31,
+          "kurve": "sine",
+          "fokus": [
+            1182,
+            545
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 2.6,
+          "mal": "app.modell",
+          "handling": "klikk"
+        },
+        {
+          "t": 4.8,
+          "mal": "app.modellvelger.rad:Claude Sonnet 5.5",
+          "tips": "Claude Sonnet 5.5\nAnthropic · Anthropic API\n1 000 000 tokens\nSky – sendes til Anthropic"
+        },
+        {
+          "t": 10.0,
+          "mal": "app.modellvelger.rad:Qwen3 8B",
+          "tips": "Qwen3 8B\nQwen · Ollama\nLokal – data forlater ikke maskinen"
+        },
+        {
+          "t": 22,
+          "mal": "app.modellvelger.rad:Qwen3 8B",
+          "handling": "klikk"
+        },
+        {
+          "t": 25,
+          "mal": "app.modell",
+          "tips": "Qwen3 8B\nLokal – data forlater ikke maskinen"
+        },
+        {
+          "t": 30,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 35.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 35.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 54,
+          "mal": "app.sidepanel.ny",
+          "handling": "klikk"
+        },
+        {
+          "t": 58.6,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 62.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 62.8,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Skriv en kort infoside i klarspråk: slik søker du permisjon.",
+                "t": 62.5
+              },
+              {
+                "tittel": "Lag en struktur for en oppfølgingsplan for arbeidstaker A, som er delvis sykmeldt.",
+                "t": 35.5
+              },
+              {
+                "tittel": "Turnusplan for desember"
+              },
+              {
+                "tittel": "Svar om feriepenger"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "HR",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 30.4,
+                      "tekst": "Lag en struktur for en oppfølgingsplan for arbeidstaker A, som er delvis sykmeldt.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 35.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 35.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag en struktur for en oppfølgingsplan for arbeidstaker A, som er delvis sykmeldt.",
+                "mappe": "HR",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 35.5,
+                    "tekst": "Lag en struktur for en oppfølgingsplan for arbeidstaker A, som er delvis sykmeldt."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 36.2,
+                    "strom": 8,
+                    "tekst": "**Oppfølgingsplan – arbeidstaker A**\n\n1. Status: helt sykmeldt\n2. Mål for perioden\n3. Tilrettelegging av oppgaver\n4. Ansvar for leder og arbeidstaker\n5. Dato for neste møte",
+                    "markeringer": [
+                      {
+                        "id": "feil",
+                        "t": 40.6,
+                        "tekst": "helt sykmeldt",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal",
+                    "via": "ollama"
+                  },
+                  "mappe": "HR"
+                }
+              }
+            },
+            {
+              "fra": 54.3,
+              "overgang": "via",
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "HR",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 59.0,
+                      "tekst": "Skriv en kort infoside i klarspråk: slik søker du permisjon.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 62.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 62.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Skriv en kort infoside i klarspråk: slik søker du permisjon.",
+                "mappe": "HR",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 62.5,
+                    "tekst": "Skriv en kort infoside i klarspråk: slik søker du permisjon."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 63.2,
+                    "strom": 20,
+                    "tekst": "## Slik søker du permisjon\n\n1. Snakk med lederen din først.\n2. Send en skriftlig søknad.\n3. Vent på svar før du planlegger fraværet.\n\nHar dere egne frister eller skjemaer? Send dem, så tar jeg dem med."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "HR"
+                }
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "modellvelger",
+              "t": 2.8,
+              "til": 22.2,
+              "deler": [
+                {
+                  "tittel": "API",
+                  "grupper": [
+                    {
+                      "tittel": "Anthropic API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {
+                          "navn": "Claude Sonnet 5.5",
+                          "sted": "sky"
+                        },
+                        {
+                          "navn": "Claude Opus 5.5",
+                          "sted": "sky"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tittel": "Lokalt",
+                  "grupper": [
+                    {
+                      "tittel": "NB Borealis",
+                      "under": "Nasjonalbiblioteket · på maskinen",
+                      "rader": [
+                        {
+                          "navn": "NB Borealis 4B",
+                          "sted": "lokal",
+                          "verktoy": false
+                        }
+                      ]
+                    },
+                    {
+                      "tittel": "Ollama",
+                      "under": "på maskinen",
+                      "rader": [
+                        {
+                          "navn": "Qwen3 8B",
+                          "sted": "lokal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "valgt": "Claude Sonnet 5.5",
+              "velg": {
+                "t": 22,
+                "rad": "Qwen3 8B"
+              },
+              "sok": {
+                "t": 9.3,
+                "tekst": "qwen"
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.modell",
+          "fra": 37.8,
+          "til": 40.4,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar2.avsnitt:3",
+          "fra": 65.0,
+          "til": 69.0,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.modell",
+          "fra": 54.8,
+          "til": 58.4,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 3.8,
+          "tekst": "Modellnavnet står til høyre i skrivefeltet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5,
+          "til": 9,
+          "tekst": "«Sky» betyr at teksten sendes til leverandøren."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.2,
+          "til": 14.2,
+          "tekst": "«Lokal» betyr at teksten blir på maskinen din."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 14.6,
+          "til": 18.6,
+          "tekst": "Det Leiv leser i filene dine, går samme vei."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.9,
+          "til": 22.3,
+          "tekst": "Til planen velger Ole den lokale modellen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 24.6,
+          "til": 29,
+          "tekst": "Hold pekeren over modellnavnet for å se hvor teksten går."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 30.8,
+          "til": 34.6,
+          "tekst": "Ole tar bare med det som trengs."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 37.6,
+          "til": 40.4,
+          "tekst": "Ingenting av dette forlater maskinen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 40.8,
+          "til": 44.6,
+          "tekst": "Her står «helt sykmeldt». Ole skrev «delvis»."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 45,
+          "til": 50,
+          "tekst": "Små lokale modeller kan gjøre flere feil. Les nøye."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 54.0,
+          "til": 58.0,
+          "tekst": "En ny samtale starter med standardmodellen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 58.8,
+          "til": 62.2,
+          "tekst": "Infosiden er offentlig. Da passer skyen fint."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 65.0,
+          "til": 69.0,
+          "tekst": "Leiv ber om fristene i stedet for å gjette."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Velg modell etter hva saken inneholder. Sjekk modellen før du sender.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Velg modell etter hva saken inneholder.",
+          "oppfordring": "Sjekk modellen før du sender."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "G2, kontrollert mot ui/src/sider/Samtale.tsx (ny samtale bruker standardmodellen)"
+  }
+}

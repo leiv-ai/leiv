@@ -1,0 +1,549 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "01-forste-oppdrag",
+  "tittel": "Ditt første oppdrag",
+  "beskrivelse": "Gi Leiv et oppdrag i arbeidsmappen, se hvert steg den tar, og fortsett samtalen med egne ord.",
+  "varighet": 95,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Forsiden",
+      "stillbilde": 23.6
+    },
+    {
+      "start": 28,
+      "tittel": "Leiv jobber",
+      "stillbilde": 45.0
+    },
+    {
+      "start": 60,
+      "tittel": "Se stegene",
+      "stillbilde": 65.4
+    },
+    {
+      "start": 72,
+      "tittel": "Fortsett",
+      "stillbilde": 85.6
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen Ditt første oppdrag.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Ditt første oppdrag",
+          "undertittel": "Skriv, send og følg med."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 84,
+      "pekerStart": [
+        900,
+        520
+      ],
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler i Fjordvik kommune, har Leiv åpent på forsiden. Det er mandag morgen, og tre saker venter."
+        },
+        {
+          "t": 6.0,
+          "tekst": "Leiv-vinduet glir til høyre. Et filvindu viser mappen Leiv med notater fra oppvekstmøtet, et brev fra en innbygger og et regneark om tilskudd."
+        },
+        {
+          "t": 12.0,
+          "tekst": "Leiv-vinduet blir stort igjen. Hanne skriver: «Hva ligger i mappen min? Foreslå tre ting du kan hjelpe meg med.» Hun sender med Enter."
+        },
+        {
+          "t": 21,
+          "tekst": "Leiv ser i mappen og leser de tre filene. Verktøylinjen viser hvert steg og blir til «Brukte 4 verktøy»."
+        },
+        {
+          "t": 30.9,
+          "tekst": "Leiv svarer at mappen har tre filer, og foreslår et referat, et svar til innbyggeren og en oversikt over tilskuddssøknadene."
+        },
+        {
+          "t": 47.6,
+          "tekst": "Den nye samtalen står øverst i sidepanelet."
+        },
+        {
+          "t": 54.4,
+          "tekst": "Hanne klikker på «Brukte 4 verktøy». Listen viser «Så i mappen» og «Leste» for hver av de tre filene."
+        },
+        {
+          "t": 66.6,
+          "tekst": "Hanne skriver: «Gjør nummer 1. Kort, i punktform.» Leiv svarer med et referat i fem punkter, og Hanne klikker «Kopier»."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 6.0,
+          "zoom": 1
+        },
+        {
+          "t": 13.4,
+          "zoom": 1
+        },
+        {
+          "t": 14.6,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 46.8,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 48.0,
+          "zoom": 1
+        },
+        {
+          "t": 53.6,
+          "zoom": 1
+        },
+        {
+          "t": 54.8,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 66.0,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            400
+          ]
+        },
+        {
+          "t": 67.2,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            670
+          ]
+        },
+        {
+          "t": 84,
+          "zoom": 1.4,
+          "fokus": [
+            1195,
+            670
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 56.6,
+          "punkt": [
+            900,
+            520
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 57.4,
+          "mal": "app.verktoy1.linje",
+          "handling": "klikk"
+        },
+        {
+          "t": 58.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 77.2,
+          "punkt": [
+            860,
+            560
+          ],
+          "handling": "vis"
+        },
+        {
+          "t": 78,
+          "mal": "app.svar3.kopier",
+          "handling": "klikk"
+        },
+        {
+          "t": 79,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.04,
+          "plass": [
+            320,
+            192,
+            1280,
+            704
+          ],
+          "flytt": [
+            {
+              "t": 6.0,
+              "plass": [
+                716,
+                152,
+                1100,
+                605
+              ],
+              "varighet": 0.8
+            },
+            {
+              "t": 12.4,
+              "plass": [
+                160,
+                28,
+                1600,
+                880
+              ],
+              "varighet": 0.8
+            }
+          ],
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Hva ligger i mappen min? Foreslå tre ting du kan hjelpe …",
+                "t": 20.5
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 14.9,
+                      "tekst": "Hva ligger i mappen min? Foreslå tre ting du kan hjelpe meg med.",
+                      "fart": 20
+                    },
+                    {
+                      "type": "send",
+                      "t": 20.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 20.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hva ligger i mappen min? Foreslå tre ting du kan hjelpe …",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 20.5,
+                    "tekst": "Hva ligger i mappen min? Foreslå tre ting du kan hjelpe meg med."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "verktoy1",
+                    "t": 21.6,
+                    "ferdig": 30.4,
+                    "utfoldet": 57.6,
+                    "steg": [
+                      {
+                        "t": 21.6,
+                        "ferdig": 23.6,
+                        "verktoy": "Glob"
+                      },
+                      {
+                        "t": 23.6,
+                        "ferdig": 25.9,
+                        "verktoy": "Read",
+                        "fil": "notater-oppvekstmote.docx"
+                      },
+                      {
+                        "t": 25.9,
+                        "ferdig": 28.2,
+                        "verktoy": "Read",
+                        "fil": "brev-fra-innbygger.pdf"
+                      },
+                      {
+                        "t": 28.2,
+                        "ferdig": 30.4,
+                        "verktoy": "Read",
+                        "fil": "tilskudd-2027.xlsx"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 30.9,
+                    "strom": 12,
+                    "tekst": "Mappen har tre filer. Dette kan jeg hjelpe deg med:\n\n1. **Referat** fra oppvekstmøtet, kort og i punktform.\n2. **Svar til innbyggeren** som har skrevet brevet.\n3. **Oversikt** over tilskuddssøknadene i en tabell.\n\nHva vil du at jeg skal begynne med?",
+                    "markeringer": [
+                      {
+                        "id": "referat",
+                        "t": 38.2,
+                        "til": 46.4,
+                        "tekst": "Referat",
+                        "stil": "gul"
+                      },
+                      {
+                        "id": "svar",
+                        "t": 38.9,
+                        "til": 46.4,
+                        "tekst": "Svar til innbyggeren",
+                        "stil": "gul"
+                      },
+                      {
+                        "id": "oversikt",
+                        "t": 39.6,
+                        "til": 46.4,
+                        "tekst": "Oversikt",
+                        "stil": "gul"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 71.3,
+                    "tekst": "Gjør nummer 1. Kort, i punktform."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 72,
+                    "tekst": "**Referat fra oppvekstmøtet 26. november**\n\n- Biblioteket får nye åpningstider fra 1. februar.\n- Kulturskolen lyser ut to stillinger.\n- Fristen for tilskudd til lag og foreninger er 15. januar.\n- Hanne svarer innbyggeren om skoleskyss.\n- Neste møte er mandag 14. desember.",
+                    "kopiert": 78.2
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 68.0,
+                      "tekst": "Gjør nummer 1. Kort, i punktform.",
+                      "fart": 20
+                    },
+                    {
+                      "type": "send",
+                      "t": 71
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "mappe",
+          "id": "mappe",
+          "plass": [
+            96,
+            296,
+            560,
+            320
+          ],
+          "fra": 7.0,
+          "til": 12.0,
+          "sti": "~/Leiv",
+          "filer": [
+            {
+              "navn": "notater-oppvekstmote.docx",
+              "storrelse": "24 kB"
+            },
+            {
+              "navn": "brev-fra-innbygger.pdf",
+              "storrelse": "180 kB"
+            },
+            {
+              "navn": "tilskudd-2027.xlsx",
+              "storrelse": "46 kB"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "utheving",
+          "mal": "mappe.sti",
+          "fra": 7.9,
+          "til": 11.6,
+          "stil": "ring",
+          "pad": 8
+        },
+        {
+          "type": "utheving",
+          "mal": "app.mappe",
+          "fra": 8.5,
+          "til": 11.6,
+          "stil": "ring",
+          "pad": 6
+        },
+        {
+          "type": "utheving",
+          "mal": "app.sidepanel.samtale:0",
+          "fra": 48.4,
+          "til": 53.4,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.verktoy1",
+          "fra": 58,
+          "til": 65.4,
+          "stil": "ring",
+          "pad": 4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.2,
+          "til": 4.6,
+          "tekst": "Mandag morgen. Tre saker venter på Hanne."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.6,
+          "til": 11.6,
+          "tekst": "Leiv ser bare filene i mappen du velger."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 15.0,
+          "til": 19.8,
+          "tekst": "Skriv som til en ny kollega, og send med Enter."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 23.0,
+          "til": 26.8,
+          "tekst": "Leiv leser selv, og du ser hvert steg."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 27.2,
+          "til": 30.6,
+          "tekst": "Leiv kan lese Word, PDF og Excel."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 32.8,
+          "til": 37.5,
+          "tekst": "Svaret kommer som vanlig tekst, ofte med lister og tabeller."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 38.0,
+          "til": 41.7,
+          "tekst": "Hvert forslag bygger på én av filene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 42.2,
+          "til": 46.6,
+          "tekst": "Leiv foreslår, og du bestemmer hva som skal gjøres."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 48.6,
+          "til": 53.0,
+          "tekst": "Samtalen ligger i sidepanelet, så du finner den igjen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 56.4,
+          "til": 60.8,
+          "tekst": "Klikk for å se nøyaktig hva Leiv har lest."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 61.3,
+          "til": 65.3,
+          "tekst": "Leiv har bare lest. Ingen filer er endret."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 68.0,
+          "til": 71.0,
+          "tekst": "Fortsett samtalen med egne ord."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 73.0,
+          "til": 77.0,
+          "tekst": "Be om kortere tekst, enklere språk eller en tabell."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 77.3,
+          "til": 81.7,
+          "tekst": "Kopier teksten, og les den før du bruker den."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. En agent gjør oppdrag i mappen du velger. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "En agent gjør oppdrag i mappen du velger."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D1a, kontrollert av uavhengig kontrollør"
+  }
+}

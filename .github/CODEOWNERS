@@ -1,0 +1,20 @@
+# Kodeeiere for Leiv. GitHub ber kodeeierne om gjennomgang av hver pull request som endrer filene deres.
+# Med «Require review from Code Owners» i regelsettet for main må de også godkjenne før endringen kan flettes.
+# Den siste linjen som passer en fil, gjelder.
+# Så lenge det bare er én kodeeier, kan ingen andre godkjenne kodeeierens egne pull requests. Slå på kravet om
+# godkjenning fra kodeeierne når det finnes minst to vedlikeholdere, eller gi kodeeieren lov til å gå forbi regelsettet.
+
+# Alt i repoet
+*                         @fabianharang
+
+# Filer som avgjør hva som bygges, lastes ned og kjøres. Endringer her krever ekstra nøye gjennomgang.
+/.github/                 @fabianharang
+/app/                     @fabianharang
+/electron-builder.yml     @fabianharang
+/package.json             @fabianharang
+/package-lock.json        @fabianharang
+/vendor/                  @fabianharang
+/src/agenter/             @fabianharang
+/src/tale/talepakke.ts    @fabianharang
+/SYSTEM_PROMPT.md         @fabianharang
+/SECURITY.md              @fabianharang

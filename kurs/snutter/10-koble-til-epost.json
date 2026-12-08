@@ -1,0 +1,1058 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "10-koble-til-epost",
+  "tittel": "Koble til e-post og kalender",
+  "beskrivelse": "Koble Leiv til e-post og kalender, spør om morgendagen og godkjenn selv før en e-post sendes.",
+  "varighet": 107.7,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Sett opp",
+      "stillbilde": 15.6
+    },
+    {
+      "start": 18,
+      "tittel": "Logg inn",
+      "stillbilde": 37.2
+    },
+    {
+      "start": 46,
+      "tittel": "Spør Leiv",
+      "stillbilde": 60.5
+    },
+    {
+      "start": 72,
+      "tittel": "Sending",
+      "stillbilde": 88.3
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Koble til e-post og kalender.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Koble til e-post og kalender",
+          "undertittel": "Sett opp, spør og godkjenn."
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "varighet": 40.4,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "pekerStart": [
+        1500,
+        760
+      ],
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatima Ali, økonomirådgiver, åpner Koblinger i Leiv og velger Microsoft 365 og Outlook under E-post og kalender."
+        },
+        {
+          "t": 6.45,
+          "tekst": "Dialogen sier at IT kanskje må godkjenne appen på jobbkontoer. Hun velger jobbkonto og trykker Fortsett."
+        },
+        {
+          "t": 13.0,
+          "tekst": "Hun trykker Logg inn. Leiv viser koden hennes. Hun kopierer den og åpner innloggingssiden."
+        },
+        {
+          "t": 16.65,
+          "tekst": "I nettleseren skriver hun inn koden og kontoen sin og logger inn."
+        },
+        {
+          "t": 23.7,
+          "tekst": "Tilbake i Leiv står det «Du er logget inn.» Under Tilkoblet står Microsoft 365 (jobb) med regelen Spør ved endringer: Leiv leser fritt og spør før endringer og sending."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 6.5,
+          "zoom": 1
+        },
+        {
+          "t": 7.5,
+          "fokus": [
+            960,
+            530
+          ],
+          "zoom": 1.15
+        },
+        {
+          "t": 11.6,
+          "fokus": [
+            960,
+            530
+          ],
+          "zoom": 1.15
+        },
+        {
+          "t": 12.4,
+          "mal": "app.innlogging",
+          "zoom": 1.3
+        },
+        {
+          "t": 17.3,
+          "mal": "app.innlogging",
+          "zoom": 1.3
+        },
+        {
+          "t": 18.5,
+          "fokus": [
+            1150,
+            450
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 23.4,
+          "fokus": [
+            1150,
+            450
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 24.6,
+          "mal": "app.innlogging",
+          "zoom": 1.3
+        },
+        {
+          "t": 28.4,
+          "mal": "app.innlogging",
+          "zoom": 1.3
+        },
+        {
+          "t": 29.6,
+          "mal": "app.tilkoblet:Microsoft 365 (jobb)",
+          "zoom": 1.35
+        },
+        {
+          "t": 39.0,
+          "mal": "app.tilkoblet:Microsoft 365 (jobb)",
+          "zoom": 1.35
+        }
+      ],
+      "peker": [
+        {
+          "t": 6.2,
+          "mal": "app.kobling:Microsoft 365 og Outlook",
+          "handling": "klikk"
+        },
+        {
+          "t": 9.0,
+          "mal": "app.oppsett.valg:0.1",
+          "handling": "klikk"
+        },
+        {
+          "t": 11.2,
+          "mal": "app.oppsett.knapp:Fortsett",
+          "handling": "klikk"
+        },
+        {
+          "t": 13.0,
+          "mal": "app.innlogging.knapp:Logg inn",
+          "handling": "klikk"
+        },
+        {
+          "t": 14.8,
+          "mal": "app.innlogging.knapp:Kopier koden",
+          "handling": "klikk"
+        },
+        {
+          "t": 16.4,
+          "mal": "app.innlogging.knapp:Åpne innloggingssiden",
+          "handling": "klikk"
+        },
+        {
+          "t": 19.2,
+          "mal": "nett.felt:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 20.6,
+          "mal": "nett.felt:1",
+          "handling": "klikk"
+        },
+        {
+          "t": 22.8,
+          "mal": "nett.knapp:Logg inn",
+          "handling": "klikk"
+        },
+        {
+          "t": 23.4,
+          "handling": "skjul"
+        },
+        {
+          "t": 28.0,
+          "mal": "app.innlogging.knapp:Ferdig",
+          "handling": "klikk"
+        },
+        {
+          "t": 28.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 34.0,
+          "mal": "app.tilkoblet:Microsoft 365 (jobb).regel",
+          "tips": "Leser fritt. Spør før Leiv endrer eller sender noe."
+        },
+        {
+          "t": 39.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Avviket i driftsbudsjettet"
+              },
+              {
+                "tittel": "Månedsrapport for november"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "koblinger",
+              "visning": {
+                "type": "koblinger",
+                "kategorier": [
+                  {
+                    "tittel": "E-post og kalender",
+                    "koblinger": [
+                      {
+                        "navn": "Gmail"
+                      },
+                      {
+                        "navn": "Microsoft 365 og Outlook"
+                      },
+                      {
+                        "navn": "iCloud Mail"
+                      },
+                      {
+                        "navn": "Fastmail"
+                      },
+                      {
+                        "navn": "Annen e-post (IMAP og SMTP)"
+                      },
+                      {
+                        "navn": "Kalender via iCal-lenke"
+                      },
+                      {
+                        "navn": "Google Workspace (avansert)"
+                      },
+                      {
+                        "navn": "Google Kalender (avansert)"
+                      }
+                    ]
+                  },
+                  {
+                    "tittel": "Nettleser",
+                    "koblinger": [
+                      {
+                        "navn": "Leivs egen nettleser"
+                      },
+                      {
+                        "navn": "Min Chrome (via utvidelse)"
+                      }
+                    ]
+                  },
+                  {
+                    "tittel": "Norske data",
+                    "koblinger": [
+                      {
+                        "navn": "Brønnøysundregistrene (Enhetsregisteret)"
+                      },
+                      {
+                        "navn": "Kartverket (adresser og stedsnavn)"
+                      },
+                      {
+                        "navn": "Statistisk sentralbyrå (SSB)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "fra": 27.0,
+              "overgang": "kutt",
+              "aktiv": "koblinger",
+              "visning": {
+                "type": "koblinger",
+                "tilkoblet": [
+                  {
+                    "navn": "Microsoft 365 (jobb)",
+                    "status": "Tilkoblet",
+                    "verktoy": 102,
+                    "regel": "Spør ved endringer",
+                    "t": 28.35
+                  }
+                ],
+                "kategorier": [
+                  {
+                    "tittel": "E-post og kalender",
+                    "koblinger": [
+                      {
+                        "navn": "Gmail"
+                      },
+                      {
+                        "navn": "Microsoft 365 og Outlook"
+                      },
+                      {
+                        "navn": "iCloud Mail"
+                      },
+                      {
+                        "navn": "Fastmail"
+                      },
+                      {
+                        "navn": "Annen e-post (IMAP og SMTP)"
+                      },
+                      {
+                        "navn": "Kalender via iCal-lenke"
+                      },
+                      {
+                        "navn": "Google Workspace (avansert)"
+                      },
+                      {
+                        "navn": "Google Kalender (avansert)"
+                      }
+                    ]
+                  },
+                  {
+                    "tittel": "Nettleser",
+                    "koblinger": [
+                      {
+                        "navn": "Leivs egen nettleser"
+                      },
+                      {
+                        "navn": "Min Chrome (via utvidelse)"
+                      }
+                    ]
+                  },
+                  {
+                    "tittel": "Norske data",
+                    "koblinger": [
+                      {
+                        "navn": "Brønnøysundregistrene (Enhetsregisteret)"
+                      },
+                      {
+                        "navn": "Kartverket (adresser og stedsnavn)"
+                      },
+                      {
+                        "navn": "Statistisk sentralbyrå (SSB)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "dialog",
+              "id": "oppsett",
+              "t": 6.45,
+              "til": 11.45,
+              "tittel": "Microsoft 365 og Outlook",
+              "tekst": "Laget av Softeria, et uavhengig miljø, ikke av Microsoft. På jobb- og skolekontoer kan IT-avdelingen måtte godkjenne appen før du kan logge inn.",
+              "felt": [
+                {
+                  "type": "valg",
+                  "etikett": "Kontotype",
+                  "valg": [
+                    {
+                      "navn": "Personlig konto (Outlook.com, Hotmail, Live)"
+                    },
+                    {
+                      "navn": "Jobb- eller skolekonto (Microsoft 365)"
+                    }
+                  ],
+                  "valgt": [
+                    {
+                      "t": 0,
+                      "indeks": 0
+                    },
+                    {
+                      "t": 9.15,
+                      "indeks": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "valg",
+                  "etikett": "Hva agenten kan gjøre",
+                  "valg": [
+                    {
+                      "navn": "Lese, lage utkast, sende og endre kalenderen (du godkjenner alltid det som sendes ut)"
+                    },
+                    {
+                      "navn": "Bare lese"
+                    }
+                  ],
+                  "valgt": 0
+                }
+              ],
+              "knapper": [
+                "Avbryt",
+                "Fortsett"
+              ],
+              "trykk": {
+                "t": 11.2,
+                "knapp": "Fortsett"
+              }
+            },
+            {
+              "type": "dialog",
+              "id": "innlogging",
+              "t": 11.4,
+              "til": 28.25,
+              "tittel": "Microsoft 365 (jobb)",
+              "tekst": "Logg inn for å fullføre",
+              "felt": [
+                {
+                  "type": "kode",
+                  "etikett": "Koden din",
+                  "kode": "K7Q2XMRPL",
+                  "knapp": "Kopier koden",
+                  "t": 13.3,
+                  "til": 23.7,
+                  "kopiert": 14.8
+                },
+                {
+                  "type": "status",
+                  "tekst": "Venter på at du logger inn …",
+                  "t": 13.3,
+                  "til": 23.7
+                },
+                {
+                  "type": "status",
+                  "tekst": "Du er logget inn.",
+                  "ok": true,
+                  "t": 23.7
+                }
+              ],
+              "knapper": [
+                {
+                  "tekst": "Endre",
+                  "primar": false
+                },
+                {
+                  "tekst": "Lukk",
+                  "til": 23.7,
+                  "primar": false
+                },
+                {
+                  "tekst": "Logg inn",
+                  "til": 13.2,
+                  "primar": true
+                },
+                {
+                  "tekst": "Åpne innloggingssiden",
+                  "t": 13.3,
+                  "til": 23.7,
+                  "primar": true
+                },
+                {
+                  "tekst": "Ferdig",
+                  "t": 23.7,
+                  "primar": true
+                }
+              ],
+              "trykk": {
+                "t": 28.0,
+                "knapp": "Ferdig"
+              }
+            }
+          ],
+          "flytt": [
+            {
+              "t": 0,
+              "plass": [
+                304,
+                184,
+                1312,
+                708
+              ],
+              "varighet": 0.01
+            },
+            {
+              "t": 3.9,
+              "plass": "vindu",
+              "varighet": 0.8
+            }
+          ]
+        },
+        {
+          "type": "appvindu",
+          "id": "nett",
+          "variant": "nettleser",
+          "plass": [
+            900,
+            200,
+            880,
+            470
+          ],
+          "fra": 16.65,
+          "til": 23.3,
+          "inn": {
+            "type": "glid",
+            "side": "hoyre",
+            "varighet": 0.5,
+            "avstand": 48,
+            "kurve": "utmyk"
+          },
+          "tittel": "Logg inn",
+          "adresse": "innlogging.leverandor.example/kode",
+          "innhold": [
+            {
+              "type": "avsnitt",
+              "tekst": "Skriv inn koden du fikk i appen."
+            }
+          ],
+          "felt": [
+            {
+              "etikett": "Kode",
+              "verdi": "K7Q2XMRPL",
+              "t": 19.4
+            },
+            {
+              "etikett": "Konto",
+              "verdi": "fatima.ali@fjordvik.example",
+              "t": 20.8
+            }
+          ],
+          "knapper": [
+            "Logg inn"
+          ],
+          "trykk": {
+            "t": 22.8,
+            "knapp": "Logg inn"
+          }
+        },
+        {
+          "type": "personkort",
+          "navn": "Fatima Ali",
+          "rolle": "Økonomirådgiver, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "utheving",
+          "mal": "app.tilkoblet:Microsoft 365 (jobb)",
+          "fra": 30.0,
+          "til": 33.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 5.6,
+          "tekst": "Fatima vil ha e-post og kalender i Leiv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.6,
+          "til": 11.2,
+          "tekst": "På jobbkontoer må IT kanskje godkjenne først."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 13.5,
+          "til": 16.9,
+          "tekst": "Leiv viser en kode som du kopierer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.6,
+          "til": 22.4,
+          "tekst": "Du logger inn hos leverandøren, ikke i Leiv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 24.6,
+          "til": 28.0,
+          "tekst": "Tilbake i Leiv er du logget inn."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 29.8,
+          "til": 33.2,
+          "tekst": "Koblingen er klar når det står Tilkoblet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.6,
+          "til": 39.4,
+          "tekst": "Leiv leser fritt, men spør før endring og sending."
+        }
+      ]
+    },
+    {
+      "id": "samtale",
+      "varighet": 55.0,
+      "overgang": {
+        "type": "via"
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Fatima starter en ny samtale. Hun spør hvilke møter hun har i morgen og hvilke e-poster som venter på svar."
+        },
+        {
+          "t": 5.7,
+          "tekst": "Leiv ser i kalenderen og leser e-posten. Svaret viser tre møter og to e-poster som venter på svar."
+        },
+        {
+          "t": 17.4,
+          "tekst": "Hun ber om et svarutkast til revisjonen. Leiv leser e-posten og viser utkastet i samtalen."
+        },
+        {
+          "t": 30.0,
+          "tekst": "Kortet «Sende en e-post?» viser feltene på engelsk. Fatima kontrollerer mottaker under toRecipients, emne under subject og tekst under content."
+        },
+        {
+          "t": 44.8,
+          "tekst": "Hun trykker Tillat, og e-posten sendes. Sending krever alltid hennes ja."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0.2,
+          "mal": "app.skrivefelt",
+          "zoom": 1.35
+        },
+        {
+          "t": 5.6,
+          "mal": "app.skrivefelt",
+          "zoom": 1.35
+        },
+        {
+          "t": 6.8,
+          "fokus": [
+            1121,
+            505
+          ],
+          "zoom": 1.35
+        },
+        {
+          "t": 33.2,
+          "fokus": [
+            1121,
+            505
+          ],
+          "zoom": 1.35
+        },
+        {
+          "t": 34.4,
+          "fokus": [
+            1041,
+            518
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 38.7,
+          "fokus": [
+            1041,
+            518
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 40.2,
+          "fokus": [
+            1044,
+            400
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 45.2,
+          "fokus": [
+            1044,
+            400
+          ],
+          "zoom": 1.4
+        },
+        {
+          "t": 46.4,
+          "fokus": [
+            1121,
+            505
+          ],
+          "zoom": 1.35
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.2,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.4,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 6.0,
+          "handling": "skjul"
+        },
+        {
+          "t": 17.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 20.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 20.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 30.5,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 31.3,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 31.9,
+          "handling": "skjul"
+        },
+        {
+          "t": 38.8,
+          "mal": "app.godkjenning.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 44.8,
+          "mal": "app.godkjenning.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 45.4,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.4,
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Hvilke møter har jeg i morgen, og hvilke e-poster venter på svar fra meg?",
+                "t": 5.7
+              },
+              {
+                "tittel": "Avviket i driftsbudsjettet"
+              },
+              {
+                "tittel": "Månedsrapport for november"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 1.5,
+                      "tekst": "Hvilke møter har jeg i morgen, og hvilke e-poster venter på svar fra meg?",
+                      "fart": 28
+                    },
+                    {
+                      "type": "send",
+                      "t": 5.4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 5.7,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Hvilke møter har jeg i morgen, og hvilke e-poster venter på svar fra meg?",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 5.7,
+                    "tekst": "Hvilke møter har jeg i morgen, og hvilke e-poster venter på svar fra meg?"
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 6.5,
+                    "tekst": "Jeg ser i kalenderen og leser e-posten din."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 7.2,
+                    "ferdig": 9.6,
+                    "steg": [
+                      {
+                        "t": 7.2,
+                        "verktoy": "mcp__m365-4f2a1c__get-calendar-view",
+                        "ferdig": 8.4
+                      },
+                      {
+                        "t": 8.4,
+                        "verktoy": "mcp__m365-4f2a1c__list-mail-messages",
+                        "ferdig": 9.6
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 10.0,
+                    "tekst": "I morgen, tirsdag 1. desember:\n\n- 09.00 Budsjettmøte med kommunedirektøren\n- 11.30 Avklaring med oppvekst og kultur\n- 14.00 Forberedelse til formannskapet\n\nTo e-poster venter på svar fra deg:\n\n- **Revisjonen:** Rapport om innkjøp i oktober\n- **Tor Eide:** Tall til saksframlegget"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 20.5,
+                    "tekst": "Lag et svarutkast til e-posten fra revisjonen."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar3",
+                    "t": 21.2,
+                    "tekst": "Jeg leser e-posten fra revisjonen først."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v2",
+                    "t": 21.8,
+                    "ferdig": 22.8,
+                    "steg": [
+                      {
+                        "t": 21.8,
+                        "verktoy": "mcp__m365-4f2a1c__get-mail-message",
+                        "ferdig": 22.8
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar4",
+                    "t": 23.1,
+                    "tekst": "Her er et utkast til svar:\n\n> **Emne:** Svar: Rapport om innkjøp i oktober\n>\n> Hei, Lars.\n>\n> Takk for rapporten om innkjøp i oktober. Vi har mottatt den, og du får svar fra oss innen fristen 15. desember.\n>\n> Hilsen Fatima"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 31.5,
+                    "tekst": "Send det."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar5",
+                    "t": 32.0,
+                    "tekst": "Jeg sender svaret til Lars i revisjonen."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v3",
+                    "t": 32.6,
+                    "ferdig": 45.3,
+                    "steg": [
+                      {
+                        "t": 32.6,
+                        "verktoy": "mcp__m365-4f2a1c__send-mail",
+                        "ferdig": 45.3
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "godkjenning",
+                    "t": 32.8,
+                    "verktoy": "mcp__m365-4f2a1c__send-mail",
+                    "forhandsvisning": {
+                      "type": "epost",
+                      "innhold": "body: {\n  \"Message\": {\n    \"subject\": \"Svar: Rapport om innkjøp i oktober\",\n    \"body\": {\n      \"contentType\": \"text\",\n      \"content\": \"Hei, Lars.\\n\\nTakk for rapporten om innkjøp i oktober. Vi har mottatt den, og du får svar fra oss innen fristen 15. desember.\\n\\nHilsen Fatima\"\n    },\n    \"toRecipients\": [\n      {\n        \"emailAddress\": {\n          \"address\": \"lars.revisor@fjordvik.example\"\n        }\n      }\n    ]\n  }\n}",
+                      "apen": 38.8
+                    },
+                    "svar": {
+                      "t": 44.8,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar6",
+                    "t": 45.7,
+                    "tekst": "Ferdig. Svaret er sendt til lars.revisor@fjordvik.example."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api"
+                  },
+                  "mappe": "Leiv",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 17.7,
+                      "tekst": "Lag et svarutkast til e-posten fra revisjonen.",
+                      "fart": 28
+                    },
+                    {
+                      "type": "send",
+                      "t": 20.2
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 30.6,
+                      "tekst": "Send det.",
+                      "fart": 28
+                    },
+                    {
+                      "type": "send",
+                      "t": 31.3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.godkjenning",
+          "fra": 34.8,
+          "til": 38.2,
+          "stil": "ring",
+          "farge": "signal"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.godkjenning.forhandsvisning",
+          "fra": 40.6,
+          "til": 44.2,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.6,
+          "til": 3.6,
+          "tekst": "Spør Leiv med vanlige ord."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.2,
+          "til": 10.8,
+          "tekst": "Leiv leser når du ber om det."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.4,
+          "til": 16.6,
+          "tekst": "Du får møtene og e-postene samlet i ett svar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 25.4,
+          "til": 29.9,
+          "tekst": "Leiv lager et utkast. Du bestemmer om det skal sendes."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.6,
+          "til": 38.2,
+          "tekst": "Sending krever alltid ditt ja, hver gang."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 40.4,
+          "til": 44.2,
+          "tekst": "Avslå hvis noe i forhåndsvisningen er uklart."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 46.6,
+          "til": 50.4,
+          "tekst": "E-posten går først når du trykker Tillat."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 50.6,
+          "til": 54.6,
+          "tekst": "Det gjelder også med Spør aldri og Full tilgang."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.7,
+      "bakgrunn": "natt",
+      "alt": "Natthimmel med nordlys. Koble til det du trenger. Godkjenn det som går ut. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Koble til det du trenger. Godkjenn det som går ut."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D3a, kontrollert av uavhengig kontrollør"
+  }
+}

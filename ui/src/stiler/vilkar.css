@@ -1,0 +1,61 @@
+/* =====================================================================
+   Brukervilkårene (sider/Vilkar.tsx). Prefiks: vk-.
+   Siden står på natthimmelen som veiviseren (veiviser.css gir himmelen,
+   toppen, trinnet og de mørke verdiene). Dialogen følger temaet.
+   ===================================================================== */
+
+.vk-trinn { padding-bottom: 40px; }
+/* Overskriften får fokus når siden vises, for skjermlesere. Den er ingen kontroll, så ingen ring. */
+.vk-trinn h1:focus-visible { outline: none; }
+
+/* Teksten: et glasskort som ruller for seg selv, så avkrysningen og knappen står rett under. */
+.vk-tekst {
+  margin-top: 18px;
+  max-height: min(52vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(5, 10, 24, 0.62);
+  color: var(--tekst);
+}
+.vk-tekst .markdown { font-size: 14.5px; line-height: 1.6; }
+.vk-tekst .markdown h2 { font-size: 16px; margin-top: 1.3em; }
+.vk-tekst .markdown a { color: var(--lenke); }
+.vk-tom { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 96px; }
+.vk-tom p { margin: 0; color: var(--dempet); }
+
+.vk-skjema { margin-top: 18px; }
+.vk-avkryss { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--tekst); cursor: pointer; }
+.vk-avkryss input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #7dffbe; cursor: pointer; }
+.vk-avkryss input:disabled, .vk-avkryss input:disabled + span { cursor: default; opacity: 0.6; }
+.vk-skjema .vv-handling { margin-top: 16px; }
+.vk-skjema .knapp.primar { height: 42px; padding: 0 22px; border-radius: 999px; }
+.vk-uten { margin: 14px 0 0; font-size: 13.5px; color: var(--dempet); }
+
+/* Lesevisningen i Innstillinger: teksten ruller i dialogen, som følger temaet. */
+.vk-dialog .vk-tekst { margin: 0; max-height: min(64vh, 640px); padding: 4px 2px 4px 0; border: 0; border-radius: 0; background: none; }
+.vk-dialog .vk-tekst:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .vk-trinn { padding-bottom: 28px; }
+  .vk-tekst { max-height: 50vh; padding: 14px 14px; }
+  .vk-skjema .knapp.primar { width: 100%; justify-content: center; }
+}
+
+/* Merknaden om betaen over teksten (komponenter/Betamerknad.tsx): rolig, på himmelen som teksten under. */
+.vk-beta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(125, 255, 190, 0.28);
+  border-radius: 14px;
+  background: rgba(5, 10, 24, 0.62);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--tekst);
+}
+.vk-beta > svg { flex: none; margin-top: 3px; color: #7dffbe; }

@@ -1,0 +1,966 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "19-adm-fyll-ut-malen",
+  "tittel": "Fyll ut malen",
+  "beskrivelse": "La Leiv fylle ut en brevmal fra søknaden og satsene, med kilde for hvert felt, og fyll ut virksomhetens mal i Word selv.",
+  "varighet": 99.0,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Malen",
+      "stillbilde": 15.0
+    },
+    {
+      "start": 20.5,
+      "tittel": "Oppdraget",
+      "stillbilde": 40.5
+    },
+    {
+      "start": 50.5,
+      "tittel": "Kontrollisten",
+      "stillbilde": 75.0
+    },
+    {
+      "start": 78.5,
+      "tittel": "I Word",
+      "stillbilde": 90.5
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Fyll ut malen. Leiv finner, du kontrollerer.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fyll ut malen",
+          "undertittel": "Leiv finner, du kontrollerer."
+        }
+      ]
+    },
+    {
+      "id": "mappen",
+      "varighet": 15,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler i Fjordvik kommune, har mappen Tilskudd 2026 med en brevmal, satsene for 2025 og 2026 og mappen soknader med åtte søknader."
+        },
+        {
+          "t": 4.8,
+          "tekst": "Hun åpner mal-svarbrev-tilskudd.docx. Malen har felt i klammer: [lag], [dato], [saksnummer], [beløp], [sats] og flere."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 5.6,
+          "zoom": 1
+        },
+        {
+          "t": 6.8,
+          "fokus": [
+            1384,
+            430
+          ],
+          "zoom": 1.28
+        },
+        {
+          "t": 15,
+          "fokus": [
+            1384,
+            430
+          ],
+          "zoom": 1.29,
+          "kurve": "sine"
+        }
+      ],
+      "pekerStart": [
+        760,
+        760
+      ],
+      "peker": [
+        {
+          "t": 4.6,
+          "mal": "map.fil:mal-svarbrev-tilskudd.docx",
+          "handling": "dobbeltklikk"
+        },
+        {
+          "t": 5.2,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "mappe",
+          "id": "map",
+          "plass": [
+            136,
+            236,
+            800,
+            440
+          ],
+          "fra": 0.4,
+          "sti": "~/Leiv/Tilskudd 2026",
+          "filer": [
+            {
+              "navn": "soknader/",
+              "storrelse": "8 filer"
+            },
+            {
+              "navn": "mal-svarbrev-tilskudd.docx",
+              "storrelse": "24 kB"
+            },
+            {
+              "navn": "satser-2025.md",
+              "storrelse": "1 kB"
+            },
+            {
+              "navn": "satser-2026.md",
+              "storrelse": "1 kB"
+            }
+          ]
+        },
+        {
+          "type": "dokument",
+          "id": "mal",
+          "plass": [
+            984,
+            150,
+            800,
+            620
+          ],
+          "fra": 5.0,
+          "variant": "brev",
+          "filnavn": "mal-svarbrev-tilskudd.docx",
+          "tittel": "Svar på søknad om aktivitetstilskudd for 2026",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Til: [lag], ved [kontaktperson]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vår dato: [dato]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vår referanse: [saksnummer]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Dere får [beløp] kroner i aktivitetstilskudd for 2026."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Beløpet er grunnstøtte på [grunnstøtte] kroner og [sats] kroner for hvert av de [antall] medlemmene under 20 år."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Pengene blir utbetalt innen [utbetaling]."
+            },
+            {
+              "type": "strek",
+              "linjer": 2
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "m1",
+              "t": 7.0,
+              "tekst": "[saksnummer]",
+              "stil": "gul"
+            },
+            {
+              "id": "m2",
+              "t": 7.4,
+              "tekst": "[beløp]",
+              "stil": "gul"
+            },
+            {
+              "id": "m3",
+              "t": 7.8,
+              "tekst": "[sats]",
+              "stil": "gul"
+            },
+            {
+              "id": "m4",
+              "t": 8.2,
+              "tekst": "[antall]",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 1.2,
+          "til": 4.4
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 4.4,
+          "tekst": "Åtte lag har søkt om tilskudd."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.0,
+          "til": 10.0,
+          "tekst": "Malen gir alle samme svar."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 10.4,
+          "til": 14.6,
+          "tekst": "Det som tar tid, er å fylle hvert felt."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 44,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv-vinduet med mappen Tilskudd 2026 og en lokal modell. Hanne skriver / og velger ferdigheten Fyll ut mal fra kildene."
+        },
+        {
+          "t": 4.2,
+          "tekst": "Hun skriver: «Fyll ut malen for soknad-03.md med satsene for 2026. Lag svarbrevet og en kontrolliste med fil og avsnitt for hvert felt. Merk UTKAST.» og sender."
+        },
+        {
+          "t": 11.1,
+          "tekst": "Leiv ser i mappen og leser malen, soknad-03.md, satser-2026.md og satser-2025.md."
+        },
+        {
+          "t": 16.2,
+          "tekst": "Leiv spør «Opprette svarbrev-03-UTKAST.txt?». Hanne trykker Vis. Malen er fylt ut med 8 700 kroner, 150 per medlem og 38 medlemmer. Vår referanse: Mangler grunnlag."
+        },
+        {
+          "t": 26.4,
+          "tekst": "Hanne trykker Tillat. Leiv spør «Opprette kontrolliste.md?», og hun trykker Tillat igjen."
+        },
+        {
+          "t": 31.4,
+          "tekst": "Leiv svarer at søknaden regnet med fjorårets sats og 7 060 kroner, men at tilskuddet blir 8 700 kroner etter satsene for 2026. Saksnummeret står ikke i noen fil."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1.0,
+          "zoom": 1
+        },
+        {
+          "t": 2.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.32
+        },
+        {
+          "t": 10.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.33,
+          "kurve": "sine"
+        },
+        {
+          "t": 11.0,
+          "zoom": 1
+        },
+        {
+          "t": 12.0,
+          "zoom": 1
+        },
+        {
+          "t": 13.0,
+          "fokus": [
+            1000,
+            470
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 16.6,
+          "fokus": [
+            1000,
+            470
+          ],
+          "zoom": 1.26,
+          "kurve": "sine"
+        },
+        {
+          "t": 17.4,
+          "mal": "app.g1",
+          "zoom": 1.3
+        },
+        {
+          "t": 26.4,
+          "mal": "app.g1",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 27.4,
+          "zoom": 1
+        },
+        {
+          "t": 31.4,
+          "zoom": 1
+        },
+        {
+          "t": 32.4,
+          "fokus": [
+            1100,
+            330
+          ],
+          "zoom": 1.58
+        },
+        {
+          "t": 44,
+          "fokus": [
+            1100,
+            330
+          ],
+          "zoom": 1.59,
+          "kurve": "sine"
+        }
+      ],
+      "pekerStart": [
+        1420,
+        800
+      ],
+      "peker": [
+        {
+          "t": 1.4,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 3.6,
+          "mal": "app.ferdighetsvelger.rad:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 4.1,
+          "handling": "skjul"
+        },
+        {
+          "t": 10.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.7,
+          "handling": "skjul"
+        },
+        {
+          "t": 18.0,
+          "mal": "app.g1.vis",
+          "handling": "klikk"
+        },
+        {
+          "t": 18.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 26.4,
+          "mal": "app.g1.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 27.0,
+          "handling": "skjul"
+        },
+        {
+          "t": 30.0,
+          "mal": "app.g2.tillat",
+          "handling": "klikk"
+        },
+        {
+          "t": 30.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.45,
+          "sidepanel": {
+            "prosjekter": [
+              "Tilskudd 2026"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Fyll ut malen for soknad-03.md med satsene …",
+                "t": 10.5
+              },
+              {
+                "tittel": "Oversikt over søknadene om tilskudd"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal"
+                  },
+                  "mappe": "Tilskudd 2026",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 2.0,
+                      "tekst": "/fyll",
+                      "fart": 14
+                    },
+                    {
+                      "type": "ferdighetsvelger",
+                      "t": 2.5,
+                      "til": 3.7,
+                      "ferdigheter": [
+                        "Fyll ut mal fra kildene"
+                      ],
+                      "valgt": 0
+                    },
+                    {
+                      "type": "ferdighet",
+                      "t": 3.7,
+                      "navn": "Fyll ut mal fra kildene"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 4.2,
+                      "tekst": "Fyll ut malen for soknad-03.md med satsene for 2026. Lag svarbrevet og en kontrolliste med fil og avsnitt for hvert felt. Merk UTKAST.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 10.2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10.5,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Fyll ut malen for soknad-03.md med satsene …",
+                "mappe": "Tilskudd 2026",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 10.5,
+                    "tekst": "Fyll ut malen for soknad-03.md med satsene for 2026. Lag svarbrevet og en kontrolliste med fil og avsnitt for hvert felt. Merk UTKAST.",
+                    "ferdighet": "Fyll ut mal fra kildene"
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s1",
+                    "t": 11.1,
+                    "tekst": "Jeg leser malen, søknaden og satsene, og fyller ut felt for felt."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 11.8,
+                    "ferdig": 30.6,
+                    "utfoldet": true,
+                    "steg": [
+                      {
+                        "t": 11.8,
+                        "verktoy": "list_mappe"
+                      },
+                      {
+                        "t": 12.5,
+                        "verktoy": "les_fil",
+                        "fil": "mal-svarbrev-tilskudd.docx"
+                      },
+                      {
+                        "t": 13.2,
+                        "verktoy": "les_fil",
+                        "fil": "soknader/soknad-03.md"
+                      },
+                      {
+                        "t": 13.9,
+                        "verktoy": "les_fil",
+                        "fil": "satser-2026.md"
+                      },
+                      {
+                        "t": 14.6,
+                        "verktoy": "les_fil",
+                        "fil": "satser-2025.md"
+                      },
+                      {
+                        "t": 16.0,
+                        "verktoy": "skriv_fil",
+                        "fil": "svarbrev-03-UTKAST.txt"
+                      },
+                      {
+                        "t": 28.2,
+                        "verktoy": "skriv_fil",
+                        "fil": "kontrolliste.md"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 16.2,
+                    "verktoy": "skriv_fil",
+                    "fil": "svarbrev-03-UTKAST.txt",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "apen": 18.0,
+                      "innhold": "UTKAST\n\nFjordvik kommune, oppvekst og kultur\n\nTil: Strandvik speidergruppe, ved Marit Lunde  \nVår dato: 11. desember 2026  \nVår referanse: Mangler grunnlag\n\nSvar på søknad om aktivitetstilskudd for 2026\n\nDere får 8 700 kroner i aktivitetstilskudd for 2026.\n\nBeløpet er grunnstøtte på 3 000 kroner og 150 kroner for hvert av de 38 medlemmene under 20 år.\n\nPengene blir utbetalt innen 18. desember 2026."
+                    },
+                    "svar": {
+                      "t": 26.4,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g2",
+                    "t": 28.4,
+                    "verktoy": "skriv_fil",
+                    "fil": "kontrolliste.md",
+                    "beskrivelse": "Opprett",
+                    "svar": {
+                      "t": 30.0,
+                      "valg": "tillat"
+                    }
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 31.4,
+                    "tekst": "Ferdig. Svarbrevet ligger i **svarbrev-03-UTKAST.txt**, og kontrollisten i **kontrolliste.md**.\n\nSøknaden regnet med fjorårets sats og 7 060 kroner. Etter satsene for 2026 blir tilskuddet 8 700 kroner.\n\nSaksnummeret finnes ikke i noen av filene. Der står det Mangler grunnlag.",
+                    "markeringer": [
+                      {
+                        "id": "sats",
+                        "t": 34.4,
+                        "tekst": "Søknaden regnet med fjorårets sats og 7 060 kroner.",
+                        "stil": "gul"
+                      },
+                      {
+                        "id": "mangler",
+                        "t": 38.6,
+                        "tekst": "Der står det Mangler grunnlag.",
+                        "stil": "gul"
+                      }
+                    ]
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Qwen3 8B",
+                    "sted": "lokal"
+                  },
+                  "mappe": "Tilskudd 2026"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.g1",
+          "fra": 16.4,
+          "til": 17.8,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.3,
+          "til": 5.1,
+          "tekst": "Skriv / og velg ferdigheten."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.4,
+          "til": 9.6,
+          "tekst": "Oppgi hvilken søknad og hvilket år som gjelder."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 13.2,
+          "til": 16.6,
+          "tekst": "Leiv leser malen, søknaden og begge satsfilene."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.6,
+          "til": 22.6,
+          "tekst": "Teksten i malen står fast. Bare feltene fylles ut."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 22.9,
+          "til": 26.3,
+          "tekst": "Ingen kilde for saksnummeret. Leiv gjetter ikke."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 27.8,
+          "til": 30.8,
+          "tekst": "Kontrollisten lagres i en egen fil."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.4,
+          "til": 38.0,
+          "tekst": "Søknaden brukte fjorårets sats. Leiv brukte 2026."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 38.6,
+          "til": 42.6,
+          "tekst": "Det som mangler, henter du selv."
+        }
+      ]
+    },
+    {
+      "id": "kontroll",
+      "varighet": 14,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Kontrollisten kontrolliste.md: én rad per felt med verdi og kilde. [sats] er 150 fra satser-2026.md, og [beløp] er 8 700, beregnet som 3 000 + 38 × 150."
+        },
+        {
+          "t": 9.2,
+          "tekst": "Den siste raden: [saksnummer], Mangler grunnlag, står ikke i noen av filene."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.2,
+          "zoom": 1
+        },
+        {
+          "t": 1.2,
+          "fokus": [
+            960,
+            450
+          ],
+          "zoom": 1.22
+        },
+        {
+          "t": 14,
+          "fokus": [
+            960,
+            450
+          ],
+          "zoom": 1.23,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "kl",
+          "plass": [
+            380,
+            130,
+            1160,
+            640
+          ],
+          "variant": "notat",
+          "filnavn": "kontrolliste.md",
+          "tittel": "Kontrolliste: svarbrev til Strandvik speidergruppe",
+          "blokker": [
+            {
+              "type": "tabell",
+              "kolonner": [
+                "Felt",
+                "Verdi",
+                "Kilde"
+              ],
+              "rader": [
+                [
+                  "[lag]",
+                  "Strandvik speidergruppe",
+                  "soknad-03.md, avsnitt 1"
+                ],
+                [
+                  "[antall]",
+                  "38",
+                  "soknad-03.md, avsnitt 2"
+                ],
+                [
+                  "[grunnstøtte]",
+                  "3 000",
+                  "satser-2026.md, Satser"
+                ],
+                [
+                  "[sats]",
+                  "150",
+                  "satser-2026.md, Satser"
+                ],
+                [
+                  "[beløp]",
+                  "8 700",
+                  "Regnet ut: 3 000 + 38 × 150"
+                ],
+                [
+                  "[dato]",
+                  "11. desember 2026",
+                  "satser-2026.md, Praktisk"
+                ],
+                [
+                  "[saksnummer]",
+                  "Mangler grunnlag",
+                  "Står ikke i noen av filene"
+                ]
+              ]
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "utregning",
+              "t": 6.0,
+              "tekst": "Regnet ut: 3 000 + 38 × 150",
+              "stil": "gul"
+            },
+            {
+              "id": "grunnlag",
+              "t": 9.4,
+              "tekst": "Mangler grunnlag",
+              "stil": "gul"
+            }
+          ]
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.4,
+          "til": 5.6,
+          "tekst": "Hvert felt har en kilde du kan slå opp."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.9,
+          "til": 8.9,
+          "tekst": "Regn ut ett beløp selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.3,
+          "til": 13.6,
+          "tekst": "Saksnummeret henter Hanne i arkivet."
+        }
+      ]
+    },
+    {
+      "id": "word",
+      "varighet": 14,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne har lagret en kopi av malen i Word som svarbrev-strandvik.docx. Hun bytter ut plassholderne med verdiene fra kontrollisten."
+        },
+        {
+          "t": 8.7,
+          "tekst": "Til slutt skriver hun saksnummeret 2026/1311 fra arkivsystemet. Ingen klammer står igjen. Stempel: Hanne har sjekket."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.2,
+          "zoom": 1
+        },
+        {
+          "t": 1.2,
+          "fokus": [
+            960,
+            430
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 14,
+          "fokus": [
+            960,
+            430
+          ],
+          "zoom": 1.26,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "dok",
+          "plass": [
+            440,
+            140,
+            1040,
+            600
+          ],
+          "variant": "brev",
+          "filnavn": "svarbrev-strandvik.docx",
+          "tittel": "Svar på søknad om aktivitetstilskudd for 2026",
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Til: [lag], ved [kontaktperson]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vår dato: [dato]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Vår referanse: [saksnummer]"
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Dere får [beløp] kroner i aktivitetstilskudd for 2026."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Beløpet er grunnstøtte på [grunnstøtte] kroner og [sats] kroner for hvert av de [antall] medlemmene under 20 år."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Pengene blir utbetalt innen [utbetaling]."
+            }
+          ],
+          "erstatt": [
+            {
+              "t": 1.8,
+              "fra": "[lag]",
+              "til": "Strandvik speidergruppe"
+            },
+            {
+              "t": 2.4,
+              "fra": "[kontaktperson]",
+              "til": "Marit Lunde"
+            },
+            {
+              "t": 3.0,
+              "fra": "[dato]",
+              "til": "11. desember 2026"
+            },
+            {
+              "t": 3.6,
+              "fra": "[beløp]",
+              "til": "8 700"
+            },
+            {
+              "t": 4.2,
+              "fra": "[grunnstøtte]",
+              "til": "3 000"
+            },
+            {
+              "t": 4.7,
+              "fra": "[sats]",
+              "til": "150"
+            },
+            {
+              "t": 5.2,
+              "fra": "[antall]",
+              "til": "38"
+            },
+            {
+              "t": 5.7,
+              "fra": "[utbetaling]",
+              "til": "18. desember 2026"
+            },
+            {
+              "t": 9.0,
+              "fra": "[saksnummer]",
+              "til": "2026/1311"
+            }
+          ]
+        },
+        {
+          "type": "stempel",
+          "tekst": "✓ Hanne har sjekket",
+          "plass": [
+            1190,
+            92,
+            290,
+            44
+          ],
+          "fra": 11.0,
+          "farge": "ok"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1.4,
+          "til": 5.6,
+          "tekst": "Hanne fyller ut en kopi av malen i Word."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.9,
+          "til": 8.4,
+          "tekst": "Verdiene står i kontrollisten."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 8.7,
+          "til": 13.4,
+          "tekst": "Saksnummeret fyller hun inn selv."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Malen står fast. Leiv finner, du kontrollerer. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Malen står fast. Leiv finner, du kontrollerer."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "K1, forfatter, kontrollert mot ui/src og SYSTEM_PROMPT.md"
+  }
+}

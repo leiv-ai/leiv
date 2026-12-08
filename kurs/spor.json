@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "spor": [
+    {
+      "id": "forskning",
+      "tittel": "Forskning og utdanning",
+      "linje": "For deg som forsker, underviser eller tar en doktorgrad.",
+      "laerer": [
+        "lese og sammenstille litteratur med kilde",
+        "skrive, formidle og undervise",
+        "analysere data med kode",
+        "ivareta personvern og forskningsetikk"
+      ],
+      "moduler": [
+        "18-sprakmodell-og-ki-agenter",
+        "01-kom-i-gang",
+        "02-filer-og-godkjenning",
+        "03-stol-men-sjekk",
+        "04-personvern-og-modellvalg",
+        "05-godt-norsk",
+        "13-modeller-og-styrke",
+        "06-prosjekter-og-ferdigheter",
+        "07-fu-litteratur-og-kilder",
+        "08-fu-skriving-og-formidling",
+        "09-fu-undervisning-og-vurdering",
+        "10-koblinger-og-planlagt",
+        "11-koding-og-automatisering",
+        "12-fu-hele-forskningslopet"
+      ]
+    },
+    {
+      "id": "administrasjon",
+      "tittel": "Administrativt arbeid",
+      "linje": "For deg som jobber med maler, Excel, økonomi eller saksbehandling.",
+      "laerer": [
+        "fylle ut maler og samle informasjon",
+        "lage Excel-formler uten å dele data",
+        "følge opp budsjett og forklare avvik",
+        "skrive utkast til vedtak og saksframlegg"
+      ],
+      "nivanavn": {
+        "Viderekommen": "Kontorarbeid",
+        "Avansert": "Avansert forvaltning"
+      },
+      "moduler": [
+        "18-sprakmodell-og-ki-agenter",
+        "01-kom-i-gang",
+        "02-filer-og-godkjenning",
+        "03-stol-men-sjekk",
+        "04-personvern-og-modellvalg",
+        "05-godt-norsk",
+        "13-modeller-og-styrke",
+        "06-prosjekter-og-ferdigheter",
+        "07-adm-brev-epost-og-referat",
+        "19-adm-maler-og-klipp-og-lim",
+        "20-adm-excel-formler",
+        "21-adm-excel-rydd-og-analyser",
+        "22-adm-budsjett-og-avvik",
+        "23-adm-prognose-og-notat",
+        "10-koblinger-og-planlagt",
+        "11-koding-og-automatisering",
+        "08-adm-saksbehandling-og-lovverk",
+        "09-adm-saksframlegg-og-tall",
+        "12-adm-en-uke-i-forvaltningen"
+      ]
+    },
+    {
+      "id": "personlig",
+      "tittel": "Personlig assistent",
+      "linje": "For deg som vil lære det grunnleggende og prøve Leiv hjemme.",
+      "laerer": [
+        "forstå hva KI-agenter er",
+        "gi Leiv et tydelig oppdrag",
+        "lage og kontrollere et husholdningsbudsjett",
+        "planlegge middager og ukeplan"
+      ],
+      "nivanavn": {
+        "Viderekommen": "Hjemme"
+      },
+      "moduler": [
+        "18-sprakmodell-og-ki-agenter",
+        "01-kom-i-gang",
+        "02-filer-og-godkjenning",
+        "03-stol-men-sjekk",
+        "04-personvern-og-modellvalg",
+        "14-pa-forste-oppdrag",
+        "15-pa-husholdningsbudsjett",
+        "16-pa-middager-og-handleliste",
+        "17-pa-ukeplan"
+      ]
+    }
+  ],
+  "tidligere": {
+    "01-hva-er-en-ki-agent": "01-kom-i-gang",
+    "02-gode-oppdrag": "01-kom-i-gang",
+    "03-jobb-i-filene-dine": "02-filer-og-godkjenning",
+    "04-kvalitetssikring": "03-stol-men-sjekk",
+    "05-personvern-og-sikkerhet": "04-personvern-og-modellvalg",
+    "06-norsk-sprak-og-borealis": "05-godt-norsk",
+    "07-lovverk-og-saksbehandling": "08-adm-saksbehandling-og-lovverk",
+    "08-fra-oppgave-til-arbeidsflyt": "06-prosjekter-og-ferdigheter"
+  }
+}

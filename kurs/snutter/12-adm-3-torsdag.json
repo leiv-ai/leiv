@@ -1,0 +1,485 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "12-adm-3-torsdag",
+  "tittel": "Torsdag: innsyn og en vanskelig personalsak",
+  "beskrivelse": "Kjør innsynsoppgaven nå, vurder unntaket mot paragrafen, journalfør, og bruk lokal modell i en personalsak.",
+  "varighet": 115,
+  "fiktiv": true,
+  "kapitler": [
+    {"start": 0, "tittel": "Innsyn", "stillbilde": 33.5},
+    {"start": 36, "tittel": "Journalføring", "stillbilde": 45},
+    {"start": 50, "tittel": "Personalsak", "stillbilde": 60.4},
+    {"start": 76, "tittel": "Drøftingsmøte", "stillbilde": 99}
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.6,
+      "bakgrunn": "natt",
+      "overgang": {"type": "kutt"},
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Torsdag: innsyn og en vanskelig personalsak.",
+      "elementer": [{"type": "tittelkort", "tittel": "Torsdag: innsyn og en vanskelig personalsak", "undertittel": "Hjemmel, frist og varsomhet."}]
+    },
+    {
+      "id": "innsyn",
+      "varighet": 16.4,
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": [
+        {"t": 0, "tekst": "Torsdag kl. 08.00. Hanne Larsen, saksbehandler, har siden Planlagt åpen. Oppgaven Nye innsynskrav kjører bare mandager."},
+        {"t": 6.6, "tekst": "Hanne trykker Kjør nå på Nye innsynskrav. Kjøringen blir Fullført, og hun klikker Åpne under oppgaven."},
+        {
+          "t": 11.4,
+          "tekst": "Samtalen fra kjøringen: to nye innsynskrav med svarutkast i mappen Innsyn. For ett dokument ber Leiv Hanne vurdere unntaket selv."
+        }
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 11.6, "zoom": 1},
+        {"t": 12.6, "mal": "app.svar1.tabell", "zoom": 1.3},
+        {"t": 16.4, "mal": "app.svar1.tabell", "zoom": 1.31, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 5.2, "mal": "app.oppgave:1.kjor", "tips": "Kjør nå"},
+        {"t": 7.8, "mal": "app.oppgave:1.kjor", "handling": "klikk"},
+        {"t": 10.9, "mal": "app.kjoring:1.apne", "handling": "klikk"},
+        {"t": 11.5, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.3, "til": 3.0, "tekst": "Torsdag 08.00", "klokke": {"fra": "07.40", "til": "08.00"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.4,
+          "sidepanel": {
+            "prosjekter": ["Åpningstid barnehager"],
+            "samtaler": [{"tittel": "Svar til Fjordvik idrettslag"}, {"tittel": "Oppsummer høringssvarene"}],
+            "planlagte": true
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "planlagt",
+              "visning": {
+                "type": "planlagt",
+                "oppgaver": [
+                  {"navn": "Morgenoversikt", "nar": "Hverdager kl. 07.30", "neste": "i morgen kl. 07.30", "tilgang": "filer", "varsle": true},
+                  {
+                    "navn": "Nye innsynskrav",
+                    "nar": "Hver mandag kl. 08.00",
+                    "neste": "mandag 15. februar kl. 08.00",
+                    "tilgang": "filer",
+                    "varsle": true
+                  }
+                ],
+                "kjor": {"t": 7.8, "oppgave": 1, "varighet": 2.6, "resultat": "ok"},
+                "kjoringer": [
+                  {"t": 0, "status": "ok", "nar": "i dag kl. 07.30", "varighet": "41 s", "oppgave": 0},
+                  {"t": 10.5, "status": "ok", "nar": "i dag kl. 08.01", "varighet": "38 s", "oppgave": 1}
+                ]
+              }
+            },
+            {
+              "fra": 11.4,
+              "overgang": "via",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Nye innsynskrav – 11. februar kl. 08.01",
+                "mappe": "Leiv",
+                "meldinger": [
+                  {"type": "bruker", "t": 11.4, "tekst": "Sjekk mappen Innsyn for nye innsynskrav og lag svarutkast."},
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 11.4,
+                    "ferdig": 11.4,
+                    "steg": [
+                      {"t": 11.4, "verktoy": "list_mappe"},
+                      {"t": 11.4, "verktoy": "les_fil", "fil": "Innsyn/krav-fjordvikposten.txt"},
+                      {"t": 11.4, "verktoy": "les_fil", "fil": "Innsyn/krav-innbygger-c.txt"},
+                      {"t": 11.4, "verktoy": "last_ferdighet", "ferdighet": "Behandling av innsynskrav etter offentleglova"},
+                      {"t": 11.4, "verktoy": "hent_paragraf", "lov": "offentleglova", "paragraf": "14"},
+                      {"t": 11.4, "verktoy": "skriv_fil", "fil": "Innsyn/svarutkast-fjordvikposten.md"},
+                      {"t": 11.4, "verktoy": "skriv_fil", "fil": "Innsyn/svarutkast-innbygger-c.md"}
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 11.4,
+                    "strom": 0,
+                    "tekst": "To nye innsynskrav. Svarutkastene ligger i mappen Innsyn.\n\n| Fra | Gjelder | Forslag |\n|---|---|---|\n| Fjordvikposten | Tre dokumenter i sak 2027/41 | Innsyn i to. Ett kan unntas – vurder selv. |\n| Innbygger C | Ett dokument i sak 2027/52 | Innsyn |"
+                  }
+                ],
+                "skrivefelt": {"modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"}}
+              }
+            }
+          ]
+        },
+        {"type": "personkort", "navn": "Hanne Larsen", "rolle": "Saksbehandler, Fjordvik kommune", "fra": 0.4, "til": 3.4},
+        {"type": "bildetekst", "fra": 4, "til": 7.6, "tekst": "Nye innsynskrav har kommet siden mandag."},
+        {"type": "bildetekst", "fra": 7.9, "til": 11.9, "tekst": "Hanne trykker «Kjør nå» og venter ikke til mandag."},
+        {"type": "bildetekst", "fra": 12.4, "til": 16.2, "tekst": "Leiv har laget svarutkast. Du vurderer hvert unntak."}
+      ]
+    },
+    {
+      "id": "delt",
+      "varighet": 14,
+      "alt": [
+        {"t": 0, "tekst": "Til venstre: svarutkastet til Fjordvikposten. Til høyre: offentleglova § 14 slik den vises i Lovsøk."},
+        {
+          "t": 5.4,
+          "tekst": "I andre ledd markeres «Første ledd gjeld ikkje:» og «den endelege avgjerda til organet i ei sak». Dokument 2 er et notat med en beslutning."
+        },
+        {"t": 10.6, "tekst": "Hanne bytter Unntatt etter offentleglova § 14 første ledd med Du får innsyn."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 4.2, "zoom": 1},
+        {"t": 5.2, "mal": "lov.ledd:2", "zoom": 1.35},
+        {"t": 9.6, "mal": "lov.ledd:2", "zoom": 1.36, "kurve": "sine"},
+        {"t": 10.5, "mal": "svar.blokk:1", "zoom": 1.25},
+        {"t": 14, "mal": "svar.blokk:1", "zoom": 1.26, "kurve": "sine"}
+      ],
+      "peker": [{"t": 10.6, "mal": "svar.blokk:1", "handling": "klikk"}, {"t": 12.2, "handling": "skjul"}],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "svar",
+          "plass": "venstre",
+          "variant": "brev",
+          "filnavn": "svarutkast-fjordvikposten.md",
+          "avsender": {"navn": "Fjordvik kommune", "enhet": "Oppvekst og kultur", "logo": "kommune"},
+          "tittel": "Svar på innsynskrav",
+          "meta": [["Sak", "2027/41"], ["Dato", "11. februar 2027"]],
+          "blokker": [
+            {"type": "avsnitt", "tekst": "Vi viser til kravet ditt om innsyn i tre dokumenter i sak 2027/41."},
+            {
+              "type": "punkter",
+              "punkter": [
+                "Dokument 1, brev fra Fjordvik idrettslag: Du får innsyn.",
+                "Dokument 2, notat med beslutning om ny åpningstid i hallen: Unntatt etter offentleglova § 14 første ledd.",
+                "Dokument 3, e-post fra kulturkontoret: Du får innsyn."
+              ]
+            },
+            {"type": "strek", "linjer": 2},
+            {"type": "signatur", "navn": "Hanne Larsen", "tittel": "Saksbehandler"}
+          ],
+          "erstatt": [{"t": 10.9, "fra": "Unntatt etter offentleglova § 14 første ledd.", "til": "Du får innsyn."}]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "dialog",
+          "plass": "hoyre",
+          "fra": 0.8,
+          "lov": "Offentleglova",
+          "kort": "offl",
+          "paragraf": "14",
+          "overskrift": "Dokument utarbeidde for eiga saksførebuing (organinterne dokument)",
+          "ledd": [
+            "Eit organ kan gjere unntak frå innsyn for dokument som organet har utarbeidd for si eiga interne saksførebuing.",
+            "Første ledd gjeld ikkje:",
+            {
+              "punkter": [
+                "dokument eller del av dokument som inneheld den endelege avgjerda til organet i ei sak,",
+                "generelle retningslinjer for saksbehandlinga til organet,",
+                "føredrag til saker som er avgjorde av Kongen i statsråd, og",
+                "presedenskort og liknande, men ikkje dersom kortet gjengir organinterne vurderingar."
+              ],
+              "nummerering": "a"
+            },
+            "Kongen kan gi forskrift om at det ikkje skal kunne gjerast unntak etter første ledd i paragrafen her for bestemte dokument i bestemte statlege eller statleg tilknytte organ."
+          ],
+          "kilde": {"lov": "offentleglova", "paragraf": "14", "kontrollert": "2026-11-30"},
+          "uthev": [{"t": 5.4, "ledd": 1, "tekst": "Første ledd gjeld ikkje:"}, {"t": 6.2, "ledd": 2, "tekst": "den endelege avgjerda til organet i ei sak"}]
+        },
+        {"type": "bildetekst", "fra": 0.6, "til": 4.4, "tekst": "Hanne leser unntaket med paragrafen ved siden av."},
+        {"type": "bildetekst", "fra": 5.4, "til": 9.9, "tekst": "Notatet har avgjørelsen. Den kan ikke unntas etter § 14."},
+        {"type": "bildetekst", "fra": 10.4, "til": 13.9, "tekst": "Hanne retter selv. Leiv foreslår, du avgjør."}
+      ]
+    },
+    {
+      "id": "arkiv",
+      "varighet": 14,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Et nøytralt vindu, Sak- og arkivsystem. Erik Dahl, arkivleder, fyller ut sak, tittel, dokumenttype og mottaker for innsynssvaret."
+        },
+        {"t": 7.6, "tekst": "Erik klikker Journalfør. Svaret får stempelet Journalført."}
+      ],
+      "peker": [{"t": 7.6, "mal": "ark.knapp:Journalfør", "handling": "klikk"}, {"t": 8.2, "handling": "skjul"}],
+      "elementer": [
+        {
+          "type": "appvindu",
+          "id": "ark",
+          "variant": "app",
+          "plass": [410, 150, 1100, 600],
+          "tittel": "Sak- og arkivsystem",
+          "felt": [
+            {"etikett": "Sak", "verdi": "2027/41", "t": 1.4},
+            {"etikett": "Tittel", "verdi": "Svar på innsynskrav fra Fjordvikposten", "t": 1.9},
+            {"etikett": "Dokumenttype", "verdi": "U – utgående brev", "t": 3.4},
+            {"etikett": "Mottaker", "verdi": "Fjordvikposten", "t": 4.2}
+          ],
+          "knapper": ["Avbryt", "Journalfør"],
+          "trykk": {"t": 7.6, "knapp": "Journalfør"}
+        },
+        {"type": "stempel", "tekst": "✓ Journalført", "plass": [1150, 550, 320, 120], "farge": "ok", "fra": 7.9},
+        {"type": "personkort", "navn": "Erik Dahl", "rolle": "Arkivleder, Fjordvik kommune", "fra": 0.6, "til": 4.2},
+        {"type": "bildetekst", "fra": 0.8, "til": 4.6, "tekst": "Erik journalfører svaret i sak- og arkivsystemet."},
+        {"type": "bildetekst", "fra": 5, "til": 9.4, "tekst": "Leiv har ingen kobling til arkivet. Erik gjør det selv."},
+        {"type": "bildetekst", "fra": 9.8, "til": 13.6, "tekst": "Innsynskrav skal avgjøres uten ugrunnet opphold."}
+      ],
+      "kamera": [{"t": 1.0, "mal": "ark", "zoom": 1.3}, {"t": 14, "mal": "ark", "zoom": 1.31, "kurve": "sine"}]
+    },
+    {
+      "id": "personal",
+      "varighet": 38,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Torsdag kl. 13.00. Ole Strand, HR-rådgiver, skal kalle inn til et drøftingsmøte. Han åpner modellvelgeren i prosjektet Personal."
+        },
+        {"t": 9, "tekst": "Ole holder pekeren over Qwen3 8B under Ollama. Tipset sier: Lokal – data forlater ikke maskinen. Han velger den."},
+        {
+          "t": 14.2,
+          "tekst": "Ole velger ferdigheten Arbeidsrett etter arbeidsmiljøloven og ber om utkast til innkalling til drøftingsmøte for arbeidstaker A."
+        },
+        {
+          "t": 22.6,
+          "tekst": "Leiv slår opp arbeidsmiljøloven § 15-1. Paragrafen vises til høyre. Leiv ber om lov til å lagre utkastet, og Ole klikker Tillat."
+        },
+        {"t": 34.0, "tekst": "Leiv svarer at utkastet er lagret, og at grunnlaget, tid og sted må fylles inn."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 7.2, "zoom": 1},
+        {"t": 8.2, "mal": "app.modellvelger", "zoom": 1.3},
+        {"t": 12.7, "mal": "app.modellvelger", "zoom": 1.31, "kurve": "sine"},
+        {"t": 13.3, "mal": "app.skrivefelt", "zoom": 1.3},
+        {"t": 21, "mal": "app.skrivefelt", "zoom": 1.31, "kurve": "sine"},
+        {"t": 22, "zoom": 1},
+        {"t": 25.8, "zoom": 1},
+        {"t": 26.8, "mal": "lov", "zoom": 1.3},
+        {"t": 30.2, "mal": "lov", "zoom": 1.31, "kurve": "sine"},
+        {"t": 31.2, "zoom": 1},
+        {"t": 34.2, "zoom": 1},
+        {"t": 35.2, "mal": "app.o2", "zoom": 1.3},
+        {"t": 38, "mal": "app.o2", "zoom": 1.31, "kurve": "sine"}
+      ],
+      "peker": [
+        {"t": 7.4, "mal": "app.modell", "handling": "klikk"},
+        {"t": 9, "mal": "app.modellvelger.rad:Qwen3 8B", "tips": "Qwen3 8B\nQwen · Ollama\nLokal – data forlater ikke maskinen"},
+        {"t": 12.6, "mal": "app.modellvelger.rad:Qwen3 8B", "handling": "klikk"},
+        {"t": 14.2, "mal": "app.skrivefelt", "handling": "klikk"},
+        {"t": 22.3, "mal": "app.send", "handling": "klikk"},
+        {"t": 22.9, "handling": "skjul"},
+        {"t": 33.4, "mal": "app.g1.tillat", "handling": "klikk"},
+        {"t": 34.0, "handling": "skjul"}
+      ],
+      "elementer": [
+        {"type": "tidshopp", "fra": 0.3, "til": 2.8, "tekst": "Torsdag 13.00", "klokke": {"fra": "08.00", "til": "13.00"}},
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "fra": 3.4,
+          "plass": [380, 56, 1160, 840],
+          "skala": 1.15,
+          "sidepanel": {
+            "prosjekter": ["Personal"],
+            "samtaler": [
+              {"tittel": "Lag utkast til innkalling til drøftingsmøte for …", "t": 22.6},
+              {"tittel": "Oppfølgingsplan – arbeidstaker A"},
+              {"tittel": "Infoside om permisjon"}
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "prosjekt:Personal",
+              "visning": {
+                "type": "forside",
+                "prosjekt": "Personal",
+                "skrivefelt": {
+                  "modell": {"navn": "Claude Sonnet 5.5", "sted": "sky"},
+                  "mappe": "Personal",
+                  "hendelser": [
+                    {"type": "skriv", "t": 14.5, "tekst": "/arb", "fart": 14},
+                    {"type": "ferdighetsvelger", "t": 14.9, "til": 15.9, "ferdigheter": ["Arbeidsrett etter arbeidsmiljøloven"], "valgt": 0},
+                    {"type": "ferdighet", "t": 15.9, "navn": "Arbeidsrett etter arbeidsmiljøloven"},
+                    {
+                      "type": "skriv",
+                      "t": 16.3,
+                      "tekst": "Lag utkast til innkalling til drøftingsmøte for arbeidstaker A. Ta med retten til å ha med tillitsvalgt. Slå opp paragrafen.",
+                      "fart": 34
+                    },
+                    {"type": "send", "t": 22.3}
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 22.6,
+              "overgang": "via",
+              "aktiv": "prosjekt:Personal",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag utkast til innkalling til drøftingsmøte for …",
+                "mappe": "Personal",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 22.6,
+                    "tekst": "Lag utkast til innkalling til drøftingsmøte for arbeidstaker A. Ta med retten til å ha med tillitsvalgt. Slå opp paragrafen.",
+                    "ferdighet": "Arbeidsrett etter arbeidsmiljøloven"
+                  },
+                  {"type": "leiv", "id": "o1", "t": 23.2, "tekst": "Jeg slår opp arbeidsmiljøloven § 15-1 og lager et utkast."},
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 24.0,
+                    "ferdig": 33.8,
+                    "steg": [
+                      {"t": 24.0, "verktoy": "hent_paragraf", "lov": "arbeidsmiljøloven", "paragraf": "15-1", "ferdig": 25.4},
+                      {"t": 26.6, "verktoy": "skriv_fil", "fil": "drøfting-arbeidstaker-a.md"}
+                    ]
+                  },
+                  {
+                    "type": "godkjenning",
+                    "id": "g1",
+                    "t": 27.0,
+                    "verktoy": "skriv_fil",
+                    "fil": "drøfting-arbeidstaker-a.md",
+                    "beskrivelse": "Opprett",
+                    "forhandsvisning": {
+                      "type": "dokument",
+                      "innhold": "# UTKAST – Innkalling til drøftingsmøte\n\nVi innkaller deg til drøftingsmøte etter arbeidsmiljøloven § 15-1. Møtet gjelder spørsmålet om oppsigelse på grunn av [grunnlag]. Ingen beslutning er tatt.\n\n**Tid og sted:** [fylles inn]"
+                    },
+                    "svar": {"t": 33.4, "valg": "tillat"}
+                  },
+                  {"type": "leiv", "id": "o2", "t": 34.0, "tekst": "Utkastet er lagret. Jeg har ikke fylt inn grunnlaget, tid og sted. Det må du gjøre."}
+                ],
+                "skrivefelt": {"modell": {"navn": "Qwen3 8B", "sted": "lokal", "via": "ollama"}, "mappe": "Personal"}
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "modellvelger",
+              "t": 7.6,
+              "til": 12.9,
+              "deler": [
+                {
+                  "tittel": "API",
+                  "grupper": [{"tittel": "Anthropic API", "under": "API-nøkkel", "rader": [{"navn": "Claude Sonnet 5.5", "sted": "sky"}]}]
+                },
+                {
+                  "tittel": "Lokalt",
+                  "grupper": [
+                    {
+                      "tittel": "NB Borealis",
+                      "under": "Nasjonalbiblioteket · på maskinen",
+                      "rader": [{"navn": "NB Borealis 4B", "sted": "lokal", "verktoy": false}]
+                    },
+                    {"tittel": "Ollama", "under": "på maskinen", "rader": [{"navn": "Qwen3 8B", "sted": "lokal"}]}
+                  ]
+                }
+              ],
+              "valgt": "Claude Sonnet 5.5",
+              "markert": [{"t": 9, "rad": "Qwen3 8B"}],
+              "velg": {"t": 12.6, "rad": "Qwen3 8B"}
+            }
+          ],
+          "flytt": [{"t": 24.6, "plass": [96, 56, 1160, 840], "varighet": 0.8}]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "kort",
+          "plass": [1304, 200, 520, 460],
+          "fra": 25.6,
+          "til": 33.4,
+          "lov": "Arbeidsmiljøloven",
+          "kort": "aml",
+          "paragraf": "15-1",
+          "overskrift": "Drøfting før beslutning om oppsigelse",
+          "ledd": [
+            "Før arbeidsgiver fatter beslutning om oppsigelse, skal spørsmålet så langt det er praktisk mulig drøftes med arbeidstaker og med arbeidstakers tillitsvalgte, med mindre arbeidstaker selv ikke ønsker det. Både grunnlaget for oppsigelsen og eventuell utvelgelse mellom flere ansatte av hvem som skal sies opp, skal drøftes."
+          ],
+          "kilde": {"lov": "arbeidsmiljøloven", "paragraf": "15-1", "kontrollert": "2026-11-30"},
+          "uthev": [
+            {
+              "t": 27.2,
+              "ledd": 0,
+              "tekst": "Før arbeidsgiver fatter beslutning om oppsigelse, skal spørsmålet så langt det er praktisk mulig drøftes med arbeidstaker og med arbeidstakers tillitsvalgte"
+            }
+          ]
+        },
+        {"type": "personkort", "navn": "Ole Strand", "rolle": "HR-rådgiver, Fjordvik kommune", "fra": 0.4, "til": 3.4},
+        {"type": "bildetekst", "fra": 4, "til": 7.5, "tekst": "Ole skal kalle inn til et drøftingsmøte."},
+        {"type": "bildetekst", "fra": 8.4, "til": 12.4, "tekst": "I en personalsak velger Ole en lokal modell."},
+        {"type": "bildetekst", "fra": 13, "til": 17, "tekst": "Små lokale modeller gjør flere feil. Les ekstra nøye."},
+        {"type": "bildetekst", "fra": 17.4, "til": 21.3, "tekst": "Ole skriver «arbeidstaker A» i stedet for navnet."},
+        {"type": "bildetekst", "fra": 23, "til": 25.8, "tekst": "Leiv følger ferdigheten for arbeidsrett."},
+        {"type": "bildetekst", "fra": 26.5, "til": 30.4, "tekst": "Loven krever drøfting før beslutning om oppsigelse."},
+        {"type": "bildetekst", "fra": 31.2, "til": 34.2, "tekst": "Leiv spør før utkastet lagres."},
+        {"type": "bildetekst", "fra": 34.9, "til": 38, "tekst": "Ingenting i saken har forlatt maskinen."}
+      ]
+    },
+    {
+      "id": "utkast",
+      "varighet": 20,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Utkastet til innkalling, stemplet UTKAST. Det viser til arbeidsmiljøloven § 15-1, sier at møtet gjelder spørsmålet om oppsigelse, og nevner retten til tillitsvalgt."
+        },
+        {"t": 6, "tekst": "Ole bytter [fylles inn] med onsdag 17. februar kl. 10.00, møterom 2 på rådhuset."}
+      ],
+      "kamera": [
+        {"t": 0, "zoom": 1},
+        {"t": 4.6, "zoom": 1},
+        {"t": 5.6, "mal": "innk.blokk:1", "zoom": 1.3},
+        {"t": 14.3, "mal": "innk.blokk:1", "zoom": 1.31, "kurve": "sine"},
+        {"t": 15.3, "zoom": 1}
+      ],
+      "peker": [{"t": 6, "mal": "innk.blokk:1", "handling": "klikk"}, {"t": 10, "handling": "skjul"}],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "innk",
+          "plass": "midt",
+          "variant": "brev",
+          "filnavn": "drøfting-arbeidstaker-a.md",
+          "avsender": {"navn": "Fjordvik kommune", "enhet": "HR", "logo": "kommune"},
+          "tittel": "Innkalling til drøftingsmøte",
+          "meta": [["Til", "Arbeidstaker A"], ["Dato", "11. februar 2027"]],
+          "blokker": [
+            {"type": "avsnitt", "tekst": "Vi innkaller deg til drøftingsmøte etter arbeidsmiljøloven § 15-1. Møtet gjelder spørsmålet om oppsigelse på grunn av [grunnlag]. Ingen beslutning er tatt."},
+            {"type": "avsnitt", "tekst": "**Tid og sted:** [fylles inn]"},
+            {"type": "avsnitt", "tekst": "Du har rett til å ha med deg en tillitsvalgt."},
+            {"type": "strek", "linjer": 2},
+            {"type": "signatur", "navn": "Ole Strand", "tittel": "HR-rådgiver"}
+          ],
+          "erstatt": [{"t": 6.4, "fra": "[fylles inn]", "til": "onsdag 17. februar kl. 10.00, møterom 2 på rådhuset", "fart": 20}]
+        },
+        {"type": "stempel", "tekst": "UTKAST", "mal": "innk.side", "farge": "dempet", "fra": 1.2},
+        {"type": "bildetekst", "fra": 0.6, "til": 4.8, "tekst": "Utkastet inneholder paragrafen og retten til tillitsvalgt."},
+        {"type": "bildetekst", "fra": 5.4, "til": 9.8, "tekst": "Leiv gjetter ikke tidspunktet. Ole fyller det inn."},
+        {"type": "bildetekst", "fra": 10.4, "til": 14.6, "tekst": "Leiv lager utkastet. Ole og lederen har ansvaret."},
+        {"type": "bildetekst", "fra": 15, "til": 19.4, "tekst": "Drøftingen skjer før noen beslutning er tatt."}
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 7,
+      "bakgrunn": "natt",
+      "overgang": {"type": "gardin", "varighet": 0.8},
+      "alt": "Natthimmel med nordlys. Slå opp hjemmelen, hold fristen og vær varsom med personopplysninger.",
+      "elementer": [{"type": "sluttkort", "tekst": "Slå opp hjemmelen, hold fristen og vær varsom med personopplysninger.", "oppfordring": ""}]
+    }
+  ],
+  "kontrollert": {"dato": "2026-12-04", "leiv": "c881f57", "av": "A3, kontrollert mot appen (Planlagt, ModellVelger) og kontaktarket"}
+}

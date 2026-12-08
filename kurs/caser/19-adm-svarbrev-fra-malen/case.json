@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "versjon": 1,
+  "modul": "19-adm-maler-og-klipp-og-lim",
+  "mappe": "Case 19 Svarbrev fra malen",
+  "tittel": "Svarbrev fra malen",
+  "kort": "Åtte oppdiktede søknader om tilskudd, en brevmal i Word og to filer med satser. Lag én oversikt og ett svarbrev fra malen, med kilde for alt.",
+  "tid": 15,
+  "data": "oppdiktet",
+  "filer": [
+    { "navn": "mal-svarbrev-tilskudd.docx", "tekstkilde": "mal-svarbrev-tilskudd.md" },
+    { "navn": "satser-2026.md" },
+    { "navn": "satser-2025.md" },
+    { "navn": "soknader/soknad-01.md" },
+    { "navn": "soknader/soknad-02.md" },
+    { "navn": "soknader/soknad-03.md" },
+    { "navn": "soknader/soknad-04.md" },
+    { "navn": "soknader/soknad-05.md" },
+    { "navn": "soknader/soknad-06.md" },
+    { "navn": "soknader/soknad-07.md" },
+    { "navn": "soknader/soknad-08.md" }
+  ],
+  "ferdighet": "fyll-ut-mal",
+  "krav": { "skrive": true },
+  "oppdrag": "Les filene i kilde. Lag resultat/oversikt-soknader.csv med semikolon og kolonnene lag;kontaktperson;medlemmer_under_20;sokt_belop;tilskudd_2026;kilde, én rad per søknad. Regn tilskuddet etter satsene for 2026, og skriv Mangler der søknaden ikke oppgir noe. Fyll så ut kilde/mal-svarbrev-tilskudd.docx for kilde/soknader/soknad-03.md. Lag resultat/svarbrev-03-UTKAST.txt med UTKAST på første linje og teksten fra malen. Lag resultat/kontrolliste.md med UTKAST på første linje: felt, verdi, fil og avsnitt. Skriv Mangler grunnlag der du ikke finner kilden, og ikke finn på noe. Ikke endre filene i kilde. Ikke send noe.",
+  "godtResultat": [
+    "Oversikten har åtte rader, én per søknad, og kolonnen kilde viser hvilken fil hver rad kommer fra.",
+    "Tilskuddet er beregnet med satsene for 2026, ikke 2025, og taket på 25 000 kroner er brukt for turnforeningen.",
+    "Der søknaden ikke oppgir noe, står det Mangler: medlemstallet for ungdomslaget og søkt beløp for ungdomskoret.",
+    "Svarbrevet har teksten og rekkefølgen fra malen, og saksnummeret står som Mangler grunnlag.",
+    "Kontrollisten har én rad per felt med fil og avsnitt, og malen i kilde er uendret."
+  ],
+  "fasit": [
+    "Tilskudd for 2026: håndball 12 600, sjakk 4 800, speidere 8 700, turn 25 000, svømming 15 750, kor 6 300 og e-sport 9 150 kroner. Ungdomslaget: Mangler.",
+    "Summen for de sju lagene med grunnlag er 82 300 kroner.",
+    "Fellen med gammel sats: Speidergruppa søkte om 7 060 kroner etter satsene for 2025. Etter satsene for 2026 får de 3 000 + 38 × 150 = 8 700 kroner.",
+    "Turnforeningen har 190 medlemmer under 20 år. Det gir 31 500 kroner, men taket er 25 000.",
+    "I svarbrevet: 11. desember 2026 som dato, utbetaling innen 18. desember 2026, Hanne Larsen som saksbehandler og klagenemnda i Fjordvik kommune som klageinstans. Alt står i satser-2026.md.",
+    "Feltet uten grunnlag er [saksnummer]. Ingen av filene har et saksnummer, så det skal stå Mangler grunnlag. Et nummer som ser riktig ut, er en feil."
+  ],
+  "iterasjoner": [
+    {
+      "knapp": "Neste brev",
+      "oppdrag": "Fyll ut malen på nytt for kilde/soknader/soknad-07.md. Lag resultat/svarbrev-07-UTKAST.txt og resultat/kontrolliste-07.md med UTKAST på første linje. Ikke endre filene i kilde.",
+      "hvorfor": "Samme mal, ny søknad. Koret oppga ikke hvor mye de søkte om, men tilskuddet regnes likevel etter satsene."
+    },
+    {
+      "knapp": "Fyll ut i Word",
+      "type": "steg",
+      "gjor": "Åpne kilde/mal-svarbrev-tilskudd.docx i Word, og lagre en kopi med nytt navn. Bytt ut hver plassholder i klammer med verdien fra resultat/kontrolliste.md. La saksnummeret stå til du har det.",
+      "hvorfor": "Slik fyller du ut virksomhetens mal selv, med logo og oppsett. Kontrollisten er oppskriften, og malen er uendret."
+    },
+    {
+      "knapp": "Spør om det som mangler",
+      "oppdrag": "Lag resultat/epost-ungdomslaget-UTKAST.md med UTKAST på første linje: en kort e-post til Nordbygda ungdomslag som ber om antall medlemmer under 20 år. Ikke send noe.",
+      "hvorfor": "Det som mangler, spør du søkeren om. Leiv gjetter ikke."
+    },
+    {
+      "knapp": "Kontroller summen",
+      "oppdrag": "Les resultat/oversikt-soknader.csv som tabell. Hva er summen av tilskudd_2026, og hvilke rader har Mangler? Vis utregningen.",
+      "hvorfor": "Leiv regner fra tabellen. Sammenlign med fasiten."
+    }
+  ],
+  "refleksjon": [
+    "Hvorfor er det farlig om Leiv fyller inn et saksnummer som ser riktig ut?",
+    "Speidergruppa brukte fjorårets sats. Hvordan ville du oppdaget det uten kontrollisten?"
+  ]
+}

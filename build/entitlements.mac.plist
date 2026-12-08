@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Rettighetene (entitlements) for selve Leiv-programmet (Contents/MacOS/Leiv) med hardened runtime. Bare det appen trenger.
+  Den egne Node-kjøretiden får entitlements.mac.node.plist. Electrons hjelpeprosesser får entitlements.mac.inherit.plist.
+  Alle offentlige bygg bruker denne filen. Private testbygg med funksjonene som er av i offentlige bygg, får
+  entitlements.mac.abonnement.plist (app/pakk.mjs).
+  test/skrivebord-signering.test.ts sjekker at listen er nøyaktig denne.
+-->
+<plist version="1.0">
+  <dict>
+    <!-- V8 (JavaScript og WebAssembly) lager maskinkode mens programmet kjører. Med allow-jit gjør V8 det i minne merket
+         MAP_JIT. allow-unsigned-executable-memory trengs derfor ikke. -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!-- Diktering i skrivefeltet (NSMicrophoneUsageDescription i Info.plist). -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
+  </dict>
+</plist>

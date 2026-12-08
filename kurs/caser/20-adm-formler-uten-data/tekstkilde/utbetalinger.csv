@@ -1,0 +1,41 @@
+Saksnr;Navn;Sone;Stønadskode;Utbetalt;Beløp;;Kode;Stønadstype
+S-1001;Testperson 01;Nord;350;05.10.2026;3400;;310;Livsopphold
+S-1002;Testperson 02;Vest;320;27.10.2026;10400;;320;Husleie
+S-1003;Testperson 03;Sentrum;360;09.10.2026;11600;;330;Strøm
+S-1004;Testperson 04;Sør;360;26.10.2026;14300;;350;Tannbehandling
+S-1005;Testperson 05;Vest;320;16.10.2026;10150;;360;Etablering
+S-1006;Testperson 06;Nord;320;27.10.2026;6200
+S-1007;Testperson 07;Vest;360;24.10.2026;10000
+S-1008;Testperson 08;Vest;360;09.10.2026;7850
+S-1009;Testperson 09;Vest;360;27.10.2026;8050
+S-1010;Testperson 10;Nord;320;08.10.2026;7400
+S-1011;Testperson 11;Vest;320;24.10.2026;5200
+S-1012;Testperson 12;Nord;350;24.10.2026;5850
+S-1013;Testperson 13;Sør;310;09.10.2026;7 750
+S-1014;Testperson 14;Sentrum;320;20.10.2026;9650
+S-1015;Testperson 15;Nord;350;26.10.2026;3350
+S-1016;Testperson 16;Sør;350;19.10.2026;5750
+S-1017;Testperson 17;Sentrum;310;24.10.2026;3700
+S-1018;Testperson 18;Vest;310;17.10.2026;5 450
+S-1019;Testperson 19;Vest;320;11.10.2026;7750
+S-1020;Testperson 20;Sør;320;10.10.2026;6500
+S-1021;Testperson 21;Nord;360;23.11.2026;8500
+S-1022;Testperson 22;Sør;330;12.11.2026;2700
+S-1023;Testperson 23;Sør;320;19.11.2026;7600
+S-1024;Testperson 24;Nord;360;14.11.2026;8350
+S-1025;Testperson 25;Sentrum;360;16.11.2026;10000
+S-1026;Testperson 26;Vest;350;11.11.2026;5400
+S-1027;Testperson 27;Sør;320;28.11.2026;7350
+S-1028;Testperson 28;Nord;320;17.11.2026;5900
+S-1029;Testperson 29;Sør;330;26.11.2026;1350
+S-1030;Testperson 30;Vest;330;08.11.2026;2600
+S-1031;Testperson 31;Sentrum;310;02.11.2026;7050
+S-1032;Testperson 32;Sentrum;340;28.11.2026;2450
+S-1033;Testperson 33;Nord;330;17.11.2026;1750
+S-1034;Testperson 34;Vest;330;24.11.2026;1300
+S-1035;Testperson 35;Vest;350;18.11.2026;3700
+S-1036;Testperson 36;Sør;320;11.11.2026;8 350
+S-1037;Testperson 37;Sør;360;15.11.2026;11250
+S-1038;Testperson 38;Nord;360;06.11.2026;5300
+S-1039;Testperson 39;Vest;320;07.11.2026;5600
+S-1040;Testperson 40;Vest;350;17.11.2026;5100

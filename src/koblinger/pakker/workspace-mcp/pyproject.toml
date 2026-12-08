@@ -1,0 +1,5 @@
+[project]
+name = "leiv-workspace-mcp"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["workspace-mcp==2.7.1"]

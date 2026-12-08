@@ -1,0 +1,139 @@
+/* Modellvelgeren i skrivefeltet: søk, favoritter, grupper per tilbyder
+   med små lab-ikoner, «Ny»-merke og «Installer og koble til»/«Logg inn»/«Legg til nøkkel» rett i listen.
+   Prefiks: .mv-. Listen (.mv-katalog) brukes også i Innstillinger › Modeller (.mo-katalog). */
+
+/* ---------- Lab-ikonene (16 px på rader, 14 px i overskrifter og i knappen) ---------- */
+.lab-ikon { display: inline-block; flex: none; color: var(--tekst-2); }
+.lab-ikon > svg { display: block; }
+.lab-ikon.nb { color: var(--borealis-tekst); }
+.lab-ikon.annen { color: var(--dempet); }
+.mv-knapp .mv-knapp-lab { color: inherit; }
+
+/* ---------- Popoveren ---------- */
+.kp-modellpop.mv-pop {
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 92vw);
+  max-height: min(64vh, var(--pop-maks, 520px));
+}
+.mv-katalog { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.mv-pop .kp-pop-bunn, .mv-pop .kp-modellbekreft { flex: none; }
+
+.mv-sok { display: flex; align-items: center; gap: 8px; flex: none; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--linje); color: var(--dempet); }
+.mv-sokefelt { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--tekst); font: inherit; font-size: 14px; outline: none; }
+.mv-sokefelt::placeholder { color: var(--plassholder); }
+.mv-sokefelt::-webkit-search-cancel-button { cursor: pointer; }
+
+.mv-rader { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 6px 6px; outline: none; }
+.mv-del + .mv-del { margin-top: 2px; }
+.mv-deltittel { padding: 10px 8px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--plassholder); }
+.mv-deltittel-under { margin-left: 8px; font-weight: 400; letter-spacing: normal; text-transform: none; }
+
+/* Gruppe per tilbyder: [ikon 14] Navn · merknad            [Handling] */
+.mv-gruppe { padding-bottom: 2px; }
+.mv-gruppehode { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 6px 2px 8px; font-size: 12.5px; color: var(--dempet); }
+.mv-gruppenavn { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv-gruppenavn > span { overflow: hidden; text-overflow: ellipsis; }
+.mv-gruppenavn .lab-ikon { color: var(--dempet); }
+.mv-merknad { flex: 0 1 auto; min-width: 0; font-weight: 400; color: var(--plassholder); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv-gruppehandling { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
+.mv-gruppehandling .knapp.liten { height: 26px; padding: 0 9px; font-size: 12.5px; }
+.mv-gruppehandling .knapp.tekst.liten { padding: 0 6px; }
+.mv-gruppehandling .spinner { width: 14px; height: 14px; }
+.mv-fremdrift { font-size: 12.5px; font-weight: 500; color: var(--tekst-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Rad: [lab-ikon 16] Navn  [Ny] [Gratis]  ☆  ✓ */
+.mv-rad { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 4px 0 8px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--tekst); }
+.mv-rad.aktiv { background: var(--flate-hover); }
+.mv-rader:focus-visible .mv-rad.aktiv, .mv-sok:focus-within + .mv-rader .mv-rad.aktiv { box-shadow: inset 0 0 0 2px var(--fokus); }
+.mv-rad.valgt .mv-navn { font-weight: 600; }
+.mv-rad.dempet .mv-navn { color: var(--dempet); }
+.mv-rad.dempet .lab-ikon { opacity: 0.6; }
+.mv-navn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-hvor { flex: 0 1 auto; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--plassholder); }
+
+.mv-merke { flex: none; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 18px; letter-spacing: 0.01em; }
+.mv-merke.ny { background: var(--marine-100); color: var(--marine-700); }
+.mv-merke.gratis { background: var(--ok-bg); color: var(--ok); }
+
+.mv-stjerne { display: grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--plassholder); visibility: hidden; cursor: pointer; }
+.mv-rad.aktiv .mv-stjerne, .mv-rad:hover .mv-stjerne, .mv-stjerne.pa, .mv-stjerne:focus-visible { visibility: visible; }
+.mv-stjerne:hover { background: var(--flate-3); color: var(--tekst); }
+.mv-stjerne.pa { color: var(--tekst-2); }
+.mv-stjerne:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+@media (hover: none) {
+  .mv-stjerne { visibility: visible; }
+}
+.mv-hake { flex: none; color: var(--marine-600); }
+.mv-hake-plass, .mv-lagt-til { display: grid; place-items: center; flex: none; width: 16px; }
+.mv-lagt-til { color: var(--ok); }
+
+/* «Vis alle (n)», «312 til – søk for å finne», «Eldre versjoner (n)» */
+.mv-mer { display: block; width: 100%; padding: 5px 8px 5px 33px; border: 0; border-radius: 8px; background: transparent; text-align: left; font: inherit; font-size: 12.5px; color: var(--dempet); }
+button.mv-mer { cursor: pointer; }
+button.mv-mer:hover { background: var(--flate-hover); color: var(--tekst); }
+button.mv-mer:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+
+/* «Legg til nøkkel» rett i gruppen */
+.mv-nokkel { display: flex; flex-direction: column; gap: 5px; margin: 2px 6px 8px 31px; }
+.mv-nokkel-rad { display: flex; gap: 6px; }
+.mv-nokkel-felt { height: 30px; font-size: 13.5px; padding: 0 10px; }
+.mv-nokkel-lenke { align-self: flex-start; font-size: 12.5px; color: var(--lenke); }
+
+.mv-ingen { margin: 0; padding: 14px 10px; text-align: center; font-size: 13px; color: var(--dempet); }
+.mv-feil { margin: 0 8px 6px 31px; font-size: 12.5px; line-height: 1.4; color: var(--feil); }
+.mv-feil-bunn, .mv-status { flex: none; margin: 0; padding: 8px 12px; border-top: 1px solid var(--linje); font-size: 12.5px; }
+.mv-status { color: var(--dempet); }
+.mv-henter { display: grid; place-items: center; min-height: 120px; padding: 16px; }
+.mv-henter .mv-feil { margin: 0; }
+
+/* ---------- Styrke og Ultracode ----------
+   Nederst i velgeren, over «Legg til modell». Klassene er faste: filmene i Lær tegner den samme delen. */
+.mv-styrke { display: flex; flex-direction: column; gap: 8px; flex: none; padding: 9px 12px 10px; border-top: 1px solid var(--linje); }
+.mv-styrke-hode { display: flex; align-items: center; gap: 2px; min-height: 22px; font-size: 12px; font-weight: 600; color: var(--dempet); }
+.mv-styrke-hode .info-knapp { width: 22px; height: 22px; color: var(--plassholder); }
+.mv-styrke-hode .info-knapp svg { width: 14px; height: 14px; }
+.mv-styrke-info .info-boble { max-width: min(300px, calc(100vw - 32px)); font-weight: 400; }
+.segment.mv-styrke-valg { display: flex; width: 100%; }
+.mv-styrke-valg button { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 0 6px; font-size: 12.5px; }
+.mv-styrke-valg button[aria-disabled="true"] { cursor: default; }
+.mv-styrke-valg button[aria-disabled="true"]:not([aria-pressed="true"]) { opacity: 0.55; }
+.mv-styrke-valg button[aria-disabled="true"]:hover { color: var(--dempet); }
+.mv-ultra { display: flex; flex-direction: column; gap: 2px; }
+.mv-ultra .bryter-ramme { align-self: flex-start; }
+.mv-ultra-tekst { margin: 0; padding-left: 44px; font-size: 12px; line-height: 1.4; color: var(--dempet); }
+
+/* Standardstyrken per modell i Innstillinger › Modeller. */
+select.felt.mo-styrke { flex: none; width: auto; max-width: 200px; height: 30px; padding: 0 26px 0 9px; font-size: 13px; color: var(--tekst-2); }
+/* Samme plass til handlingene i hver rad, så nedtrekkslistene står under hverandre. */
+.mo-rad .mo-handlinger { min-width: 100px; justify-content: flex-end; }
+
+/* ---------- Innstillinger › Modeller ---------- */
+.mo-katalog { display: flex; flex-direction: column; height: min(70vh, 560px); margin: -4px -8px -8px; }
+.mo-katalog .mv-sok { border: 1px solid var(--linje-kontroll); border-radius: var(--r-s); margin: 0 8px 6px; height: 40px; }
+.mo-katalog .mv-sok:focus-within { border-color: var(--fokus); box-shadow: var(--fokusring); }
+.mo-gruppe + .mo-gruppe { margin-top: 10px; }
+.mo-gruppehode { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 2px; font-size: 13px; color: var(--dempet); }
+.mo-gruppehode .mv-gruppenavn { color: var(--tekst-2); }
+.mo-klar { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--ok); }
+.mo-gruppehode { flex-wrap: wrap; }
+.mo-feil { flex-basis: 100%; margin: 0 0 4px; }
+.mo-sted-lite { display: grid; place-items: center; flex: none; }
+.mo-rad.virker-ikke .mo-navn { color: var(--dempet); }
+.mo-rad.virker-ikke .lab-ikon { opacity: 0.6; }
+.mo-gruppehode .mv-gruppehandling { margin-left: auto; }
+.mo-merknad { margin: 0 2px 6px; font-size: 12.5px; line-height: 1.45; color: var(--dempet); }
+/* Meldingen om egne endepunkter på maskinen som behandles som skytjenester (ukjente-endepunkter.ts). */
+.ukjente-endepunkter { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--linje); border-radius: 8px; background: var(--flate-2); }
+.ukjente-endepunkter p { flex: 1; margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--tekst-2); }
+.ukjente-endepunkter .knapp { flex: none; }
+.mv-pop .ukjente-endepunkter { margin: 8px 10px 4px; }
+.mo-modellikon { display: grid; place-items: center; width: 22px; flex: none; }
+.mo-valg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0 -10px; }
+.mo-valg .mo-legg-til.knapp { margin: 0; }
+.mo-valg .knapp { color: var(--tekst-2); }
+.mo-bryter-rad { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linje); font-size: 14px; }
+.mo-tom { margin: 0; font-size: 14px; color: var(--dempet); }
+.mo-forklaring { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--tekst-2); max-width: 62ch; }
+.mo-varsel { margin: 6px 0 0; font-size: 12.5px; color: var(--varsel); }

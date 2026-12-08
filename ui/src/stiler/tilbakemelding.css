@@ -1,0 +1,33 @@
+/* =====================================================================
+   «Gi tilbakemelding» (DESIGN.md 5.13). Prefiks: tb-.
+   Felles klasser: .modal-*, .segment, .felt, .varsel, .knapp.
+   ===================================================================== */
+
+.tb-innledning { margin: 0 0 14px; font-size: 13.5px; color: var(--dempet); }
+.tb-type { margin-bottom: 10px; flex-wrap: wrap; }
+.tb-tekst.felt { display: block; min-height: 120px; }
+
+.tb-advarsel { margin-top: 10px; font-size: 13.5px; }
+.tb-advarsel p { margin: 0; }
+.tb-advarsel p + p { margin-top: 4px; }
+
+.tb-avkryss { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font-size: 13.5px; color: var(--tekst-2); cursor: pointer; }
+.tb-avkryss input { margin: 3px 0 0; flex: none; }
+
+.tb-forhand { margin-top: 16px; }
+.tb-forhand h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--dempet); }
+.tb-forhand-boks { border: 1px solid var(--linje); border-radius: var(--r-s); background: var(--flate-2); padding: 10px 12px; max-height: 220px; overflow-y: auto; }
+.tb-forhand-etikett { font-size: 11.5px; font-weight: 600; color: var(--dempet); margin-bottom: 2px; }
+.tb-forhand-tittel { font-size: 14px; font-weight: 600; color: var(--tekst); margin-bottom: 8px; overflow-wrap: anywhere; }
+.tb-forhand-kropp { margin: 0; font-family: var(--font); font-size: 13px; line-height: 1.5; color: var(--tekst-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tb-tom { color: var(--plassholder); font-style: italic; }
+.tb-ekstra { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--dempet); }
+.tb-merknad { margin: 6px 0 0; font-size: 12.5px; color: var(--varsel); }
+
+.tb-personvern { margin-top: 10px; font-size: 13.5px; line-height: 1.45; }
+.tb-personvern p { margin: 0; }
+.tb-personvern p + p { margin-top: 4px; }
+
+.tb-modal .modal-fot { flex-wrap: wrap; }
+/* Linjen under knappene (tom melding, GitHub-konto, kvittering) står alltid på egen linje, så knappene ikke flytter seg. */
+.tb-fot-linje { order: 1; flex: 1 0 100%; margin: 0; min-height: 1.45em; font-size: 12.5px; line-height: 1.45; color: var(--dempet); text-align: right; }

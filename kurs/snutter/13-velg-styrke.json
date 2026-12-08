@@ -1,0 +1,709 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "13-velg-styrke",
+  "tittel": "Velg styrke",
+  "beskrivelse": "Velg «Lav» til et kort svar og «Høy» når et vedtak med tall og lovhenvisning skal kontrolleres.",
+  "varighet": 93,
+  "fiktiv": true,
+  "plakat": 4.5,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "To oppgaver",
+      "stillbilde": 11
+    },
+    {
+      "start": 18,
+      "tittel": "Styrke i modellvelgeren",
+      "stillbilde": 23
+    },
+    {
+      "start": 38.8,
+      "tittel": "Lav til e-posten",
+      "stillbilde": 45
+    },
+    {
+      "start": 48.0,
+      "tittel": "Høy til vedtaket",
+      "stillbilde": 72
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen: Velg styrke. Hvor mye skal Leiv tenke?",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Velg styrke",
+          "undertittel": "Hvor mye skal Leiv tenke?"
+        }
+      ]
+    },
+    {
+      "id": "oppgaver",
+      "varighet": 13,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Hanne Larsen, saksbehandler, har to oppgaver: en e-post fra en innbygger som spør om fristen for kulturtilskudd, og et vedtak om kulturtilskudd."
+        },
+        {
+          "t": 5.6,
+          "tekst": "I vedtaket er beregningen av tilskuddet og henvisningen til forvaltningsloven § 25 streket under."
+        }
+      ],
+      "elementer": [
+        {
+          "type": "epost",
+          "id": "post",
+          "plass": [
+            96,
+            196,
+            840,
+            560
+          ],
+          "fra": 0,
+          "modus": "les",
+          "avsender": "Innbygger B (oppdiktet)",
+          "mottaker": "kultur@fjordvik.example",
+          "emne": "Frist for kulturtilskudd?",
+          "dato": "30. november 2026 kl. 09.12",
+          "tekst": "Hei.\n\nNår er fristen for å søke kulturtilskudd?\n\nHilsen innbygger B"
+        },
+        {
+          "type": "dokument",
+          "id": "vedtak",
+          "plass": [
+            984,
+            176,
+            840,
+            700
+          ],
+          "fra": 0.7,
+          "variant": "vedtak",
+          "filnavn": "vedtak-kulturtilskudd.docx",
+          "tittel": "Vedtak om kulturtilskudd",
+          "meta": [
+            [
+              "Søker",
+              "Fjordvik mannskor"
+            ],
+            [
+              "Saksnummer",
+              "2026/1312"
+            ]
+          ],
+          "blokker": [
+            {
+              "type": "avsnitt",
+              "tekst": "Fjordvik mannskor får tilskudd til julekonserten."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Tilskuddet er 40 prosent av budsjettet på 62 500 kr, det vil si 24 000 kr."
+            },
+            {
+              "type": "avsnitt",
+              "tekst": "Begrunnelsen følger forvaltningsloven § 25."
+            },
+            {
+              "type": "strek",
+              "linjer": 3
+            }
+          ],
+          "markeringer": [
+            {
+              "id": "tall",
+              "t": 5.8,
+              "tekst": "40 prosent av budsjettet på 62 500 kr, det vil si 24 000 kr",
+              "stil": "understrek"
+            },
+            {
+              "id": "lov",
+              "t": 6.6,
+              "tekst": "forvaltningsloven § 25",
+              "stil": "understrek"
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Hanne Larsen",
+          "rolle": "Saksbehandler, Fjordvik kommune",
+          "fra": 0.4,
+          "til": 3.8
+        },
+        {
+          "type": "bildetekst",
+          "fra": 0.8,
+          "til": 5.4,
+          "tekst": "To oppgaver: et kort svar og et vedtak med tall."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 5.8,
+          "til": 9.4,
+          "tekst": "Vedtaket har en beregning og en lovhenvisning."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 9.8,
+          "til": 12.6,
+          "tekst": "Hvor mye skal Leiv tenke?"
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 67,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv er åpent med Claude Sonnet 5.5. Hanne har skrevet at hun har to oppgaver. Hun klikker modellnavnet, og modellvelgeren åpnes."
+        },
+        {
+          "t": 3.6,
+          "tekst": "Nederst står Styrke med nivåene Lav, Middels, Høy, Ekstra høy og Maks. Høy er markert."
+        },
+        {
+          "t": 10.4,
+          "tekst": "Tipset ved Lav sier: Raskt svar. Til enkle oppgaver du ser over selv. Hanne klikker Lav."
+        },
+        {
+          "t": 17.6,
+          "tekst": "Samtalen viser linjen Styrke: Lav, og knappen i skrivefeltet viser Claude Sonnet 5.5 · Lav."
+        },
+        {
+          "t": 21.2,
+          "tekst": "Hun ber om et kort svar i klarspråk til innbyggeren om fristen 1. mars. Svaret kommer raskt."
+        },
+        {
+          "t": 30.4,
+          "tekst": "Hun åpner modellvelgeren igjen. Tipset ved Høy sier: Når tall, kilder og detaljer må stemme. Hun velger Høy, og samtalen viser linjen Styrke: Høy."
+        },
+        {
+          "t": 40.0,
+          "tekst": "Hun ber Leiv kontrollere beregningen og lovhenvisningen i vedtaket. Leiv leser vedtaket og slår opp forvaltningsloven § 25."
+        },
+        {
+          "t": 50.6,
+          "tekst": "Leiv svarer med en tabell: Tilskuddet skal være 25 000 kr, ikke 24 000 kr. Henvisningen til § 25 stemmer."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 2.1,
+          "zoom": 1
+        },
+        {
+          "t": 3.2,
+          "mal": "app.modellvelger",
+          "zoom": 1.3
+        },
+        {
+          "t": 16.8,
+          "mal": "app.modellvelger",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 17.8,
+          "zoom": 1.25,
+          "fokus": [
+            1150,
+            560
+          ]
+        },
+        {
+          "t": 25.0,
+          "zoom": 1.26,
+          "kurve": "sine",
+          "fokus": [
+            1150,
+            560
+          ]
+        },
+        {
+          "t": 26.2,
+          "zoom": 1.3,
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 30.2,
+          "zoom": 1.31,
+          "kurve": "sine",
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 31.6,
+          "mal": "app.modellvelger",
+          "zoom": 1.3
+        },
+        {
+          "t": 38.6,
+          "mal": "app.modellvelger",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 39.8,
+          "mal": "app.skrivefelt",
+          "zoom": 1.3
+        },
+        {
+          "t": 43.0,
+          "mal": "app.skrivefelt",
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 44.2,
+          "zoom": 1.3,
+          "fokus": [
+            1182,
+            545
+          ]
+        },
+        {
+          "t": 66.0,
+          "zoom": 1.31,
+          "kurve": "sine",
+          "fokus": [
+            1182,
+            545
+          ]
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.6,
+          "mal": "app.modell",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.4,
+          "mal": "app.modellvelger.styrke:Lav",
+          "tips": "Raskt svar. Til enkle oppgaver du ser over selv."
+        },
+        {
+          "t": 12.4,
+          "mal": "app.modellvelger.styrke:Lav",
+          "handling": "klikk"
+        },
+        {
+          "t": 16.8,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 25.0,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 25.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 30.4,
+          "mal": "app.modell",
+          "handling": "klikk"
+        },
+        {
+          "t": 31.6,
+          "mal": "app.modellvelger.styrke:Høy",
+          "tips": "Når tall, kilder og detaljer må stemme."
+        },
+        {
+          "t": 34.2,
+          "mal": "app.modellvelger.styrke:Høy",
+          "handling": "klikk"
+        },
+        {
+          "t": 38.6,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 43.0,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 43.6,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.45,
+          "sidepanel": {
+            "samtaler": [
+              {
+                "tittel": "Jeg har to oppgaver: et kort svar til en innbygger og et vedtak om kulturtilskudd. Vi tar én om gangen."
+              },
+              {
+                "tittel": "Referat fra kulturutvalget"
+              },
+              {
+                "tittel": "Svar om åpningstider på biblioteket"
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Jeg har to oppgaver: et kort svar til en innbygger og et vedtak om kulturtilskudd. Vi tar én om gangen.",
+                "mappe": "Kultur",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 0,
+                    "tekst": "Jeg har to oppgaver: et kort svar til en innbygger og et vedtak om kulturtilskudd. Vi tar én om gangen."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar0",
+                    "t": 0,
+                    "strom": 0,
+                    "tekst": "Greit. Send den første når du er klar."
+                  },
+                  {
+                    "type": "system",
+                    "t": 12.5,
+                    "tekst": "Styrke: Lav"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 25.3,
+                    "tekst": "Skriv et kort svar i klarspråk til en innbygger: Fristen for kulturtilskudd er 1. mars."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar1",
+                    "t": 25.9,
+                    "strom": 22,
+                    "tekst": "Hei, og takk for spørsmålet.\n\nFristen for å søke kulturtilskudd er 1. mars.\n\nVennlig hilsen"
+                  },
+                  {
+                    "type": "system",
+                    "t": 34.3,
+                    "tekst": "Styrke: Høy"
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 43.3,
+                    "tekst": "Kontroller beregningen og lovhenvisningen i vedtak-kulturtilskudd.docx."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 45.8,
+                    "ferdig": 50.4,
+                    "steg": [
+                      {
+                        "t": 45.8,
+                        "verktoy": "Read",
+                        "fil": "Kultur/vedtak-kulturtilskudd.docx",
+                        "ferdig": 47.8
+                      },
+                      {
+                        "t": 48.0,
+                        "verktoy": "hent_paragraf",
+                        "lov": "forvaltningsloven",
+                        "paragraf": "25",
+                        "ferdig": 50.2
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "svar2",
+                    "t": 50.6,
+                    "strom": 12,
+                    "tekst": "| Punkt | I utkastet | Riktig |\n|---|---|---|\n| Tilskudd | 40 % av 62 500 kr = 24 000 kr | 25 000 kr |\n| Lovhenvisning | Forvaltningsloven § 25 | Stemmer |\n\nBeregningen er feil: 40 prosent av 62 500 kr er 25 000 kr. Paragrafen om begrunnelsen stemmer."
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky",
+                    "via": "api",
+                    "tillegg": "Høy"
+                  },
+                  "mappe": "Kultur",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 21.2,
+                      "tekst": "Skriv et kort svar i klarspråk til en innbygger: Fristen for kulturtilskudd er 1. mars.",
+                      "fart": 34
+                    },
+                    {
+                      "type": "send",
+                      "t": 25.0
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 40.0,
+                      "tekst": "Kontroller beregningen og lovhenvisningen i vedtak-kulturtilskudd.docx.",
+                      "fart": 30
+                    },
+                    {
+                      "type": "send",
+                      "t": 43.0
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "popovere": [
+            {
+              "type": "modellvelger",
+              "t": 1.8,
+              "til": 16.8,
+              "deler": [
+                {
+                  "tittel": "API",
+                  "grupper": [
+                    {
+                      "tittel": "Anthropic API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {
+                          "navn": "Claude Sonnet 5.5",
+                          "sted": "sky"
+                        },
+                        {
+                          "navn": "Claude Opus 5.5",
+                          "sted": "sky"
+                        }
+                      ]
+                    },
+                    {
+                      "tittel": "OpenAI API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {
+                          "navn": "GPT-6.2 Sol",
+                          "sted": "sky"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "valgt": "Claude Sonnet 5.5",
+              "styrke": {
+                "nivaer": [
+                  "Lav",
+                  "Middels",
+                  "Høy",
+                  "Ekstra høy",
+                  "Maks"
+                ],
+                "valgt": "Høy",
+                "hendelser": [
+                  {
+                    "t": 12.4,
+                    "niva": "Lav"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "modellvelger",
+              "t": 30.6,
+              "til": 38.6,
+              "deler": [
+                {
+                  "tittel": "API",
+                  "grupper": [
+                    {
+                      "tittel": "Anthropic API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {
+                          "navn": "Claude Sonnet 5.5",
+                          "sted": "sky"
+                        },
+                        {
+                          "navn": "Claude Opus 5.5",
+                          "sted": "sky"
+                        }
+                      ]
+                    },
+                    {
+                      "tittel": "OpenAI API",
+                      "under": "API-nøkkel",
+                      "rader": [
+                        {
+                          "navn": "GPT-6.2 Sol",
+                          "sted": "sky"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "valgt": "Claude Sonnet 5.5",
+              "styrke": {
+                "nivaer": [
+                  "Lav",
+                  "Middels",
+                  "Høy",
+                  "Ekstra høy",
+                  "Maks"
+                ],
+                "valgt": "Lav",
+                "hendelser": [
+                  {
+                    "t": 34.2,
+                    "niva": "Høy"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.modellvelger.styrke",
+          "fra": 3.6,
+          "til": 6.8,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.modell",
+          "fra": 18.0,
+          "til": 21.0,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.svar2.tabell.rad:0",
+          "fra": 53.2,
+          "til": 57.0,
+          "stil": "ring",
+          "farge": "varsel"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 3.6,
+          "til": 6.8,
+          "tekst": "Nederst i modellvelgeren står «Styrke»."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 7.2,
+          "til": 10.2,
+          "tekst": "Standarden varierer. Her er den Høy."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 12.8,
+          "til": 16.6,
+          "tekst": "Lav passer til enkle tekster du leser selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 18.0,
+          "til": 21.0,
+          "tekst": "Knappen viser nivået: Lav."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 26.2,
+          "til": 30.0,
+          "tekst": "Svaret kommer raskt. Hanne leser det selv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 34.6,
+          "til": 38.4,
+          "tekst": "Høy når tall og lovhenvisninger må stemme."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 44.4,
+          "til": 48.2,
+          "tekst": "Med Høy tenker Leiv lenger før svaret kommer."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 48.6,
+          "til": 52.8,
+          "tekst": "Leiv leser vedtaket og slår opp paragrafen i Lovdata."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 53.2,
+          "til": 57.0,
+          "tekst": "Leiv fant en feil i beregningen."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 57.4,
+          "til": 61.8,
+          "tekst": "Høy tar lengre tid og bruker flere tokens."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 62.2,
+          "til": 66.6,
+          "tekst": "Kontroller tallet og paragrafen selv før vedtaket sendes."
+        }
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 8,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Standard til det meste. Høy når feil koster. Prøv samme oppdrag på to styrker.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Standard til det meste. Høy når feil koster.",
+          "oppfordring": "Prøv samme oppdrag på to styrker."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-12-04",
+    "leiv": "c881f57",
+    "av": "G3, modulen «Modeller og styrke»"
+  }
+}

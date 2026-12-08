@@ -1,0 +1,469 @@
+/* =====================================================================
+   Panelet «Filer», visningene og lysbildekortet.
+   Rolig: hårstreker, dempet tekst, ingen nye farger. Rødt betyr fortsatt bare «trenger deg» og brukes ikke her.
+   Lysbilder, PDF-sider og bilder beholder sine egne farger på lerretet. Ingenting inverteres.
+   Lastes med panelet og lysbildekortet (lazy), så hovedbunten ikke blir tyngre.
+   ===================================================================== */
+
+/* ---------- Tokener (samme velgere som tokens.css, og samme verdier som svar.css) ---------- */
+:root {
+  --fv-lerret: var(--flate-2);
+  --kode-nokkelord: #1d4c8f;
+  --kode-streng: #1b6b3a;
+  --kode-tall: #8a5300;
+  --kode-funksjon: #6b3fa0;
+  --kode-kommentar: #5f6b7a;
+  --kode-type: #0f5f6e;
+  --fv-lysbilde-skygge: 0 1px 3px rgba(13, 23, 38, 0.16), 0 0 0 1px rgba(13, 23, 38, 0.05);
+}
+:root[data-tema="mork"] {
+  --fv-lerret: var(--bg);
+  --kode-nokkelord: #8db4f5;
+  --kode-streng: #7fd19b;
+  --kode-tall: #e6b35c;
+  --kode-funksjon: #c9a7f5;
+  --kode-kommentar: #8b97a8;
+  --kode-type: #7fd3e0;
+  --fv-lysbilde-skygge: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) {
+    --fv-lerret: var(--bg);
+    --kode-nokkelord: #8db4f5;
+    --kode-streng: #7fd19b;
+    --kode-tall: #e6b35c;
+    --kode-funksjon: #c9a7f5;
+    --kode-kommentar: #8b97a8;
+    --kode-type: #7fd3e0;
+    --fv-lysbilde-skygge: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* =====================================================================
+   Rammen: fast kolonne, flytende over samtalen, Utvid eller eget skjermbilde
+   ===================================================================== */
+.fv-panel { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--flate); color: var(--tekst); }
+.fv-panel.fast { flex: none; border-left: 1px solid var(--linje); }
+.fv-panel.flytende { position: absolute; top: 8px; right: 8px; bottom: 8px; z-index: 40; border: 1px solid var(--linje); border-radius: var(--r-l); box-shadow: var(--skygge-pop); overflow: hidden; animation: fv-inn-hoyre 0.16s ease-out; }
+.fv-panel.utvidet { flex: 1 1 auto; }
+.fv-panel.skjerm { position: fixed; inset: 0; z-index: 90; animation: fv-inn-skjerm 0.2s ease-out; }
+.fv-bakgrunn { position: absolute; inset: 0; z-index: 39; }
+
+@keyframes fv-inn-hoyre { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes fv-inn-skjerm { from { transform: translateX(28%); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+/* Kanten: 8 px treffsone over hårstreken. */
+.fv-kant { position: absolute; left: -4px; top: 0; bottom: 0; z-index: 8; width: 8px; cursor: col-resize; touch-action: none; }
+.fv-kant::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background 0.12s; }
+.fv-kant:hover::after, .fv-kant:focus-visible::after { background: var(--linje-sterk); }
+.fv-kant:focus-visible { outline: none; }
+.fv-kant:focus-visible::after { background: var(--fokus); }
+html.fv-drar, html.fv-drar * { cursor: col-resize !important; user-select: none !important; }
+html.fv-drar iframe { pointer-events: none; }
+
+/* =====================================================================
+   Fanene
+   ===================================================================== */
+.fv-faner { height: 56px; flex: none; display: flex; align-items: flex-end; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--linje); }
+.fv-fanerad { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.fv-fanerad::-webkit-scrollbar { display: none; }
+.fv-fanerad.flyter { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+/* Rammen (role="presentation") er det du ser som en fane. Inni står selve fanen (role="tab") og ×. */
+.fv-faneramme { position: relative; flex: none; height: 38px; max-width: 168px; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 0; border-radius: 8px 8px 0 0; font-size: 13px; font-weight: 500; color: var(--dempet); cursor: pointer; user-select: none; white-space: nowrap; }
+.fv-faneramme:hover { color: var(--tekst-2); background: var(--flate-hover); }
+.fv-faneramme.aktiv { color: var(--tekst); background: transparent; box-shadow: inset 0 -2px 0 var(--primar); }
+/* «Alle filer» står alltid først og ruller ikke ut av syne. */
+.fv-faneramme.hjem { position: sticky; left: 0; z-index: 1; padding: 0; background: var(--flate); }
+.fv-faneramme.hjem:hover { background: var(--flate-hover); }
+.fv-faneramme:has(> .fv-fane:focus-visible) { outline: 2px solid var(--fokus); outline-offset: -3px; }
+.fv-fane { min-width: 0; height: 100%; display: flex; align-items: center; gap: 7px; padding: 0 0 0 10px; border-radius: inherit; }
+.fv-fane.hjem { padding: 0 11px; }
+.fv-fane:focus { outline: none; }
+.fv-fane .filtype { width: 16px; height: 16px; font-size: 5.5px; border-radius: 3px; letter-spacing: 0; }
+.fv-fane-navn { min-width: 0; max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+.fv-fane-prikk { width: 6px; height: 6px; border-radius: 50%; background: var(--dempet); flex: none; }
+.fv-fane-lukk { width: 20px; height: 20px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--dempet); opacity: 0; transition: opacity 0.1s; }
+.fv-faneramme:hover .fv-fane-lukk, .fv-faneramme.aktiv .fv-fane-lukk, .fv-faneramme:has(> .fv-fane:focus-visible) .fv-fane-lukk { opacity: 1; }
+.fv-fane-lukk:hover { background: var(--flate-3); color: var(--tekst); }
+.fv-faner-hoyre { height: 55px; flex: none; display: flex; align-items: center; gap: 2px; }
+.knapp.fv-ikonknapp { color: var(--dempet); }
+.knapp.fv-ikonknapp:hover:not(:disabled), .knapp.fv-ikonknapp.aktiv { color: var(--tekst); background: var(--flate-3); }
+
+/* ⌄ Alle åpne filer (og listen ved navnet på mobil) */
+.fv-faneliste-ramme { position: relative; }
+.fv-faneliste { right: 0; top: calc(100% + 6px); min-width: 230px; max-width: min(320px, calc(100vw - 24px)); max-height: min(60vh, 420px); overflow-y: auto; padding: 5px; display: flex; flex-direction: column; gap: 1px; border-radius: var(--r-m); }
+.fv-faneliste [role="menuitemradio"] { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--tekst); font-size: 13.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.fv-faneliste [role="menuitemradio"] .ikon { color: var(--dempet); flex: none; }
+.fv-faneliste [role="menuitemradio"]:hover, .fv-faneliste [role="menuitemradio"]:focus-visible { background: var(--flate-hover); }
+.fv-faneliste [role="menuitemradio"]:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.fv-faneliste [role="menuitemradio"][aria-checked="true"] { background: var(--flate-valgt); font-weight: 600; }
+.fv-faneliste .filtype { width: 18px; height: 18px; font-size: 6px; border-radius: 4px; }
+.fv-faneliste-navn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* =====================================================================
+   Innholdet og verktøylinjen
+   ===================================================================== */
+.fv-fanepanel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fv-fil { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fv-innhold { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--flate); }
+.fv-innhold-bilde, .fv-innhold-pdf, .fv-innhold-pptx, .fv-innhold-docx, .fv-innhold-figur { background: var(--fv-lerret); }
+.fv-fil.slettet .fv-innhold { opacity: 0.45; }
+.fv-slettet { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--linje); background: var(--flate-2); font-size: 13px; color: var(--tekst-2); }
+
+.fv-verktoy { flex: none; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--linje); }
+.fv-verktoy-ikon.filtype { width: 30px; height: 30px; border-radius: 7px; font-size: 9px; }
+.fv-verktoy-tekst { flex: 1; min-width: 0; }
+.fv-verktoy-navnerad { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.fv-verktoy-navn { flex: 0 0 auto; max-width: 100%; margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -0.003em; }
+/* Navnet krymper ikke (ellers gir selv en brøkdel av en piksel «…»), bare «Oppdatert» gjør det, så den skjulte ikke tar
+   plass fra navnet. Når «Oppdatert» vises, krymper navnet i stedet. Et navn som er for langt for raden, får «…». */
+.fv-oppdatert { flex: 0 100 auto; min-width: 0; overflow: hidden; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--dempet); opacity: 0; transition: opacity 0.6s; }
+.fv-oppdatert.synlig { flex-shrink: 0; opacity: 1; transition: opacity 0.15s; }
+.fv-verktoy-navnerad:has(> .fv-oppdatert.synlig) > .fv-verktoy-navn { flex-shrink: 1; }
+.fv-verktoy-meta { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.35; color: var(--dempet); }
+.fv-verktoy-knapper { flex: none; display: flex; align-items: center; gap: 2px; }
+.fv-flere .svar-meny { right: 0; }
+
+/* Kontroller for filtypen (segment, Bryt linjer, Disposisjon) */
+.fv-kontroller { flex: none; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-bottom: 1px solid var(--linje); background: var(--flate); }
+.fv-kontroller-fyll { flex: 1; }
+.fv-segment button { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.fv-bryt { font-size: 12.5px; font-weight: 500; color: var(--tekst-2); }
+.fv-bryt .bryter { width: 30px; height: 18px; }
+.fv-bryt .bryter::after { width: 14px; height: 14px; }
+.fv-bryt .bryter[aria-checked="true"]::after { left: 14px; }
+.knapp.fv-kontrollknapp { height: 28px; padding: 0 9px; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--tekst-2); }
+.knapp.fv-kontrollknapp[aria-pressed="true"] { background: var(--flate-3); color: var(--tekst); }
+.fv-forenklet { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--dempet); cursor: help; }
+.fv-forenklet-ikon { display: inline-grid; place-items: center; }
+
+/* Én linje midt i innholdet, aldri rød */
+.fv-tilstand { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px 24px; text-align: center; font-size: 13.5px; line-height: 1.45; color: var(--dempet); }
+.fv-tilstand-knapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fv-avkortet { margin: 0; padding: 10px 16px 18px; font-size: 12.5px; color: var(--dempet); }
+
+/* =====================================================================
+   Kode og tekst
+   ===================================================================== */
+.fv-kodevisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--flate); }
+.fv-kode-rull { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.fv-kode { display: block; width: max-content; min-width: 100%; margin: 0; padding: 12px 20px 28px 0; border: 0; border-radius: 0; background: none; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; color: var(--tekst); tab-size: 4; outline: none; }
+.fv-kode:focus-visible { box-shadow: inset 2px 0 0 var(--fokus); }
+.fv-kode.bryt { width: auto; }
+.fv-kode-l { display: flex; }
+.fv-kode-nr { position: sticky; left: 0; flex: none; box-sizing: content-box; width: var(--fv-nr-bredde, 2ch); padding: 0 16px 0 14px; text-align: right; color: var(--dempet); background: var(--flate); user-select: none; font-variant-numeric: tabular-nums; }
+.fv-kode-t { flex: 1; min-width: 0; white-space: pre; }
+.fv-kode.bryt .fv-kode-t { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fv-kode-l.endret, .fv-kode-l.endret .fv-kode-nr { background: var(--marine-50); }
+.fv-kode-l.endret .fv-kode-nr { box-shadow: inset 2px 0 0 var(--primar); }
+.fv-kode .hljs-keyword, .fv-kode .hljs-literal, .fv-kode .hljs-selector-tag, .fv-kode .hljs-doctag { color: var(--kode-nokkelord); }
+.fv-kode .hljs-string, .fv-kode .hljs-regexp, .fv-kode .hljs-symbol, .fv-kode .hljs-addition, .fv-kode .hljs-template-variable { color: var(--kode-streng); }
+.fv-kode .hljs-number { color: var(--kode-tall); }
+.fv-kode .hljs-title, .fv-kode .hljs-section, .fv-kode .hljs-title.function_ { color: var(--kode-funksjon); }
+.fv-kode .hljs-type, .fv-kode .hljs-built_in, .fv-kode .hljs-title.class_, .fv-kode .hljs-attr, .fv-kode .hljs-attribute, .fv-kode .hljs-name { color: var(--kode-type); }
+.fv-kode .hljs-comment, .fv-kode .hljs-quote { color: var(--kode-kommentar); font-style: italic; }
+.fv-kode .hljs-meta { color: var(--kode-kommentar); }
+.fv-kode .hljs-emphasis { font-style: italic; }
+.fv-kode .hljs-strong { font-weight: 600; }
+
+/* =====================================================================
+   Bilde
+   ===================================================================== */
+.fv-bildevisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--fv-lerret); }
+.fv-bilde-scene { flex: 1; min-height: 0; display: flex; overflow: auto; outline: none; touch-action: none; }
+.fv-bilde-scene.forstorret { cursor: grab; }
+.fv-bilde-scene.forstorret:active { cursor: grabbing; }
+.fv-bilde-scene:focus-visible { box-shadow: inset 0 0 0 2px var(--fokus); }
+.fv-bilde-flate { margin: auto; flex: none; display: grid; place-items: center; padding: 20px; box-sizing: border-box; }
+.fv-bilde { display: block; max-width: none; background: #fff; border-radius: 2px; box-shadow: var(--fv-lysbilde-skygge); opacity: 0; transition: opacity 0.12s; user-select: none; -webkit-user-drag: none; }
+.fv-bilde.lastet { opacity: 1; }
+.fv-zoom { flex: none; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--linje); background: var(--flate); }
+.fv-zoom .knapp { color: var(--tekst-2); }
+.knapp.fv-tilpass { min-width: 72px; font-weight: 500; }
+.knapp.fv-tilpass[aria-pressed="true"] { color: var(--dempet); }
+
+/* =====================================================================
+   PDF (Chromiums egen visning)
+   ===================================================================== */
+.fv-pdfvisning { flex: 1; min-height: 0; display: flex; background: var(--fv-lerret); }
+.fv-pdf { flex: 1; display: block; width: 100%; height: 100%; border: 0; background: var(--fv-lerret); }
+/* Bilder av sidene (i en vanlig nettleser): sidene under hverandre, hvite i begge temaer. */
+.fv-pdfsider { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px; }
+.fv-pdfside { display: block; max-width: min(100%, 900px); height: auto; background: #fff; box-shadow: 0 0 0 1px var(--linje), 0 2px 8px rgba(13, 23, 38, 0.12); }
+.fv-pdfsider > .fv-tilstand { flex: none; padding: 8px 16px 16px; }
+
+/* =====================================================================
+   Lysbilder (felles for kortet og panelet)
+   ===================================================================== */
+.fv-lb { position: relative; display: block; flex: none; overflow: hidden; background: #fff; container-type: size; }
+.fv-lb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fv-lb-tekst { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 4cqh; padding: 7cqh 8cqw; overflow: hidden; color: #0d1726; font-family: var(--font); text-align: left; }
+.fv-lb-tekst-tittel { font-size: 5.2cqw; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.fv-lb-tekst-punkter { display: flex; flex-direction: column; gap: 1.6cqh; font-size: 2.7cqw; line-height: 1.35; color: #2f3b4e; }
+.fv-lb-tekst-punkt::before { content: "•"; margin-right: 1.2cqw; color: #556072; }
+.fv-lb-tekst.liten { justify-content: flex-start; padding: 8cqh 7cqw; font-size: 9cqw; font-weight: 600; line-height: 1.2; }
+
+/* =====================================================================
+   PowerPoint i panelet
+   ===================================================================== */
+.fv-pptx { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--fv-lerret); }
+.fv-pptx > .fv-kontroller { min-height: 40px; padding: 6px 10px 0; border-bottom: 0; background: transparent; }
+.fv-pptx-hoved { flex: 1; min-height: 0; display: flex; }
+.fv-pptx-kolonne { flex: none; width: 126px; margin: 0; padding: 14px 10px 18px 6px; list-style: none; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; border-right: 1px solid var(--linje); background: var(--flate-2); scrollbar-width: thin; }
+.fv-miniatyr { display: flex; align-items: flex-start; gap: 6px; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.fv-miniatyr-nr { width: 18px; flex: none; padding-top: 1px; text-align: right; font-size: 11px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.fv-miniatyr.valgt .fv-miniatyr-nr { color: var(--tekst); font-weight: 600; }
+.fv-miniatyr-ramme { flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--linje); transition: box-shadow 0.12s; }
+.fv-miniatyr:hover .fv-miniatyr-ramme { box-shadow: 0 0 0 1px var(--linje-kontroll); }
+.fv-miniatyr.valgt .fv-miniatyr-ramme { outline: 2px solid var(--primar); outline-offset: 1px; }
+.fv-miniatyr:focus { outline: none; }
+.fv-miniatyr:focus-visible .fv-miniatyr-ramme { outline: 2px solid var(--fokus); outline-offset: 2px; }
+/* pan-y: loddrett rulling og knip er nettleserens, men et sveip til siden går til Pptx.tsx. Uten dette tar nettleseren
+   over bevegelsen (pointercancel), og sveipet bytter aldri lysbilde på mobil. */
+.fv-pptx-scene { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; overflow-y: auto; outline: none; touch-action: pan-y pinch-zoom; }
+.fv-pptx-scene:focus-visible { box-shadow: inset 0 0 0 2px var(--fokus); }
+.fv-pptx-stor { flex: none; display: grid; place-items: center; }
+.fv-pptx-stor .fv-lb { border-radius: 3px; box-shadow: var(--fv-lysbilde-skygge); }
+.fv-teller { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; font-size: 12.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.fv-teller .knapp { color: var(--tekst-2); }
+.fv-teller-tekst { min-width: 112px; text-align: center; }
+.fv-pptx-stripe { align-self: stretch; flex: none; margin: 0; padding: 3px 3px 6px; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+.fv-pptx-stripe .fv-miniatyr-nr { display: none; }
+.fv-notater { align-self: stretch; flex: none; padding: 8px 12px 10px; border: 1px solid var(--linje); border-radius: var(--r-m); background: var(--flate); }
+.fv-notater-knapp { display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; font-size: 12.5px; font-weight: 600; color: var(--dempet); }
+.fv-notater-knapp:hover { color: var(--tekst-2); }
+.fv-notater-pil { transform: rotate(-90deg); transition: transform 0.12s; }
+.fv-notater.apen .fv-notater-pil { transform: none; }
+.fv-notater-tekst { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--tekst-2); white-space: pre-wrap; }
+
+/* Disposisjon */
+.fv-pptx-rull { flex: 1; min-height: 0; overflow-y: auto; background: var(--flate); }
+.fv-disposisjon { margin: 0; padding: 8px 8px 28px; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.fv-disposisjon-lysbilde { display: flex; gap: 12px; width: 100%; padding: 10px 12px 10px 8px; border: 0; border-radius: var(--r-s); background: none; color: var(--tekst); text-align: left; }
+.fv-disposisjon-lysbilde:hover { background: var(--flate-hover); }
+.fv-disposisjon-nr { width: 22px; flex: none; padding-top: 1px; text-align: right; font-size: 12.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.fv-disposisjon-tekst { flex: 1; min-width: 0; }
+.fv-disposisjon-tittel { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.fv-disposisjon-punkter { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--tekst-2); }
+.fv-disposisjon-punkter > span::before { content: "•"; margin-right: 7px; color: var(--dempet); }
+
+/* =====================================================================
+   Word (lesevisning med docx-preview)
+   ===================================================================== */
+.fv-docxvisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--fv-lerret); }
+.fv-docx-rull { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 24px 16px 40px; }
+/* Innholdet i en Word-fil holdes inne i dokumentet: et element med position: fixed (en VML-figur kan få hvilken som
+   helst stil fra filen) får .fv-docx som ramme i stedet for vinduet, og rullefeltet rundt klipper det. Stilarkene fra
+   docx-preview avgrenses i Docx.tsx (avgrensStiler). */
+.fv-docx { color: var(--tekst); contain: layout; isolation: isolate; }
+.fv-docx .docx-wrapper { display: flex; flex-direction: column; align-items: center; padding: 0 !important; background: transparent !important; }
+.fv-docx .docx-wrapper > section.docx { box-sizing: border-box; width: 100% !important; max-width: 720px; min-height: 0 !important; margin: 0 0 16px !important; padding: clamp(24px, 7%, 48px) clamp(20px, 8%, 56px) !important; border-radius: 4px; background: var(--flate) !important; color: var(--tekst); box-shadow: var(--fv-lysbilde-skygge) !important; }
+.fv-docx section.docx { color: var(--tekst); }
+.fv-docx section.docx * { max-width: 100%; }
+/* Bilder i docx-preview står i en boks med fast bredde og høyde (pt). Boksen følger bildet når siden er smalere. */
+.fv-docx section.docx div:has(> img) { height: auto !important; }
+.fv-docx img { background: #fff; max-width: 100% !important; height: auto !important; }
+.fv-docx a { color: var(--lenke); }
+.fv-docx a:not([href]) { color: inherit; text-decoration: underline dotted; }
+.fv-docx table { max-width: 100%; }
+/* Mørkt tema: teksten følger temaet (Word-farger som svart på mørkt ville ikke synes). */
+:root[data-tema="mork"] .fv-docx section.docx *:not(img) { color: inherit !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) .fv-docx section.docx *:not(img) { color: inherit !important; }
+}
+
+/* =====================================================================
+   Tabeller (Excel og CSV)
+   ===================================================================== */
+.fv-tabellvisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--flate); }
+.fv-tabell-rull { flex: 1; min-height: 0; overflow: auto; outline: none; overscroll-behavior: contain; }
+.fv-tabell-rull:focus-visible { box-shadow: inset 0 0 0 2px var(--fokus); }
+.fv-tabell { border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--tekst); }
+.fv-tabell th, .fv-tabell td { max-width: 360px; padding: 5px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; border-right: 1px solid var(--linje); border-bottom: 1px solid var(--linje); background: var(--flate); }
+.fv-tabell thead th, .fv-tabell-hjorne { position: sticky; top: 0; z-index: 2; background: var(--flate-2); font-size: 12.5px; font-weight: 600; color: var(--tekst-2); }
+.fv-tabell.bokstaver thead th { text-align: center; font-weight: 500; color: var(--dempet); min-width: 64px; }
+.fv-tabell-nr { position: sticky; left: 0; z-index: 1; min-width: 44px; background: var(--flate-2) !important; text-align: right !important; font-size: 12px; font-weight: 500; color: var(--dempet); }
+.fv-tabell-hjorne { left: 0; z-index: 3; }
+.fv-tabell:not(.med-nr) tbody td:first-child { position: sticky; left: 0; z-index: 1; }
+.fv-tabell:not(.med-nr) thead th:first-child { left: 0; z-index: 3; }
+.fv-tabell td.tall { text-align: right; }
+.fv-tabell td.formel { font-family: var(--font-mono); font-size: 12px; color: var(--dempet); }
+.fv-tabell tbody tr:hover td { background: var(--flate-hover); }
+.fv-sorter { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.fv-sorter-pil { font-size: 8px; opacity: 0; transition: opacity 0.1s, transform 0.1s; }
+.fv-tabell th:hover .fv-sorter-pil { opacity: 0.5; }
+.fv-sorter-pil.pa { opacity: 1 !important; }
+.fv-sorter-pil.ned { transform: rotate(180deg); }
+.fv-arkfaner { flex: none; display: flex; gap: 2px; padding: 0 8px; overflow-x: auto; border-top: 1px solid var(--linje); background: var(--flate-2); scrollbar-width: none; }
+.fv-arkfane { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 0 0 6px 6px; background: none; font-size: 12.5px; font-weight: 500; color: var(--dempet); white-space: nowrap; }
+.fv-arkfane:hover { color: var(--tekst-2); }
+.fv-arkfane.aktiv { background: var(--flate); color: var(--tekst); box-shadow: inset 0 2px 0 var(--primar); }
+
+/* Kontrollene over tabellen: Filtrer, Sammendrag, ⋯ og Lag figur. */
+.fv-tabellkontroller { flex-wrap: wrap; gap: 8px 12px; }
+.fv-filtrer { display: flex; align-items: center; gap: 6px; width: min(220px, 100%); height: 30px; padding: 0 8px; border: 1px solid var(--linje-kontroll); border-radius: 8px; background: var(--flate); color: var(--plassholder); }
+.fv-filtrer:focus-within { border-color: var(--fokus); box-shadow: var(--fokusring); }
+.fv-filtrer-felt { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font-size: 13px; color: var(--tekst); }
+.fv-filtrer-felt::placeholder { color: var(--plassholder); }
+.fv-filtrer .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+.fv-tabellmeny .svar-meny { left: 0; right: auto; min-width: 240px; }
+.knapp.fv-lagfigur { border: 1px solid var(--linje-kontroll); }
+.fv-tabell-melding { flex: none; margin: 0; padding: 6px 14px; border-bottom: 1px solid var(--linje); font-size: 12.5px; color: var(--dempet); }
+.fv-tabell-tom { margin: 0; padding: 20px 16px; font-size: 13px; color: var(--dempet); }
+/* Sammendraget: fem rader øverst i --marine-50, med radnavnet i første kolonne. */
+.fv-tabell tr.fv-sammendrag td, .fv-tabell tr.fv-sammendrag th { background: var(--marine-50); }
+.fv-tabell tr.fv-sammendrag .fv-tabell-nr { text-align: left !important; color: var(--tekst-2); font-weight: 600; background: var(--marine-50) !important; }
+.fv-tabell tr.fv-sammendrag:last-of-type td, .fv-tabell tr.fv-sammendrag:last-of-type th { border-bottom-color: var(--linje-sterk); }
+.fv-tabell tbody tr.fv-sammendrag:hover td { background: var(--marine-50); }
+
+/* «Lag figur»: valgene på én rad (én per linje i smalt panel), forhåndsvisningen under, og knappene til høyre. */
+.fv-figurbygger { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 12px; border-bottom: 1px solid var(--linje); background: var(--flate); }
+/* Inni rullefeltet over tabellen: like bred som panelet, og blir stående når tabellen rulles til siden. */
+.fv-tabell-rull > .fv-figurbygger { position: sticky; left: 0; z-index: 4; box-sizing: border-box; width: 100%; }
+.fv-figurbygger-valg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fv-velger { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--tekst-2); }
+.fv-velger-etikett { font-weight: 500; }
+.fv-velger-felt { height: 30px; max-width: 180px; padding: 0 26px 0 8px; border: 1px solid var(--linje-kontroll); border-radius: 8px; background-color: var(--flate); color: var(--tekst); font-size: 13px; }
+.fv-velger-felt:focus-visible { outline: none; border-color: var(--fokus); box-shadow: var(--fokusring); }
+.fv-figurbygger-forhand { min-height: 160px; max-height: 420px; overflow: auto; border: 1px solid var(--linje); border-radius: 10px; background: var(--flate); }
+.fv-figurbygger-tom { display: grid; place-items: center; min-height: 160px; padding: 16px; font-size: 13px; color: var(--dempet); text-align: center; }
+.fv-figurbygger-advarsel { margin: 0; padding: 4px 12px 8px; font-size: 12.5px; color: var(--dempet); }
+.fv-figurbygger-knapper { display: flex; justify-content: flex-end; gap: 8px; }
+.fv-figurbygger-knapper .knapp { gap: 6px; }
+
+/* =====================================================================
+   Figur og HTML
+   ===================================================================== */
+.fv-figurvisning, .fv-htmlvisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--fv-lerret); }
+.fv-figur-lerret { flex: 1; min-height: 0; overflow: auto; padding: 16px; background: var(--fv-lerret); }
+.fv-figur-flate { overflow: hidden; border-radius: 6px; background: var(--flate); box-shadow: var(--fv-lysbilde-skygge); }
+.fv-figur-bilde { display: block; width: 100%; height: auto; background: #fff; }
+.fv-figur-tom { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 16px; font-size: 13.5px; color: var(--dempet); }
+.fv-merke-dempet { margin-left: auto; font-size: 12px; color: var(--dempet); cursor: help; white-space: nowrap; }
+.fv-htmlvisning .svar-merke-dempet { margin-left: auto; }
+.fv-htmlvisning .svar-htmlkort-segment button { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.fv-lastned .svar-meny { min-width: 180px; }
+
+/* =====================================================================
+   Markdown og «Kan ikke vises her»
+   ===================================================================== */
+.fv-markdownvisning { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--flate); }
+.fv-markdown-rull { flex: 1; min-height: 0; overflow-y: auto; }
+.fv-markdown { max-width: 720px; margin: 0 auto; padding: 20px 24px 40px; }
+
+.fv-annet { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 32px 24px; text-align: center; }
+.fv-annet-ikon.filtype { width: 56px; height: 56px; margin-bottom: 8px; border-radius: 12px; font-size: 14px; }
+.fv-annet-navn { max-width: 100%; overflow-wrap: anywhere; font-size: 14.5px; font-weight: 600; }
+.fv-annet-meta { font-size: 13px; color: var(--dempet); }
+.fv-annet-knapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+/* =====================================================================
+   Alle filer
+   ===================================================================== */
+.fv-alle { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 10px 28px; background: var(--flate); }
+.fv-sok { display: flex; align-items: center; gap: 8px; height: 36px; margin: 0 4px 4px; padding: 0 10px; border: 1px solid var(--linje-kontroll); border-radius: 9px; background: var(--flate); color: var(--plassholder); }
+.fv-sok:focus-within { border-color: var(--fokus); box-shadow: var(--fokusring); }
+.fv-sok-felt { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font-size: 13.5px; color: var(--tekst); }
+.fv-sok-felt::placeholder { color: var(--plassholder); }
+.fv-sok-felt::-webkit-search-cancel-button { cursor: pointer; }
+.fv-alle-overskrift { margin: 16px 10px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--dempet); }
+.fv-filliste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1px; }
+.fv-filrad { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--tekst); font-size: 13.5px; text-align: left; }
+.fv-filrad:hover { background: var(--flate-hover); }
+.fv-filrad .filtype { width: 22px; height: 22px; font-size: 7px; border-radius: 5px; }
+.fv-mappeikon { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; background: var(--marine-100); color: var(--marine-700); }
+.fv-filrad-navn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-filrad-tid { flex: none; font-size: 12px; color: var(--dempet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Grunnen til at en fil i listen ikke kan vises (etter et klikk). */
+.fv-filrad-melding { margin: 0; padding: 0 10px 6px 42px; font-size: 12px; line-height: 1.4; color: var(--dempet); }
+.fv-status { flex: none; display: inline-flex; align-items: center; height: 19px; padding: 0 7px; border: 1px solid var(--linje); border-radius: 999px; font-size: 11.5px; color: var(--dempet); }
+.fv-mappepil { flex: none; color: var(--dempet); transform: rotate(-90deg); transition: transform 0.12s; }
+.fv-mappepil.apen { transform: none; }
+.fv-alle-tom, .fv-alle-linje { margin: 0; padding: 14px 10px; font-size: 13px; color: var(--dempet); }
+.fv-alle-tom { padding-top: 28px; text-align: center; }
+
+/* =====================================================================
+   Mobil: eget skjermbilde
+   ===================================================================== */
+.fv-mobil { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.fv-mobil-topp { position: relative; z-index: 5; flex: none; height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 6px; border-bottom: 1px solid var(--linje); background: var(--flate); }
+.fv-mobil-midt { position: relative; flex: 1; min-width: 0; display: flex; justify-content: center; }
+.fv-mobil-navn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--tekst); font-size: 14.5px; font-weight: 600; }
+.fv-mobil-navn:hover { background: var(--flate-hover); }
+.fv-mobil-navn .filtype { width: 22px; height: 22px; font-size: 7px; border-radius: 5px; }
+.fv-mobil-navn .ikon { flex: none; color: var(--dempet); }
+.fv-mobil-navn-tekst { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-mobil-midt .fv-faneliste { right: auto; left: 50%; transform: translateX(-50%); }
+.fv-mobil-luft { width: 36px; flex: none; }
+.fv-mobil-innhold { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fv-mobil-bunn { flex: none; display: flex; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linje); background: var(--flate); }
+.fv-mobil-handling { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 88px; padding: 6px 10px; border: 0; border-radius: var(--r-m); background: none; color: var(--tekst-2); font-size: 12px; font-weight: 500; text-decoration: none; }
+.fv-mobil-handling:hover { background: var(--flate-hover); color: var(--tekst); }
+.fv-panel.skjerm .fv-pptx-scene { padding: 14px 12px; }
+.fv-panel.skjerm .fv-kontroller { padding: 6px 10px; }
+
+/* =====================================================================
+   Lysbildekortet i svaret
+   ===================================================================== */
+.fv-lbkort { margin: 4px 0 8px; overflow: hidden; border: 1px solid var(--linje); border-radius: 14px; background: var(--flate); outline: none; }
+.fv-lbkort-scene { position: relative; padding: 12px 12px 8px; background: var(--fv-lerret); outline: none; }
+.fv-lbkort-scene:focus-visible { box-shadow: inset 0 0 0 2px var(--fokus); }
+.fv-lbkort-stor { position: relative; width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.fv-lbkort-vis { display: block; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; box-shadow: var(--fv-lysbilde-skygge); }
+.fv-lbkort-vis .fv-lb { border-radius: 4px; }
+.fv-lbkort-vis:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.fv-lbkort-lager { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--linje); border-radius: 6px; background: var(--flate); font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.fv-lbkort-pil { position: absolute; top: 50%; z-index: 1; width: 32px; height: 32px; margin-top: -16px; display: grid; place-items: center; padding: 0; border: 1px solid var(--linje-sterk); border-radius: 50%; background: var(--flate); color: var(--tekst-2); box-shadow: var(--skygge-2); opacity: 0; transition: opacity 0.12s; }
+.fv-lbkort-pil.venstre { left: 8px; }
+.fv-lbkort-pil.hoyre { right: 8px; }
+.fv-lbkort-pil:hover { color: var(--tekst); background: var(--flate-hover); }
+.fv-lbkort-pil:disabled { visibility: hidden; }
+.fv-lbkort-scene:hover .fv-lbkort-pil, .fv-lbkort-scene:focus-within .fv-lbkort-pil { opacity: 1; }
+/* Dobbel klasse: kortet står ofte inni et svar, og `.markdown ol` og `.markdown li` skal ikke gi innrykk og marg. */
+.fv-lbkort .fv-lbkort-stripe { margin: 8px 0 0; padding: 3px; list-style: none; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.fv-lbkort .fv-lbkort-stripe > li { margin: 0; }
+.fv-lbkort-stripe::-webkit-scrollbar { display: none; }
+.fv-lbkort-mini { flex: none; width: 64px; height: 36px; display: grid; place-items: center; overflow: hidden; padding: 0; border: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px var(--linje); cursor: pointer; }
+.fv-lbkort-mini:hover { box-shadow: 0 0 0 1px var(--linje-kontroll); }
+.fv-lbkort-mini.valgt { outline: 2px solid var(--primar); outline-offset: 1px; }
+.fv-lbkort-mini:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.fv-lbkort-flere { flex: none; height: 36px; min-width: 40px; padding: 0 6px; border: 0; border-radius: 4px; background: none; font-size: 12.5px; font-weight: 500; color: var(--dempet); }
+.fv-lbkort-flere:hover { color: var(--tekst); background: var(--flate-hover); }
+.fv-lbkort-teller { display: block; margin-top: 6px; text-align: center; font-size: 12px; color: var(--dempet); }
+.fv-lbkort > .svar-filkort { border: 0; border-top: 1px solid var(--linje); border-radius: 0; }
+
+/* =====================================================================
+   «Lagret i Nedlastinger» (bare i skrivebordsappen)
+   ===================================================================== */
+.fv-nedlastet-liste { position: fixed; right: 16px; top: 64px; z-index: 61; display: flex; flex-direction: column; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.fv-nedlastet { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 12px; border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate); color: var(--tekst); box-shadow: var(--skygge-pop); animation: fv-nedlastet-inn 0.18s ease-out both; }
+.fv-nedlastet-ikon { flex: none; display: grid; place-items: center; color: var(--ok); }
+.fv-nedlastet-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fv-nedlastet-tittel { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.fv-nedlastet-navn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--dempet); }
+.knapp.fv-nedlastet-vis { flex: none; color: var(--lenke); }
+.knapp.fv-nedlastet-lukk { flex: none; color: var(--dempet); }
+@keyframes fv-nedlastet-inn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Smal skjerm og redusert bevegelse ---------- */
+/* Smalt panel (under 520 px) og mobil: én kontroll per linje over tabellen og i «Lag figur». */
+.fv-fil.smal .fv-tabellkontroller > .fv-filtrer { width: 100%; }
+.fv-fil.smal .fv-figurbygger-valg { flex-direction: column; align-items: stretch; }
+.fv-fil.smal .fv-velger { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
+.fv-fil.smal .fv-velger-felt { max-width: none; width: 100%; }
+@media (max-width: 860px) {
+  .fv-tabellkontroller > .fv-filtrer { width: 100%; }
+  .fv-figurbygger-valg { flex-direction: column; align-items: stretch; }
+  .fv-velger { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
+  .fv-velger-felt { max-width: none; width: 100%; height: 36px; }
+  .fv-figur-lerret { padding: 10px; }
+  .fv-nedlastet-liste { top: 104px; }
+  .fv-filrad { height: 44px; }
+  .fv-lbkort-scene { padding: 10px 10px 6px; }
+  .fv-lbkort-pil { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-panel.flytende, .fv-panel.skjerm, .fv-nedlastet { animation: none; }
+  .fv-bilde { opacity: 1; transition: none; }
+  .fv-oppdatert, .fv-lbkort-pil, .fv-notater-pil, .fv-mappepil, .fv-fane-lukk { transition: none; }
+}

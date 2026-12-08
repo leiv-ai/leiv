@@ -1,0 +1,21 @@
+name: Annet
+description: Ros, spørsmål eller noe annet du vil si om Leiv.
+labels: ["annet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for at du sier fra! Saken blir offentlig, så **ikke lim inn personopplysninger, API-nøkler, passord eller dokumenter fra arbeidsmappen.**
+  - type: textarea
+    id: melding
+    attributes:
+      label: Hva vil du fortelle oss?
+    validations:
+      required: true
+  - type: checkboxes
+    id: personvern
+    attributes:
+      label: Før du sender
+      options:
+        - label: Saken inneholder ingen personopplysninger, nøkler eller dokumenter fra arbeidsmappen.
+          required: true

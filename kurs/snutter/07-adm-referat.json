@@ -1,0 +1,645 @@
+{
+  "$schema": "../snutt.schema.json",
+  "format": 1,
+  "id": "07-adm-referat",
+  "tittel": "Fra stikkord til møtebok",
+  "beskrivelse": "Bruk snarveien Referat, la Leiv spørre når stikkordene er uklare, og kontroller møteboken mot kommuneloven § 11-4.",
+  "varighet": 90,
+  "fiktiv": true,
+  "kapitler": [
+    {
+      "start": 0,
+      "tittel": "Stikkordene",
+      "stillbilde": 12.2
+    },
+    {
+      "start": 14,
+      "tittel": "Møteboken",
+      "stillbilde": 38.8
+    },
+    {
+      "start": 46,
+      "tittel": "Leiv spør",
+      "stillbilde": 48.8
+    },
+    {
+      "start": 64,
+      "tittel": "Kravene",
+      "stillbilde": 73.4
+    }
+  ],
+  "scener": [
+    {
+      "id": "tittel",
+      "varighet": 5.4,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "kutt"
+      },
+      "alt": "Natthimmel med nordlys og tittelen på filmen: Fra stikkord til møtebok.",
+      "elementer": [
+        {
+          "type": "tittelkort",
+          "tittel": "Fra stikkord til møtebok",
+          "undertittel": "Møtebok med vedtak og oppfølging."
+        }
+      ]
+    },
+    {
+      "id": "stikkord",
+      "varighet": 8.6,
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Tor Eide, utvalgssekretær i Fjordvik kommune, har stikkord fra oppvekstutvalgets møte 19. januar 2027 i en Word-fil."
+        },
+        {
+          "t": 4.5,
+          "tekst": "Stikkordene: kl 13, rådhuset, 7 av 9. Sak 2/27 ok enst. Sak 3/27 utsatt. Per: sjekke busstider? Neste møte 9/2."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 3.7,
+          "zoom": 1
+        },
+        {
+          "t": 4.8,
+          "fokus": [
+            960,
+            450
+          ],
+          "zoom": 1.25
+        },
+        {
+          "t": 8.6,
+          "fokus": [
+            960,
+            450
+          ],
+          "zoom": 1.26,
+          "kurve": "sine"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "dokument",
+          "id": "notat",
+          "plass": [
+            440,
+            230,
+            1040,
+            440
+          ],
+          "fra": 0.4,
+          "variant": "notat",
+          "filnavn": "stikkord-oppvekstutvalget.docx",
+          "tittel": "oppvekstutv. 19/1-27",
+          "blokker": [
+            {
+              "type": "punkter",
+              "punkter": [
+                "kl 13, rådhuset. 7 av 9, forfall Lie og Berg",
+                "sak 2/27 leirskole 7. trinn – ok enst.",
+                "sak 3/27 skyss Kvitbygda – utsatt, adm. ser på kostn. til 9/2",
+                "Per: sjekke busstider?",
+                "neste møte 9/2"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "personkort",
+          "navn": "Tor Eide",
+          "rolle": "Utvalgssekretær, Fjordvik kommune",
+          "fra": 1.2,
+          "til": 4.6
+        },
+        {
+          "type": "bildetekst",
+          "fra": 1,
+          "til": 4,
+          "tekst": "Tor har stikkord fra utvalgsmøtet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 4.5,
+          "til": 8.3,
+          "tekst": "Nå skal de bli en møtebok."
+        }
+      ]
+    },
+    {
+      "id": "leiv",
+      "varighet": 69.5,
+      "alt": [
+        {
+          "t": 0,
+          "tekst": "Leiv-vinduet. Tor klikker snarveien Referat. Brikken Møtereferat og protokoll og teksten «Lag et referat fra» kommer i feltet."
+        },
+        {
+          "t": 3.4,
+          "tekst": "Han legger ved stikkord-oppvekstutvalget.docx med @ og fullfører: «stikkordene. Det skal være møtebok for oppvekstutvalget. Spør hvis noe er uklart.»"
+        },
+        {
+          "t": 10.9,
+          "tekst": "Leiv slår opp kommuneloven § 11-4 og skriver møteboken: tid og sted, fremmøte, sak 2/27 enstemmig vedtatt, sak 3/27 utsatt."
+        },
+        {
+          "t": 22.4,
+          "tekst": "Oppfølgingstabellen har kolonnene Hva, Hvem og Frist. Raden «Sjekke busstider» har ansvarlig og frist ikke avklart."
+        },
+        {
+          "t": 32,
+          "tekst": "Leiv spør: I notatene står «Per: sjekke busstider?». Hvem er Per, og hva er fristen?"
+        },
+        {
+          "t": 37.4,
+          "tekst": "Tor svarer: Per Moe, innen 1. februar. Leiv fyller ut raden: Sjekke busstider, Per Moe, 1. februar."
+        },
+        {
+          "t": 50,
+          "tekst": "Kommuneloven § 11-4: Det skal føres møtebok for møter i alle folkevalgte organer, med tid og sted, fremmøte, saker, vedtak og avstemningsresultat."
+        },
+        {
+          "t": 62.4,
+          "tekst": "Også uthevet: Med unntak av delene som er unntatt fra offentlighet, skal møteboken være tilgjengelig for allmennheten."
+        }
+      ],
+      "kamera": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1.9,
+          "zoom": 1
+        },
+        {
+          "t": 3.1,
+          "fokus": [
+            1110,
+            455
+          ],
+          "zoom": 1.36
+        },
+        {
+          "t": 10,
+          "fokus": [
+            1110,
+            455
+          ],
+          "zoom": 1.37,
+          "kurve": "sine"
+        },
+        {
+          "t": 11,
+          "zoom": 1
+        },
+        {
+          "t": 15.6,
+          "zoom": 1
+        },
+        {
+          "t": 16.8,
+          "fokus": [
+            1120,
+            520
+          ],
+          "zoom": 1.3
+        },
+        {
+          "t": 49.4,
+          "fokus": [
+            1120,
+            520
+          ],
+          "zoom": 1.31,
+          "kurve": "sine"
+        },
+        {
+          "t": 50.4,
+          "zoom": 1
+        },
+        {
+          "t": 56.2,
+          "zoom": 1
+        },
+        {
+          "t": 57.4,
+          "fokus": [
+            1404,
+            476
+          ],
+          "zoom": 1.2
+        },
+        {
+          "t": 66.4,
+          "fokus": [
+            1404,
+            476
+          ],
+          "zoom": 1.21,
+          "kurve": "sine"
+        },
+        {
+          "t": 67.4,
+          "zoom": 1
+        }
+      ],
+      "peker": [
+        {
+          "t": 1.6,
+          "mal": "app.snarvei:Referat",
+          "handling": "klikk"
+        },
+        {
+          "t": 2.2,
+          "handling": "skjul"
+        },
+        {
+          "t": 5.1,
+          "mal": "app.filvelger.fil:0",
+          "handling": "klikk"
+        },
+        {
+          "t": 5.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 10,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 10.6,
+          "handling": "skjul"
+        },
+        {
+          "t": 38.2,
+          "mal": "app.skrivefelt",
+          "handling": "klikk"
+        },
+        {
+          "t": 38.8,
+          "handling": "skjul"
+        },
+        {
+          "t": 41.2,
+          "mal": "app.send",
+          "handling": "klikk"
+        },
+        {
+          "t": 41.8,
+          "handling": "skjul"
+        }
+      ],
+      "elementer": [
+        {
+          "type": "leivVindu",
+          "id": "app",
+          "skala": 1.45,
+          "flytt": [
+            {
+              "t": 50.6,
+              "plass": "venstre",
+              "varighet": 0.8
+            }
+          ],
+          "sidepanel": {
+            "prosjekter": [
+              "Budsjett 2027"
+            ],
+            "samtaler": [
+              {
+                "tittel": "Lag et referat fra stikkordene. Det skal være møtebok …",
+                "t": 10.3
+              },
+              {
+                "tittel": "Lag et referat fra notatene og legg det i mappen Møter."
+              }
+            ]
+          },
+          "visninger": [
+            {
+              "fra": 0,
+              "aktiv": "ny",
+              "visning": {
+                "type": "forside",
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Møter",
+                  "hendelser": [
+                    {
+                      "type": "snarvei",
+                      "t": 1.6,
+                      "navn": "Referat"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 3.4,
+                      "tekst": "@stik",
+                      "fart": 14
+                    },
+                    {
+                      "type": "filvelger",
+                      "t": 3.9,
+                      "til": 5.1,
+                      "filer": [
+                        "stikkord-oppvekstutvalget.docx"
+                      ],
+                      "valgt": 0
+                    },
+                    {
+                      "type": "vedlegg",
+                      "t": 5.1,
+                      "fil": "stikkord-oppvekstutvalget.docx"
+                    },
+                    {
+                      "type": "skriv",
+                      "t": 5.5,
+                      "tekst": "stikkordene. Det skal være møtebok for oppvekstutvalget. Spør hvis noe er uklart.",
+                      "fart": 28
+                    },
+                    {
+                      "type": "send",
+                      "t": 10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fra": 10.3,
+              "overgang": "via",
+              "aktiv": "samtale:0",
+              "visning": {
+                "type": "samtale",
+                "tittel": "Lag et referat fra stikkordene. Det skal være møtebok …",
+                "mappe": "Møter",
+                "meldinger": [
+                  {
+                    "type": "bruker",
+                    "t": 10.3,
+                    "tekst": "Lag et referat fra stikkordene. Det skal være møtebok for oppvekstutvalget. Spør hvis noe er uklart.",
+                    "vedlegg": [
+                      "stikkord-oppvekstutvalget.docx"
+                    ],
+                    "ferdighet": "Møtereferat og protokoll"
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s0",
+                    "t": 10.9,
+                    "tekst": "Jeg slår opp kravene til møtebok i kommuneloven først."
+                  },
+                  {
+                    "type": "verktoy",
+                    "id": "v1",
+                    "t": 11.6,
+                    "ferdig": 13,
+                    "steg": [
+                      {
+                        "t": 11.6,
+                        "verktoy": "hent_paragraf",
+                        "lov": "kommuneloven",
+                        "paragraf": "11-4"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "mb",
+                    "t": 13.2,
+                    "strom": 22,
+                    "tekst": "**Møtebok – Oppvekstutvalget**  \n19. januar 2027 kl. 13.00, rådhuset. Til stede: 7 av 9. Forfall: Lie og Berg.\n\n**Sak 2/27 Leirskole for 7. trinn:** Enstemmig vedtatt.\n\n**Sak 3/27 Skoleskyss til Kvitbygda:** Utsatt. Administrasjonen ser på kostnadene til 9. februar.\n\n| Hva | Hvem | Frist |\n|---|---|---|\n| Se på kostnadene | Administrasjonen | 9. februar |\n| Sjekke busstider | [ansvarlig ikke avklart] | [frist ikke avklart] |\n\nI notatene står «Per: sjekke busstider?». Hvem er Per, og hva er fristen?",
+                    "markeringer": [
+                      {
+                        "id": "per",
+                        "t": 33.4,
+                        "tekst": "«Per: sjekke busstider?»",
+                        "stil": "gul"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "bruker",
+                    "t": 41.5,
+                    "tekst": "Per Moe, innen 1. februar."
+                  },
+                  {
+                    "type": "leiv",
+                    "id": "s2",
+                    "t": 42.2,
+                    "strom": 16,
+                    "tekst": "Takk. Da er oppfølgingen klar:\n\n| Hva | Hvem | Frist |\n|---|---|---|\n| Se på kostnadene | Administrasjonen | 9. februar |\n| Sjekke busstider | Per Moe | 1. februar |"
+                  }
+                ],
+                "skrivefelt": {
+                  "modell": {
+                    "navn": "Claude Sonnet 5.5",
+                    "sted": "sky"
+                  },
+                  "mappe": "Møter",
+                  "hendelser": [
+                    {
+                      "type": "skriv",
+                      "t": 38.6,
+                      "tekst": "Per Moe, innen 1. februar.",
+                      "fart": 18
+                    },
+                    {
+                      "type": "send",
+                      "t": 41.2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "lovkort",
+          "id": "lov",
+          "variant": "dialog",
+          "plass": [
+            984,
+            210,
+            840,
+            646
+          ],
+          "fra": 51.6,
+          "lov": "Kommuneloven",
+          "paragraf": "11-4",
+          "overskrift": "Møtebok",
+          "ledd": [
+            "Det skal føres møtebok for møter i alle folkevalgte organer. Med unntak av delene som er unntatt fra offentlighet, skal møteboken være tilgjengelig for allmennheten. Møteboken skal inneholde opplysninger om",
+            {
+              "punkter": [
+                "tid og sted for møtet",
+                "hvem som møtte, og hvem som var fraværende",
+                "hvilke saker som ble behandlet",
+                "hvilke vedtak som ble truffet",
+                "avstemningsresultat."
+              ],
+              "nummerering": "a"
+            }
+          ],
+          "kilde": {
+            "lov": "kommuneloven",
+            "paragraf": "11-4",
+            "kontrollert": "2026-11-30"
+          },
+          "uthev": [
+            {
+              "t": 52.8,
+              "ledd": 0,
+              "tekst": "Det skal føres møtebok for møter i alle folkevalgte organer."
+            },
+            {
+              "t": 62.6,
+              "ledd": 0,
+              "tekst": "Med unntak av delene som er unntatt fra offentlighet, skal møteboken være tilgjengelig for allmennheten."
+            }
+          ]
+        },
+        {
+          "type": "utheving",
+          "mal": "app.mb.tabell.hode",
+          "fra": 22.4,
+          "til": 26.6,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.mb.tabell.rad:1",
+          "fra": 27.2,
+          "til": 31.6,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "app.s2.tabell.rad:1",
+          "fra": 44.8,
+          "til": 49.4,
+          "stil": "ring"
+        },
+        {
+          "type": "utheving",
+          "mal": "lov.ledd:1",
+          "fra": 57.8,
+          "til": 61.8,
+          "stil": "ring"
+        },
+        {
+          "type": "bildetekst",
+          "fra": 2.8,
+          "til": 5.8,
+          "tekst": "Snarveien Referat velger ferdigheten for møtereferat."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 6,
+          "til": 9.8,
+          "tekst": "Be Leiv spørre hvis noe er uklart."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 11.2,
+          "til": 14.8,
+          "tekst": "Leiv slår opp kravene til en møtebok."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 17.2,
+          "til": 22,
+          "tekst": "Hver sak får sitt vedtak, og oppfølgingen står i en tabell."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 22.6,
+          "til": 26.8,
+          "tekst": "Hvert punkt skal ha én ansvarlig og en frist."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 27.4,
+          "til": 31.4,
+          "tekst": "Det som mangler, blir merket. Leiv gjetter ikke."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 33.4,
+          "til": 36.8,
+          "tekst": "Er notatene uklare, spør Leiv."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 37.4,
+          "til": 41,
+          "tekst": "Tor svarer med det bare han vet."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 45,
+          "til": 49.2,
+          "tekst": "Nå har hvert punkt én ansvarlig og en frist."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 52.4,
+          "til": 56.4,
+          "tekst": "Møteboken i folkevalgte organer har egne krav."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 57.6,
+          "til": 62,
+          "tekst": "Tid, sted, fremmøte, saker, vedtak og stemmer må stå der."
+        },
+        {
+          "type": "bildetekst",
+          "fra": 62.4,
+          "til": 66.4,
+          "tekst": "Møteboken er offentlig. Kontroller vedtakene mot notatene."
+        }
+      ],
+      "pekerStart": [
+        1400,
+        800
+      ]
+    },
+    {
+      "id": "slutt",
+      "varighet": 6.5,
+      "bakgrunn": "natt",
+      "overgang": {
+        "type": "gardin",
+        "varighet": 0.8
+      },
+      "alt": "Natthimmel med nordlys. Fra stikkord til møtebok. Du kontrollerer vedtakene. Prøv selv i øvelsen.",
+      "elementer": [
+        {
+          "type": "sluttkort",
+          "tekst": "Fra stikkord til møtebok. Du kontrollerer vedtakene."
+        }
+      ]
+    }
+  ],
+  "kontrollert": {
+    "dato": "2026-11-30",
+    "leiv": "362a5cc",
+    "av": "D5a, kontrollert av uavhengig kontrollør"
+  }
+}

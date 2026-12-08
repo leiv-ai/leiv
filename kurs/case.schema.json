@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leiv.no/schema/case.json",
+  "title": "Case i Lær (kurs/caser/<id>/case.json), format 1",
+  "description": "Hjelp for redigeringsprogrammer. Fasiten er validerCase() i src/kurscaser.ts, som også sjekker filene i repoet, modulen, ferdighetene, antall ord og kilde/-stiene. case.json har ikke $schema (det ville vært et ukjent felt).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "versjon", "modul", "mappe", "tittel", "kort", "tid", "data", "filer", "refleksjon"],
+  "properties": {
+    "format": { "const": 1 },
+    "versjon": { "type": "integer", "minimum": 1, "description": "Økes når filene endres, så brukeren får «Ny versjon av filene»." },
+    "modul": { "type": "string", "pattern": "^\\d{2}-[a-z0-9-]+$", "description": "Modul-id. Modulen har en ```case-blokk med id-en til casen." },
+    "spor": { "enum": ["forskning", "administrasjon", "personlig"], "description": "Bare når modulen er felles og har en case for hver retning (modul 4)." },
+    "mappe": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^Case \\d{2} [A-Za-z0-9](?:[A-Za-z0-9 -]*[A-Za-z0-9])?$",
+      "description": "Mappenavnet i Lær: «Case NN Tittel», uten æøå og uten to mellomrom etter hverandre."
+    },
+    "tittel": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "kort": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "tid": { "type": "integer", "minimum": 3, "maximum": 60, "description": "Minutter. Med deler: summen av delene." },
+    "data": { "enum": ["oppdiktet", "offentlig", "blandet"] },
+    "kilder": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/kilde" }, "description": "Påkrevd når data ikke er «oppdiktet»." },
+    "filer": { "type": "array", "items": { "$ref": "#/$defs/fil" }, "description": "Nøyaktig filene under filer/ i repoet, i den rekkefølgen kortet skal vise dem." },
+    "ferdighet": { "$ref": "#/$defs/ferdighet" },
+    "krav": { "$ref": "#/$defs/krav" },
+    "anbefaltModell": { "const": "lokal" },
+    "oppdrag": { "$ref": "#/$defs/oppdrag" },
+    "godtResultat": { "$ref": "#/$defs/godtResultat" },
+    "fasit": { "$ref": "#/$defs/fasit" },
+    "iterasjoner": { "$ref": "#/$defs/iterasjoner" },
+    "refleksjon": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 160 } },
+    "deler": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/del" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "data": { "enum": ["offentlig", "blandet"] } }, "required": ["data"] },
+      "then": { "required": ["kilder"] }
+    },
+    {
+      "oneOf": [
+        {
+          "required": ["oppdrag", "godtResultat", "iterasjoner"],
+          "not": { "required": ["deler"] }
+        },
+        {
+          "required": ["deler"],
+          "not": {
+            "anyOf": [
+              { "required": ["oppdrag"] },
+              { "required": ["godtResultat"] },
+              { "required": ["iterasjoner"] },
+              { "required": ["fasit"] },
+              { "required": ["ferdighet"] },
+              { "required": ["krav"] },
+              { "required": ["anbefaltModell"] }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "kilde": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["navn", "url", "lisens", "hentet"],
+      "properties": {
+        "navn": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://\\S+$" },
+        "lisens": { "enum": ["CC BY 4.0", "NLOD 2.0"] },
+        "hentet": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "fil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["navn"],
+      "properties": {
+        "navn": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*){0,2}\\.(?:md|txt|csv|json|docx|xlsx|png)$",
+          "description": "Relativ til filer/, med «/». Kopieres til kilde/<navn>."
+        },
+        "sprakvask": { "const": false, "description": "Holder filen utenfor språkvasken. Bare på .md, .txt og .docx med tekstkilde." },
+        "grunn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tekstkilde": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "Bare .docx og .xlsx: filen i tekstkilde/ som filen lages fra." },
+        "laget": { "enum": ["generator", "ssb"] }
+      },
+      "dependentRequired": { "sprakvask": ["grunn"], "grunn": ["sprakvask"] }
+    },
+    "ferdighet": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "En innebygd ferdighet (mappen i ferdigheter/)." },
+    "krav": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skrive": { "const": true },
+        "kommandoer": { "const": true },
+        "lovdata": { "const": true }
+      }
+    },
+    "oppdrag": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Høyst 110 ord (140 i deler). Hver kilde/<sti> skal finnes i filer." },
+    "godtResultat": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+    "fasit": { "type": "array", "minItems": 1, "maxItems": 7, "items": { "type": "string", "minLength": 1, "maxLength": 220 } },
+    "forslag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knapp", "hvorfor"],
+      "properties": {
+        "knapp": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "type": { "enum": ["felt", "kopier", "steg"] },
+        "oppdrag": { "$ref": "#/$defs/oppdrag" },
+        "gjor": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "hvorfor": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lenke": { "const": "planlagt" }
+      },
+      "if": { "properties": { "type": { "const": "steg" } }, "required": ["type"] },
+      "then": { "required": ["gjor"], "not": { "required": ["oppdrag"] } },
+      "else": {
+        "required": ["oppdrag"],
+        "if": { "not": { "required": ["type"] } },
+        "then": { "not": { "required": ["lenke"] } },
+        "else": { "if": { "properties": { "type": { "const": "felt" } } }, "then": { "not": { "required": ["lenke"] } } }
+      }
+    },
+    "iterasjoner": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/forslag" } },
+    "del": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tittel", "kort", "tid", "filer", "oppdrag", "godtResultat", "iterasjoner"],
+      "properties": {
+        "tittel": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Står i modulen som «### Del n: <tittel>»." },
+        "kort": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tid": { "type": "integer", "minimum": 3, "maximum": 30 },
+        "filer": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Filnavn eller mapper med «/» til slutt. Bare til visning." },
+        "ferdighet": { "$ref": "#/$defs/ferdighet" },
+        "krav": { "$ref": "#/$defs/krav" },
+        "anbefaltModell": { "const": "lokal" },
+        "oppdrag": { "$ref": "#/$defs/oppdrag" },
+        "godtResultat": { "$ref": "#/$defs/godtResultat" },
+        "fasit": { "$ref": "#/$defs/fasit" },
+        "iterasjoner": { "$ref": "#/$defs/iterasjoner" },
+        "refleksjon": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 160 } }
+      }
+    }
+  }
+}

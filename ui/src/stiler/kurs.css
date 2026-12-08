@@ -1,0 +1,239 @@
+/* =====================================================================
+   Lær (sider/Kurs.tsx og sider/kurs/*): sporvalget, sporsiden og modulsiden.
+   Prefiks ku-. Rolig og minimalistisk (DESIGN.md): tokenene. Nordlyset og
+   natthimmelen i Lær står i kurs-natt.css. Brukeren ser «retning» og «film».
+   ===================================================================== */
+
+/* Filmen bryter ut av tekstkolonnen: så bred som mulig opp til 960 px, minst 16 px fra kantene. */
+.ku-side { container-type: inline-size; }
+
+/* ---------- Felles ---------- */
+.ku-tilbake.knapp { margin: -8px 0 18px -10px; color: var(--dempet); }
+.ku-tilbake.knapp:hover { color: var(--tekst); }
+.ku-side h1:focus { outline: none; }
+.ku-side h1:focus-visible { outline: 2px solid var(--fokus); outline-offset: 4px; border-radius: 4px; }
+/* Fokusringen (tastatur) følger teksten, ikke hele bredden. */
+.ku-modul h1 { width: fit-content; max-width: 100%; }
+.ku-laster { display: grid; place-items: center; padding: 96px 0; }
+
+/* ---------- Sporvalget ---------- */
+.sd-innhold.ku-valg { max-width: 1140px; padding-top: clamp(56px, 11vh, 120px); }
+.ku-valg-hode { margin: 0 auto 36px; text-align: center; }
+.ku-valg-hode .sd-tittel { display: block; width: fit-content; max-width: 100%; margin-inline: auto; font-size: 28px; letter-spacing: -0.025em; }
+.ku-valg-hode p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--dempet); }
+.ku-retninger { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ku-retning {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  padding: 24px 24px 20px; border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ku-retning:hover { border-color: var(--linje-kontroll); box-shadow: var(--skygge-2); }
+.ku-retning[aria-current="true"] { border-color: var(--marine-500); box-shadow: 0 0 0 1px var(--marine-500); }
+.ku-retning:has(.ku-velg:focus-visible) { outline: 2px solid var(--fokus); outline-offset: 2px; }
+/* Kortet viser fokusringen for knappen (knappen dekker kortet), så knappen får ikke en ring til. */
+@supports selector(:has(*)) { .ku-velg.knapp:focus-visible { outline: none; } }
+.ku-retning-hode { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ku-retning h2 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+.ku-retning-linje { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--tekst-2); }
+.ku-laerer-tittel { margin: 20px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--dempet); }
+.ku-laerer { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ku-laerer li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.45; color: var(--tekst); }
+.ku-laerer li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--marine-500); }
+.ku-retning-fot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; }
+.ku-retning-meta { font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+/* Hele kortet er klikkbart: knappens flate dekker kortet (navnet står i knappens aria-label). */
+.ku-velg.knapp { flex: none; min-width: 84px; }
+.ku-velg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ku-valg-fot { margin: 22px 0 0; text-align: center; font-size: 13.5px; color: var(--dempet); }
+.ku-valg-feil { text-align: center; }
+
+/* ---------- Sporsiden ---------- */
+.ku-spor-verktoy { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--dempet); }
+.ku-fremdrift { display: inline-flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ku-fremdrift .fremdrift { width: 72px; height: 5px; }
+.ku-bytt.knapp { height: auto; padding: 0; font-size: 13.5px; }
+.ku-spor-verktoy .info .info-boble { left: auto; right: -6px; width: min(340px, calc(100vw - 32px)); }
+.ku-info-tittel { display: block; margin-bottom: 6px; font-weight: 600; color: var(--tekst); }
+.ku-spor-verktoy .info-boble ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 5px; }
+
+.ku-gruppe + .ku-gruppe { margin-top: 26px; }
+.ku-niva { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--dempet); }
+.ku-liste { list-style: none; margin: 0 -12px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ku-rad { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 12px; border-radius: var(--r-m); color: var(--tekst); text-decoration: none; }
+.ku-rad:hover { background: var(--flate-hover); }
+.ku-nummer { display: grid; place-items: center; width: 32px; flex: none; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-rad.fullfort .ku-nummer { color: var(--ok); }
+.ku-rad-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ku-navn { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 15px; font-weight: 550; line-height: 1.35; }
+.ku-meta { font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-resultat-rad { flex: none; font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-alt-samlet.etikett { font-weight: 600; }
+
+/* ---------- Modulsiden ---------- */
+/* Tekstkolonnen holder en god lesebredde. Filmen bryter ut av den. */
+.ku-kolonne { max-width: 680px; margin: 0 auto; }
+.ku-overtittel { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; font-size: 13px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-ferdig { display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 500; }
+.ku-modul h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+.ku-mal { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--dempet); text-wrap: pretty; }
+.ku-tekst { margin-top: 36px; }
+.ku-tekst > .markdown { margin-bottom: 1.1em; font-size: 16px; line-height: 1.7; }
+.ku-tekst > .markdown:last-child { margin-bottom: 0; }
+.ku-tekst > .markdown p { margin-bottom: 0.9em; }
+.ku-tekst > .markdown h2 { margin: 2em 0 0.55em; font-size: 20px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+.ku-tekst > .markdown h3 { margin: 1.6em 0 0.45em; font-size: 16.5px; font-weight: 650; line-height: 1.35; }
+.ku-tekst > .markdown > h2:first-child, .ku-tekst > .markdown > h3:first-child { margin-top: 1.2em; }
+.ku-tekst > .markdown:first-child > :first-child { margin-top: 0; }
+.ku-tekst > .markdown li { margin: 0.3em 0; }
+.ku-tekst > .markdown table { font-size: 14.5px; line-height: 1.5; }
+/* Rolige tabeller: avrundet ramme og bare vannrette hårstreker. Fra 641 px er tabellen en vanlig tabell uten automatisk
+   orddeling. Til og med 640 px ruller den sidelengs som før (grunn.css), med de samme strekene. */
+.ku-tekst > .markdown table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--linje); border-radius: var(--r-l); }
+.ku-tekst > .markdown th, .ku-tekst > .markdown td { border: 0; border-bottom: 1px solid var(--linje); padding: 9px 12px; }
+.ku-tekst > .markdown tr:last-child > td { border-bottom: 0; }
+.ku-tekst > .markdown th { background: var(--flate-2); font-size: 13px; font-weight: 600; color: var(--tekst-2); }
+.ku-tekst > .markdown tr:first-child > th:first-child { border-top-left-radius: calc(var(--r-l) - 1px); }
+.ku-tekst > .markdown tr:first-child > th:last-child { border-top-right-radius: calc(var(--r-l) - 1px); }
+.ku-tekst > .markdown td:first-child { font-weight: 600; }
+@media (min-width: 641px) {
+  .ku-tekst > .markdown table { display: table; hyphens: manual; }
+}
+.ku-tekst > .markdown blockquote { padding: 10px 16px; }
+
+.ku-film { --b: min(960px, 100cqi - 32px); width: var(--b); margin: 30px calc((100% - var(--b)) / 2) 34px; }
+.ku-film-plass { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate-3); color: var(--dempet); font-size: 14px; text-align: center; padding: 16px; }
+
+.ku-oppdrag { margin: 22px 0 26px; padding: 16px 18px 16px; border-left: 3px solid var(--marine-500); border-radius: 0 var(--r-m) var(--r-m) 0; background: var(--flate-2); }
+.ku-oppdrag p { margin: 0 0 12px; white-space: pre-wrap; font-size: 15px; line-height: 1.62; color: var(--tekst); }
+.ku-quiz { display: flex; flex-direction: column; gap: 26px; margin: 10px 0 30px; }
+.ku-sporsmal { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ku-sporsmal legend { padding: 0; margin-bottom: 10px; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+.ku-alternativer { display: flex; flex-direction: column; gap: 6px; }
+.ku-alternativ { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--linje-sterk); border-radius: var(--r-m); background: var(--flate); text-align: left; font-size: 15px; line-height: 1.45; color: var(--tekst); transition: border-color 0.12s, background 0.12s; }
+/* Besvart: aria-disabled (ikke disabled), så fokus blir på knappen etter svaret. */
+.ku-alternativ:hover:not([aria-disabled="true"]) { border-color: var(--linje-kontroll); background: var(--flate-2); }
+.ku-alternativ[aria-disabled="true"] { cursor: default; }
+.ku-bokstav { display: grid; place-items: center; width: 22px; height: 22px; margin-top: -1px; border: 1px solid var(--linje-sterk); border-radius: 50%; flex: none; font-size: 12px; font-weight: 600; color: var(--dempet); }
+.ku-alternativ.riktig { border-color: var(--ok-linje); background: var(--ok-bg); }
+.ku-alternativ.riktig .ku-bokstav { border-color: var(--ok); background: var(--ok); color: #fff; }
+.ku-alternativ.galt { border-color: var(--signal-linje); background: var(--signal-bg); }
+.ku-alternativ.galt .ku-bokstav { border-color: var(--signal); color: var(--signal); }
+.ku-alternativ.dempet { opacity: 0.6; color: var(--tekst); }
+.ku-forklaring { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--tekst-2); }
+.ku-forklaring.riktig strong { color: var(--ok); }
+.ku-forklaring.galt strong { color: var(--signal); }
+.ku-fot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linje); }
+.ku-fot > .knapp.tekst { margin-left: -14px; }
+.ku-resultat { flex: 1; text-align: center; font-size: 13.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+
+/* ---------- Forfattervisningen (plassholder til ui/src/snutt/Forfattervisning.tsx finnes) ---------- */
+.ku-forfatter-id { margin: 0 0 20px; font-family: var(--font-mono); font-size: 13px; color: var(--dempet); }
+
+/* ---------- Smal skjerm ---------- */
+@media (max-width: 860px) {
+  .sd-innhold.ku-valg { padding-top: 32px; }
+  .ku-valg-hode { margin-bottom: 24px; }
+  .ku-modul h1 { font-size: 24px; }
+  .ku-tekst { margin-top: 28px; }
+}
+@media (max-width: 640px) {
+  .ku-retninger { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ku-retning { padding: 20px 18px 16px; }
+  .ku-valg-hode { text-align: left; }
+  .ku-valg-hode .sd-tittel { margin-inline: 0; font-size: 24px; }
+  .ku-valg-fot { text-align: left; }
+  .ku-liste { margin: 0 -8px; }
+  .ku-rad { gap: 10px; padding: 10px 8px; }
+  .ku-nummer { width: 28px; font-size: 18px; }
+  .ku-tekst > .markdown { font-size: 15.5px; line-height: 1.65; }
+  .ku-tekst > .markdown h2 { font-size: 19px; }
+  .ku-fot > .knapp.tekst { margin-left: -10px; }
+}
+
+/* ---------- Caser ----------
+   Lær-kortet og mappeknappen på sporsiden, og casekortet på modulsiden.
+   Bare tokenene og de felles klassene. Statusen er dempet, aldri rød: ingenting venter på brukeren. */
+
+/* Lær-kortet: «Lag en Lær-mappe?» over «Start med …». */
+.ku-laer.kort { display: flex; align-items: flex-start; gap: 14px; margin: 0 0 18px; padding: 16px 18px 14px; }
+.ku-laer-ikon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-m); background: var(--flate-3); color: var(--marine-700); }
+.ku-laer-innhold { flex: 1; min-width: 0; }
+.ku-laer-tittel { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+.ku-laer-linje { margin: 3px 0 12px; font-size: 14px; line-height: 1.5; color: var(--tekst-2); text-wrap: pretty; }
+.ku-laer-sti { font-family: var(--font-mono); font-size: 0.92em; overflow-wrap: anywhere; }
+.ku-laer-knapper { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ku-laer-knapper .knapp.lenke { margin-left: auto; font-size: 13.5px; }
+.ku-laer-feil.feilmelding { margin: 12px 0 0; padding: 8px 12px; font-size: 13.5px; }
+/* Etter «Lag mappen»: én dempet linje som står til siden forlates. */
+.ku-laer-klar { margin: 0 0 18px; }
+.ku-laer-klar > p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; width: fit-content; max-width: 100%; margin: 0; font-size: 13.5px; color: var(--dempet); border-radius: 6px; }
+.ku-laer-klar > p:focus { outline: none; }
+.ku-laer-klar > p:focus-visible { outline: 2px solid var(--fokus); outline-offset: 4px; }
+.ku-laer-klar .knapp.lenke { font-size: 13.5px; padding: 0 2px; }
+
+/* Mappeknappen i verktøyraden og popoveren under den. */
+.ku-laer-knapp { position: relative; display: inline-flex; }
+.ku-laer-knapp > .knapp { color: var(--dempet); }
+.ku-laer-knapp > .knapp.aktiv, .ku-laer-knapp > .knapp:hover { background: var(--flate-hover); color: var(--tekst); }
+.ku-laer-pop.popover { right: -6px; top: calc(100% + 6px); width: min(320px, calc(100vw - 32px)); min-width: 0; padding: 12px 14px; overflow: visible; font-size: 13.5px; color: var(--tekst); }
+.ku-laer-pop p { margin: 0; line-height: 1.5; }
+.ku-laer-pop-sti { color: var(--tekst); }
+.ku-laer-pop-linje { color: var(--tekst-2); }
+.ku-laer-pop-knapper { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+.ku-laer-pop-knapper .knapp.lenke { font-size: 13px; }
+.ku-laer-pop-merk { margin-top: 8px !important; font-size: 12.5px; color: var(--dempet); }
+
+/* Dialogen ved «Start case». */
+.ku-laer-dialog .modal-kropp p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--tekst-2); }
+.ku-laer-dialog .modal-fot .knapp.lenke { padding: 0 2px; font-size: 13.5px; }
+
+/* Casekortet ved siden av .ku-oppdrag: samme marg, rolig kant, ingen farget stripe. */
+.ku-case { margin: 22px 0 26px; padding: 14px 18px 14px; border: 1px solid var(--linje); border-radius: var(--r-l); background: var(--flate); scroll-margin: 24px; }
+.ku-case:focus { outline: none; }
+.ku-case:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.ku-case-over { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--dempet); font-variant-numeric: tabular-nums; }
+.ku-case-data.etikett { font-weight: 500; cursor: help; }
+.ku-case-tittel { margin: 6px 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--tekst); }
+.ku-case-kort { margin: 3px 0 0; font-size: 14px; line-height: 1.55; color: var(--tekst); text-wrap: pretty; }
+.ku-case-filer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ku-case-fil.brikke { height: 28px; padding: 0 8px 0 3px; gap: 6px; font-size: 12.5px; max-width: 100%; }
+.ku-case-fil .filtype { width: 20px; height: 20px; font-size: 8px; border-radius: 4px; }
+.ku-case-flere { padding: 0 4px; font-size: 12.5px; color: var(--dempet); cursor: help; }
+.ku-case-rad { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+.ku-case-start.knapp { height: 34px; padding: 0 12px 0 14px; gap: 4px; }
+.ku-case-status { flex: 1; min-width: 0; font-size: 13px; color: var(--dempet); }
+.ku-case-status:empty { display: none; }
+.ku-case-provd { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 4px; }
+.ku-case-provd svg { color: var(--ok); }
+.ku-case-status a { color: var(--lenke); }
+.ku-case-merknad[title] { cursor: help; }
+.ku-case-meny { position: relative; display: inline-flex; margin: -4px -8px -4px auto; }
+.ku-case-meny > .knapp { color: var(--dempet); }
+.ku-case-meny > .knapp.aktiv, .ku-case-meny > .knapp:hover { background: var(--flate-hover); color: var(--tekst); }
+.ku-case-menyliste.popover { right: 0; top: calc(100% + 4px); min-width: 180px; padding: 5px; display: flex; flex-direction: column; gap: 1px; border-radius: var(--r-m); }
+.ku-case-menyliste [role="menuitem"] { display: flex; align-items: center; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 7px; background: none; font-size: 13.5px; font-weight: 500; color: var(--tekst); text-align: left; white-space: nowrap; }
+.ku-case-menyliste [role="menuitem"]:hover, .ku-case-menyliste [role="menuitem"]:focus-visible { background: var(--flate-hover); outline: none; }
+.ku-case-feil.feilmelding { margin: 12px 0 0; padding: 8px 12px; font-size: 13.5px; }
+.ku-case-tom { margin: 18px 0; font-size: 14px; color: var(--dempet); }
+.ku-case-dialog .modal-kropp p.ku-case-dialog-tekst { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--tekst-2); }
+/* Haken for en prøvd case på modulraden og i overtittelen. */
+.ku-case-hake { display: inline-block; margin-left: 4px; vertical-align: -2px; color: var(--ok); }
+
+@media (max-width: 860px) {
+  /* Knappene brytes under teksten, og «Velg et annet sted» får egen linje. */
+  .ku-laer.kort { padding: 14px 14px 12px; gap: 12px; }
+  .ku-laer-knapper .knapp.lenke { flex-basis: 100%; justify-content: flex-start; margin-left: 0; padding: 4px 0; }
+  /* Casekortet: ⋯ øverst til høyre, og statuslinjen under knappen. */
+  .ku-case { position: relative; padding: 14px 14px 12px; }
+  .ku-case-over { padding-right: 34px; }
+  .ku-case-meny { position: absolute; top: 8px; right: 8px; margin: 0; }
+  .ku-case-status { flex-basis: 100%; }
+}
+@media (max-width: 640px) {
+  .ku-laer-ikon { display: none; }
+}
+@media (max-width: 480px) {
+  /* Dialogen ved «Start case»: «Velg et annet sted» på egen linje over «Avbryt» og primærknappen. */
+  .ku-laer-dialog .modal-fot { flex-wrap: wrap; row-gap: 6px; }
+  .ku-laer-dialog .modal-fot .ku-laer-dialog-annet { flex-basis: 100%; justify-content: flex-start; padding: 4px 0; }
+}
