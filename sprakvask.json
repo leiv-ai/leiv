@@ -121,6 +121,7 @@
     "30d595e8167fdfef": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-06","utfall":"godtatt"},
     "388e036623cbe606": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-06","utfall":"uendret"},
     "5b8bac1f0ec85346": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-04","utfall":"avvist","forslag":"Leiv kan også kjøres fra kildekoden som en lokal tjeneste i nettleseren. Det krever 22.22.2 eller nyere i 22-serien, 24.15.0 eller nyere i 24-serien, eller versjon 26 eller nyere.","grunn":"Forslaget fjerner navnet Node.js og lenken til programmet som versjonskravene gjelder. Originalen beholder begge."},
+    "62d7af57ecf05aa4": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-09","utfall":"uendret"},
     "7403d1d03d6752a7": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-04","utfall":"uendret"},
     "88522aaad7f31620": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-06","utfall":"uendret"},
     "8c16a43ff8b248b4": {"kilde":"README.md","modell":"hf.co/NbAiLab/borealis-4b-gguf:Q4_K_M","dato":"2026-12-08","utfall":"godtatt"},

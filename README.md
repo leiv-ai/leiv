@@ -20,8 +20,8 @@ En trygg arbeidsflate for KI-agenter, laget for norsk arbeidsliv.
 <p>Du velger selv KI-modellen, og alt kjøres i samme app: europeiske modeller, lokale modeller på din egen maskin eller de store amerikanske og kinesiske modellene. Leiv er laget for norsk arbeidsliv, med norsk språk, norsk lov og norske rutiner. Kurset med filmer og øvingscaser lærer deg hvordan agentisk KI fungerer.</p>
 
 <p>
-<a href="https://hentleiv.no"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme-assets/nedlasting-mac-mork.svg"><img src=".github/readme-assets/nedlasting-mac.svg" alt="Last ned Leiv for Mac med Apple Silicon" width="220" height="52" /></picture></a>
-<a href="https://hentleiv.no"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme-assets/nedlasting-mac-intel-mork.svg"><img src=".github/readme-assets/nedlasting-mac-intel.svg" alt="Last ned Leiv for Mac med Intel" width="220" height="52" /></picture></a>
+<a href="https://github.com/leiv-ai/leiv/releases/latest/download/Leiv-mac-arm64.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme-assets/nedlasting-mac-mork.svg"><img src=".github/readme-assets/nedlasting-mac.svg" alt="Last ned Leiv for Mac med Apple Silicon" width="220" height="52" /></picture></a>
+<a href="https://github.com/leiv-ai/leiv/releases/latest/download/Leiv-mac-x64.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme-assets/nedlasting-mac-intel-mork.svg"><img src=".github/readme-assets/nedlasting-mac-intel.svg" alt="Last ned Leiv for Mac med Intel" width="220" height="52" /></picture></a>
 </p>
 
 <p><a href="docs/README.md"><strong>Dokumentasjon</strong></a> · <a href="https://github.com/leiv-ai/leiv/releases"><strong>Versjoner</strong></a></p>

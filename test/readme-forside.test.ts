@@ -15,8 +15,10 @@ const RESSURSER = path.join(ROT, ".github", "readme-assets");
 const les = (fil: string) => fs.readFileSync(path.join(ROT, fil), "utf8");
 
 const REPO = "https://github.com/leiv-ai/leiv";
-/** Nedlastingssiden. Mac-knappene går hit, og versjonene ligger under REPO/releases. */
+/** Nedlastingssiden. Installasjonsveiledningen lenker hit, og versjonene ligger under REPO/releases. */
 const NEDLASTING = "https://hentleiv.no";
+/** Mac-knappene laster ned den nyeste dmg-filen direkte fra utgivelsene. */
+const DMG = `${REPO}/releases/latest/download`;
 
 /** README.en.md er et utkast som README.md ikke lenker til ennå, men lenkene i den skal virke. */
 const FORSIDER = ["README.md", "README.en.md"].filter((f) => fs.existsSync(path.join(ROT, f)));
@@ -70,18 +72,18 @@ test("alle lokale lenker og bilder i README og docs finnes, også ankrene", () =
   assert.deepEqual(feil, []);
 });
 
-test("Mac-knappene går til nedlastingssiden, og det finnes ingen Windows-pakke eller lenke til det private testområdet", () => {
+test("Mac-knappene laster ned den nyeste dmg-filen, og det finnes ingen Windows-pakke eller lenke til det private testområdet", () => {
   const readme = les("README.md");
   const mac = [...readme.matchAll(/<a href="([^"]+)"><picture>[^\n]+alt="Last ned Leiv for Mac med (Apple Silicon|Intel)"/g)];
-  assert.deepEqual(mac.map(m => [m[1], m[2]]), [[NEDLASTING, "Apple Silicon"], [NEDLASTING, "Intel"]]);
+  assert.deepEqual(mac.map(m => [m[1], m[2]]), [[`${DMG}/Leiv-mac-arm64.dmg`, "Apple Silicon"], [`${DMG}/Leiv-mac-x64.dmg`, "Intel"]]);
   assert.doesNotMatch(readme, /nedlasting-windows|Leiv-windows/);
   const installasjon = les("docs/installasjon.md");
   assert.ok(installasjon.includes(`(${NEDLASTING})`));
   assert.ok(installasjon.includes(`(${REPO}/releases)`));
   assert.doesNotMatch(installasjon, /Leiv-windows/);
-  for (const tekst of [readme, installasjon]) {
-    assert.doesNotMatch(tekst, /releases\/(?:latest|download)\/[^)\s"]*Leiv-[^)\s"]*mac/i);
-  }
+  // Bare de faste navnene, som alltid peker på den nyeste utgivelsen, ikke filer med versjonsnummer.
+  assert.doesNotMatch(readme, /releases\/download\/v|Leiv-\d[^)\s"]*\.dmg/);
+  assert.doesNotMatch(installasjon, /releases\/(?:latest|download)\/[^)\s"]*Leiv-[^)\s"]*mac/i);
   for (const dok of [...DOKUMENTER, "SECURITY.md", "CONTRIBUTING.md", "BRUKERVILKAR.md"]) {
     assert.doesNotMatch(les(dok), /leiv-ai\/leiv-beta|betatesten/, dok);
   }
